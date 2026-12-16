@@ -1,0 +1,150 @@
+/**
+ * Trava de segurança ("nada de ban"): o app é só uma janela por cima.
+ * Estes testes falham se alguém adicionar ao código qualquer coisa que leia outro
+ * processo, rode programa externo, use rede, carregue módulo nativo ou toque em
+ * arquivo do jogo. Mudar esta lista exige decisão do dono do projeto.
+ */
+import { transformSync } from 'esbuild';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { test } from 'node:test';
+
+const root = process.cwd();
+
+function walk(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const full = join(dir, name);
+    return statSync(full).isDirectory() ? walk(full) : [full];
+  });
+}
+
+const srcFiles = walk(join(root, 'src'));
+const codeFiles = srcFiles.filter((f) => f.endsWith('.ts'));
+const rel = (f: string): string => relative(root, f).replaceAll('\\', '/');
+const read = (f: string): string => readFileSync(f, 'utf8');
+
+/**
+ * Código sem comentários e sem tipos, para a busca não tropeçar em explicações.
+ * Quem tira os comentários é o esbuild, que entende textos e expressões regulares.
+ */
+function stripComments(code: string): string {
+  return transformSync(code, {
+    loader: 'ts',
+    legalComments: 'none',
+    tsconfigRaw: { compilerOptions: { verbatimModuleSyntax: true } },
+  }).code;
+}
+
+test('o app não tem dependência de execução (nenhum módulo de terceiros vai no instalador)', () => {
+  const pkg = JSON.parse(read(join(root, 'package.json'))) as Record<string, unknown>;
+  assert.equal(pkg.dependencies, undefined);
+  assert.equal(pkg.optionalDependencies, undefined);
+  assert.equal(pkg.peerDependencies, undefined);
+});
+
+test('o código só importa o Electron, arquivos do projeto e três módulos de arquivo do Node', () => {
+  const allowed = new Set(['electron', 'node:fs', 'node:path', 'node:url']);
+  const found = new Map<string, string>();
+  for (const file of codeFiles) {
+    const code = stripComments(read(file));
+    for (const m of code.matchAll(/\bfrom\s+['"]([^'"]+)['"]|\bimport\s*\(\s*['"]([^'"]+)['"]|\brequire\s*\(\s*['"]([^'"]+)['"]/g)) {
+      const spec = (m[1] ?? m[2] ?? m[3])!;
+      if (!spec.startsWith('.')) found.set(spec, rel(file));
+    }
+  }
+  const extra = [...found].filter(([spec]) => !allowed.has(spec));
+  assert.deepEqual(extra, [], 'import fora da lista permitida');
+});
+
+test('do Electron, só as peças de janela, atalho, bandeja e ponte são usadas', () => {
+  const allowed = new Set([
+    'app', 'BrowserWindow', 'globalShortcut', 'ipcMain', 'Menu', 'nativeImage', 'screen', 'session', 'shell', 'Tray',
+    'contextBridge', 'ipcRenderer', 'IpcMainEvent', 'IpcMainInvokeEvent',
+  ]);
+  const used = new Set<string>();
+  for (const file of codeFiles) {
+    for (const m of stripComments(read(file)).matchAll(/import\s+(?:type\s+)?\{([^}]+)\}\s+from\s+['"]electron['"]/g)) {
+      for (const name of m[1]!.split(',')) {
+        const clean = name.replace(/\btype\b/, '').trim().split(/\s+as\s+/)[0]!;
+        if (clean) used.add(clean);
+      }
+    }
+  }
+  assert.ok(used.has('BrowserWindow'), 'a busca achou os imports');
+  assert.deepEqual([...used].filter((n) => !allowed.has(n)), []);
+});
+
+test('nada de processo externo, memória de outro processo, módulo nativo, rede ou código montado em texto', () => {
+  const forbidden: [string, RegExp][] = [
+    ['rodar outro programa', /child_process|\bspawn(Sync)?\s*\(|\bexec(File)?(Sync)?\s*\(|\bfork\s*\(/],
+    ['módulo nativo ou FFI', /process\.binding|process\.dlopen|\bdlopen\b|\.node['"`]|\bffi\b|koffi|node-gyp|\bnapi\b/i],
+    ['ler outro processo', /ReadProcessMemory|WriteProcessMemory|OpenProcess|CreateRemoteThread|VirtualAllocEx|SetWindowsHookEx|FindWindow|GetForegroundWindow/],
+    ['capturar a tela ou a janela do jogo', /desktopCapturer|getDisplayMedia|getUserMedia|capturePage/],
+    ['depurar ou injetar', /\.debugger\b|executeJavaScript|insertCSS|webContents\.attach|setPreloads/],
+    ['rede', /\bfetch\s*\(|XMLHttpRequest|WebSocket|EventSource|sendBeacon|node:(net|http|https|http2|dgram|tls|dns)\b|\bnet\.request/],
+    ['código montado em texto', /\beval\s*\(|new\s+Function\b|setTimeout\s*\(\s*['"`]|setInterval\s*\(\s*['"`]/],
+    ['HTML montado em texto', /innerHTML|outerHTML|insertAdjacentHTML|document\.write/],
+    ['arquivos ou pastas do jogo', /steamapps|dota 2 beta|gamestate_integration|\bdota2\.exe\b|Program Files.*Steam/i],
+    ['iniciar junto com o Windows ou mexer no registro', /setLoginItemSettings|\breg(edit)?\.exe|HKEY_|HKCU|HKLM/],
+  ];
+  const hits: string[] = [];
+  for (const file of codeFiles) {
+    const code = stripComments(read(file));
+    for (const [what, re] of forbidden) {
+      const m = re.exec(code);
+      if (m) hits.push(`${rel(file)}: ${what} (${m[0]})`);
+    }
+  }
+  assert.deepEqual(hits, []);
+});
+
+test('o único link que o app abre é uma fonte de dados em https, no navegador do usuário', () => {
+  const all = codeFiles.map((f) => stripComments(read(f))).join('\n');
+  assert.equal(all.match(/openExternal/g)?.length, 1, 'openExternal aparece uma vez só');
+  assert.match(all, /source\.url\.startsWith\(["']https:\/\/["']\)\)\s*void\s+shell\.openExternal\(source\.url\)/);
+  assert.doesNotMatch(all, /shell\.(openPath|showItemInFolder|trashItem|writeShortcutLink)/);
+  const meta = JSON.parse(read(join(root, 'data', 'meta.json'))) as { sources: { url: string }[] };
+  for (const s of meta.sources) assert.ok(s.url.startsWith('https://'), s.url);
+});
+
+test('a janela roda isolada: sem Node na página, com sandbox e sem rede', () => {
+  const main = stripComments(read(join(root, 'src', 'main', 'main.ts')));
+  assert.match(main, /contextIsolation:\s*true/);
+  assert.match(main, /nodeIntegration:\s*false/);
+  assert.match(main, /sandbox:\s*true/);
+  assert.match(main, /webSecurity:\s*true/);
+  assert.doesNotMatch(main, /webviewTag:\s*true|allowRunningInsecureContent|enableRemoteModule|nodeIntegrationInWorker:\s*true/);
+  assert.match(main, /onBeforeRequest\([\s\S]*?["']http:\/\/\*\/\*["'],\s*["']https:\/\/\*\/\*["'],\s*["']ws:\/\/\*\/\*["'],\s*["']wss:\/\/\*\/\*["'][\s\S]*?cancel:\s*true/);
+  assert.match(main, /setPermissionRequestHandler\([^)]*\)\s*=>\s*callback\(false\)\)/);
+  assert.match(main, /setWindowOpenHandler\(\(\)\s*=>\s*\(\{\s*action:\s*["']deny["']\s*\}\)\)/);
+  assert.match(main, /requestSingleInstanceLock/);
+});
+
+test('a página tem política de conteúdo fechada e nenhum recurso de fora', () => {
+  const html = read(join(root, 'src', 'renderer', 'index.html'));
+  const csp = /http-equiv="Content-Security-Policy"\s+content="([^"]+)"/.exec(html)?.[1] ?? '';
+  assert.match(csp, /default-src 'none'/);
+  assert.match(csp, /script-src 'self'(;|$)/);
+  assert.match(csp, /style-src 'self'(;|$)/);
+  assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval|https?:|\*/);
+
+  assert.doesNotMatch(html, /(src|href)\s*=\s*["']?\s*(https?:)?\/\//i, 'nenhum recurso remoto');
+  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/i, 'nenhum script embutido');
+  assert.doesNotMatch(html, /\son[a-z]+\s*=/i, 'nenhum evento embutido no HTML');
+  assert.doesNotMatch(html, /\sstyle\s*=/i, 'nenhum estilo embutido no HTML');
+  assert.doesNotMatch(html, /<(iframe|object|embed|webview|form)\b/i);
+
+  const css = read(join(root, 'src', 'renderer', 'styles.css'));
+  assert.doesNotMatch(css, /@import|url\(\s*["']?\s*(https?:)?\/\//i, 'nenhuma fonte ou imagem remota');
+});
+
+test('a ponte com a página expõe só as funções do painel, sem dar acesso ao sistema', () => {
+  const preload = stripComments(read(join(root, 'src', 'preload', 'preload.ts')));
+  assert.equal(preload.match(/exposeInMainWorld/g)?.length, 1);
+  assert.doesNotMatch(preload, /node:|require\(|process\.|:\s*ipcRenderer\s*[,}]|exposeInMainWorld\([^)]*ipcRenderer/);
+  // Todo canal usado na ponte existe na lista fixa de canais.
+  const channels = [...preload.matchAll(/IPC\.(\w+)/g)].map((m) => m[1]!);
+  const ipc = read(join(root, 'src', 'shared', 'ipc.ts'));
+  for (const c of channels) assert.match(ipc, new RegExp(`\\b${c}:\\s*['"]`), c);
+});

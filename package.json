@@ -15,6 +15,7 @@
     "test": "npm run typecheck && node scripts/test.mjs unit",
     "test:migration": "node scripts/test.mjs migration",
     "test:e2e": "npm run build && node scripts/test.mjs e2e",
+    "test:real": "npm run build && node tests/real/run.cjs",
     "icons": "electron scripts/make-icons.cjs",
     "dist": "npm run test && npm run build && electron-builder --win nsis --x64 --publish never"
   },

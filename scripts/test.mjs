@@ -40,7 +40,8 @@ await build({
 });
 
 const args = ['--test', '--test-reporter=spec'];
-if (suite === 'e2e') args.push('--test-concurrency=1');
+// Um app de verdade por vez, e nenhum teste fica esperando para sempre.
+if (suite === 'e2e') args.push('--test-concurrency=1', '--test-timeout=180000');
 args.push(...readdirSync(outDir).filter((f) => f.endsWith('.mjs')).map((f) => join(outDir, f)));
 
 const res = spawnSync(process.execPath, args, { cwd: root, stdio: 'inherit', env: process.env });
