@@ -13,11 +13,12 @@ outro programa.
   teste sem o Costa aprovar.**
 - Zero dependência de execução (`dependencies` fica vazio). Tudo é `devDependencies` com versão exata.
 - **Única exceção de rede** (aprovada pelo Costa em 16/12/2026): `src/main/gsi.ts` **escuta** em `127.0.0.1` o
-  que o próprio Dota envia pelo Game State Integration (recurso oficial da Valve), e só com a opção "Gravar o
-  que o jogo envia" ligada (desligada por padrão). Nunca liga para fora. O teste de segurança descreve e trava
-  essa exceção.
-- Fase 3, estado: a **sonda** (gravar o que chega) está pronta. O **preenchimento automático não foi aprovado**:
-  antes, ler a pasta `sonda` e mostrar ao Costa o que o jogo envia no Circo. Ver `docs/kickoff-fase-3.md`.
+  que o próprio Dota envia pelo Game State Integration (recurso oficial da Valve). Só escuta no PC onde a
+  integração está instalada (o app lê `gsi.json`, nunca cria) e com "Preencher sozinho" (ligado por padrão) ou
+  "Gravar o que o jogo envia" (desligado por padrão) ligado. Nunca liga para fora. O texto do chat nunca é
+  guardado. O teste de segurança descreve e trava essa exceção.
+- Fase 3, estado (0.3.0): **preenchimento automático pronto** (herói, ouro, itens, ato por palpite, partida
+  nova, próxima habilidade, fila da build e "dá para comprar agora"). Decisões em `docs/kickoff-fase-3.md`.
 - `npm run gsi -- install` escreve um arquivo numa pasta do jogo: só rode com a confirmação do Costa e dizendo
   o caminho exato. Nenhum código dentro de `src/` conhece pasta do jogo.
 
@@ -25,10 +26,18 @@ outro programa.
 - `circo-de-bolso.html`: o painel web original. Fonte dos dados; não é usado pelo app.
 - `data/*.json`: heróis, receitas, nomes em português, chefes, times, Troca Estranha, `tips.json` (regras das
   dicas) e `meta.json` (fontes e data). Gerados por `npm run extract`, menos `tips.json`, que é escrito à mão.
-- `src/shared/`: regras puras (`engine.ts`), estado e limites (`state.ts`), dados, tipos e canais.
+  Da fase 3: `game-names.json` e `mode-source.json` (gerados por `npm run mode -- write` a partir dos arquivos
+  do modo), `skills.json` (ordem de habilidades, à mão) e `acts.json` (pontos do mapa para o palpite de ato).
+  `recipes.json` segue o jogo onde o modo difere do painel original (Broquel e Anel de Basílio sem receita).
+- `src/shared/`: regras puras (`engine.ts`: receitas, fila, "dá para comprar agora"; `game.ts`: leitura do
+  pacote do jogo, palpite de ato, próxima habilidade), estado e limites (`state.ts`), dados, tipos e canais.
 - `src/main/`: janela, atalhos, bandeja, foco, gravação à prova de queda (`json-store.ts`), enquadramento na
-  tela (`settings.ts`) e o receptor da sonda (`gsi.ts`, sem Electron: lê `gsi.json`, grava em `sonda/`).
+  tela (`settings.ts`), o receptor (`gsi.ts`, sem Electron: lê `gsi.json`, entrega o pacote limpo e, se a
+  gravação estiver ligada, grava em `sonda/`) e os trajetos por partida (`routes.ts`, em `trajetos/`).
 - `scripts/gsi-config.mjs`: instala, confere ou remove a integração com o Dota (fora do app, por comando).
+- `scripts/mode-data.mjs` + `scripts/mode/extract.mjs`: leem os arquivos do modo instalados com o Dota, só
+  leitura (`npm run mode -- check | write | dump | acts`). Patch novo: skill `dota-patch-update`.
+- `tests/fixtures/circo-run.json`: a partida real de 16/12/2026, reduzida (sem chat, nomes nem IDs).
 - `src/preload/`: a ponte. A página só enxerga as funções de `window.circo`.
 - `src/renderer/`: uma página só para os dois modos (compacto e completo), montada sem `innerHTML`.
 - `electron-builder.yml`: instalador (um clique, por usuário, sem administrador, executável travado).
@@ -42,6 +51,8 @@ outro programa.
   `window`, `blackbox`, `hideshow`). Toma o mouse por alguns minutos e assume tela 1920x1080.
 - `npm run dist`: gera `release/Circo-de-Bolso-Instalador-<versão>.exe`.
 - `npm run gsi -- status`: mostra se a integração com o Dota está instalada e quantas sessões foram gravadas.
+- `npm run mode -- check`: compara nomes, receitas, habilidades, lembranças e chefes com os arquivos do modo e
+  lista o que o jogo mandou e a tabela não conhece. `npm run mode -- acts`: acerto do palpite de ato.
 - Depois de um `npm ci`, o npm 11 não roda scripts de instalação: baixe o Electron com
   `npx --no-install install-electron`.
 
@@ -53,8 +64,8 @@ outro programa.
   ele liga): o app passou em todos os testes de ponta a ponta e, rodando solto, ignorava 1 em cada 4 cliques
   depois de esconder e mostrar (janela "encoberta" do Chromium, ver o comentário em `src/main/main.ts`). Antes
   de entregar, rode `blackbox` e `hideshow` no app empacotado.
-- Patch novo do modo: atualize `circo-de-bolso.html` ou os JSON, rode `npm run extract -- --force` se for pelo
-  painel, e depois `npm test` e `npm run test:migration`.
-- Dados do usuário ficam em `%APPDATA%\Circo de Bolso` (`state.json`, `window.json`, `gsi.json`, `sonda/`). Testes usam
-  `CIRCO_USER_DATA` para nunca tocar nessa pasta.
+- Patch novo do modo: siga a skill `.claude/skills/dota-patch-update` (começa por `npm run mode -- check`).
+  Dado que o modo mudou em relação ao painel original entra na lista `CHANGED_BY_MODE` do teste de migração.
+- Dados do usuário ficam em `%APPDATA%\Circo de Bolso` (`state.json`, `window.json`, `gsi.json`, `trajetos/`,
+  `sonda/`). Testes usam `CIRCO_USER_DATA` para nunca tocar nessa pasta.
 - Commits em inglês (Conventional Commits, escopo = módulo). O repo não tem remoto: não há push.

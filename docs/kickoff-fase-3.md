@@ -1,72 +1,87 @@
 # Fase 3: preencher herói, ouro e itens sozinho (GSI)
 
-**Estado em 16/12/2026 (versão 0.2.0):** a **sonda** está pronta e instalada no PC do Costa. O preenchimento
-automático **não foi construído nem aprovado**. Próximo passo: ler o que a sonda gravou numa partida do Circo
-da Loucura, mostrar ao Costa e só então construir.
+**Estado em 16/12/2026 (versão 0.3.0):** preenchimento automático **pronto**. Falta o Costa jogar uma partida com
+ele e o painel conferir o palpite de ato (`npm run mode -- acts`).
 
-## O que o Costa aprovou (16/12/2026)
-- Criar o arquivo de configuração do GSI na pasta do Dota (caminho abaixo).
-- O app escutar em `127.0.0.1` para a sonda.
-- **Não** aprovou ainda: o preenchimento automático. Ele quer ver o resultado da sonda antes.
+## O que a partida de 16/12/2026 mostrou (sonda, Legion Commander, ~48 min)
+O GSI funciona no Circo da Loucura (addon `dark_carnival`, mapa `camp`).
 
-## O que é
-O Game State Integration (GSI) é um recurso oficial da Valve: o próprio Dota envia o estado da partida, em JSON,
-para um endereço HTTP que o jogador configura. O app não lê nada do jogo; é o jogo que manda.
+**Vem do jogo:**
+- herói (`hero.name`, nome interno da Valve), desde a escolha de herói;
+- ouro (`player.gold`), igual aos custos das receitas;
+- itens nos espaços 0 a 8 e no esconderijo, com nome interno (o espaço neutro guarda o ativador de lembranças);
+- habilidades com nível (inclusive acima do máximo: lembranças e aprimoramentos somam níveis);
+- posição no mapa (`xpos`, `ypos`) e relógio da partida;
+- id da partida e fases (escolha, jogo, fim).
 
-## O que existe hoje
-- `src/main/gsi.ts`: receptor. Só `127.0.0.1`, só POST, confere a chave, recusa pedido de navegador e pacote
-  acima de 1 MB. Liga só com a opção "Gravar o que o jogo envia" (menu da engrenagem; desligada por padrão).
-- Grava em `%APPDATA%\Circo de Bolso\sonda\<data e hora>\`:
-  - `campos.json`: todo campo visto, com um exemplo de valor (o mapa do que o jogo envia);
-  - `resumo.json`: quantos pacotes chegaram, quantos foram recusados e por quê;
-  - `retrato-NNNN.json`: o pacote inteiro, a cada mudança de fase, herói, nível ou itens, e a cada 30 segundos
-    de partida. Sem nome, sem identificadores da Steam e sem a chave.
-- `scripts/gsi-config.mjs` (`npm run gsi -- status | install | remove`): cria os dois arquivos da integração.
-- No PC do Costa, criados em 16/12/2026:
-  - `C:\Program Files (x86)\Steam\steamapps\common\dota 2 beta\game\dota\cfg\gamestate_integration\gamestate_integration_circo.cfg`
-  - `%APPDATA%\Circo de Bolso\gsi.json` (porta 38417 e a chave) e a opção já ligada em `window.json`.
-- O perfil da Steam usado por último já tem a opção de inicialização `-gamestateintegration`.
+**Não vem:** ato, arena ou chefe; lembranças que você pegou; Troca Estranha; Engrenagens; heróis dos aliados.
+Entre o chefe 1 e o ato 2 há um minijogo de monociclo em que o herói troca de habilidades.
 
-## O que ainda não se sabe (a sonda responde)
-- **O GSI funciona no Circo da Loucura?** Uma fonte da comunidade, não verificada, diz que sim (addon
-  `dark_carnival`, mapa `camp`). A documentação da Valve não fala de modos de evento.
-- Se funciona: o `hero.name` vem certo para os quatro heróis? Os itens do modo aparecem em `items.slot*` com que
-  nomes internos? O ouro do modo é o `player.gold`? Algum campo indica o ato ou a sala? Lembranças aparecem em
-  algum lugar (itens neutros, habilidades, modificadores)?
-- **Se a pasta `sonda` estiver vazia** depois de uma partida com a faixa em "Esperando o Dota": o jogo não
-  enviou nada. Conferir, nesta ordem: o Dota foi reiniciado depois de 16/12; a opção de inicialização; e só
-  então concluir que o modo de evento não envia. Nesse caso a fase 3 para aqui e o Costa é avisado.
+**Privacidade:** os eventos trazem o texto do chat. O receptor apaga o texto antes de qualquer uso, e nome,
+identificadores da Steam e a chave nunca são guardados.
 
-## Depois da sonda (só com o "sim" do Costa)
-1. Tabela `data/gsi-items.json` (nome interno para o nome usado em `data/recipes.json`) e de heróis, com teste
-   cobrindo todos os itens das builds.
-2. O receptor passa a entregar um estado limpo ao painel (herói, ouro, mochila), com a mesma limpeza de
-   `src/shared/state.ts`. Reaproveitar os retratos da sonda como dados de teste.
-3. Na tela: chave "Preencher sozinho" (desligada por padrão), indicador de dados chegando, e o preenchimento
-   manual continua valendo. Se os dados pararem, o painel não apaga nada.
-4. Decisões de experiência a perguntar antes: o que acontece quando o jogo e o que foi marcado à mão
-   discordam; se trocar de herói no jogo troca o herói do painel sozinho; o que continua manual.
-5. Manter a trava: `tests/unit/safety.test.ts` já descreve a exceção (um arquivo, só escutar, só `127.0.0.1`).
+## O que o Costa decidiu (16/12/2026)
+1. Preencher herói, ouro e itens sozinho, **ligado por padrão** no PC onde a integração está instalada.
+2. O jogo manda: ouro e itens ficam "do jogo" e não dá para editar. Se os dados pararem, o último valor fica e
+   volta a ser editável.
+3. Trocar de herói no jogo troca o herói do painel. Herói que o painel não conhece: a faixa avisa e o painel fica.
+4. Partida nova zera lembranças e ato do herói, com 10 segundos para desfazer.
+5. Ato por palpite do lugar do mapa, marcado como "palpite", corrigido com um toque. Conferir o acerto na próxima
+   partida.
+6. Pode ler (só leitura) os arquivos do modo na pasta do Dota, para a tabela de nomes. E preparar um roteiro para
+   quando sair patch: skill `.claude/skills/dota-patch-update`.
+7. Na tela: "Dá para comprar agora", "Próxima habilidade" e a fila de itens da build.
+
+Decisão de tela tomada sem perguntar (fácil de voltar): "Mais perto de concluir" virou **"Fila da build"**: o item
+da vez, os seguintes e os prontos, na ordem da build.
+
+## O que existe
+- `src/shared/game.ts`: lê o pacote (herói, ouro, itens, habilidades, posição), palpite de ato (`ActTracker`:
+  ponto conhecido mais perto, firme por 10 s de jogo, só avança, a correção à mão vale até o herói sair do lugar)
+  e próxima habilidade (ordem de `data/skills.json`, regra de níveis do Dota).
+- `src/shared/engine.ts`: `buildQueue` (fila da build) e `buyNow` (o que dá para comprar com o ouro, peça por
+  peça; receita só depois das peças dela).
+- `src/main/gsi.ts`: receptor. Entrega o pacote limpo ao painel; grava na `sonda` só com "Gravar" ligado.
+- `src/main/routes.ts`: um trajeto por partida em `%APPDATA%\Circo de Bolso\trajetos` (as 10 últimas).
+- `src/main/settings.ts`: versão 2 das opções. Quem vinha da 0.2.0 com a gravação ligada passa a ter a gravação
+  desligada e "Preencher sozinho" ligado.
+- `scripts/mode-data.mjs` (`npm run mode -- check | write | dump | acts`) e `scripts/mode/extract.mjs`: leem a
+  pasta `dark_carnival` e o pacote do jogo base (`pak01_dir.vpk`), só leitura.
+- `data/game-names.json` (gerado), `data/mode-source.json` (SHA-1 dos arquivos lidos), `data/skills.json` e
+  `data/acts.json`.
+- `recipes.json` segue o jogo: no Circo o Broquel e o Anel de Basílio são itens únicos, sem receita.
+
+## O que os arquivos do modo mostraram e ficou para o Costa
+- Preço declarado diferente da soma das peças: Espada Paladina (4950 × 4850), Varinha de Salmoura (5500 × 5400),
+  Visor Keen (600 × 515) e Telescópio (5675 × 5415). O painel usa a soma; conferir na loja numa partida.
+- O jogo aceita receitas alternativas que o painel não conhece: Coturnos do Poder também com Túnica dos Magos ou
+  Braçadeira Élfica; Avambraço também com 2 Talismãs Nulos ou 2 Tiaras Assombradas.
+- Na Legion, "Snowball from Cobalt" e "Marcar Posição" são a mesma lembrança no jogo. Na lista "pular" da
+  Legion, "Conexão" é a lembrança núcleo do Largo (Fundamental Threads).
+- "Dois Lifestealers" no jogo se chamam Dentinhos V1 e Dentinhos V2.
+- "Timeless Relic" fica em inglês no modo (o painel original escrevia "Relíquia Atemporal"); o app segue o jogo.
+- 51 itens próprios do modo que nenhuma build usa (lista em `npm run mode -- check`).
 
 ## Risco de ban
 Em fevereiro de 2023 a Valve declarou que programas que **leem dados do cliente do Dota** podem levar ban. O GSI
 é o canal oficial, usado por ferramentas de transmissão, e não lê o cliente: é o cliente que envia. Na pasta do
-jogo do Costa já havia arquivos iguais de outros programas. Não existe garantia escrita da Valve para cada uso.
-Avaliação: risco baixo, não zero.
+jogo do Costa já havia arquivos iguais de outros programas. Ler os arquivos de texto do modo é feito por um
+comando, fora do app, só para leitura. Não existe garantia escrita da Valve para cada uso. Avaliação: risco
+baixo, não zero.
 
 ## Decisões da fase 2 que valem revisar com o Costa depois de ele jogar
 - Clicar no painel não tira o foco do jogo; o painel só pega o teclado ao digitar num campo.
 - Opacidade muda só o fundo; o texto fica sempre legível.
 - No modo compacto aparecem até 4 dicas, com "Ver mais"; a busca fica no topo.
-- Ouro e ato são guardados por herói. "Nova run" zera só o herói atual, com 10 segundos para desfazer.
 - Clique atravessa sempre começa desligado ao abrir o app.
 
 ## Prompt para começar a próxima sessão
 ```
 Projeto: projects/circo-overlay (Circo de Bolso). Leia CLAUDE.md e docs/kickoff-fase-3.md.
-Joguei uma partida do Circo da Loucura com o painel aberto e a gravação ligada.
-[Conte aqui o que a faixa do topo mostrou e o que achou do painel no jogo.]
-Leia o que a sonda gravou em %APPDATA%\Circo de Bolso\sonda (rode "npm run gsi -- status") e me mostre, em
-português simples, o que o Dota envia nesse modo: herói, itens, ouro, e o que não vem. Depois me diga o que dá
-para preencher sozinho e me pergunte, de uma vez, o que precisar decidir. Não construa antes de eu responder.
+Instalei a 0.3.0 e joguei uma partida do Circo da Loucura com "Preencher sozinho" ligado.
+[Conte aqui: o herói, se o ato errou e você corrigiu, se ouro e itens bateram, e o que achou da fila da build,
+do "dá para comprar agora" e da próxima habilidade.]
+Rode "npm run mode -- acts" e me diga quanto o palpite de ato acertou; se precisar, melhore o mapa de atos com
+a partida nova. Rode "npm run mode -- check" e veja se o jogo mandou item ou habilidade que a tabela não conhece.
+Depois me pergunte, de uma vez, o que precisar decidir (inclusive os pontos da seção "ficou para o Costa").
 ```
