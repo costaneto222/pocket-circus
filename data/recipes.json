@@ -228,11 +228,7 @@
     "recipe": 2000
   },
   "Buckler": {
-    "cost": 425,
-    "components": [
-      "Ring of Protection"
-    ],
-    "recipe": 250
+    "cost": 425
   },
   "Assault Cuirass": {
     "cost": 5125,
@@ -337,11 +333,7 @@
     "recipe": 1000
   },
   "Ring of Basilius": {
-    "cost": 425,
-    "components": [
-      "Sage's Mask"
-    ],
-    "recipe": 250
+    "cost": 425
   },
   "Vladmir's Offering": {
     "cost": 2200,

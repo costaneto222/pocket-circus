@@ -37,6 +37,25 @@ function rng(seed: number): () => number {
 
 const ALL_ITEMS = Object.keys(R);
 
+/**
+ * Receitas que os arquivos do modo mudaram depois do painel original ("npm run mode -- check"):
+ * no Circo o Broquel e o Anel de Basílio são itens únicos, sem receita. Os dados do app seguem
+ * o jogo; a comparação com o painel deixa de fora só o que passa por eles.
+ */
+const CHANGED_BY_MODE = new Set(['Buckler', 'Ring of Basilius']);
+/** Os itens mudados e as peças antigas deles (o painel ainda conta o Anel de Proteção dentro do Broquel). */
+const TOUCHED = new Set([...CHANGED_BY_MODE].flatMap((n) => closure(n)));
+const POOL = ALL_ITEMS.filter((n) => !closure(n).some((c) => TOUCHED.has(c)));
+
+/**
+ * O app mostra o nome oficial do jogo (data/game-names.json) onde o painel original escrevia
+ * outro; "npm run mode -- check" lista esses casos. A comparação troca só o nome.
+ */
+const RENAMED = Object.entries(DATA.gameNames.ptBr)
+  .filter(([en, official]) => DATA.ptBr.items[en] !== undefined && DATA.ptBr.items[en] !== official)
+  .map(([en, official]) => [DATA.ptBr.items[en] as string, official] as const);
+const officialName = (label: string): string => RENAMED.reduce((text, [from, to]) => text.replace(from, to), label);
+
 function randomInv(rand: () => number, pool: string[], max: number): Inv {
   const inv: Inv = {};
   const n = Math.floor(rand() * (max + 1));
@@ -77,7 +96,8 @@ test('dados: receitas, nomes em português, chefes, composição e Troca Estranh
   assert.deepEqual(Object.keys(DATA.recipes), Object.keys(R));
   for (const [name, r] of Object.entries(R)) {
     const d = DATA.recipes[name];
-    assert.deepEqual([d?.cost, d?.components, d?.recipe], [r[0], r[1], r[2]], name);
+    const expected = CHANGED_BY_MODE.has(name) ? [r[0], undefined, undefined] : [r[0], r[1], r[2]];
+    assert.deepEqual([d?.cost, d?.components, d?.recipe], expected, name);
   }
   assert.deepEqual(DATA.ptBr.items, PT);
   assert.deepEqual(
@@ -105,12 +125,12 @@ test('dados: receitas, nomes em português, chefes, composição e Troca Estranh
 test('motor: ouro que falta e lista de compras iguais ao painel (inventários aleatórios)', () => {
   const rand = rng(20261216);
   for (let i = 0; i < 4000; i++) {
-    const target = ALL_ITEMS[Math.floor(rand() * ALL_ITEMS.length)] as string;
-    const inv = randomInv(rand, ALL_ITEMS, 8);
+    const target = POOL[Math.floor(rand() * POOL.length)] as string;
+    const inv = randomInv(rand, POOL, 8);
     assert.equal(missingGold(target, cloneInv(inv)), panel.miss(target, inv), `${target} com ${JSON.stringify(inv)}`);
     assert.deepEqual(
       shoppingList(target, cloneInv(inv)).map(shopLabel),
-      panel.shop(target, inv),
+      panel.shop(target, inv).map(officialName),
       `compras de ${target} com ${JSON.stringify(inv)}`,
     );
   }
@@ -119,11 +139,11 @@ test('motor: ouro que falta e lista de compras iguais ao painel (inventários al
 test('motor: adicionar e tirar da mochila iguais ao painel', () => {
   const rand = rng(7);
   for (let i = 0; i < 1500; i++) {
-    const start = randomInv(rand, ALL_ITEMS, 6);
+    const start = randomInv(rand, POOL, 6);
     const ops: ['add' | 'del', string][] = [];
     const mine = cloneInv(start);
     for (let k = 0; k < 6; k++) {
-      const name = ALL_ITEMS[Math.floor(rand() * ALL_ITEMS.length)] as string;
+      const name = POOL[Math.floor(rand() * POOL.length)] as string;
       const op = rand() < 0.7 ? 'add' : 'del';
       ops.push([op, name]);
       if (op === 'add') addItem(mine, name);
@@ -138,7 +158,7 @@ test('motor: "mais perto de concluir" na mesma ordem do painel', () => {
   const rand = rng(99);
   for (const hero of Object.keys(H)) {
     const targets = (H[hero]?.items ?? []).map((t) => t[0]);
-    const pool = [...new Set(targets.flatMap((t) => closure(t)))];
+    const pool = [...new Set(targets.flatMap((t) => closure(t)))].filter((n) => POOL.includes(n));
     for (let i = 0; i < 800; i++) {
       const inv = randomInv(rand, pool, 7);
       const legacy = targets
