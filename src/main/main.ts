@@ -1,0 +1,533 @@
+/**
+ * Processo principal: cria a janela de overlay, os atalhos globais e o ícone da bandeja.
+ *
+ * Regra de segurança do projeto: este app é só uma janela por cima. Ele não lê
+ * memória, não injeta nada, não abre nem inspeciona o processo do jogo e não toca
+ * em arquivos do jogo. Não usa módulos nativos nem rede.
+ */
+import {
+  app,
+  BrowserWindow,
+  globalShortcut,
+  ipcMain,
+  Menu,
+  nativeImage,
+  screen,
+  session,
+  shell,
+  Tray,
+} from 'electron';
+import type { IpcMainEvent, IpcMainInvokeEvent } from 'electron';
+import { appendFileSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { DATA } from '../shared/data';
+import { IPC } from '../shared/ipc';
+import { sanitizeState } from '../shared/state';
+import type { AppState, BootInfo, Mode, ResizeEdge, ShortcutStatus, UiSettings } from '../shared/types';
+import { JsonFile, loadJson, type LoadSource } from './json-store';
+import {
+  clampOpacity,
+  fitBounds,
+  resizeRect,
+  sanitizeSettings,
+  type Rect,
+  type Settings,
+} from './settings';
+
+const APP_ID = 'com.costaneto.circodebolso';
+const TITLE = 'Circo de bolso';
+
+// Pasta de dados alternativa, usada só pelos testes automáticos.
+const dataOverride = process.env.CIRCO_USER_DATA;
+if (dataOverride) app.setPath('userData', resolve(dataOverride));
+
+// A tela é leve: sem aceleração por GPU o painel não disputa placa de vídeo com o jogo.
+app.disableHardwareAcceleration();
+
+// O Chromium tenta adivinhar quando uma janela está encoberta por outra para parar de
+// atendê-la. Com uma janela transparente, sempre no topo e que some e volta por atalho,
+// esse palpite às vezes erra: o painel aparece na tela mas ignora o clique seguinte
+// (medido: 5 em 20 vezes; com isto desligado, 0 em 20). Um overlay nunca fica encoberto.
+app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
+
+const indexPath = join(__dirname, 'renderer', 'index.html');
+const pageUrl = pathToFileURL(indexPath).href.toLowerCase();
+
+let win: BrowserWindow | undefined;
+let tray: Tray | undefined;
+let settings: Settings;
+let state: AppState;
+let stateSource: LoadSource = 'ok';
+let stateFile: JsonFile<AppState>;
+let settingsFile: JsonFile<Settings>;
+let shortcuts: ShortcutStatus[] = [];
+let clickThrough = false;
+let keyboardHeld = false;
+let quitting = false;
+let reloads = 0;
+let gesture: { kind: 'drag' | 'resize'; edge: ResizeEdge; cursor: { x: number; y: number }; bounds: Rect } | undefined;
+
+function logError(where: string, err: unknown): void {
+  try {
+    const dir = app.getPath('userData');
+    mkdirSync(dir, { recursive: true });
+    const file = join(dir, 'error.log');
+    const line = `${new Date().toISOString()} ${where}: ${err instanceof Error ? (err.stack ?? err.message) : String(err)}\n`;
+    let size = 0;
+    try {
+      size = statSync(file).size;
+    } catch {
+      /* ainda não existe */
+    }
+    if (size > 512 * 1024) writeFileSync(file, line);
+    else appendFileSync(file, line);
+  } catch {
+    /* sem onde registrar: segue */
+  }
+}
+
+process.on('uncaughtException', (err) => logError('uncaughtException', err));
+process.on('unhandledRejection', (err) => logError('unhandledRejection', err));
+
+function displayRects(kind: 'bounds' | 'workArea'): Rect[] {
+  const primary = screen.getPrimaryDisplay();
+  const others = screen.getAllDisplays().filter((d) => d.id !== primary.id);
+  return [primary, ...others].map((d) => d[kind]);
+}
+
+function uiSettings(): UiSettings {
+  return {
+    mode: settings.mode,
+    opacity: settings.opacity,
+    clickThrough,
+    keepGameFocus: settings.keepGameFocus,
+    tipSeen: settings.tipSeen,
+  };
+}
+
+function pushSettings(): void {
+  if (win && !win.isDestroyed()) win.webContents.send(IPC.settings, uiSettings());
+  refreshTray();
+}
+
+function saveSettings(): void {
+  settingsFile.save(settings);
+}
+
+/** Mantém a janela acima de tudo, sem pegar o foco. */
+function assertTop(): void {
+  if (!win || win.isDestroyed()) return;
+  win.setAlwaysOnTop(true, 'screen-saver');
+  win.moveTop();
+}
+
+function showWindow(): void {
+  if (!win || win.isDestroyed()) return;
+  if (!win.isVisible()) win.showInactive();
+  assertTop();
+  refreshTray();
+}
+
+function hideWindow(): void {
+  if (!win || win.isDestroyed()) return;
+  win.hide();
+  refreshTray();
+}
+
+function toggleVisible(): void {
+  if (win?.isVisible()) hideWindow();
+  else showWindow();
+}
+
+function rememberBounds(): void {
+  if (!win || win.isDestroyed()) return;
+  settings.bounds[settings.mode] = win.getBounds();
+  saveSettings();
+}
+
+/** Ajusta a janela para caber num monitor que existe e guarda a posição. */
+function settleBounds(): void {
+  if (!win || win.isDestroyed()) return;
+  const now = win.getBounds();
+  const fit = fitBounds(now, settings.mode, displayRects('bounds'));
+  if (fit.x !== now.x || fit.y !== now.y || fit.width !== now.width || fit.height !== now.height) {
+    win.setBounds(fit);
+  }
+  settings.bounds[settings.mode] = fit;
+  saveSettings();
+}
+
+function boundsFor(mode: Mode): Rect {
+  const saved = settings.bounds[mode];
+  return saved ? fitBounds(saved, mode, displayRects('bounds')) : fitBounds(undefined, mode, displayRects('workArea'));
+}
+
+function setMode(mode: Mode): void {
+  if (!win || win.isDestroyed() || mode === settings.mode) return;
+  settings.bounds[settings.mode] = win.getBounds();
+  settings.mode = mode;
+  win.setBounds(boundsFor(mode));
+  saveSettings();
+  pushSettings();
+  showWindow();
+}
+
+function toggleMode(): void {
+  setMode(settings.mode === 'compact' ? 'full' : 'compact');
+}
+
+function setClickThrough(on: boolean): void {
+  if (!win || win.isDestroyed()) return;
+  clickThrough = on;
+  if (on) releaseKeyboard();
+  win.setIgnoreMouseEvents(on);
+  pushSettings();
+  showWindow();
+}
+
+/**
+ * Troca o "pode virar janela ativa" sem mexer em quem está com o foco.
+ * O Electron, ao trocar essa opção com a janela à vista, tenta ativar a próxima
+ * janela da pilha (que pode ser qualquer uma). Com a janela escondida ele não faz nada.
+ */
+function setFocusableQuiet(focusable: boolean): void {
+  if (!win || win.isDestroyed()) return;
+  const visible = win.isVisible();
+  if (visible) win.hide();
+  win.setFocusable(focusable);
+  win.setSkipTaskbar(true);
+  if (visible) {
+    win.showInactive();
+    assertTop();
+  }
+}
+
+/** A janela vira a ativa para receber o teclado (só ao digitar num campo). */
+function acquireKeyboard(): void {
+  if (!win || win.isDestroyed() || !settings.keepGameFocus || clickThrough) return;
+  if (!keyboardHeld) {
+    keyboardHeld = true;
+    win.setFocusable(true);
+    win.setSkipTaskbar(true);
+  }
+  if (!win.isFocused()) win.focus();
+  assertTop();
+}
+
+/**
+ * Volta a não pegar foco em cliques. Se o painel ainda é a janela ativa (Enter, Esc
+ * ou clique num botão), devolve o foco à janela que estava ativa antes dele.
+ *
+ * Para isso o painel sai por um instante do "sempre no topo": assim a janela logo
+ * abaixo dele na pilha é a que estava em uso (o jogo), e é ela que o Windows ativa.
+ * O app nunca procura nem toca a janela do jogo: só abre mão do próprio foco.
+ */
+function releaseKeyboard(): void {
+  if (!keyboardHeld || !win || win.isDestroyed()) return;
+  keyboardHeld = false;
+  if (win.isVisible() && win.isFocused()) {
+    win.setAlwaysOnTop(false);
+    win.blur();
+  }
+  setFocusableQuiet(false);
+}
+
+function setKeepGameFocus(on: boolean): void {
+  if (on === settings.keepGameFocus) return;
+  settings.keepGameFocus = on;
+  keyboardHeld = false;
+  setFocusableQuiet(!on);
+  saveSettings();
+  pushSettings();
+}
+
+function recenter(): void {
+  if (!win || win.isDestroyed()) return;
+  delete settings.bounds[settings.mode];
+  win.setBounds(boundsFor(settings.mode));
+  rememberBounds();
+  showWindow();
+}
+
+function showHelp(): void {
+  showWindow();
+  win?.webContents.send(IPC.help);
+}
+
+function quit(): void {
+  quitting = true;
+  app.quit();
+}
+
+function trayIcon(): Electron.NativeImage {
+  return nativeImage.createFromPath(join(__dirname, 'assets', 'tray.png'));
+}
+
+function trayTemplate(): Electron.MenuItemConstructorOptions[] {
+  const visible = Boolean(win && !win.isDestroyed() && win.isVisible());
+  return [
+    { label: visible ? 'Esconder' : 'Mostrar', sublabel: 'Ctrl+Shift+O', click: toggleVisible },
+    {
+      label: 'Modo compacto',
+      sublabel: 'Ctrl+Shift+M',
+      type: 'checkbox',
+      checked: settings.mode === 'compact',
+      click: toggleMode,
+    },
+    {
+      label: 'Clique atravessa',
+      sublabel: 'Ctrl+Shift+C',
+      type: 'checkbox',
+      checked: clickThrough,
+      click: () => setClickThrough(!clickThrough),
+    },
+    {
+      label: 'Não tirar o foco do jogo',
+      type: 'checkbox',
+      checked: settings.keepGameFocus,
+      click: () => setKeepGameFocus(!settings.keepGameFocus),
+    },
+    { type: 'separator' },
+    { label: 'Trazer a janela de volta para a tela', click: recenter },
+    { label: 'Ajuda e atalhos', click: showHelp },
+    { type: 'separator' },
+    { label: 'Sair', click: quit },
+  ];
+}
+
+function refreshTray(): void {
+  if (!tray || tray.isDestroyed()) return;
+  tray.setContextMenu(Menu.buildFromTemplate(trayTemplate()));
+}
+
+function createTray(): void {
+  tray = new Tray(trayIcon());
+  tray.setToolTip(TITLE);
+  tray.on('click', toggleVisible);
+  refreshTray();
+  // Só nos testes automáticos: dá acesso ao ícone e ao menu da bandeja.
+  if (process.env.CIRCO_TEST === '1') {
+    (globalThis as Record<string, unknown>).__circoTest = { tray: () => tray, menu: trayTemplate };
+  }
+}
+
+function registerShortcuts(): void {
+  const list: { accelerator: string; label: string; run: () => void }[] = [
+    { accelerator: 'Control+Shift+O', label: 'Mostrar ou esconder', run: toggleVisible },
+    { accelerator: 'Control+Shift+C', label: 'Clique atravessa (clicar no jogo através do painel)', run: () => setClickThrough(!clickThrough) },
+    { accelerator: 'Control+Shift+M', label: 'Modo compacto ou completo', run: toggleMode },
+  ];
+  shortcuts = list.map(({ accelerator, label, run }) => {
+    let ok = false;
+    try {
+      ok = globalShortcut.register(accelerator, run);
+    } catch (err) {
+      logError(`atalho ${accelerator}`, err);
+    }
+    return { accelerator: accelerator.replace('Control', 'Ctrl'), label, ok };
+  });
+}
+
+function trusted(event: IpcMainEvent | IpcMainInvokeEvent): boolean {
+  if (!win || win.isDestroyed() || event.sender !== win.webContents) return false;
+  const frame = event.senderFrame;
+  return Boolean(frame && frame === win.webContents.mainFrame && frame.url.toLowerCase() === pageUrl);
+}
+
+function on(channel: string, handler: (...args: unknown[]) => void): void {
+  ipcMain.on(channel, (event, ...args: unknown[]) => {
+    if (!trusted(event)) return;
+    try {
+      handler(...args);
+    } catch (err) {
+      logError(`ipc ${channel}`, err);
+    }
+  });
+}
+
+function registerIpc(): void {
+  ipcMain.handle(IPC.boot, (event): BootInfo => {
+    if (!trusted(event)) throw new Error('origem não permitida');
+    return { version: app.getVersion(), state, settings: uiSettings(), shortcuts, stateRecovered: stateSource };
+  });
+
+  on(IPC.saveState, (raw) => {
+    state = sanitizeState(raw);
+    stateFile.save(state);
+  });
+  on(IPC.opacity, (value) => {
+    settings.opacity = clampOpacity(value);
+    saveSettings();
+    pushSettings();
+  });
+  on(IPC.mode, (mode) => {
+    if (mode === 'compact' || mode === 'full') setMode(mode);
+  });
+  on(IPC.clickThrough, (value) => setClickThrough(value === true));
+  on(IPC.keepGameFocus, (value) => setKeepGameFocus(value === true));
+  on(IPC.dismissTip, () => {
+    settings.tipSeen = true;
+    saveSettings();
+    pushSettings();
+  });
+  on(IPC.hide, hideWindow);
+  on(IPC.quit, quit);
+  on(IPC.openSource, (index) => {
+    const source = typeof index === 'number' ? DATA.meta.sources[index] : undefined;
+    if (source && source.url.startsWith('https://')) void shell.openExternal(source.url);
+  });
+  on(IPC.keyboard, (value) => {
+    if (value === true) acquireKeyboard();
+    else releaseKeyboard();
+  });
+
+  const begin = (kind: 'drag' | 'resize', edge: ResizeEdge): void => {
+    if (!win || win.isDestroyed()) return;
+    gesture = { kind, edge, cursor: screen.getCursorScreenPoint(), bounds: win.getBounds() };
+  };
+  const move = (kind: 'drag' | 'resize'): void => {
+    if (!win || win.isDestroyed() || gesture?.kind !== kind) return;
+    const now = screen.getCursorScreenPoint();
+    const dx = now.x - gesture.cursor.x;
+    const dy = now.y - gesture.cursor.y;
+    const b = gesture.bounds;
+    // Sempre a partir do retângulo inicial: evita a janela "crescer" em telas com escala de 125% ou 150%.
+    win.setBounds(
+      kind === 'drag'
+        ? { x: b.x + dx, y: b.y + dy, width: b.width, height: b.height }
+        : resizeRect(b, gesture.edge, dx, dy, settings.mode),
+    );
+  };
+  const end = (kind: 'drag' | 'resize'): void => {
+    if (gesture?.kind !== kind) return;
+    gesture = undefined;
+    settleBounds();
+  };
+  const EDGES: ResizeEdge[] = ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'];
+  on(IPC.dragStart, () => begin('drag', 'n'));
+  on(IPC.dragMove, () => move('drag'));
+  on(IPC.dragEnd, () => end('drag'));
+  on(IPC.resizeStart, (edge) => {
+    if (EDGES.includes(edge as ResizeEdge)) begin('resize', edge as ResizeEdge);
+  });
+  on(IPC.resizeMove, () => move('resize'));
+  on(IPC.resizeEnd, () => end('resize'));
+}
+
+/** Nada de rede, permissões, navegação ou janelas extras. */
+function lockDown(): void {
+  const ses = session.defaultSession;
+  ses.setPermissionRequestHandler((_wc, _permission, callback) => callback(false));
+  ses.setPermissionCheckHandler(() => false);
+  ses.webRequest.onBeforeRequest(
+    { urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] },
+    (_details, callback) => callback({ cancel: true }),
+  );
+  app.on('web-contents-created', (_event, contents) => {
+    contents.on('will-navigate', (e) => e.preventDefault());
+    contents.on('will-attach-webview', (e) => e.preventDefault());
+    contents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  });
+}
+
+function createWindow(): void {
+  win = new BrowserWindow({
+    ...boundsFor(settings.mode),
+    show: false,
+    title: TITLE,
+    icon: join(__dirname, 'assets', 'icon.png'),
+    frame: false,
+    transparent: true,
+    backgroundColor: '#00000000',
+    hasShadow: false,
+    // Mover e redimensionar são feitos pelo app: funciona igual com janela transparente e sem foco.
+    resizable: false,
+    maximizable: false,
+    minimizable: false,
+    fullscreenable: false,
+    skipTaskbar: true,
+    alwaysOnTop: true,
+    focusable: !settings.keepGameFocus,
+    webPreferences: {
+      preload: join(__dirname, 'preload.js'),
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+      webSecurity: true,
+      spellcheck: false,
+      devTools: !app.isPackaged,
+    },
+  });
+  win.setAlwaysOnTop(true, 'screen-saver');
+  win.setSkipTaskbar(true);
+
+  win.once('ready-to-show', showWindow);
+  win.on('show', refreshTray);
+  win.on('hide', refreshTray);
+  win.on('blur', () => {
+    // O usuário clicou em outra janela (o jogo): larga o teclado.
+    if (keyboardHeld) releaseKeyboard();
+  });
+  win.on('close', (e) => {
+    if (quitting) return;
+    e.preventDefault();
+    hideWindow();
+  });
+  win.webContents.on('render-process-gone', (_e, details) => {
+    logError('render-process-gone', details.reason);
+    if (details.reason !== 'clean-exit' && reloads++ < 3 && win && !win.isDestroyed()) win.reload();
+  });
+  win.webContents.on('did-finish-load', () => {
+    // Depois de recarregar, a página volta ao estado atual da janela.
+    if (clickThrough) win?.setIgnoreMouseEvents(true);
+  });
+
+  void win.loadFile(indexPath);
+}
+
+function start(): void {
+  Menu.setApplicationMenu(null);
+  app.setAppUserModelId(APP_ID);
+
+  const dir = app.getPath('userData');
+  const onWriteError = (err: unknown): void => logError('gravação', err);
+  stateFile = new JsonFile<AppState>(join(dir, 'state.json'), 400, onWriteError);
+  settingsFile = new JsonFile<Settings>(join(dir, 'window.json'), 400, onWriteError);
+  const loadedState = loadJson(join(dir, 'state.json'), sanitizeState);
+  state = loadedState.value;
+  stateSource = loadedState.source;
+  settings = loadJson(join(dir, 'window.json'), sanitizeSettings).value;
+
+  lockDown();
+  registerIpc();
+  createWindow();
+  registerShortcuts();
+  createTray();
+
+  const refit = (): void => {
+    if (!gesture) settleBounds();
+  };
+  screen.on('display-removed', refit);
+  screen.on('display-metrics-changed', refit);
+}
+
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  app.on('second-instance', showWindow);
+  // O app vive na bandeja: fechar a janela não encerra.
+  app.on('window-all-closed', () => {});
+  app.on('before-quit', () => {
+    quitting = true;
+    if (win && !win.isDestroyed()) settings.bounds[settings.mode] = win.getBounds();
+    settingsFile?.save(settings);
+    settingsFile?.flush();
+    stateFile?.flush();
+  });
+  app.on('will-quit', () => globalShortcut.unregisterAll());
+  void app.whenReady().then(start).catch((err: unknown) => {
+    logError('start', err);
+    app.quit();
+  });
+}
