@@ -1,0 +1,62 @@
+# Instalador para Windows. Rode: npm run dist  (sai em release/)
+appId: com.costaneto.circodebolso
+productName: Circo de Bolso
+copyright: Ferramenta pessoal, sem vínculo com a Valve.
+
+directories:
+  output: release
+  buildResources: build
+
+# Só o app já montado entra no instalador. Não há dependência de execução nem módulo nativo.
+files:
+  - dist/**/*
+  - package.json
+asar: true
+npmRebuild: false
+nodeGypRebuild: false
+removePackageScripts: true
+# Usa o Electron já instalado no projeto, na versão exata do package-lock.
+electronDist: node_modules/electron/dist
+electronLanguages:
+  - pt-BR
+  - en-US
+publish: null
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.png
+  # Nunca pede permissão de administrador.
+  requestedExecutionLevel: asInvoker
+
+nsis:
+  # Um clique, só para o usuário atual: instala em %LOCALAPPDATA%\Programs, sem UAC.
+  oneClick: true
+  perMachine: false
+  allowElevation: false
+  packElevateHelper: false
+  language: "1046"
+  installerLanguages:
+    - pt_BR
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Circo de Bolso
+  uninstallDisplayName: Circo de Bolso
+  runAfterFinish: true
+  # Desinstalar não apaga as runs salvas.
+  deleteAppDataOnUninstall: false
+  # O app não se atualiza sozinho: dispensa o formato de atualização em pedaços (instalador menor)
+  # e apaga a cópia do instalador que o modelo guardaria em %LOCALAPPDATA% (build/installer.nsh).
+  differentialPackage: false
+  include: build/installer.nsh
+  artifactName: Circo-de-Bolso-Instalador-${version}.${ext}
+
+# Trava o executável: ele só roda o app que veio no instalador.
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
