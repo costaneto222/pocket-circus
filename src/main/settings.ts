@@ -9,7 +9,7 @@ export interface Rect {
 }
 
 export interface Settings {
-  v: 1;
+  v: 2;
   mode: Mode;
   /** Opacidade do fundo do painel, de 0.3 a 1. */
   opacity: number;
@@ -18,7 +18,12 @@ export interface Settings {
   tipSeen: boolean;
   /** Clicar no painel não tira o foco do jogo (só pega o teclado ao digitar). */
   keepGameFocus: boolean;
-  /** Grava em arquivo o que o Dota envia pelo canal oficial (desligado por padrão). */
+  /**
+   * Preenche herói, ouro e itens com o que o Dota envia pelo canal oficial. Ligado por
+   * padrão, mas só tem efeito no PC onde a integração foi instalada (existe o gsi.json).
+   */
+  gsiLive: boolean;
+  /** Grava em arquivo tudo o que o Dota envia, para estudar um patch novo (desligado por padrão). */
   gsiProbe: boolean;
 }
 
@@ -35,7 +40,16 @@ export const DEFAULT_SIZE: Record<Mode, { width: number; height: number }> = {
 };
 
 export function defaultSettings(): Settings {
-  return { v: 1, mode: 'compact', opacity: 0.9, bounds: {}, tipSeen: false, keepGameFocus: true, gsiProbe: false };
+  return {
+    v: 2,
+    mode: 'compact',
+    opacity: 0.9,
+    bounds: {},
+    tipSeen: false,
+    keepGameFocus: true,
+    gsiLive: true,
+    gsiProbe: false,
+  };
 }
 
 export function clampOpacity(v: unknown): number {
@@ -69,7 +83,10 @@ export function sanitizeSettings(raw: unknown): Settings {
   }
   if (typeof raw.tipSeen === 'boolean') s.tipSeen = raw.tipSeen;
   if (typeof raw.keepGameFocus === 'boolean') s.keepGameFocus = raw.keepGameFocus;
-  if (typeof raw.gsiProbe === 'boolean') s.gsiProbe = raw.gsiProbe;
+  if (typeof raw.gsiLive === 'boolean') s.gsiLive = raw.gsiLive;
+  // Na versão 1, "gsiProbe" era a sonda que precedeu o preenchimento. Ao atualizar, a gravação
+  // em arquivo começa desligada: o preenchimento não precisa dela.
+  if (raw.v === 2 && typeof raw.gsiProbe === 'boolean') s.gsiProbe = raw.gsiProbe;
   return s;
 }
 

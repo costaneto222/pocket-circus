@@ -53,10 +53,25 @@ test('configuração válida é mantida e retângulos inválidos são descartado
 
 test('gravar o que o jogo envia vem desligado e só liga com um "sim" explícito', () => {
   assert.equal(defaultSettings().gsiProbe, false);
-  for (const raw of [{}, { gsiProbe: 1 }, { gsiProbe: 'true' }, { gsiProbe: null }]) {
+  for (const raw of [{}, { v: 2, gsiProbe: 1 }, { v: 2, gsiProbe: 'true' }, { v: 2, gsiProbe: null }]) {
     assert.equal(sanitizeSettings(raw).gsiProbe, false, JSON.stringify(raw));
   }
-  assert.equal(sanitizeSettings({ gsiProbe: true }).gsiProbe, true);
+  assert.equal(sanitizeSettings({ v: 2, gsiProbe: true }).gsiProbe, true);
+});
+
+test('ao atualizar da versão 1, a gravação da sonda desliga e o preenchimento fica ligado', () => {
+  const s = sanitizeSettings({ v: 1, tipSeen: true, gsiProbe: true });
+  assert.equal(s.gsiProbe, false);
+  assert.equal(s.gsiLive, true);
+  assert.equal(s.v, 2);
+});
+
+test('preencher sozinho vem ligado e só desliga com um "não" explícito', () => {
+  assert.equal(defaultSettings().gsiLive, true);
+  for (const raw of [{}, { gsiLive: 0 }, { gsiLive: 'false' }, { gsiLive: null }]) {
+    assert.equal(sanitizeSettings(raw).gsiLive, true, JSON.stringify(raw));
+  }
+  assert.equal(sanitizeSettings({ gsiLive: false }).gsiLive, false);
 });
 
 test('posição inicial: compacto na lateral esquerda e fora da parte de baixo da tela', () => {

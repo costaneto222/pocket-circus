@@ -1,6 +1,7 @@
 /**
- * Receptor da sonda: aceita só o que o jogo envia (POST com a chave certa, vindo deste
- * PC), guarda sem os dados pessoais e nunca escuta fora de 127.0.0.1.
+ * Receptor do jogo: aceita só o que o jogo envia (POST com a chave certa, vindo deste
+ * PC), entrega ao app sem os dados pessoais, só grava em arquivo com a gravação ligada e
+ * nunca escuta fora de 127.0.0.1.
  */
 import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -9,7 +10,7 @@ import { connect } from 'node:net';
 import { networkInterfaces, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test, type TestContext } from 'node:test';
-import { GsiReceiver, loadGsiConfig, redact, sanitizeGsiConfig, signature, type ReceiverOptions } from '../../src/main/gsi';
+import { dropChat, GsiReceiver, loadGsiConfig, redact, sanitizeGsiConfig, signature, type ReceiverOptions } from '../../src/main/gsi';
 
 const TOKEN = 'chave-de-teste-0123456789';
 
@@ -21,7 +22,8 @@ function tempDir(t: TestContext): string {
 
 async function receiver(t: TestContext, extra: Partial<ReceiverOptions> = {}): Promise<{ rx: GsiReceiver; dir: string; port: number }> {
   const dir = extra.dir ?? tempDir(t);
-  const rx = new GsiReceiver({ config: { port: 0, token: TOKEN }, dir, ...extra });
+  // Por padrão estes testes olham a gravação em arquivo; os do preenchimento passam record: false.
+  const rx = new GsiReceiver({ config: { port: 0, token: TOKEN }, dir, record: true, ...extra });
   t.after(() => rx.stop());
   assert.equal(await rx.start(), 'listening');
   return { rx, dir, port: rx.port! };
@@ -192,7 +194,7 @@ test('escuta só em 127.0.0.1: pelo endereço de rede do PC ninguém conecta', a
 
 test('porta ocupada: avisa em vez de quebrar, e ao parar a porta fica livre', async (t) => {
   const { rx, port, dir } = await receiver(t);
-  const second = new GsiReceiver({ config: { port, token: TOKEN }, dir });
+  const second = new GsiReceiver({ config: { port, token: TOKEN }, dir, record: true });
   t.after(() => second.stop());
   assert.equal(await second.start(), 'busy');
   assert.equal(second.listening, false);
@@ -325,4 +327,56 @@ test('configuração: só aceita porta e chave em formato válido, e o app nunca
   assert.deepEqual(readdirSync(dir), ['gsi.json'], 'arquivo estragado fica como está');
   writeFileSync(join(dir, 'gsi.json'), JSON.stringify({ v: 1, port: 40123, token: TOKEN }));
   assert.deepEqual(loadGsiConfig(join(dir, 'gsi.json')), { port: 40123, token: TOKEN });
+});
+
+test('sem a gravação ligada, nada vai para o disco e o app recebe o pacote limpo', async (t) => {
+  const got: Record<string, unknown>[] = [];
+  const { rx, dir, port } = await receiver(t, { record: false, onPacket: (p) => got.push(p) });
+  const chat = { event_type: 'chat_message', player_id: 1, message: 'texto que alguém escreveu', game_time: 90 };
+  assert.equal((await post(port, packet({ events: [chat] }))).status, 200);
+  assert.equal(rx.counters.packets, 1);
+  assert.equal(rx.counters.saved, 0);
+  assert.equal(rx.isRecording, false);
+  await rx.stop();
+  assert.deepEqual(readdirSync(dir), [], 'nem a pasta da sessão nasce');
+
+  assert.equal(got.length, 1);
+  const text = JSON.stringify(got[0]);
+  assert.doesNotMatch(text, new RegExp(TOKEN), 'a chave não chega ao app');
+  assert.doesNotMatch(text, /76561190000000000|12345|Fulano|Nome Antigo|alguém escreveu/, 'nem identificadores, nome ou chat');
+  assert.equal((got[0]!.player as Record<string, unknown>).gold, 625);
+});
+
+test('a gravação liga e desliga com a escuta rodando, e cada vez que liga nasce uma sessão nova', async (t) => {
+  let now = 1_000_000;
+  const { rx, dir, port } = await receiver(t, { record: false, now: () => now });
+  await post(port, packet());
+  assert.deepEqual(readdirSync(dir), []);
+
+  assert.equal(rx.setRecording(true), true);
+  await post(port, packet());
+  assert.equal(snapshots(dir).length, 1);
+  rx.setRecording(false);
+  await post(port, withGold(900));
+  assert.equal(snapshots(dir).length, 1, 'desligada, não grava mais');
+
+  now += 60_000;
+  rx.setRecording(true);
+  await post(port, packet());
+  await rx.stop();
+  assert.equal(readdirSync(dir).length, 2, 'duas sessões');
+});
+
+test('o texto do chat sai do pacote, o resto do evento fica', () => {
+  const p: Record<string, unknown> = {
+    events: [
+      { event_type: 'chat_message', player_id: 1, message: 'oi' },
+      { event_type: 'generic_event', data: '{"type":"CHAT_MESSAGE_ITEM_PURCHASE"}' },
+    ],
+  };
+  dropChat(p);
+  assert.deepEqual(p.events, [
+    { event_type: 'chat_message', player_id: 1, message: '[omitido]' },
+    { event_type: 'generic_event', data: '{"type":"CHAT_MESSAGE_ITEM_PURCHASE"}' },
+  ]);
 });

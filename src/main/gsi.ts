@@ -1,11 +1,12 @@
 /**
- * Sonda do Game State Integration (GSI), o canal oficial em que o próprio Dota envia o
+ * Receptor do Game State Integration (GSI), o canal oficial em que o próprio Dota envia o
  * estado da partida para um endereço que o jogador configura.
  *
- * O app não se conecta a lugar nenhum: ele só ESCUTA em 127.0.0.1 (este PC), e só
- * enquanto a opção "Gravar o que o jogo envia" está ligada. O que chega é guardado em
- * arquivo, sem o nome e os identificadores do jogador, para descobrir o que o modo de
- * evento realmente envia antes de construir o preenchimento automático.
+ * O app não se conecta a lugar nenhum: ele só ESCUTA em 127.0.0.1 (este PC), e só no PC
+ * onde a integração foi instalada. Cada pacote, sem a chave, sem o nome e os
+ * identificadores do jogador e sem o texto do chat, vai para o preenchimento automático.
+ * Com a opção "Gravar o que o jogo envia" ligada (desligada por padrão), ele também é
+ * guardado em arquivo, para estudar o que um patch novo mudou.
  *
  * Este arquivo não conhece nenhuma pasta do jogo: a porta e o token vêm de um arquivo
  * na pasta de dados do app.
@@ -103,6 +104,14 @@ export function redact(value: unknown, depth = 0, inPlayer = false): unknown {
   return out;
 }
 
+/** O texto que os jogadores escrevem no chat não fica em lugar nenhum. */
+export function dropChat(payload: Record<string, unknown>): void {
+  if (!Array.isArray(payload.events)) return;
+  for (const event of payload.events) {
+    if (isObject(event) && 'message' in event) event.message = REDACTED;
+  }
+}
+
 function example(v: unknown): string {
   const text = typeof v === 'string' ? v : JSON.stringify(v);
   return text.length > 60 ? `${text.slice(0, 57)}...` : text;
@@ -150,7 +159,10 @@ export interface ReceiverOptions {
   config: GsiConfig;
   /** Pasta da sonda (dentro da pasta de dados do app). */
   dir: string;
-  onPacket?: () => void;
+  /** Começa gravando em arquivo? (padrão: não) */
+  record?: boolean;
+  /** Um pacote aceito, já limpo (sem chave, identificadores e chat). */
+  onPacket?: (payload: Record<string, unknown>) => void;
   /** Um pedido foi recusado (chave errada, pedido de navegador...). */
   onRefused?: () => void;
   onError?: (where: string, err: unknown) => void;
@@ -174,6 +186,7 @@ export class GsiReceiver {
   private lastFlushAt = 0;
   private dirty = false;
   private startedAt = 0;
+  private recording = false;
 
   constructor(private readonly options: ReceiverOptions) {
     this.limits = { ...GSI_LIMITS, ...options.limits };
@@ -201,6 +214,38 @@ export class GsiReceiver {
     return Boolean(this.server?.listening);
   }
 
+  /** Está guardando os pacotes em arquivo. */
+  get isRecording(): boolean {
+    return this.recording;
+  }
+
+  /**
+   * Liga ou desliga a gravação em arquivo. Cada vez que liga, nasce uma sessão nova.
+   * Devolve se ficou gravando (falha ao ler a pasta deixa a gravação desligada).
+   */
+  setRecording(on: boolean): boolean {
+    if (on === this.recording) return on;
+    if (!on) {
+      this.flush(true);
+      this.recording = false;
+      return false;
+    }
+    try {
+      this.scanDisk();
+    } catch (err) {
+      this.options.onError?.('sonda: pasta', err);
+      return false;
+    }
+    this.startedAt = this.now();
+    this.keys.clear();
+    this.lastSignature = '';
+    this.lastSnapshotAt = 0;
+    this.lastFlushAt = 0;
+    this.dirty = false;
+    this.recording = true;
+    return true;
+  }
+
   start(): Promise<StartResult> {
     if (this.server) return Promise.resolve('listening');
     const server = createServer((req, res) => {
@@ -216,7 +261,6 @@ export class GsiReceiver {
     server.requestTimeout = 5_000;
     server.headersTimeout = 5_000;
     server.keepAliveTimeout = 15_000;
-    this.startedAt = this.now();
 
     return new Promise<StartResult>((resolve) => {
       const failed = (err: NodeJS.ErrnoException): void => {
@@ -228,15 +272,8 @@ export class GsiReceiver {
       server.listen({ port: this.options.config.port, host: LOOPBACK, exclusive: true }, () => {
         server.off('error', failed);
         server.on('error', (err) => this.options.onError?.('sonda: servidor', err));
-        try {
-          this.scanDisk();
-        } catch (err) {
-          this.options.onError?.('sonda: pasta', err);
-          server.close();
-          resolve('error');
-          return;
-        }
         this.server = server;
+        if (this.options.record) this.setRecording(true);
         resolve('listening');
       });
     });
@@ -245,7 +282,7 @@ export class GsiReceiver {
   stop(): Promise<void> {
     const server = this.server;
     this.server = undefined;
-    this.flush(true);
+    this.setRecording(false);
     if (!server) return Promise.resolve();
     return new Promise<void>((resolve) => {
       server.close(() => resolve());
@@ -283,7 +320,7 @@ export class GsiReceiver {
 
   private reject(res: ServerResponse, code: number, reason: string): void {
     this.counters.rejected[reason] = (this.counters.rejected[reason] ?? 0) + 1;
-    this.dirty = true;
+    this.dirty = this.recording;
     if (!res.headersSent) res.writeHead(code, { Connection: 'close' });
     res.end();
     this.flush(false);
@@ -304,7 +341,7 @@ export class GsiReceiver {
     const tooBig = (): void => {
       done = true;
       this.counters.rejected['pacote grande demais'] = (this.counters.rejected['pacote grande demais'] ?? 0) + 1;
-      this.dirty = true;
+      this.dirty = this.recording;
       // Responde e derruba a conexão, sem ler o resto.
       res.writeHead(413, { Connection: 'close' });
       res.end(() => req.socket.destroy());
@@ -337,21 +374,28 @@ export class GsiReceiver {
       // Responde logo: o jogo só espera um "recebi".
       res.writeHead(200, { 'Content-Type': 'text/plain' });
       res.end('ok');
-      try {
-        this.record(payload);
-      } catch (err) {
-        this.options.onError?.('sonda: gravação', err);
+      delete payload.auth;
+      const clean = redact(payload) as Record<string, unknown>;
+      dropChat(clean);
+      this.counters.packets++;
+      this.counters.lastAt = this.now();
+      if (this.recording) {
+        try {
+          this.record(clean);
+        } catch (err) {
+          this.options.onError?.('sonda: gravação', err);
+        }
       }
-      this.options.onPacket?.();
+      try {
+        this.options.onPacket?.(clean);
+      } catch (err) {
+        this.options.onError?.('sonda: pacote', err);
+      }
     });
   }
 
-  private record(payload: Record<string, unknown>): void {
+  private record(clean: Record<string, unknown>): void {
     const now = this.now();
-    delete payload.auth;
-    const clean = redact(payload) as Record<string, unknown>;
-    this.counters.packets++;
-    this.counters.lastAt = now;
     this.dirty = true;
 
     for (const [key, v] of Object.entries(clean)) {
@@ -381,7 +425,7 @@ export class GsiReceiver {
 
   /** Grava o resumo e o mapa de campos (de tempos em tempos, e ao parar). */
   private flush(force: boolean): void {
-    if (!this.dirty) return;
+    if (!this.dirty || !this.recording) return;
     const now = this.now();
     if (!force && now - this.lastFlushAt < this.limits.flushEveryMs) return;
     this.lastFlushAt = now;
