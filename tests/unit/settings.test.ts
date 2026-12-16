@@ -51,6 +51,14 @@ test('configuração válida é mantida e retângulos inválidos são descartado
   assert.deepEqual(s.bounds, { compact: { x: 10, y: 21, width: 320, height: 600 } });
 });
 
+test('gravar o que o jogo envia vem desligado e só liga com um "sim" explícito', () => {
+  assert.equal(defaultSettings().gsiProbe, false);
+  for (const raw of [{}, { gsiProbe: 1 }, { gsiProbe: 'true' }, { gsiProbe: null }]) {
+    assert.equal(sanitizeSettings(raw).gsiProbe, false, JSON.stringify(raw));
+  }
+  assert.equal(sanitizeSettings({ gsiProbe: true }).gsiProbe, true);
+});
+
 test('posição inicial: compacto na lateral esquerda e fora da parte de baixo da tela', () => {
   const b = defaultBounds('compact', FULL_HD);
   assert.ok(inside(b, FULL_HD));

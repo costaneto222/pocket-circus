@@ -6,7 +6,7 @@
  */
 import assert from 'node:assert/strict';
 import { spawnSync, type ChildProcess } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import type { AddressInfo } from 'node:net';
@@ -122,7 +122,7 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     assert.equal(v.mode, 'compact');
     const help = (await run.page.textContent('#help')) ?? '';
     assert.match(help, /Janela sem borda/);
-    assert.match(help, /não lê nem altera nada do Dota/);
+    assert.match(help, /não mexe no Dota nem lê a memória dele/);
     const keys = await run.page.$$eval('#keys li', (els) => els.map((li) => ({ text: li.textContent ?? '', bad: Boolean(li.querySelector('.bad')) })));
     assert.equal(keys.length, 3);
     assert.deepEqual(
@@ -159,8 +159,9 @@ describe('uso normal, da primeira abertura até reabrir', () => {
       process: 'undefined',
       module: 'undefined',
       api: [
-        'boot', 'dismissTip', 'dragEnd', 'dragMove', 'dragStart', 'hide', 'keyboard', 'onSettings', 'onShowHelp', 'openSource',
+        'boot', 'dismissTip', 'dragEnd', 'dragMove', 'dragStart', 'hide', 'keyboard', 'onProbe', 'onSettings', 'onShowHelp', 'openSource',
         'quit', 'resizeEnd', 'resizeMove', 'resizeStart', 'saveState', 'setClickThrough', 'setKeepGameFocus', 'setMode', 'setOpacity',
+        'setProbe',
       ],
     });
 
@@ -454,6 +455,187 @@ describe('a página não sai do app', () => {
       await close(run);
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+});
+
+describe('gravar o que o jogo envia (sonda, desligada por padrão)', () => {
+  const TOKEN = 'chave-do-teste-de-ponta-a-ponta';
+  const dirs: string[] = [];
+  let run: Running | undefined;
+
+  after(async () => {
+    await close(run);
+    for (const d of dirs) rmSync(d, { recursive: true, force: true });
+  });
+
+  function dirWith(files: Record<string, unknown>): string {
+    const dir = newDataDir();
+    dirs.push(dir);
+    for (const [name, content] of Object.entries(files)) writeFileSync(join(dir, name), JSON.stringify(content));
+    return dir;
+  }
+
+  /** Uma porta que está livre agora. */
+  async function freePort(): Promise<number> {
+    const server = createServer();
+    await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+    const { port } = server.address() as AddressInfo;
+    await new Promise<void>((r) => server.close(() => r()));
+    return port;
+  }
+
+  /** Manda um pacote como o jogo manda. Devolve o código da resposta, ou 'fechada' se ninguém escuta. */
+  async function gamePost(port: number, token: string): Promise<number | 'fechada'> {
+    const body = {
+      provider: { name: 'Dota 2', appid: 570 },
+      map: { name: 'midway', game_state: 'DOTA_GAMERULES_STATE_GAME_IN_PROGRESS', clock_time: 30 },
+      player: { steamid: '76561190000000001', accountid: '777001', name: 'Jogador Secreto', gold: 800 },
+      hero: { name: 'npc_dota_hero_gyrocopter', level: 2 },
+      items: { slot0: { name: 'item_boots' } },
+      auth: { token },
+    };
+    try {
+      const res = await fetch(`http://127.0.0.1:${port}/`, { method: 'POST', body: JSON.stringify(body) });
+      return res.status;
+    } catch {
+      return 'fechada';
+    }
+  }
+
+  function probe(page: Page) {
+    return page.evaluate(() => {
+      const strip = document.getElementById('probe')!;
+      return {
+        on: document.getElementById('mi-probe')!.getAttribute('aria-checked'),
+        strip: strip.hidden ? '' : (strip.textContent ?? ''),
+        tone: strip.classList.contains('bad') ? 'bad' : strip.classList.contains('live') ? 'live' : '',
+        line: document.getElementById('probe-line')!.textContent ?? '',
+      };
+    });
+  }
+
+  async function toggleProbe(page: Page): Promise<void> {
+    if (await page.evaluate(() => document.getElementById('menu')!.hidden)) await page.click('#b-menu');
+    await page.click('[data-act="probe"]');
+    await page.click('#b-menu');
+  }
+
+  const stripSays = (page: Page, pattern: string): Promise<unknown> =>
+    page.waitForFunction((re) => new RegExp(re).test(document.getElementById('probe')!.hidden ? '' : (document.getElementById('probe')!.textContent ?? '')), pattern);
+
+  const files = (dir: string): string[] =>
+    existsSync(dir) ? readdirSync(dir).flatMap((s) => readdirSync(join(dir, s)).map((f) => join(dir, s, f))) : [];
+
+  test('sem a integração instalada: nada escuta, e ligar a opção só mostra o aviso', async () => {
+    const dir = dirWith({ 'window.json': { v: 1, tipSeen: true } });
+    run = await launch(dir);
+    assert.deepEqual(await probe(run.page), {
+      on: 'false',
+      strip: '',
+      tone: '',
+      line: 'Guarda neste PC o que o Dota informa durante a partida. Serve para preparar o preenchimento automático.',
+    });
+
+    await toggleProbe(run.page);
+    await stripSays(run.page, 'não está instalada');
+    const on = await probe(run.page);
+    assert.equal(on.on, 'true');
+    assert.equal(on.tone, 'bad');
+    assert.equal(existsSync(join(dir, 'gsi.json')), false, 'o app não cria o arquivo da integração');
+    assert.equal(existsSync(join(dir, 'sonda')), false);
+
+    await toggleProbe(run.page);
+    await run.page.waitForFunction(() => document.getElementById('probe')!.hidden);
+    assert.equal((await probe(run.page)).on, 'false');
+    assert.deepEqual(run.errors, []);
+    await close(run);
+    run = undefined;
+  });
+
+  test('ligada: recebe o pacote, mostra a contagem e guarda sem chave nem nome; desligada, a porta fecha', async () => {
+    const port = await freePort();
+    const dir = dirWith({ 'window.json': { v: 1, tipSeen: true }, 'gsi.json': { v: 1, port, token: TOKEN } });
+    run = await launch(dir);
+    assert.equal(await gamePost(port, TOKEN), 'fechada', 'com a opção desligada o app não escuta');
+
+    await toggleProbe(run.page);
+    await stripSays(run.page, 'Esperando o Dota');
+    assert.equal(await gamePost(port, 'chave-errada-0123456789'), 401);
+    await stripSays(run.page, 'chave errada');
+    assert.deepEqual(files(join(dir, 'sonda')).filter((f) => f.includes('retrato')), []);
+
+    assert.equal(await gamePost(port, TOKEN), 200);
+    await stripSays(run.page, 'Gravando o que o Dota envia: 1 pacote\\.');
+    const live = await probe(run.page);
+    assert.equal(live.tone, 'live');
+    assert.equal(live.line, 'Recebendo do Dota: 1 pacote, 1 retrato guardado.');
+    assert.equal(await gamePost(port, TOKEN), 200);
+    await stripSays(run.page, '2 pacotes');
+
+    const shots = files(join(dir, 'sonda')).filter((f) => f.includes('retrato'));
+    assert.equal(shots.length, 1, 'o segundo pacote era igual: não repete o retrato');
+    const text = readFileSync(shots[0]!, 'utf8');
+    assert.match(text, /npc_dota_hero_gyrocopter/);
+    assert.match(text, /item_boots/);
+    assert.doesNotMatch(text, new RegExp(`${TOKEN}|76561190000000001|777001|Jogador Secreto`));
+
+    // O painel segue funcionando enquanto grava.
+    await run.page.click('#heroes [data-id="gyro"]');
+    assert.equal((await view(run.page)).hero, 'gyro');
+
+    await toggleProbe(run.page);
+    await run.page.waitForFunction(() => document.getElementById('probe')!.hidden);
+    assert.equal(await gamePost(port, TOKEN), 'fechada');
+    const resumo = files(join(dir, 'sonda')).find((f) => f.endsWith('resumo.json'));
+    assert.ok(resumo, 'ao desligar, grava o resumo');
+    const summary = JSON.parse(readFileSync(resumo, 'utf8')) as { pacotes_aceitos: number; recusados_por_motivo: Record<string, number> };
+    assert.equal(summary.pacotes_aceitos, 2);
+    assert.deepEqual(summary.recusados_por_motivo, { token: 1 });
+    assert.deepEqual(run.errors, []);
+    assert.equal(existsSync(join(dir, 'error.log')), false);
+    await close(run);
+    run = undefined;
+  });
+
+  test('continua ligada ao reabrir o app, e fechar o app fecha a porta', async () => {
+    const port = await freePort();
+    const dir = dirWith({ 'window.json': { v: 1, tipSeen: true, gsiProbe: true }, 'gsi.json': { v: 1, port, token: TOKEN } });
+    run = await launch(dir);
+    await stripSays(run.page, 'Esperando o Dota');
+    assert.equal((await probe(run.page)).on, 'true');
+    assert.equal(await gamePost(port, TOKEN), 200);
+    await stripSays(run.page, '1 pacote');
+
+    const proc = run.proc;
+    const exited = new Promise<void>((r) => proc.once('exit', () => r()));
+    await run.page.click('#b-menu');
+    await run.page.click('[data-act="quit"]').catch(() => {});
+    await Promise.race([exited, sleep(10_000)]);
+    assert.notEqual(proc.exitCode, null, 'o app encerrou');
+    run = undefined;
+    assert.equal(await gamePost(port, TOKEN), 'fechada');
+    assert.ok(files(join(dir, 'sonda')).some((f) => f.endsWith('campos.json')), 'ao sair, grava o mapa de campos');
+    const saved = JSON.parse(readFileSync(join(dir, 'window.json'), 'utf8')) as { gsiProbe: boolean };
+    assert.equal(saved.gsiProbe, true);
+  });
+
+  test('porta em uso por outro programa: avisa, e volta sozinho quando a porta libera', async () => {
+    const other = createServer((_req, res) => res.end('outro programa'));
+    await new Promise<void>((r) => other.listen(0, '127.0.0.1', r));
+    const { port } = other.address() as AddressInfo;
+    const dir = dirWith({ 'window.json': { v: 1, tipSeen: true, gsiProbe: true }, 'gsi.json': { v: 1, port, token: TOKEN } });
+    try {
+      run = await launch(dir);
+      await stripSays(run.page, 'Outro programa está usando a mesma porta');
+      assert.equal((await probe(run.page)).tone, 'bad');
+    } finally {
+      await new Promise<void>((r) => other.close(() => r()));
+    }
+    await stripSays(run.page, 'Esperando o Dota');
+    assert.equal(await gamePost(port, TOKEN), 200);
+    assert.deepEqual(run.errors, []);
+    await close(run);
+    run = undefined;
   });
 });
 

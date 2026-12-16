@@ -18,6 +18,8 @@ export interface Settings {
   tipSeen: boolean;
   /** Clicar no painel não tira o foco do jogo (só pega o teclado ao digitar). */
   keepGameFocus: boolean;
+  /** Grava em arquivo o que o Dota envia pelo canal oficial (desligado por padrão). */
+  gsiProbe: boolean;
 }
 
 export const OPACITY = { min: 0.3, max: 1 };
@@ -33,7 +35,7 @@ export const DEFAULT_SIZE: Record<Mode, { width: number; height: number }> = {
 };
 
 export function defaultSettings(): Settings {
-  return { v: 1, mode: 'compact', opacity: 0.9, bounds: {}, tipSeen: false, keepGameFocus: true };
+  return { v: 1, mode: 'compact', opacity: 0.9, bounds: {}, tipSeen: false, keepGameFocus: true, gsiProbe: false };
 }
 
 export function clampOpacity(v: unknown): number {
@@ -67,6 +69,7 @@ export function sanitizeSettings(raw: unknown): Settings {
   }
   if (typeof raw.tipSeen === 'boolean') s.tipSeen = raw.tipSeen;
   if (typeof raw.keepGameFocus === 'boolean') s.keepGameFocus = raw.keepGameFocus;
+  if (typeof raw.gsiProbe === 'boolean') s.gsiProbe = raw.gsiProbe;
   return s;
 }
 

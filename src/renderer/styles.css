@@ -67,6 +67,14 @@ button{cursor:pointer}
 .app.through-on{border-style:dashed;border-color:var(--teal)}
 .app.through-on .rz{display:none}
 
+/* Faixa fina que avisa, o tempo todo, que a gravação do que o jogo envia está ligada. */
+.probe{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--solid);border-bottom:1px solid var(--line);color:var(--mut);font-size:13px;font-weight:600;line-height:1.35;text-shadow:none}
+.probe::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--mut)}
+.probe.live{color:var(--ink)}
+.probe.live::before{background:var(--teal)}
+.probe.bad{color:var(--warn)}
+.probe.bad::before{background:var(--warn)}
+
 .scroll{flex:1;overflow:hidden auto;display:flex;flex-direction:column;gap:10px;padding:10px;scrollbar-width:thin;scrollbar-color:rgb(255 255 255/.28) transparent}
 
 /* ---------- controles ---------- */

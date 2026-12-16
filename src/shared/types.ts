@@ -148,6 +148,27 @@ export interface UiSettings {
   tipSeen: boolean;
 }
 
+/**
+ * Situação da gravação do que o jogo envia:
+ * off = desligada; missing = a integração não está instalada neste PC; waiting = ligada,
+ * sem dados chegando; receiving = dados chegando; busy = outro programa usa a porta;
+ * error = não foi possível ligar.
+ */
+export type ProbeState = 'off' | 'missing' | 'waiting' | 'receiving' | 'busy' | 'error';
+
+export interface ProbeStatus {
+  on: boolean;
+  state: ProbeState;
+  /** Pacotes recebidos desde que a gravação foi ligada. */
+  packets: number;
+  /** Retratos completos guardados em arquivo. */
+  saved: number;
+  /** Pedidos recusados (chave errada ou pedido que não veio do jogo). */
+  refused: number;
+  /** O limite de espaço em disco da gravação foi atingido. */
+  full: boolean;
+}
+
 export interface ShortcutStatus {
   accelerator: string;
   label: string;
@@ -158,6 +179,7 @@ export interface BootInfo {
   version: string;
   state: AppState;
   settings: UiSettings;
+  probe: ProbeStatus;
   shortcuts: ShortcutStatus[];
   /** true se o estado salvo estava corrompido e foi recuperado da cópia de segurança ou zerado. */
   stateRecovered: 'ok' | 'backup' | 'reset';
@@ -173,6 +195,8 @@ export interface CircoApi {
   setMode(mode: Mode): void;
   setClickThrough(on: boolean): void;
   setKeepGameFocus(on: boolean): void;
+  /** Liga ou desliga a gravação do que o jogo envia. */
+  setProbe(on: boolean): void;
   dismissTip(): void;
   hide(): void;
   quit(): void;
@@ -187,4 +211,5 @@ export interface CircoApi {
   keyboard(on: boolean): void;
   onSettings(cb: (settings: UiSettings) => void): void;
   onShowHelp(cb: () => void): void;
+  onProbe(cb: (status: ProbeStatus) => void): void;
 }

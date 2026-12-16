@@ -6,6 +6,7 @@ export const IPC = {
   mode: 'ui:mode',
   clickThrough: 'ui:click-through',
   keepGameFocus: 'ui:keep-game-focus',
+  probeSet: 'probe:set',
   dismissTip: 'ui:dismiss-tip',
   hide: 'win:hide',
   quit: 'app:quit',
@@ -20,4 +21,5 @@ export const IPC = {
   // do processo principal para a janela
   settings: 'settings',
   help: 'help',
+  probe: 'probe',
 } as const;

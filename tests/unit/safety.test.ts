@@ -3,6 +3,10 @@
  * Estes testes falham se alguém adicionar ao código qualquer coisa que leia outro
  * processo, rode programa externo, use rede, carregue módulo nativo ou toque em
  * arquivo do jogo. Mudar esta lista exige decisão do dono do projeto.
+ *
+ * Exceção aprovada pelo Costa em 16/12/2026 (sonda da fase 3): um único arquivo,
+ * src/main/gsi.ts, pode ESCUTAR em 127.0.0.1 o que o próprio Dota envia pelo canal
+ * oficial de integração. Ligar para fora continua proibido em todo o app.
  */
 import { transformSync } from 'esbuild';
 import assert from 'node:assert/strict';
@@ -24,6 +28,10 @@ const codeFiles = srcFiles.filter((f) => f.endsWith('.ts'));
 const rel = (f: string): string => relative(root, f).replaceAll('\\', '/');
 const read = (f: string): string => readFileSync(f, 'utf8');
 
+/** O único arquivo que pode usar o módulo de rede do Node, e a única forma permitida de importar. */
+const PROBE_FILE = 'src/main/gsi.ts';
+const PROBE_IMPORT = /import\s*\{\s*createServer\s*\}\s*from\s*["']node:http["'];?/;
+
 /**
  * Código sem comentários e sem tipos, para a busca não tropeçar em explicações.
  * Quem tira os comentários é o esbuild, que entende textos e expressões regulares.
@@ -43,18 +51,19 @@ test('o app não tem dependência de execução (nenhum módulo de terceiros vai
   assert.equal(pkg.peerDependencies, undefined);
 });
 
-test('o código só importa o Electron, arquivos do projeto e três módulos de arquivo do Node', () => {
+test('o código só importa o Electron, arquivos do projeto e três módulos de arquivo do Node (a sonda, e só ela, importa o receptor)', () => {
   const allowed = new Set(['electron', 'node:fs', 'node:path', 'node:url']);
-  const found = new Map<string, string>();
+  const found: [string, string][] = [];
   for (const file of codeFiles) {
     const code = stripComments(read(file));
     for (const m of code.matchAll(/\bfrom\s+['"]([^'"]+)['"]|\bimport\s*\(\s*['"]([^'"]+)['"]|\brequire\s*\(\s*['"]([^'"]+)['"]/g)) {
       const spec = (m[1] ?? m[2] ?? m[3])!;
-      if (!spec.startsWith('.')) found.set(spec, rel(file));
+      if (!spec.startsWith('.')) found.push([spec, rel(file)]);
     }
   }
-  const extra = [...found].filter(([spec]) => !allowed.has(spec));
+  const extra = found.filter(([spec, file]) => !allowed.has(spec) && !(spec === 'node:http' && file === PROBE_FILE));
   assert.deepEqual(extra, [], 'import fora da lista permitida');
+  assert.ok(found.some(([spec]) => spec === 'node:fs'), 'a busca achou os imports');
 });
 
 test('do Electron, só as peças de janela, atalho, bandeja e ponte são usadas', () => {
@@ -90,13 +99,47 @@ test('nada de processo externo, memória de outro processo, módulo nativo, rede
   ];
   const hits: string[] = [];
   for (const file of codeFiles) {
-    const code = stripComments(read(file));
+    let code = stripComments(read(file));
+    // Na sonda, sai da busca só a linha que importa o receptor. Qualquer outro uso de rede ali continua barrado.
+    if (rel(file) === PROBE_FILE) code = code.replace(PROBE_IMPORT, '');
     for (const [what, re] of forbidden) {
       const m = re.exec(code);
       if (m) hits.push(`${rel(file)}: ${what} (${m[0]})`);
     }
   }
   assert.deepEqual(hits, []);
+});
+
+test('exceção aprovada: a sonda só escuta, só neste PC, desligada por padrão, e nada mais no app abre porta', () => {
+  const probe = stripComments(read(join(root, PROBE_FILE)));
+  // Do módulo de rede entra só a peça que cria o receptor. Sem "request" nem "get", não há como ligar para fora.
+  assert.equal(probe.match(/node:http/g)?.length, 1);
+  assert.match(probe, PROBE_IMPORT);
+  assert.doesNotMatch(probe, /from\s*["']electron["']/, 'o receptor não usa o Electron');
+
+  // Uma escuta só, presa ao endereço da própria máquina.
+  assert.match(probe, /const LOOPBACK = ["']127\.0\.0\.1["'];/);
+  assert.equal(probe.match(/\bLOOPBACK\s*=[^=]/g)?.length, 1, 'o endereço não é trocado depois');
+  assert.equal(probe.match(/\.listen\s*\(/g)?.length, 1);
+  assert.match(probe, /\.listen\(\{\s*port:[^{}]*,\s*host:\s*LOOPBACK\s*,[^{}]*\}/);
+  assert.doesNotMatch(probe, /0\.0\.0\.0|["']::["']|["']::1["']/);
+  // Só responde a quem está neste PC, e não a páginas abertas no navegador.
+  assert.match(probe, /remoteAddress\s*!==\s*LOOPBACK/);
+  assert.match(probe, /headers\.origin\s*!==\s*(void 0|undefined)/);
+  // A chave e os dados pessoais não vão para o disco.
+  assert.match(probe, /delete payload\.auth/);
+  assert.match(probe, /redact\(payload\)/);
+
+  for (const file of codeFiles.filter((f) => rel(f) !== PROBE_FILE)) {
+    assert.doesNotMatch(stripComments(read(file)), /createServer|\.listen\s*\(/, `${rel(file)} não abre porta`);
+  }
+
+  const settings = stripComments(read(join(root, 'src', 'main', 'settings.ts')));
+  assert.match(settings, /gsiProbe:\s*false/, 'desligada por padrão');
+  const main = stripComments(read(join(root, 'src', 'main', 'main.ts')));
+  assert.equal(main.match(/new GsiReceiver\(/g)?.length, 1);
+  assert.match(main, /if \(probe \|\| probeStarting \|\| !settings\.gsiProbe\)\s*return;/, 'só liga com a opção ligada');
+  assert.match(main, /if \(settings\.gsiProbe\)\s*runProbe\(\);/);
 });
 
 test('o único link que o app abre é uma fonte de dados em https, no navegador do usuário', () => {

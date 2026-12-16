@@ -17,7 +17,17 @@ import {
 } from '../shared/engine';
 import type { ItemRow, TreeNode } from '../shared/engine';
 import { currentRun, emptyRun, LIMITS } from '../shared/state';
-import type { AppState, BootInfo, CircoApi, HeroData, HeroRun, ResizeEdge, Stage, UiSettings } from '../shared/types';
+import type {
+  AppState,
+  BootInfo,
+  CircoApi,
+  HeroData,
+  HeroRun,
+  ProbeStatus,
+  ResizeEdge,
+  Stage,
+  UiSettings,
+} from '../shared/types';
 import { $, digits, h, isTextInput, rich } from './dom';
 
 declare global {
@@ -42,6 +52,7 @@ const api = window.circo;
 let boot: BootInfo;
 let state: AppState;
 let ui: UiSettings;
+let probe: ProbeStatus;
 let tab: Tab = 'run';
 let query = '';
 let helpOpen = false;
@@ -494,6 +505,59 @@ function applyUi(): void {
   $('b-mode').title = full ? 'Voltar ao modo compacto (Ctrl+Shift+M)' : 'Abrir o modo completo (Ctrl+Shift+M)';
 }
 
+/** Texto da gravação do que o jogo envia: uma linha no menu e uma faixa no painel. */
+function probeText(p: ProbeStatus): { line: string; strip: string; tone: '' | 'live' | 'bad' } {
+  const n = `${fmt(p.packets)} ${p.packets === 1 ? 'pacote' : 'pacotes'}`;
+  const saved = `${fmt(p.saved)} ${p.saved === 1 ? 'retrato guardado' : 'retratos guardados'}`;
+  if (!p.on) {
+    return {
+      line: 'Guarda neste PC o que o Dota informa durante a partida. Serve para preparar o preenchimento automático.',
+      strip: '',
+      tone: '',
+    };
+  }
+  if (p.state === 'missing') {
+    const text = 'A ligação com o Dota não está instalada neste PC.';
+    return { line: text, strip: `Gravação ligada, mas sem efeito. ${text}`, tone: 'bad' };
+  }
+  if (p.state === 'busy') {
+    const text = 'Outro programa está usando a mesma porta. Tento de novo sozinho.';
+    return { line: text, strip: `Gravação parada. ${text}`, tone: 'bad' };
+  }
+  if (p.state === 'error') {
+    const text = 'Não consegui ligar a gravação.';
+    return { line: text, strip: text, tone: 'bad' };
+  }
+  const full = p.full ? ' Limite de espaço atingido: não guardo mais retratos.' : '';
+  if (p.state === 'receiving') {
+    return {
+      line: `Recebendo do Dota: ${n}, ${saved}.${full}`,
+      strip: `Gravando o que o Dota envia: ${n}.${full}`,
+      tone: 'live',
+    };
+  }
+  if (p.packets === 0 && p.refused > 0) {
+    const text = `Chegou pedido com a chave errada (${fmt(p.refused)}). Nada foi gravado.`;
+    return { line: text, strip: text, tone: 'bad' };
+  }
+  if (p.state === 'waiting' && p.packets > 0) {
+    const text = `O Dota parou de enviar. ${n} até agora.${full}`;
+    return { line: text, strip: `Gravação ligada. ${text}`, tone: '' };
+  }
+  return { line: 'Ligada. Esperando o Dota enviar dados.', strip: 'Gravação ligada. Esperando o Dota.', tone: '' };
+}
+
+function renderProbe(): void {
+  const text = probeText(probe);
+  $('mi-probe').setAttribute('aria-checked', String(probe.on));
+  $('probe-line').textContent = text.line;
+  const strip = $('probe');
+  strip.hidden = !probe.on;
+  strip.textContent = text.strip;
+  strip.classList.toggle('live', text.tone === 'live');
+  strip.classList.toggle('bad', text.tone === 'bad');
+}
+
 /* ------------------------------------------------------------------ ações */
 
 function setMenu(open: boolean): void {
@@ -667,6 +731,7 @@ const actions: Record<string, (d: DOMStringMap) => void> = {
     api.setClickThrough(true);
   },
   'keep-focus': () => api.setKeepGameFocus(!ui.keepGameFocus),
+  probe: () => api.setProbe(!probe.on),
   help: () => {
     helpOpen = true;
     setMenu(false);
@@ -841,10 +906,16 @@ async function init(): Promise<void> {
   boot = await api.boot();
   state = boot.state;
   ui = boot.settings;
+  probe = boot.probe;
   renderStatic();
   wire();
   applyUi();
+  renderProbe();
   render();
+  api.onProbe((next) => {
+    probe = next;
+    renderProbe();
+  });
   api.onSettings((next) => {
     ui = next;
     applyUi();

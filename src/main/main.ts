@@ -3,7 +3,11 @@
  *
  * Regra de segurança do projeto: este app é só uma janela por cima. Ele não lê
  * memória, não injeta nada, não abre nem inspeciona o processo do jogo e não toca
- * em arquivos do jogo. Não usa módulos nativos nem rede.
+ * em arquivos do jogo. Não usa módulos nativos e não se conecta a nada.
+ *
+ * Única exceção de rede, desligada por padrão: com "Gravar o que o jogo envia" ligado,
+ * o app escuta em 127.0.0.1 (só este PC) o que o próprio Dota envia pelo canal oficial
+ * de integração. Ver gsi.ts.
  */
 import {
   app,
@@ -24,7 +28,17 @@ import { pathToFileURL } from 'node:url';
 import { DATA } from '../shared/data';
 import { IPC } from '../shared/ipc';
 import { sanitizeState } from '../shared/state';
-import type { AppState, BootInfo, Mode, ResizeEdge, ShortcutStatus, UiSettings } from '../shared/types';
+import type {
+  AppState,
+  BootInfo,
+  Mode,
+  ProbeState,
+  ProbeStatus,
+  ResizeEdge,
+  ShortcutStatus,
+  UiSettings,
+} from '../shared/types';
+import { GsiReceiver, loadGsiConfig } from './gsi';
 import { JsonFile, loadJson, type LoadSource } from './json-store';
 import {
   clampOpacity,
@@ -67,6 +81,15 @@ let keyboardHeld = false;
 let quitting = false;
 let reloads = 0;
 let gesture: { kind: 'drag' | 'resize'; edge: ResizeEdge; cursor: { x: number; y: number }; bounds: Rect } | undefined;
+let probe: GsiReceiver | undefined;
+let probeState: ProbeState = 'off';
+let probeStarting = false;
+let probeSent = '';
+let probeTick: ReturnType<typeof setInterval> | undefined;
+let probePush: ReturnType<typeof setTimeout> | undefined;
+
+/** Sem pacote por este tempo, o painel volta a dizer que está esperando o Dota. */
+const PROBE_QUIET_MS = 45_000;
 
 function logError(where: string, err: unknown): void {
   try {
@@ -242,6 +265,102 @@ function setKeepGameFocus(on: boolean): void {
   pushSettings();
 }
 
+/* ---- gravação do que o jogo envia (desligada por padrão) ---- */
+
+function probeStatus(): ProbeStatus {
+  const c = probe?.counters;
+  return {
+    on: settings.gsiProbe,
+    state: probeState,
+    packets: c?.packets ?? 0,
+    saved: c?.saved ?? 0,
+    refused: probe?.refused ?? 0,
+    full: c?.full ?? false,
+  };
+}
+
+/** Avisa a tela, só quando algo mudou. */
+function pushProbe(): void {
+  if (probe?.listening) {
+    const last = probe.counters.lastAt;
+    probeState = last !== null && Date.now() - last < PROBE_QUIET_MS ? 'receiving' : 'waiting';
+  }
+  const status = probeStatus();
+  const text = JSON.stringify(status);
+  if (text === probeSent) return;
+  probeSent = text;
+  if (win && !win.isDestroyed()) win.webContents.send(IPC.probe, status);
+}
+
+/** No máximo um aviso por segundo para a tela, por mais pacotes que cheguem. */
+function pushProbeSoon(): void {
+  probePush ??= setTimeout(() => {
+    probePush = undefined;
+    pushProbe();
+  }, 1000);
+}
+
+/** O primeiro pacote aparece na hora. */
+function onProbePacket(): void {
+  if (probeState !== 'receiving') pushProbe();
+  else pushProbeSoon();
+}
+
+async function startProbe(): Promise<void> {
+  if (probe || probeStarting || !settings.gsiProbe) return;
+  const dir = app.getPath('userData');
+  // A porta e o token ficam num arquivo que o app só lê. Sem ele, não há o que escutar.
+  const config = loadGsiConfig(join(dir, 'gsi.json'));
+  if (!config) {
+    probeState = 'missing';
+    pushProbe();
+    return;
+  }
+  const receiver = new GsiReceiver({ config, dir: join(dir, 'sonda'), onPacket: onProbePacket, onRefused: pushProbeSoon, onError: logError });
+  probeStarting = true;
+  const result = await receiver.start();
+  probeStarting = false;
+  if (!settings.gsiProbe) {
+    // Desligaram enquanto ligava.
+    void receiver.stop();
+    return;
+  }
+  if (result === 'listening') {
+    probe = receiver;
+    probeState = 'waiting';
+  } else probeState = result;
+  pushProbe();
+}
+
+function stopProbe(): void {
+  const receiver = probe;
+  probe = undefined;
+  probeState = 'off';
+  if (probeTick) clearInterval(probeTick);
+  if (probePush) clearTimeout(probePush);
+  probeTick = undefined;
+  probePush = undefined;
+  void receiver?.stop();
+  pushProbe();
+}
+
+/** Liga a escuta e um relógio lento que tenta de novo se a porta estava ocupada. */
+function runProbe(): void {
+  void startProbe();
+  probeTick ??= setInterval(() => {
+    if (!probe) void startProbe();
+    else pushProbe();
+  }, 5000);
+}
+
+function setProbe(on: boolean): void {
+  if (on === settings.gsiProbe) return;
+  settings.gsiProbe = on;
+  saveSettings();
+  if (on) runProbe();
+  else stopProbe();
+}
+
 function recenter(): void {
   if (!win || win.isDestroyed()) return;
   delete settings.bounds[settings.mode];
@@ -349,7 +468,14 @@ function on(channel: string, handler: (...args: unknown[]) => void): void {
 function registerIpc(): void {
   ipcMain.handle(IPC.boot, (event): BootInfo => {
     if (!trusted(event)) throw new Error('origem não permitida');
-    return { version: app.getVersion(), state, settings: uiSettings(), shortcuts, stateRecovered: stateSource };
+    return {
+      version: app.getVersion(),
+      state,
+      settings: uiSettings(),
+      probe: probeStatus(),
+      shortcuts,
+      stateRecovered: stateSource,
+    };
   });
 
   on(IPC.saveState, (raw) => {
@@ -366,6 +492,7 @@ function registerIpc(): void {
   });
   on(IPC.clickThrough, (value) => setClickThrough(value === true));
   on(IPC.keepGameFocus, (value) => setKeepGameFocus(value === true));
+  on(IPC.probeSet, (value) => setProbe(value === true));
   on(IPC.dismissTip, () => {
     settings.tipSeen = true;
     saveSettings();
@@ -504,6 +631,7 @@ function start(): void {
   createWindow();
   registerShortcuts();
   createTray();
+  if (settings.gsiProbe) runProbe();
 
   const refit = (): void => {
     if (!gesture) settleBounds();
@@ -524,6 +652,8 @@ if (!app.requestSingleInstanceLock()) {
     settingsFile?.save(settings);
     settingsFile?.flush();
     stateFile?.flush();
+    // Fecha a escuta e grava o resumo do que chegou.
+    void probe?.stop();
   });
   app.on('will-quit', () => globalShortcut.unregisterAll());
   void app.whenReady().then(start).catch((err: unknown) => {

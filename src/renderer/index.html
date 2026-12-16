@@ -38,6 +38,10 @@
       <b>Não tirar o foco do jogo <span class="sw" aria-hidden="true"></span></b>
       <small>O painel só pega o teclado quando você digita num campo</small>
     </button>
+    <button class="mi" type="button" data-act="probe" id="mi-probe" role="switch" aria-checked="false">
+      <b>Gravar o que o jogo envia <span class="sw" aria-hidden="true"></span></b>
+      <small id="probe-line"></small>
+    </button>
     <button class="mi" type="button" data-act="help"><b>Ajuda e atalhos</b></button>
     <button class="mi" type="button" data-act="quit"><b>Sair do app</b></button>
   </div>
@@ -46,13 +50,15 @@
     Clique atravessa ligado. <b>Ctrl+Shift+C</b> volta a clicar no painel.
   </div>
 
+  <div class="probe" id="probe" role="status" hidden></div>
+
   <div class="scroll" id="scroll">
 
     <section class="help" id="help" hidden>
       <h2>Antes de jogar</h2>
       <p>Para o painel aparecer por cima do jogo, deixe o Dota em <b>Janela sem borda</b>: Configurações, aba Vídeo, marque "Usar configurações avançadas" e escolha em "Modo de exibição". Em "Tela cheia exclusiva" nenhuma janela aparece por cima.</p>
       <ul class="keys" id="keys"></ul>
-      <p class="mut">Este app é só uma janela por cima: não lê nem altera nada do Dota. O ícone na bandeja do Windows também mostra, esconde e fecha o painel.</p>
+      <p class="mut">Este app é só uma janela por cima: não mexe no Dota nem lê a memória dele. O ícone na bandeja do Windows também mostra, esconde e fecha o painel.</p>
       <button class="btn" type="button" data-act="dismiss-help">Entendi</button>
     </section>
 
