@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
+  buildQueue,
+  buyNow,
   addItem,
   buildTree,
   evalTips,
@@ -18,7 +20,10 @@ import {
   splitBold,
   teamChecks,
 } from '../../src/shared/engine';
+import { DATA } from '../../src/shared/data';
 import { emptyRun } from '../../src/shared/state';
+
+const DATA_RECIPES = DATA.recipes;
 import type { HeroRun } from '../../src/shared/types';
 
 const run = (over: Partial<HeroRun> = {}): HeroRun => ({ ...emptyRun(), ...over });
@@ -197,4 +202,61 @@ test('achar item pelo nome exato', () => {
   assert.equal(findItem('nucleo octarina'), 'Octarine Core');
   assert.equal(findItem('escarpes'), undefined);
   assert.equal(findItem(''), undefined);
+});
+
+test('fila da build: na ordem do guia, prontos saem da fila', () => {
+  const inv = { 'Sabatons of Mordiggian': 1 };
+  const { done, queue } = buildQueue(itemRows('lc', inv));
+  assert.deepEqual(done.map((r) => r.name), ['Sabatons of Mordiggian']);
+  assert.equal(queue[0]?.name, 'Assault Cuirass', 'o da vez é o seguinte da lista');
+  assert.deepEqual(
+    queue.map((r) => r.index),
+    [...queue.map((r) => r.index)].sort((a, b) => a - b),
+    'na ordem da build',
+  );
+});
+
+test('dá para comprar agora: pega o que o ouro paga, na ordem, e diz quanto falta para o resto', () => {
+  // Cristális = Cláymore (1.350) + Garras de Ataque (450) + receita (200).
+  const none = buyNow('Crystalys', {}, 0);
+  assert.deepEqual(none.buy, []);
+  assert.equal(none.next?.name, 'Claymore');
+  assert.equal(none.short, 1350);
+
+  const some = buyNow('Crystalys', {}, 500);
+  assert.deepEqual(some.buy.map((e) => e.name), ['Blades of Attack'], 'a peça que cabe, mesmo fora da ordem');
+  assert.equal(some.spend, 450);
+  assert.equal(some.next?.name, 'Claymore');
+  assert.equal(some.short, 1300);
+  assert.equal(some.closes, false);
+
+  const all = buyNow('Crystalys', { Claymore: 1 }, 700);
+  assert.deepEqual(all.buy.map((e) => [e.kind, e.name]), [['item', 'Blades of Attack'], ['recipe', 'Crystalys']]);
+  assert.equal(all.closes, true);
+  assert.equal(all.next, undefined);
+  assert.equal(all.short, 0);
+});
+
+test('dá para comprar agora: a receita de uma parte só entra com as peças dela', () => {
+  // Um item com receita e só peças básicas: a receita não vem antes das peças.
+  const [name, tree] = Object.entries(DATA_RECIPES).find(
+    ([, r]) => (r.recipe ?? 0) > 0 && r.components?.length && r.components.every((c) => !DATA_RECIPES[c]?.components),
+  )!;
+  const plan = buyNow(name, {}, tree.recipe!);
+  assert.ok(!plan.buy.some((e) => e.kind === 'recipe'), 'sem as peças, a receita espera');
+  const pieces: Record<string, number> = {};
+  for (const c of tree.components!) pieces[c] = (pieces[c] ?? 0) + 1;
+  const withPieces = buyNow(name, pieces, tree.recipe!);
+  assert.equal(withPieces.closes, true);
+  assert.deepEqual(withPieces.buy.map((e) => e.kind), ['recipe']);
+});
+
+test('no Circo o Broquel e o Anel de Basílio não têm receita: o painel nunca manda comprar a receita deles', () => {
+  // Os arquivos do modo desligam as duas receitas (npm run mode -- check).
+  for (const name of ['Buckler', 'Ring of Basilius']) {
+    assert.deepEqual(DATA_RECIPES[name], { cost: 425 }, name);
+  }
+  const plan = buyNow('Assault Cuirass', { 'Ring of Protection': 1 }, 1161);
+  assert.ok(plan.buy.every((e) => e.kind !== 'recipe' || e.name === 'Assault Cuirass'), JSON.stringify(plan.buy));
+  assert.ok(plan.buy.some((e) => e.name === 'Buckler'), 'compra o Broquel inteiro');
 });

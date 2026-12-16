@@ -141,6 +141,27 @@ button.chip:hover{background:rgb(255 255 255/.16)}
 .chip.own{border-color:var(--teal);background:var(--teal-soft)}
 .ready{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;border:1.5px solid var(--teal);border-radius:12px;background:var(--teal-soft)}
 .empty{color:var(--mut);font-size:14px}
+/* ---------- fila da build e o que vem do jogo ---------- */
+.live-tag{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--teal-soft);color:var(--teal);font:700 12px/1.4 Inter,sans-serif;white-space:nowrap;vertical-align:middle;text-shadow:none}
+.gold input.live{border-color:var(--teal);cursor:default}
+.buynow{margin:0 0 8px;padding:8px 12px;border-radius:10px;background:rgb(0 0 0/.22);font-size:14px;line-height:1.4}
+.buynow b{font-weight:800;color:#fff}
+.buynow.ok{border:1.5px solid #ffd76a;background:rgb(255 215 106/.1)}
+.buynow.ok b{color:#ffd76a}
+.qdone{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px}
+.near>.ready,.near>.empty{grid-column:1/-1}
+.toast>span{flex:1}
+.toast>.mini{flex:none}
+.qd-h{color:var(--mut);font-weight:600}
+.qd{color:var(--teal);font-weight:700}
+.nr.cur:not(.ok){border-color:rgb(255 255 255/.32)}
+span.chip,span.nd{cursor:default}
+.segb:disabled{opacity:.45;cursor:not-allowed}
+.segb:disabled:hover{background:var(--soft)}
+.segb.guess[aria-pressed=true]{border-style:dashed;border-color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
+.stage-note{font-size:13px;color:var(--teal);font-weight:600;line-height:1.35}
+.tips li.skill{color:var(--teal);font-weight:600}
+.tips li.skill b{color:#fff}
 
 /* ---------- mochila e busca ---------- */
 .hits{display:grid;gap:4px;margin-top:6px}

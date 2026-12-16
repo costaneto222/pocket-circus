@@ -117,6 +117,81 @@ export function nearest(rows: ItemRow[], count = 3): ItemRow[] {
     .slice(0, count);
 }
 
+/**
+ * Fila da build: os itens-alvo na ordem do guia. Os prontos saem da fila; o primeiro que
+ * falta é o da vez.
+ */
+export function buildQueue(rows: ItemRow[]): { done: ItemRow[]; queue: ItemRow[] } {
+  return { done: rows.filter((r) => r.done), queue: rows.filter((r) => !r.done) };
+}
+
+export interface BuyNow {
+  /** Item da vez (nome em inglês). */
+  target: string;
+  /** Compras que o ouro já paga, na ordem em que entram na receita. */
+  buy: ShopEntry[];
+  /** Ouro que essas compras gastam. */
+  spend: number;
+  /** A compra seguinte, que o ouro ainda não paga. */
+  next?: ShopEntry;
+  /** Ouro que falta para a compra seguinte. */
+  short: number;
+  /** O ouro fecha o item da vez inteiro. */
+  closes: boolean;
+}
+
+/**
+ * O que comprar agora para o item da vez: percorre a árvore dele na ordem (peças e, por
+ * último, a receita) e pega cada compra que o ouro que sobra ainda paga. A receita de uma
+ * parte só entra quando todas as peças dela já estão compradas ou cabem no ouro. A
+ * primeira compra que não cabe é a "próxima".
+ */
+export function buyNow(target: string, inv: Inv, gold: number): BuyNow {
+  const work = cloneInv(inv);
+  const buy: ShopEntry[] = [];
+  let spend = 0;
+  let next: ShopEntry | undefined;
+  let needed = 0;
+  const take = (entry: ShopEntry): boolean => {
+    needed++;
+    if (spend + entry.cost <= gold) {
+      buy.push(entry);
+      spend += entry.cost;
+      return true;
+    }
+    next ??= entry;
+    return false;
+  };
+  /** Devolve se `name` fica pronto com o que já tem mais o que entrou na compra. */
+  const walk = (name: string): boolean => {
+    if (hasItem(work, name)) {
+      work[name] = (work[name] ?? 0) - 1;
+      return true;
+    }
+    const r = R[name];
+    if (!r) return true;
+    if (!r.components) return take({ kind: 'item', name, cost: r.cost });
+    let complete = true;
+    for (const c of r.components) if (!walk(c)) complete = false;
+    if (!r.recipe) return complete;
+    if (!complete) {
+      needed++;
+      next ??= { kind: 'recipe', name, cost: r.recipe };
+      return false;
+    }
+    return take({ kind: 'recipe', name, cost: r.recipe });
+  };
+  const ready = walk(target);
+  return {
+    target,
+    buy,
+    spend,
+    next,
+    short: next ? Math.max(0, next.cost - (gold - spend)) : 0,
+    closes: ready && needed > 0,
+  };
+}
+
 export interface TreeNode {
   name: string;
   owned: boolean;

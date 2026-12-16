@@ -159,9 +159,9 @@ describe('uso normal, da primeira abertura até reabrir', () => {
       process: 'undefined',
       module: 'undefined',
       api: [
-        'boot', 'dismissTip', 'dragEnd', 'dragMove', 'dragStart', 'hide', 'keyboard', 'onProbe', 'onSettings', 'onShowHelp', 'openSource',
-        'quit', 'resizeEnd', 'resizeMove', 'resizeStart', 'saveState', 'setClickThrough', 'setKeepGameFocus', 'setMode', 'setOpacity',
-        'setProbe',
+        'boot', 'dismissTip', 'dragEnd', 'dragMove', 'dragStart', 'hide', 'keyboard', 'onGame', 'onProbe', 'onSettings', 'onShowHelp',
+        'openSource', 'quit', 'resizeEnd', 'resizeMove', 'resizeStart', 'saveState', 'setClickThrough', 'setKeepGameFocus', 'setLive',
+        'setMode', 'setOpacity', 'setProbe',
       ],
     });
 
@@ -227,10 +227,12 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     await page.click('#heroes [data-id="lc"]');
   });
 
-  test('"Mais perto de concluir" mostra até três itens e o ouro destaca o que dá para fechar', async () => {
+  test('"Fila da build" mostra o item da vez e os seguintes, e o ouro diz o que dá para comprar agora', async () => {
     const page = run.page;
     const cards = await page.$$eval('#near .nr', (els) => els.length);
     assert.ok(cards >= 1 && cards <= 3, `cartões: ${cards}`);
+    assert.match((await page.textContent('#near .nr.cur .num')) ?? '', /^Da vez/, 'o primeiro é o da vez');
+    assert.match((await page.textContent('#buynow')) ?? '', /^Próxima compra: /, 'sem ouro: a próxima compra e quanto falta');
     assert.equal(await page.$$eval('#near .nr .pb', (els) => els.length), cards, 'cada item tem barra de progresso');
     assert.equal(await page.$$eval('#near .chip.can', (els) => els.length), 0, 'sem ouro, nada destacado');
 
@@ -239,8 +241,10 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     assert.ok(can.length >= 1, 'com 500 de ouro alguma peça fica destacada');
     assert.ok(can.every((cost) => cost <= 500), `só peças que cabem no ouro: ${can.join(', ')}`);
     assert.equal(await page.$$eval('#near .nr.ok', (els) => els.length), 0);
+    assert.match((await page.textContent('#buynow')) ?? '', /^Dá para comprar agora: /);
 
     await page.fill('#gold', '99999');
+    assert.match((await page.textContent('#buynow')) ?? '', /^Dá para fechar /);
     assert.ok((await page.$$eval('#near .nr.ok', (els) => els.length)) >= 1, 'com muito ouro dá para fechar um item');
     assert.match((await page.textContent('#near .nr.ok .hint')) ?? '', /Dá para fechar agora/);
 
@@ -458,14 +462,17 @@ describe('a página não sai do app', () => {
   });
 });
 
-describe('gravar o que o jogo envia (sonda, desligada por padrão)', () => {
+describe('o que o jogo envia: preencher sozinho (ligado) e gravar em arquivo (desligado)', () => {
   const TOKEN = 'chave-do-teste-de-ponta-a-ponta';
   const dirs: string[] = [];
   let run: Running | undefined;
+  const fixture = JSON.parse(readFileSync(join(root, 'tests', 'fixtures', 'circo-run.json'), 'utf8')) as {
+    packets: { packet: Record<string, unknown> }[];
+  };
 
   after(async () => {
     await close(run);
-    for (const d of dirs) rmSync(d, { recursive: true, force: true });
+    for (const d of dirs) rmSync(d, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
   });
 
   function dirWith(files: Record<string, unknown>): string {
@@ -485,126 +492,206 @@ describe('gravar o que o jogo envia (sonda, desligada por padrão)', () => {
   }
 
   /** Manda um pacote como o jogo manda. Devolve o código da resposta, ou 'fechada' se ninguém escuta. */
-  async function gamePost(port: number, token: string): Promise<number | 'fechada'> {
-    const body = {
-      provider: { name: 'Dota 2', appid: 570 },
-      map: { name: 'midway', game_state: 'DOTA_GAMERULES_STATE_GAME_IN_PROGRESS', clock_time: 30 },
-      player: { steamid: '76561190000000001', accountid: '777001', name: 'Jogador Secreto', gold: 800 },
-      hero: { name: 'npc_dota_hero_gyrocopter', level: 2 },
-      items: { slot0: { name: 'item_boots' } },
-      auth: { token },
-    };
+  async function send(port: number, token: string, packet: Record<string, unknown>): Promise<number | 'fechada'> {
     try {
-      const res = await fetch(`http://127.0.0.1:${port}/`, { method: 'POST', body: JSON.stringify(body) });
+      const res = await fetch(`http://127.0.0.1:${port}/`, { method: 'POST', body: JSON.stringify({ ...packet, auth: { token } }) });
       return res.status;
     } catch {
       return 'fechada';
     }
   }
 
-  function probe(page: Page) {
+  const SECRET = { steamid: '76561190000000001', accountid: '777001', name: 'Jogador Secreto' };
+  /** Um pacote da partida gravada, com dados pessoais de mentira para conferir que somem. */
+  const real = (i: number, over: Record<string, unknown> = {}): Record<string, unknown> => {
+    const p = structuredClone(fixture.packets[i]!.packet);
+    if (p.player) p.player = { ...(p.player as object), ...SECRET };
+    return { ...p, ...over };
+  };
+
+  /** Reenvia a partida gravada do pacote `from` ao `to`, no ritmo em que o jogo manda. */
+  async function replay(port: number, from: number, to: number, over: Record<string, unknown> = {}): Promise<void> {
+    for (let i = from; i <= to; i++) {
+      assert.equal(await send(port, TOKEN, real(i, over)), 200);
+      await sleep(380);
+    }
+    await sleep(400);
+  }
+
+  function live(page: Page) {
     return page.evaluate(() => {
       const strip = document.getElementById('probe')!;
+      const gold = document.getElementById('gold') as HTMLInputElement;
       return {
-        on: document.getElementById('mi-probe')!.getAttribute('aria-checked'),
+        liveOn: document.getElementById('mi-live')!.getAttribute('aria-checked'),
+        recOn: document.getElementById('mi-probe')!.getAttribute('aria-checked'),
         strip: strip.hidden ? '' : (strip.textContent ?? ''),
         tone: strip.classList.contains('bad') ? 'bad' : strip.classList.contains('live') ? 'live' : '',
-        line: document.getElementById('probe-line')!.textContent ?? '',
+        liveLine: document.getElementById('live-line')!.textContent ?? '',
+        recLine: document.getElementById('probe-line')!.textContent ?? '',
+        goldReadOnly: gold.readOnly,
+        goldTag: !document.getElementById('gold-live')!.hidden,
+        bagTag: !document.getElementById('bag-live')!.hidden,
+        stageNote: !document.getElementById('stage-note')!.hidden,
+        bagButtons: document.querySelectorAll('#bag button').length,
+        heroLocked: document.querySelectorAll('#heroes button:disabled').length,
       };
     });
   }
 
-  async function toggleProbe(page: Page): Promise<void> {
+  async function menuClick(page: Page, act: string): Promise<void> {
     if (await page.evaluate(() => document.getElementById('menu')!.hidden)) await page.click('#b-menu');
-    await page.click('[data-act="probe"]');
+    await page.click(`[data-act="${act}"]`);
     await page.click('#b-menu');
   }
 
   const stripSays = (page: Page, pattern: string): Promise<unknown> =>
     page.waitForFunction((re) => new RegExp(re).test(document.getElementById('probe')!.hidden ? '' : (document.getElementById('probe')!.textContent ?? '')), pattern);
 
+  const stageIs = (page: Page, stage: string): Promise<unknown> =>
+    page.waitForFunction((s) => document.querySelector<HTMLElement>('#stages [aria-pressed=true]')?.dataset.id === s, stage);
+
   const files = (dir: string): string[] =>
     existsSync(dir) ? readdirSync(dir).flatMap((s) => readdirSync(join(dir, s)).map((f) => join(dir, s, f))) : [];
 
-  test('sem a integração instalada: nada escuta, e ligar a opção só mostra o aviso', async () => {
-    const dir = dirWith({ 'window.json': { v: 1, tipSeen: true } });
+  test('sem a integração instalada: nada escuta, a faixa fica quieta e o app não cria o arquivo', async () => {
+    const dir = dirWith({ 'window.json': { v: 2, tipSeen: true } });
     run = await launch(dir);
-    assert.deepEqual(await probe(run.page), {
-      on: 'false',
-      strip: '',
-      tone: '',
-      line: 'Guarda neste PC o que o Dota informa durante a partida. Serve para preparar o preenchimento automático.',
-    });
+    await run.page.waitForFunction(() => /não está instalada/.test(document.getElementById('live-line')!.textContent ?? ''));
+    const v = await live(run.page);
+    assert.equal(v.liveOn, 'true', 'preencher sozinho vem ligado');
+    assert.equal(v.recOn, 'false', 'gravar vem desligado');
+    assert.equal(v.strip, '', 'sem a integração, o painel não fica avisando');
+    assert.equal(v.goldReadOnly, false);
 
-    await toggleProbe(run.page);
+    await menuClick(run.page, 'probe');
     await stripSays(run.page, 'não está instalada');
-    const on = await probe(run.page);
-    assert.equal(on.on, 'true');
-    assert.equal(on.tone, 'bad');
+    assert.equal((await live(run.page)).tone, 'bad', 'quem liga a gravação vê o aviso');
+    await menuClick(run.page, 'probe');
+    await run.page.waitForFunction(() => document.getElementById('probe')!.hidden);
     assert.equal(existsSync(join(dir, 'gsi.json')), false, 'o app não cria o arquivo da integração');
     assert.equal(existsSync(join(dir, 'sonda')), false);
-
-    await toggleProbe(run.page);
-    await run.page.waitForFunction(() => document.getElementById('probe')!.hidden);
-    assert.equal((await probe(run.page)).on, 'false');
     assert.deepEqual(run.errors, []);
     await close(run);
     run = undefined;
   });
 
-  test('ligada: recebe o pacote, mostra a contagem e guarda sem chave nem nome; desligada, a porta fecha', async () => {
+  test('a partida real reenviada: herói, ouro e itens vêm do jogo, o ato segue o mapa, e nada vai para a sonda', async () => {
     const port = await freePort();
-    const dir = dirWith({ 'window.json': { v: 1, tipSeen: true }, 'gsi.json': { v: 1, port, token: TOKEN } });
+    const dir = dirWith({
+      'window.json': { v: 2, tipSeen: true },
+      'gsi.json': { v: 1, port, token: TOKEN },
+      'state.json': { v: 1, hero: 'gyro', team: [], cogs: 0, runs: { lc: { have: { warhorn: true }, extra: [], inv: { Reaver: 1 }, gold: 5, stage: 3 } } },
+    });
     run = await launch(dir);
-    assert.equal(await gamePost(port, TOKEN), 'fechada', 'com a opção desligada o app não escuta');
+    const page = run.page;
+    assert.equal(await send(port, 'chave-errada-0123456789', real(10)), 401);
+    await page.waitForFunction(() => /chave errada/.test(document.getElementById('live-line')!.textContent ?? ''));
 
-    await toggleProbe(run.page);
-    await stripSays(run.page, 'Esperando o Dota');
-    assert.equal(await gamePost(port, 'chave-errada-0123456789'), 401);
-    await stripSays(run.page, 'chave errada');
-    assert.deepEqual(files(join(dir, 'sonda')).filter((f) => f.includes('retrato')), []);
+    // Escolha de herói: o painel troca para a Legion e zera a run da partida anterior.
+    await replay(port, 1, 5);
+    await stripSays(page, 'Do jogo: Legion');
+    assert.equal((await view(page)).hero, 'lc');
+    assert.match((await page.textContent('#toast')) ?? '', /Partida nova: lembranças e ato de Legion zerados/);
+    let v = await view(page);
+    assert.equal(v.stage, '1');
+    assert.equal(await page.$$eval('#souv .it.have', (els) => els.length), 0, 'a lembrança da partida anterior saiu');
 
-    assert.equal(await gamePost(port, TOKEN), 200);
-    await stripSays(run.page, 'Gravando o que o Dota envia: 1 pacote\\.');
-    const live = await probe(run.page);
-    assert.equal(live.tone, 'live');
-    assert.equal(live.line, 'Recebendo do Dota: 1 pacote, 1 retrato guardado.');
-    assert.equal(await gamePost(port, TOKEN), 200);
-    await stripSays(run.page, '2 pacotes');
+    // Desfazer devolve as lembranças marcadas (e o ato 3 da run antiga, que o jogador acerta com um toque).
+    await page.click('#toast [data-act="toast-action"]');
+    assert.equal(await page.$$eval('#souv .it.have', (els) => els.length), 1);
+    await page.click('#stages [data-id="1"]');
 
-    const shots = files(join(dir, 'sonda')).filter((f) => f.includes('retrato'));
-    assert.equal(shots.length, 1, 'o segundo pacote era igual: não repete o retrato');
-    const text = readFileSync(shots[0]!, 'utf8');
-    assert.match(text, /npc_dota_hero_gyrocopter/);
-    assert.match(text, /item_boots/);
-    assert.doesNotMatch(text, new RegExp(`${TOKEN}|76561190000000001|777001|Jogador Secreto`));
+    // Começo da partida: Botas e depois o Cristális.
+    await replay(port, 6, 21);
+    v = await view(page);
+    assert.equal(v.gold, '399');
+    assert.deepEqual([...v.bag].sort(), ['Botas de Velocidade', 'Cristális'].sort());
+    const l = await live(page);
+    assert.deepEqual(
+      { readOnly: l.goldReadOnly, goldTag: l.goldTag, bagTag: l.bagTag, bagButtons: l.bagButtons, heroLocked: l.heroLocked, tone: l.tone },
+      { readOnly: true, goldTag: true, bagTag: true, bagButtons: 0, heroLocked: 3, tone: 'live' },
+    );
+    assert.match((await page.textContent('#tips li.skill')) ?? '', /Próximo ponto de habilidade: /);
+    // Com os itens vindo do jogo, as peças do item da vez não são botões.
+    assert.equal(await page.$$eval('#near .nr-b button[data-act="add"]', (els) => els.length), 0);
+    assert.equal(await page.getAttribute('#q', 'placeholder'), 'Buscar lembrança');
 
-    // O painel segue funcionando enquanto grava.
-    await run.page.click('#heroes [data-id="gyro"]');
-    assert.equal((await view(run.page)).hero, 'gyro');
+    // Ato 2: o palpite muda sozinho e avisa que é palpite. O jogador corrige com um toque.
+    await replay(port, 22, 48);
+    await stageIs(page, '2');
+    assert.equal((await live(page)).stageNote, true);
+    await page.click('#stages [data-id="1"]');
+    assert.equal((await view(page)).stage, '1');
+    assert.equal((await live(page)).stageNote, false, 'escolhido à mão, não é mais palpite');
+    await replay(port, 49, 51);
+    assert.equal((await view(page)).stage, '1', 'a correção vale enquanto o herói está no mesmo lugar');
 
-    await toggleProbe(run.page);
-    await run.page.waitForFunction(() => document.getElementById('probe')!.hidden);
-    assert.equal(await gamePost(port, TOKEN), 'fechada');
-    const resumo = files(join(dir, 'sonda')).find((f) => f.endsWith('resumo.json'));
-    assert.ok(resumo, 'ao desligar, grava o resumo');
-    const summary = JSON.parse(readFileSync(resumo, 'utf8')) as { pacotes_aceitos: number; recusados_por_motivo: Record<string, number> };
-    assert.equal(summary.pacotes_aceitos, 2);
-    assert.deepEqual(summary.recusados_por_motivo, { token: 1 });
+    // Até o Cogliacci.
+    await replay(port, 52, 112);
+    await stageIs(page, '4');
+    v = await view(page);
+    assert.equal(v.gold, '351');
+    assert.equal(v.bag.length, 5);
+    assert.match((await page.textContent('#near .qdone')) ?? '', /Prontos 4\/10/);
+
+    assert.deepEqual(files(join(dir, 'sonda')), [], 'com a gravação desligada, nada vai para a sonda');
+    const routes = readdirSync(join(dir, 'trajetos'));
+    assert.deepEqual(routes, ['teste-0001.json']);
+    const route = JSON.parse(readFileSync(join(dir, 'trajetos', routes[0]!), 'utf8')) as { hero: string; samples: number[][]; unknownItems: string[] };
+    assert.equal(route.hero, 'Legion Commander');
+    assert.ok(route.samples.length > 50, `pontos: ${route.samples.length}`);
+    assert.deepEqual(route.unknownItems, []);
+    // gsi.json é do teste (a chave fica nele); tudo o mais o app escreveu.
+    const all =
+      readdirSync(dir)
+        .map((f) => (f.endsWith('.json') && f !== 'gsi.json' ? readFileSync(join(dir, f), 'utf8') : ''))
+        .join('\n') + JSON.stringify(route);
+    assert.doesNotMatch(all, /76561190000000001|777001|Jogador Secreto|chave-do-teste/, 'nada pessoal nem a chave em arquivo');
     assert.deepEqual(run.errors, []);
     assert.equal(existsSync(join(dir, 'error.log')), false);
     await close(run);
     run = undefined;
   });
 
-  test('continua ligada ao reabrir o app, e fechar o app fecha a porta', async () => {
+  test('desligar "Preencher sozinho" fecha a porta e devolve os campos à mão', async () => {
     const port = await freePort();
-    const dir = dirWith({ 'window.json': { v: 1, tipSeen: true, gsiProbe: true }, 'gsi.json': { v: 1, port, token: TOKEN } });
+    const dir = dirWith({ 'window.json': { v: 2, tipSeen: true }, 'gsi.json': { v: 1, port, token: TOKEN } });
     run = await launch(dir);
-    await stripSays(run.page, 'Esperando o Dota');
-    assert.equal((await probe(run.page)).on, 'true');
-    assert.equal(await gamePost(port, TOKEN), 200);
-    await stripSays(run.page, '1 pacote');
+    await replay(port, 8, 9);
+    await stripSays(run.page, 'Do jogo');
+    assert.equal((await live(run.page)).goldReadOnly, true);
+    await menuClick(run.page, 'live');
+    await run.page.waitForFunction(() => document.getElementById('probe')!.hidden);
+    assert.equal(await send(port, TOKEN, real(10)), 'fechada');
+    const v = await live(run.page);
+    assert.equal(v.liveOn, 'false');
+    assert.equal(v.goldReadOnly, false);
+    await run.page.fill('#gold', '777');
+    assert.equal((await view(run.page)).gold, '777');
+    await sleep(600);
+    const saved = JSON.parse(readFileSync(join(dir, 'window.json'), 'utf8')) as { gsiLive: boolean };
+    assert.equal(saved.gsiLive, false);
+    assert.deepEqual(run.errors, []);
+    await close(run);
+    run = undefined;
+  });
+
+  test('gravar em arquivo: liga à parte, guarda sem chave, nome nem chat, e continua ligado ao reabrir', async () => {
+    const port = await freePort();
+    const dir = dirWith({ 'window.json': { v: 2, tipSeen: true }, 'gsi.json': { v: 1, port, token: TOKEN } });
+    run = await launch(dir);
+    await menuClick(run.page, 'probe');
+    const chat = { events: [{ event_type: 'chat_message', player_id: 1, message: 'mensagem secreta do chat' }] };
+    assert.equal(await send(port, TOKEN, real(20, chat)), 200);
+    await stripSays(run.page, 'gravando');
+    assert.equal(await send(port, TOKEN, real(20, chat)), 200);
+    await run.page.waitForFunction(() => /2 pacotes/.test(document.getElementById('probe-line')!.textContent ?? ''));
+    const shots = files(join(dir, 'sonda')).filter((f) => f.includes('retrato'));
+    assert.equal(shots.length, 1, 'o segundo pacote era igual: não repete o retrato');
+    const text = readFileSync(shots[0]!, 'utf8');
+    assert.match(text, /npc_dota_hero_legion_commander/);
+    assert.doesNotMatch(text, new RegExp(`${TOKEN}|76561190000000001|777001|Jogador Secreto|mensagem secreta`));
 
     const proc = run.proc;
     const exited = new Promise<void>((r) => proc.once('exit', () => r()));
@@ -613,26 +700,46 @@ describe('gravar o que o jogo envia (sonda, desligada por padrão)', () => {
     await Promise.race([exited, sleep(10_000)]);
     assert.notEqual(proc.exitCode, null, 'o app encerrou');
     run = undefined;
-    assert.equal(await gamePost(port, TOKEN), 'fechada');
+    assert.equal(await send(port, TOKEN, real(20)), 'fechada', 'fechar o app fecha a porta');
     assert.ok(files(join(dir, 'sonda')).some((f) => f.endsWith('campos.json')), 'ao sair, grava o mapa de campos');
     const saved = JSON.parse(readFileSync(join(dir, 'window.json'), 'utf8')) as { gsiProbe: boolean };
     assert.equal(saved.gsiProbe, true);
+
+    run = await launch(dir);
+    assert.equal((await live(run.page)).recOn, 'true');
+    await close(run);
+    run = undefined;
+  });
+
+  test('ao atualizar da versão anterior, a gravação da sonda desliga e o preenchimento liga', async () => {
+    const port = await freePort();
+    const dir = dirWith({ 'window.json': { v: 1, tipSeen: true, gsiProbe: true }, 'gsi.json': { v: 1, port, token: TOKEN } });
+    run = await launch(dir);
+    const v = await live(run.page);
+    assert.equal(v.liveOn, 'true');
+    assert.equal(v.recOn, 'false');
+    await sleep(500);
+    assert.equal(await send(port, TOKEN, real(20)), 200, 'escuta para preencher');
+    assert.equal(existsSync(join(dir, 'sonda')), false);
+    await close(run);
+    run = undefined;
   });
 
   test('porta em uso por outro programa: avisa, e volta sozinho quando a porta libera', async () => {
     const other = createServer((_req, res) => res.end('outro programa'));
     await new Promise<void>((r) => other.listen(0, '127.0.0.1', r));
     const { port } = other.address() as AddressInfo;
-    const dir = dirWith({ 'window.json': { v: 1, tipSeen: true, gsiProbe: true }, 'gsi.json': { v: 1, port, token: TOKEN } });
+    const dir = dirWith({ 'window.json': { v: 2, tipSeen: true }, 'gsi.json': { v: 1, port, token: TOKEN } });
     try {
       run = await launch(dir);
       await stripSays(run.page, 'Outro programa está usando a mesma porta');
-      assert.equal((await probe(run.page)).tone, 'bad');
+      assert.equal((await live(run.page)).tone, 'bad');
     } finally {
       await new Promise<void>((r) => other.close(() => r()));
     }
-    await stripSays(run.page, 'Esperando o Dota');
-    assert.equal(await gamePost(port, TOKEN), 200);
+    await run.page.waitForFunction(() => /Herói, ouro e itens vêm/.test(document.getElementById('live-line')!.textContent ?? ''), undefined, { timeout: 20_000 });
+    assert.equal(await send(port, TOKEN, real(20)), 200);
+    await stripSays(run.page, 'Do jogo');
     assert.deepEqual(run.errors, []);
     await close(run);
     run = undefined;
@@ -645,7 +752,7 @@ describe('arquivos de dados com problema', () => {
 
   after(async () => {
     await close(run);
-    for (const d of dirs) rmSync(d, { recursive: true, force: true });
+    for (const d of dirs) rmSync(d, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
   });
 
   function dirWith(files: Record<string, string>): string {

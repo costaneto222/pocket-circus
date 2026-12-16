@@ -38,6 +38,10 @@
       <b>Não tirar o foco do jogo <span class="sw" aria-hidden="true"></span></b>
       <small>O painel só pega o teclado quando você digita num campo</small>
     </button>
+    <button class="mi" type="button" data-act="live" id="mi-live" role="switch" aria-checked="true">
+      <b>Preencher sozinho <span class="sw" aria-hidden="true"></span></b>
+      <small id="live-line"></small>
+    </button>
     <button class="mi" type="button" data-act="probe" id="mi-probe" role="switch" aria-checked="false">
       <b>Gravar o que o jogo envia <span class="sw" aria-hidden="true"></span></b>
       <small id="probe-line"></small>
@@ -67,6 +71,7 @@
     <section class="pick" aria-label="Herói e ato">
       <div class="seg" id="heroes" role="group" aria-label="Herói"></div>
       <div class="seg" id="stages" role="group" aria-label="Momento da run"></div>
+      <p class="stage-note" id="stage-note" hidden></p>
     </section>
 
     <nav class="tabs" id="tabs" aria-label="Seções"></nav>
@@ -83,11 +88,13 @@
 
         <section class="sec s-near">
           <div class="row">
-            <h2>Mais perto de concluir</h2>
+            <h2>Fila da build</h2>
             <label class="gold" for="gold">Ouro agora
               <input id="gold" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="0">
+              <span class="live-tag" id="gold-live" hidden>do jogo</span>
             </label>
           </div>
+          <p class="buynow" id="buynow" role="status" hidden></p>
           <div class="near" id="near"></div>
         </section>
 
@@ -97,7 +104,7 @@
         </section>
 
         <section class="sec s-bag">
-          <h2>Mochila</h2>
+          <h2>Mochila <span class="live-tag" id="bag-live" hidden>do jogo</span></h2>
           <div class="chips" id="bag"></div>
         </section>
 
