@@ -1,0 +1,421 @@
+// Lê os arquivos do modo Circo da Loucura instalados com o Dota (só leitura) e mantém
+// data/game-names.json: o nome interno de cada item, herói e habilidade que o jogo manda pelo
+// Game State Integration, e o nome oficial em português de cada item do painel.
+//
+//   npm run mode -- check [--dota "<pasta do Dota 2>"]   mostra o que mudou e o que falta (não grava nada)
+//   npm run mode -- write [--dota "<pasta do Dota 2>"]   grava data/game-names.json e data/mode-source.json
+//   npm run mode -- dump  [--dota "<pasta do Dota 2>"]   imprime tudo o que foi lido (JSON grande)
+//   npm run mode -- acts [--write]   quanto o palpite de ato acertou nas partidas guardadas; com
+//                                    --write, junta os pontos delas em data/acts.json
+//
+// O check também lê os trajetos que o app guardou (%APPDATA%\Circo de Bolso\trajetos) e lista
+// itens e habilidades que o jogo mandou e a tabela não conhece. Receitas, dicas e lembranças
+// continuam escritas à mão: o check só aponta as diferenças. Roteiro completo para patch novo:
+// .claude/skills/dota-patch-update/SKILL.md.
+//
+// Nada aqui grava na pasta do jogo, e nada em src/ conhece a pasta do jogo.
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { extractMode } from './mode/extract.mjs';
+
+const DEFAULT_DOTA = 'C:\\Program Files (x86)\\Steam\\steamapps\\common\\dota 2 beta';
+const root = resolve(import.meta.dirname, '..');
+const dataDir = join(root, 'data');
+const namesFile = join(dataDir, 'game-names.json');
+const sourceFile = join(dataDir, 'mode-source.json');
+const userDir = resolve(process.env.CIRCO_USER_DATA ?? join(process.env.APPDATA ?? '', 'Circo de Bolso'));
+
+const [command, ...rest] = process.argv.slice(2);
+const option = (name) => {
+  const i = rest.indexOf(name);
+  return i >= 0 ? rest[i + 1] : undefined;
+};
+
+function fail(message) {
+  console.error(message);
+  process.exit(2);
+}
+
+const readJson = (file, fallback) => {
+  try {
+    return JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
+  } catch {
+    if (fallback !== undefined) return fallback;
+    fail(`Não consegui ler ${file}.`);
+  }
+};
+
+/** Aceita a pasta do Dota 2, a pasta game ou a pasta do modo. */
+function gameFolders(input) {
+  const start = resolve(input);
+  for (const game of [join(start, 'game'), start, resolve(start, '..'), resolve(start, '..', '..')]) {
+    const mode = join(game, 'dota_addons', 'dark_carnival');
+    if (existsSync(join(mode, 'scripts', 'npc'))) return { mode, base: join(game, 'dota') };
+  }
+  return undefined;
+}
+
+const norm = (s) =>
+  String(s ?? '')
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[’‘`´]/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+const sortKeys = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+
+/* ------------------------------------------------------------- dados do painel */
+
+const recipes = readJson(join(dataDir, 'recipes.json'));
+const ptPanel = readJson(join(dataDir, 'pt-br.json')).items ?? {};
+const heroesData = readJson(join(dataDir, 'heroes.json'));
+const bossesData = readJson(join(dataDir, 'bosses.json'));
+const skills = readJson(join(dataDir, 'skills.json'));
+
+/* --------------------------------------------------------- tabela a partir do modo */
+
+/** Entre itens com o mesmo nome em inglês, qual é o do modo (o que a loja vende). */
+function itemScore(i) {
+  let s = 1;
+  if (i.modeDefines && !i.obsolete) s += 8;
+  if (i.inLevelsOverride) s += 4;
+  if (i.purchasable) s += 2;
+  if (i.recipe && !i.recipe.disabledInMode) s += 1;
+  if (i.neutral) s -= 6;
+  return s;
+}
+
+function buildNames(mode) {
+  const byName = new Map(mode.items.map((i) => [i.name, i]));
+  const panelName = new Map(Object.keys(recipes).map((en) => [norm(en), en]));
+
+  // Todo item com nome: o painel só usa os das receitas, mas um item conhecido não é "desconhecido".
+  const items = {};
+  for (const i of mode.items) if (!i.name.startsWith('item_recipe_') && i.en) items[i.name] = panelName.get(norm(i.en)) ?? i.en;
+  for (const [n, en] of Object.entries(mode.otherBaseItems ?? {})) items[n] ??= panelName.get(norm(en)) ?? en;
+
+  // Item do painel -> nome interno escolhido (o do modo, quando há dois com o mesmo nome).
+  const chosen = {};
+  for (const en of Object.keys(recipes)) {
+    const cands = Object.keys(items).filter((n) => items[n] === en);
+    cands.sort((a, b) => (byName.has(b) ? itemScore(byName.get(b)) : 0) - (byName.has(a) ? itemScore(byName.get(a)) : 0) || a.localeCompare(b));
+    chosen[en] = cands[0] ?? null;
+  }
+
+  const ptBr = {};
+  for (const [en, internal] of Object.entries(chosen)) {
+    const official = internal && byName.get(internal)?.ptBr;
+    if (official) ptBr[en] = official;
+  }
+
+  const panelHero = new Map(heroesData.order.map((id) => [norm(heroesData.heroes[id].name), id]));
+  const heroes = {};
+  for (const h of mode.heroes) {
+    if (!h.en) continue;
+    const id = panelHero.get(norm(h.en));
+    heroes[h.name] = id ? { name: h.en, id } : { name: h.en };
+  }
+
+  const abilities = {};
+  for (const [hero, entry] of Object.entries(mode.abilities)) {
+    if (!heroes[hero]?.id) continue;
+    for (const a of entry.abilities) {
+      if (a.innate || a.notLearnable || a.hidden || !a.maxLevel) continue;
+      const rec = { name: a.ptBr ?? a.en ?? a.name, max: a.maxLevel };
+      if (a.ultimate) rec.ultimate = true;
+      const required = Number(a.requiredLevel);
+      const between = Number(a.levelsBetweenUpgrades);
+      if (a.requiredLevel !== null && Number.isFinite(required)) rec.required = required;
+      if (a.levelsBetweenUpgrades !== null && Number.isFinite(between)) rec.between = between;
+      abilities[a.name] = rec;
+    }
+  }
+
+  return {
+    names: {
+      source: 'Gerado por "npm run mode -- write" a partir dos arquivos do modo instalados com o Dota. Não edite à mão.',
+      items: sortKeys(items),
+      heroes: sortKeys(heroes),
+      abilities: sortKeys(abilities),
+      ptBr: sortKeys(ptBr),
+    },
+    chosen,
+    byName,
+  };
+}
+
+/* ------------------------------------------------------------------ relatório */
+
+const out = [];
+const say = (line = '') => out.push(line);
+const section = (title, lines, limit = 30) => {
+  say(`\n${title}`);
+  if (!lines.length) return say('  nada');
+  for (const l of lines.slice(0, limit)) say(`  - ${l}`);
+  if (lines.length > limit) say(`  … e mais ${lines.length - limit}`);
+};
+
+function diffNames(oldNames, names) {
+  const lines = [];
+  for (const part of ['items', 'heroes', 'abilities', 'ptBr']) {
+    const a = oldNames?.[part] ?? {};
+    const b = names[part];
+    const added = Object.keys(b).filter((k) => !(k in a));
+    const removed = Object.keys(a).filter((k) => !(k in b));
+    const changed = Object.keys(b).filter((k) => k in a && JSON.stringify(a[k]) !== JSON.stringify(b[k]));
+    const label = { items: 'itens', heroes: 'heróis', abilities: 'habilidades', ptBr: 'nomes em português' }[part];
+    if (added.length) lines.push(`${label}: ${added.length} novo(s)${added.length <= 8 ? `: ${added.join(', ')}` : ''}`);
+    if (removed.length) lines.push(`${label}: ${removed.length} saiu(saíram)${removed.length <= 8 ? `: ${removed.join(', ')}` : ''}`);
+    for (const k of changed.slice(0, 12)) lines.push(`${label}: ${k}: ${JSON.stringify(a[k])} → ${JSON.stringify(b[k])}`);
+    if (changed.length > 12) lines.push(`${label}: … e mais ${changed.length - 12} mudança(s)`);
+  }
+  return lines;
+}
+
+function recipeDiffs(chosen, byName) {
+  const show = (internal) => Object.keys(recipes).find((en) => chosen[en] === internal) ?? byName.get(internal)?.en ?? internal;
+  const lines = [];
+  for (const [en, r] of Object.entries(recipes)) {
+    const i = chosen[en] && byName.get(chosen[en]);
+    if (!i) {
+      lines.push(`${en}: não achei no modo`);
+      continue;
+    }
+    const d = [];
+    if (i.recipe?.disabledInMode) {
+      if (r.components) d.push(`o modo desliga a receita: vira item único de ${i.cost ?? '?'} (no painel ainda tem peças)`);
+    } else {
+      const comps = i.recipe ? i.recipe.components.map(show) : [];
+      const panel = r.components ?? [];
+      if ([...comps].sort().join('+') !== [...panel].sort().join('+')) d.push(`peças: painel [${panel.join(' + ') || 'nenhuma'}], jogo [${comps.join(' + ') || 'nenhuma'}]`);
+      const recipeCost = i.recipe ? i.recipe.cost : null;
+      const panelRecipe = r.components ? (r.recipe ?? 0) : null;
+      if (recipeCost !== panelRecipe) d.push(`receita: painel ${panelRecipe ?? '-'}, jogo ${recipeCost ?? '-'}`);
+    }
+    if (i.totalCost !== r.cost) d.push(`custo total: painel ${r.cost}, jogo ${i.totalCost}`);
+    if (i.costMismatch) d.push(`o arquivo do modo declara ${i.costMismatch.declared}, mas peças + receita somam ${i.costMismatch.computed}`);
+    if (i.recipe?.alternatives && !i.recipe.disabledInMode) d.push(`o jogo também aceita: ${i.recipe.alternatives.map((a) => a.map(show).join(' + ')).join(' | ')}`);
+    if (d.length) lines.push(`${en}: ${d.join('; ')}`);
+  }
+  return lines;
+}
+
+function newShopItems(mode, chosen) {
+  const used = new Set(Object.values(chosen).filter(Boolean));
+  return mode.items
+    .filter((i) => !used.has(i.name) && i.modeDefines && i.purchasable && !i.obsolete && !i.neutral && i.en)
+    .filter((i) => !i.name.startsWith('item_recipe_') && !/tome|pickup|potion|bag_of_gold|socket_tool|enchantment_paper|egg|tombstone|stuffed/i.test(i.name))
+    .map((i) => `${i.ptBr ?? i.en} (${i.en}, ${i.totalCost ?? i.cost ?? '?'} de ouro${i.antique ? ', antiguidade' : ''})`);
+}
+
+function souvenirFindings(mode) {
+  const index = new Map();
+  const add = (text, s) => {
+    if (!text) return;
+    const k = norm(text);
+    if (!index.has(k)) index.set(k, new Set());
+    index.get(k).add(s.name);
+  };
+  for (const s of mode.souvenirs) {
+    add(s.en, s);
+    add(s.ptBr, s);
+    for (const a of s.aliases) {
+      add(a.en, s);
+      add(a.ptBr, s);
+    }
+  }
+  const slug = (t) => norm(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/'/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+  const find = (text) => index.get(norm(text)) ?? new Set(mode.souvenirs.filter((s) => s.name.endsWith(`_relic_${slug(text)}`)).map((s) => s.name));
+  const lines = [];
+  for (const id of heroesData.order) {
+    const seen = new Map();
+    for (const s of heroesData.heroes[id].souvenirs ?? []) {
+      const parts = s.id === 'skip' ? s.name.split(/\s*,\s*/) : [s.name];
+      for (const p of parts) {
+        const hits = [...find(p)];
+        if (!hits.length) lines.push(`${id}: "${p}" não existe no modo (nome mudou ou saiu?)`);
+        else if (s.id !== 'skip') {
+          if (seen.has(hits[0])) lines.push(`${id}: "${seen.get(hits[0])}" e "${p}" são a mesma lembrança no jogo`);
+          else seen.set(hits[0], p);
+        }
+      }
+    }
+  }
+  return lines;
+}
+
+function bossFindings(mode) {
+  const known = new Set(mode.bosses.flatMap((b) => [norm(b.ptBr), norm(b.en)]).filter(Boolean));
+  const panel = [...bossesData.bosses.map((b) => b.name), bossesData.final.name];
+  return panel
+    .map((name) => name.replace(/\s*\(.*\)\s*$/, ''))
+    .filter((name) => !known.has(norm(name)) && ![...known].some((k) => k.startsWith(norm(name))))
+    .map((name) => `"${name}" não aparece entre os chefes do modo`);
+}
+
+function skillFindings(names) {
+  const lines = [];
+  for (const id of heroesData.order) {
+    const plan = skills.heroes[id];
+    if (!plan) {
+      lines.push(`${id}: sem ordem de habilidades em data/skills.json`);
+      continue;
+    }
+    for (const key of [...plan.order, plan.ult]) if (!names.abilities[key]) lines.push(`${id}: "${key}" não existe mais no modo`);
+    const hero = Object.keys(names.heroes).find((h) => names.heroes[h].id === id);
+    const prefix = hero?.replace(/^npc_dota_hero_/, '');
+    const learnable = Object.entries(names.abilities)
+      .filter(([k]) => prefix && (k.startsWith(`${prefix}_`) || k.includes(`_${prefix}_`)))
+      .map(([k, v]) => ({ k, ...v }));
+    for (const a of learnable) {
+      if (a.ultimate && a.k !== plan.ult) lines.push(`${id}: a ult agora é "${a.k}" (${a.name})`);
+      if (!a.ultimate && !plan.order.includes(a.k)) lines.push(`${id}: habilidade nova fora da ordem: "${a.k}" (${a.name})`);
+    }
+  }
+  return lines;
+}
+
+/** Itens e habilidades que o jogo mandou nas partidas guardadas e a tabela não conhece. */
+function routeFindings(names) {
+  const dir = join(userDir, 'trajetos');
+  if (!existsSync(dir)) return { count: 0, lines: [] };
+  const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
+  const items = new Map();
+  const abilities = new Map();
+  for (const f of files) {
+    const route = readJson(join(dir, f), null);
+    if (!route) continue;
+    for (const it of route.unknownItems ?? []) items.set(it, (items.get(it) ?? 0) + 1);
+    const hero = Object.keys(names.heroes).find((h) => names.heroes[h].name === route.hero);
+    const prefix = hero?.replace(/^npc_dota_hero_/, '');
+    for (const ab of route.abilities ?? []) {
+      // Só as do próprio herói: minigames e o renascer do modo também chegam como habilidade.
+      if (!prefix || !ab.startsWith(`${prefix}_`) || names.abilities[ab]) continue;
+      abilities.set(ab, (abilities.get(ab) ?? 0) + 1);
+    }
+  }
+  const lines = [
+    ...[...items].map(([it, n]) => `item ${it} (${n} partida(s))${names.items[it] ? `: agora a tabela conhece, é "${names.items[it]}"` : ': o modo também não conhece'}`),
+    ...[...abilities].map(([ab, n]) => `habilidade ${ab} (${n} partida(s)): não está na tabela`),
+  ];
+  return { count: files.length, lines };
+}
+
+function inputChanges(saved, mode) {
+  const before = saved?.inputs ?? {};
+  const now = Object.fromEntries(mode.inputs.map((i) => [i.file, i.sha1]));
+  return [
+    ...Object.keys(now).filter((f) => !(f in before)).map((f) => `novo: ${f}`),
+    ...Object.keys(before).filter((f) => !(f in now)).map((f) => `sumiu: ${f}`),
+    ...Object.keys(now).filter((f) => f in before && before[f] !== now[f]).map((f) => `mudou: ${f}`),
+  ];
+}
+
+/* ------------------------------------------------------------ palpite de ato */
+
+const ACT_SPACING = 400;
+
+/**
+ * Quanto o palpite de ato acertou em cada partida guardada. Cada ponto do trajeto tem o
+ * palpite e o ato que o painel mostrava; onde diferem, o jogador corrigiu à mão (ou o
+ * palpite ainda não tinha firmado, logo depois de trocar de ato).
+ */
+function actsReport(write) {
+  const dir = join(userDir, 'trajetos');
+  const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json')).sort() : [];
+  if (!files.length) fail(`Nenhuma partida guardada em ${dir}. Jogue uma partida com "Preencher sozinho" ligado.`);
+  const actsFile = join(dataDir, 'acts.json');
+  const acts = readJson(actsFile);
+  const points = acts.points.map((p) => [...p]);
+  let added = 0;
+  for (const f of files) {
+    const route = readJson(join(dir, f), null);
+    if (!route?.samples?.length) continue;
+    const byAct = {};
+    let corrected = 0;
+    let none = 0;
+    for (const [, x, y, guess, stage, auto] of route.samples) {
+      const row = (byAct[stage] ??= { n: 0, same: 0 });
+      row.n++;
+      if (!guess) none++;
+      else if (guess === stage) row.same++;
+      else if (!auto) corrected++;
+      if (write && !points.some(([px, py]) => Math.hypot(px - x, py - y) < ACT_SPACING)) {
+        points.push([x, y, stage]);
+        added++;
+      }
+    }
+    say(`\n${f} (${route.hero ?? 'herói?'}, ${route.samples.length} pontos)`);
+    for (const [stage, r] of Object.entries(byAct)) say(`  ato ${stage}: palpite igual ao painel em ${Math.round((100 * r.same) / r.n)}% (${r.same}/${r.n})`);
+    say(`  pontos sem palpite (longe de tudo o que é conhecido): ${none}`);
+    say(`  pontos em que o painel mostrava outro ato, escolhido à mão: ${corrected}`);
+  }
+  if (write) {
+    acts.points = points;
+    writeFileSync(actsFile, `{${JSON.stringify({ note: acts.note, radius: acts.radius, settle: acts.settle }).slice(1, -1)},"points":[\n${points.map((p) => `  ${JSON.stringify(p)}`).join(',\n')}\n]}\n`);
+    say(`\nGravei ${actsFile}: ${added} ponto(s) novo(s), ${points.length} no total. O ato de cada ponto novo é o que o painel mostrava.`);
+  }
+  console.log(out.join('\n'));
+}
+
+/* ------------------------------------------------------------------------ main */
+
+if (command === 'acts') {
+  actsReport(rest.includes('--write'));
+  process.exit(0);
+}
+if (!['check', 'write', 'dump'].includes(command)) {
+  fail('Uso: npm run mode -- check | write | dump [--dota "<pasta do Dota 2>"]  ou  npm run mode -- acts [--write]');
+}
+const dotaInput = option('--dota') ?? DEFAULT_DOTA;
+const folders = gameFolders(dotaInput);
+if (!folders) fail(`Não achei o modo Circo da Loucura em "${dotaInput}". Passe a pasta do Dota 2 com --dota "<pasta>".`);
+const mode = extractMode(folders.mode, existsSync(join(folders.base, 'pak01_dir.vpk')) ? folders.base : null);
+
+if (command === 'dump') {
+  process.stdout.write(`${JSON.stringify(mode, null, 1)}\n`);
+  process.exit(0);
+}
+
+const { names, chosen, byName } = buildNames(mode);
+const oldNames = readJson(namesFile, null);
+const saved = readJson(sourceFile, null);
+const nameChanges = diffNames(oldNames, names);
+const missing = Object.entries(chosen).filter(([, v]) => !v).map(([en]) => en);
+
+say(`Modo lido de: ${folders.mode}`);
+say(`${mode.counts.items} itens, ${mode.counts.heroes} heróis, ${mode.counts.souvenirs} lembranças, ${mode.counts.bosses} chefes.`);
+if (!mode.baseGameUsed) say('Aviso: sem o pacote do jogo base (pak01_dir.vpk): faltam nomes e custos dos itens básicos.');
+for (const w of mode.warnings) say(`Aviso do leitor: ${w}`);
+
+section('Arquivos do jogo que mudaram desde a última gravação', saved ? inputChanges(saved, mode) : ['(nunca gravado: rode "npm run mode -- write")']);
+section('Tabela de nomes (data/game-names.json): o que "write" muda', nameChanges);
+section('Itens do painel sem nome interno no modo', missing);
+section('Receitas e custos: painel × jogo (só aviso; recipes.json é escrito à mão)', recipeDiffs(chosen, byName));
+section(
+  'Nome em português: o painel original escreve diferente do jogo (o app já mostra o do jogo)',
+  Object.entries(names.ptBr).filter(([en, pt]) => ptPanel[en] && ptPanel[en] !== pt).map(([en, pt]) => `${en}: painel "${ptPanel[en]}", jogo "${pt}"`),
+);
+section('Habilidades e ordem (data/skills.json)', skillFindings(names));
+section('Lembranças das dicas (data/heroes.json)', souvenirFindings(mode));
+section('Chefes (data/bosses.json)', bossFindings(mode));
+const routes = routeFindings(names);
+section(`O que o jogo mandou nas partidas guardadas (${routes.count} trajeto(s)) e a tabela não conhece`, routes.lines);
+section('Itens próprios do modo que nenhuma build do painel usa', newShopItems(mode, chosen), 60);
+
+if (command === 'write') {
+  writeFileSync(namesFile, `${JSON.stringify(names, null, 2)}\n`);
+  const source = {
+    note: 'Arquivos do modo lidos pela última vez por "npm run mode -- write", com o SHA-1 de cada um. Serve para o check dizer o que um patch mudou.',
+    generatedAt: new Date().toISOString(),
+    inputs: sortKeys(Object.fromEntries(mode.inputs.map((i) => [i.file, i.sha1]))),
+  };
+  writeFileSync(sourceFile, `${JSON.stringify(source, null, 2)}\n`);
+  say(`\nGravei ${namesFile} e ${sourceFile}.`);
+  say('Agora rode "npm test" e "npm run test:migration".');
+} else if (nameChanges.length || missing.length) {
+  say('\nA tabela está desatualizada: rode "npm run mode -- write".');
+}
+
+console.log(out.join('\n'));
+if (command === 'check' && (nameChanges.length || missing.length)) process.exit(1);
