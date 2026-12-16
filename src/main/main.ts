@@ -5,9 +5,10 @@
  * memória, não injeta nada, não abre nem inspeciona o processo do jogo e não toca
  * em arquivos do jogo. Não usa módulos nativos e não se conecta a nada.
  *
- * Única exceção de rede, desligada por padrão: com "Gravar o que o jogo envia" ligado,
- * o app escuta em 127.0.0.1 (só este PC) o que o próprio Dota envia pelo canal oficial
- * de integração. Ver gsi.ts.
+ * Única exceção de rede: no PC onde a integração com o Dota foi instalada (existe o
+ * gsi.json), o app escuta em 127.0.0.1 (só este PC) o que o próprio Dota envia pelo canal
+ * oficial de integração, para preencher herói, ouro e itens. Desliga pela opção
+ * "Preencher sozinho". Nunca liga para fora. Ver gsi.ts.
  */
 import {
   app,
@@ -26,11 +27,13 @@ import { appendFileSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DATA } from '../shared/data';
+import { guessAct, readGame } from '../shared/game';
 import { IPC } from '../shared/ipc';
 import { sanitizeState } from '../shared/state';
 import type {
   AppState,
   BootInfo,
+  GameInfo,
   Mode,
   ProbeState,
   ProbeStatus,
@@ -40,6 +43,7 @@ import type {
 } from '../shared/types';
 import { GsiReceiver, loadGsiConfig } from './gsi';
 import { JsonFile, loadJson, type LoadSource } from './json-store';
+import { RouteLog } from './routes';
 import {
   clampOpacity,
   fitBounds,
@@ -87,6 +91,10 @@ let probeStarting = false;
 let probeSent = '';
 let probeTick: ReturnType<typeof setInterval> | undefined;
 let probePush: ReturnType<typeof setTimeout> | undefined;
+let routes: RouteLog | undefined;
+let gameLatest: GameInfo | undefined;
+let gameSent = '';
+let gamePush: ReturnType<typeof setTimeout> | undefined;
 
 /** Sem pacote por este tempo, o painel volta a dizer que está esperando o Dota. */
 const PROBE_QUIET_MS = 45_000;
@@ -265,11 +273,17 @@ function setKeepGameFocus(on: boolean): void {
   pushSettings();
 }
 
-/* ---- gravação do que o jogo envia (desligada por padrão) ---- */
+/* ---- o que o jogo envia: preenchimento (ligado) e gravação em arquivo (desligada) ---- */
+
+/** A escuta roda se o preenchimento ou a gravação estiver ligado. */
+function wantReceiver(): boolean {
+  return settings.gsiLive || settings.gsiProbe;
+}
 
 function probeStatus(): ProbeStatus {
   const c = probe?.counters;
   return {
+    live: settings.gsiLive,
     on: settings.gsiProbe,
     state: probeState,
     packets: c?.packets ?? 0,
@@ -300,14 +314,32 @@ function pushProbeSoon(): void {
   }, 1000);
 }
 
-/** O primeiro pacote aparece na hora. */
-function onProbePacket(): void {
+/** Manda à tela o último pacote traduzido, se mudou algo. */
+function pushGame(): void {
+  gamePush = undefined;
+  if (!gameLatest || !settings.gsiLive) return;
+  const text = JSON.stringify(gameLatest);
+  if (text === gameSent) return;
+  gameSent = text;
+  if (win && !win.isDestroyed()) win.webContents.send(IPC.game, gameLatest);
+}
+
+/** O primeiro pacote aparece na hora; os seguintes, no máximo três por segundo. */
+function onProbePacket(payload: Record<string, unknown>): void {
   if (probeState !== 'receiving') pushProbe();
   else pushProbeSoon();
+  const info = readGame(payload, DATA.gameNames);
+  gameLatest = info;
+  if (settings.gsiLive) {
+    const run = state.runs[state.hero];
+    routes?.add(info, guessAct(info.x, info.y, DATA.acts), run?.stage ?? 1, Boolean(run?.stageAuto));
+    if (!gameSent) pushGame();
+    else gamePush ??= setTimeout(pushGame, 330);
+  }
 }
 
 async function startProbe(): Promise<void> {
-  if (probe || probeStarting || !settings.gsiProbe) return;
+  if (probe || probeStarting || !wantReceiver()) return;
   const dir = app.getPath('userData');
   // A porta e o token ficam num arquivo que o app só lê. Sem ele, não há o que escutar.
   const config = loadGsiConfig(join(dir, 'gsi.json'));
@@ -316,17 +348,26 @@ async function startProbe(): Promise<void> {
     pushProbe();
     return;
   }
-  const receiver = new GsiReceiver({ config, dir: join(dir, 'sonda'), onPacket: onProbePacket, onRefused: pushProbeSoon, onError: logError });
+  const receiver = new GsiReceiver({
+    config,
+    dir: join(dir, 'sonda'),
+    record: settings.gsiProbe,
+    onPacket: onProbePacket,
+    onRefused: pushProbeSoon,
+    onError: logError,
+  });
   probeStarting = true;
   const result = await receiver.start();
   probeStarting = false;
-  if (!settings.gsiProbe) {
+  if (!wantReceiver()) {
     // Desligaram enquanto ligava.
     void receiver.stop();
     return;
   }
   if (result === 'listening') {
     probe = receiver;
+    // A gravação pode ter mudado enquanto a escuta ligava.
+    receiver.setRecording(settings.gsiProbe);
     probeState = 'waiting';
   } else probeState = result;
   pushProbe();
@@ -338,8 +379,12 @@ function stopProbe(): void {
   probeState = 'off';
   if (probeTick) clearInterval(probeTick);
   if (probePush) clearTimeout(probePush);
+  if (gamePush) clearTimeout(gamePush);
   probeTick = undefined;
   probePush = undefined;
+  gamePush = undefined;
+  gameLatest = undefined;
+  gameSent = '';
   void receiver?.stop();
   pushProbe();
 }
@@ -353,12 +398,31 @@ function runProbe(): void {
   }, 5000);
 }
 
+/** Liga ou desliga a escuta conforme as duas opções. */
+function syncReceiver(): void {
+  if (!wantReceiver()) stopProbe();
+  else {
+    probe?.setRecording(settings.gsiProbe);
+    runProbe();
+    pushProbe();
+  }
+}
+
 function setProbe(on: boolean): void {
   if (on === settings.gsiProbe) return;
   settings.gsiProbe = on;
   saveSettings();
-  if (on) runProbe();
-  else stopProbe();
+  syncReceiver();
+}
+
+function setLive(on: boolean): void {
+  if (on === settings.gsiLive) return;
+  settings.gsiLive = on;
+  saveSettings();
+  gameSent = '';
+  syncReceiver();
+  // Ao ligar de novo, a tela recebe o último pacote na hora.
+  if (on) pushGame();
 }
 
 function recenter(): void {
@@ -493,6 +557,7 @@ function registerIpc(): void {
   on(IPC.clickThrough, (value) => setClickThrough(value === true));
   on(IPC.keepGameFocus, (value) => setKeepGameFocus(value === true));
   on(IPC.probeSet, (value) => setProbe(value === true));
+  on(IPC.liveSet, (value) => setLive(value === true));
   on(IPC.dismissTip, () => {
     settings.tipSeen = true;
     saveSettings();
@@ -631,7 +696,8 @@ function start(): void {
   createWindow();
   registerShortcuts();
   createTray();
-  if (settings.gsiProbe) runProbe();
+  routes = new RouteLog(join(dir, 'trajetos'), logError);
+  if (wantReceiver()) runProbe();
 
   const refit = (): void => {
     if (!gesture) settleBounds();

@@ -69,6 +69,7 @@ export function sanitizeRun(heroId: string, raw: unknown): HeroRun {
 
   run.gold = int(raw.gold, 0, LIMITS.gold, 0);
   run.stage = int(raw.stage, 1, 4, 1) as Stage;
+  if (raw.stageAuto === true) run.stageAuto = true;
   return run;
 }
 
@@ -93,6 +94,7 @@ export function sanitizeState(raw: unknown): AppState {
   }
 
   state.cogs = int(raw.cogs, 0, LIMITS.cogs, 0);
+  if (typeof raw.lastMatch === 'string' && /^[0-9A-Za-z_-]{1,40}$/.test(raw.lastMatch)) state.lastMatch = raw.lastMatch;
   return state;
 }
 

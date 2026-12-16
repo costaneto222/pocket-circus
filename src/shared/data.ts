@@ -6,13 +6,19 @@ import teams from '../../data/teams.json';
 import perks from '../../data/perks.json';
 import tips from '../../data/tips.json';
 import meta from '../../data/meta.json';
+import gameNames from '../../data/game-names.json';
+import skills from '../../data/skills.json';
+import acts from '../../data/acts.json';
 import type {
+  ActsFile,
   BossesFile,
+  GameNamesFile,
   HeroesFile,
   MetaFile,
   PerksFile,
   PtBrFile,
   Recipes,
+  SkillsFile,
   TeamsFile,
   TipsFile,
 } from './types';
@@ -27,6 +33,10 @@ export const DATA = {
   perks: perks as PerksFile,
   tips: tips as unknown as TipsFile,
   meta: meta as MetaFile,
+  /** Nomes que o jogo usa (gerado dos arquivos do modo por `npm run mode -- write`). */
+  gameNames: gameNames as GameNamesFile,
+  skills: skills as SkillsFile,
+  acts: acts as unknown as ActsFile,
 };
 
 export const STAGES: { value: 1 | 2 | 3 | 4; label: string }[] = [
@@ -36,9 +46,12 @@ export const STAGES: { value: 1 | 2 | 3 | 4; label: string }[] = [
   { value: 4, label: 'Cogliacci' },
 ];
 
-/** Nome do item em português (ou o próprio nome, se não houver tradução). */
+/**
+ * Nome do item em português: o oficial do jogo, se a tabela de nomes tiver; senão o do
+ * painel original; senão o próprio nome.
+ */
 export function pt(name: string): string {
-  return DATA.ptBr.items[name] ?? name;
+  return DATA.gameNames.ptBr[name] ?? DATA.ptBr.items[name] ?? name;
 }
 
 /** Número no formato brasileiro: 1.250. */

@@ -2,7 +2,7 @@
 // só enxerga as funções abaixo.
 import { contextBridge, ipcRenderer } from 'electron';
 import { IPC } from '../shared/ipc';
-import type { AppState, BootInfo, CircoApi, Mode, ProbeStatus, ResizeEdge, UiSettings } from '../shared/types';
+import type { AppState, BootInfo, CircoApi, GameInfo, Mode, ProbeStatus, ResizeEdge, UiSettings } from '../shared/types';
 
 const api: CircoApi = {
   boot: () => ipcRenderer.invoke(IPC.boot) as Promise<BootInfo>,
@@ -12,6 +12,7 @@ const api: CircoApi = {
   setClickThrough: (on: boolean) => ipcRenderer.send(IPC.clickThrough, on),
   setKeepGameFocus: (on: boolean) => ipcRenderer.send(IPC.keepGameFocus, on),
   setProbe: (on: boolean) => ipcRenderer.send(IPC.probeSet, on),
+  setLive: (on: boolean) => ipcRenderer.send(IPC.liveSet, on),
   dismissTip: () => ipcRenderer.send(IPC.dismissTip),
   hide: () => ipcRenderer.send(IPC.hide),
   quit: () => ipcRenderer.send(IPC.quit),
@@ -31,6 +32,9 @@ const api: CircoApi = {
   },
   onProbe: (cb: (status: ProbeStatus) => void) => {
     ipcRenderer.on(IPC.probe, (_event, status: ProbeStatus) => cb(status));
+  },
+  onGame: (cb: (info: GameInfo) => void) => {
+    ipcRenderer.on(IPC.game, (_event, info: GameInfo) => cb(info));
   },
 };
 

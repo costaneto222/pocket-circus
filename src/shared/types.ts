@@ -126,6 +126,8 @@ export interface HeroRun {
   inv: Inv;
   gold: number;
   stage: Stage;
+  /** O ato veio do palpite pelo mapa (e não de um toque do jogador). */
+  stageAuto?: boolean;
 }
 
 export interface AppState {
@@ -135,6 +137,63 @@ export interface AppState {
   /** Quatro posições; 'none' = vazio. */
   team: string[];
   cogs: number;
+  /** Última partida vista pelo preenchimento automático (para perceber partida nova). */
+  lastMatch?: string;
+}
+
+/** Tabela de nomes do jogo (data/game-names.json), gerada dos arquivos do modo por `npm run mode`. */
+export interface GameNamesFile {
+  source: string;
+  /** Nome interno do item -> nome do item no painel (inglês, como em recipes.json). */
+  items: Record<string, string>;
+  /** Nome interno do herói -> nome para mostrar e, se o painel tiver dicas, o id dele. */
+  heroes: Record<string, { name: string; id?: string }>;
+  /** Nome interno da habilidade -> nome em português e nível máximo. */
+  abilities: Record<string, { name: string; max: number; ultimate?: boolean; required?: number; between?: number }>;
+  /** Nome do item no painel -> nome oficial em português, como no jogo. */
+  ptBr: Record<string, string>;
+}
+
+/** Ordem de habilidades por herói (data/skills.json, escrito à mão a partir das dicas). */
+export interface SkillsFile {
+  heroes: Record<string, { order: string[]; ult: string }>;
+}
+
+/** Mapa do palpite de ato (data/acts.json): pontos do caminho de partidas reais, com o ato de cada um. */
+export interface ActsFile {
+  note: string;
+  /** Distância máxima até um ponto conhecido para arriscar um palpite. */
+  radius: number;
+  /** Tempo, em segundos de jogo, que o palpite precisa ficar igual antes de mudar o ato. */
+  settle: number;
+  points: [number, number, Stage][];
+}
+
+export type GamePhase = 'menu' | 'pick' | 'play' | 'end';
+
+/** O que o painel usa de um pacote do jogo, já traduzido para os nomes do painel. */
+export interface GameInfo {
+  /** Partida em andamento (vazio fora de partida). */
+  match: string;
+  /** A partida é do Circo da Loucura. */
+  circo: boolean;
+  phase: GamePhase;
+  /** Herói do painel (lc, largo...), se o painel tiver dicas para ele. */
+  hero?: string;
+  /** Nome do herói para mostrar, mesmo sem dicas no painel. */
+  heroName?: string;
+  gold?: number;
+  /** Itens do herói (espaços, mochila e estoque), com o nome do painel; repetidos contam. */
+  items?: string[];
+  /** Itens que a tabela de nomes não conhece (nome interno). */
+  unknown?: string[];
+  level?: number;
+  /** Habilidades principais (nome interno e nível). */
+  abilities?: { key: string; level: number }[];
+  x?: number;
+  y?: number;
+  /** Relógio da partida, em segundos. */
+  clock?: number;
 }
 
 export type Mode = 'compact' | 'full';
@@ -157,6 +216,9 @@ export interface UiSettings {
 export type ProbeState = 'off' | 'missing' | 'waiting' | 'receiving' | 'busy' | 'error';
 
 export interface ProbeStatus {
+  /** "Preencher sozinho" ligado. */
+  live: boolean;
+  /** "Gravar o que o jogo envia" ligado. */
   on: boolean;
   state: ProbeState;
   /** Pacotes recebidos desde que a gravação foi ligada. */
@@ -197,6 +259,8 @@ export interface CircoApi {
   setKeepGameFocus(on: boolean): void;
   /** Liga ou desliga a gravação do que o jogo envia. */
   setProbe(on: boolean): void;
+  /** Liga ou desliga o preenchimento automático com o que o jogo envia. */
+  setLive(on: boolean): void;
   dismissTip(): void;
   hide(): void;
   quit(): void;
@@ -212,4 +276,6 @@ export interface CircoApi {
   onSettings(cb: (settings: UiSettings) => void): void;
   onShowHelp(cb: () => void): void;
   onProbe(cb: (status: ProbeStatus) => void): void;
+  /** O que o jogo enviou, já traduzido (só com "Preencher sozinho" ligado). */
+  onGame(cb: (info: GameInfo) => void): void;
 }

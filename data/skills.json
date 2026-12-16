@@ -1,0 +1,21 @@
+{
+  "note": "Ordem de habilidades por herói, tirada das dicas de heroes.json (campo skills). Escrito à mão. 'order' vale depois da ult: a ult sobe sempre que o nível do herói permite. Nomes internos: npm run mode -- check.",
+  "heroes": {
+    "lc": {
+      "order": ["legion_commander_overwhelming_odds_dc", "legion_commander_moment_of_courage_dc", "legion_commander_press_the_attack"],
+      "ult": "legion_commander_gladiators_unite"
+    },
+    "largo": {
+      "order": ["largo_frogstomp", "largo_dc_catchy_lick", "largo_croak_of_genius"],
+      "ult": "largo_amphibian_rhapsody"
+    },
+    "gyro": {
+      "order": ["gyrocopter_flak_cannon", "gyrocopter_rocket_barrage_dc", "gyrocopter_homing_missile_dc"],
+      "ult": "gyrocopter_call_down"
+    },
+    "mirana": {
+      "order": ["mirana_arrow", "mirana_starfall_dc", "mirana_leap"],
+      "ult": "mirana_solar_flare"
+    }
+  }
+}

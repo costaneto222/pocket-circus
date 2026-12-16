@@ -7,6 +7,7 @@ export const IPC = {
   clickThrough: 'ui:click-through',
   keepGameFocus: 'ui:keep-game-focus',
   probeSet: 'probe:set',
+  liveSet: 'live:set',
   dismissTip: 'ui:dismiss-tip',
   hide: 'win:hide',
   quit: 'app:quit',
@@ -22,4 +23,5 @@ export const IPC = {
   settings: 'settings',
   help: 'help',
   probe: 'probe',
+  game: 'game',
 } as const;
