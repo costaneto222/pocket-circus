@@ -1,61 +1,61 @@
-# Fase 3: preencher ouro e itens sozinho (GSI)
+# Fase 3: preencher herói, ouro e itens sozinho (GSI)
 
-**Estado em 16/12/2026:** fases 1 e 2 entregues (versão 0.1.0, instalador em `release/`). A fase 3 **não foi
-começada** e só começa com duas confirmações do Costa:
+**Estado em 16/12/2026 (versão 0.2.0):** a **sonda** está pronta e instalada no PC do Costa. O preenchimento
+automático **não foi construído nem aprovado**. Próximo passo: ler o que a sonda gravou numa partida do Circo
+da Loucura, mostrar ao Costa e só então construir.
 
-1. Ele aprovou as fases 1 e 2 depois de jogar com o painel.
-2. Ele confirmou a instalação do arquivo de configuração do GSI, sabendo o caminho exato (abaixo).
+## O que o Costa aprovou (16/12/2026)
+- Criar o arquivo de configuração do GSI na pasta do Dota (caminho abaixo).
+- O app escutar em `127.0.0.1` para a sonda.
+- **Não** aprovou ainda: o preenchimento automático. Ele quer ver o resultado da sonda antes.
 
 ## O que é
 O Game State Integration (GSI) é um recurso oficial da Valve: o próprio Dota envia o estado da partida, em JSON,
-para um endereço HTTP que o jogador configura. O app não lê nada do jogo; é o jogo que manda. Com isso o painel
-preencheria sozinho o **ouro** e a **mochila**.
+para um endereço HTTP que o jogador configura. O app não lê nada do jogo; é o jogo que manda.
 
-## Onde vai o arquivo de configuração
-```
-<pasta da Steam>\steamapps\common\dota 2 beta\game\dota\cfg\gamestate_integration\gamestate_integration_circo.cfg
-```
-- A pasta `gamestate_integration` pode não existir: precisa ser criada.
-- O Dota lê esse arquivo **ao abrir**. Mudou o arquivo, reinicie o jogo.
-- Pelo que a pesquisa achou, ainda é preciso a opção de inicialização `-gamestateintegration` (Steam, botão
-  direito no Dota 2, Propriedades, Opções de inicialização). Confirmar na prática.
-- É o único arquivo que o app colocaria numa pasta do jogo. É um arquivo novo de texto; nenhum arquivo do
-  jogo é alterado. Remover o arquivo desfaz tudo.
+## O que existe hoje
+- `src/main/gsi.ts`: receptor. Só `127.0.0.1`, só POST, confere a chave, recusa pedido de navegador e pacote
+  acima de 1 MB. Liga só com a opção "Gravar o que o jogo envia" (menu da engrenagem; desligada por padrão).
+- Grava em `%APPDATA%\Circo de Bolso\sonda\<data e hora>\`:
+  - `campos.json`: todo campo visto, com um exemplo de valor (o mapa do que o jogo envia);
+  - `resumo.json`: quantos pacotes chegaram, quantos foram recusados e por quê;
+  - `retrato-NNNN.json`: o pacote inteiro, a cada mudança de fase, herói, nível ou itens, e a cada 30 segundos
+    de partida. Sem nome, sem identificadores da Steam e sem a chave.
+- `scripts/gsi-config.mjs` (`npm run gsi -- status | install | remove`): cria os dois arquivos da integração.
+- No PC do Costa, criados em 16/12/2026:
+  - `C:\Program Files (x86)\Steam\steamapps\common\dota 2 beta\game\dota\cfg\gamestate_integration\gamestate_integration_circo.cfg`
+  - `%APPDATA%\Circo de Bolso\gsi.json` (porta 38417 e a chave) e a opção já ligada em `window.json`.
+- O perfil da Steam usado por último já tem a opção de inicialização `-gamestateintegration`.
 
-## O que a pesquisa achou (só leitura na web, **nada disso foi testado no jogo**)
-- **Funciona no Circo da Loucura?** Um repositório da comunidade relata que sim: o modo roda como addon
-  `dark_carnival`, mapa `camp`, e chegam os blocos de herói, itens, jogador e habilidades. É **uma fonte só,
-  não verificada**. A documentação da Valve não fala de modos de evento. Tratar como "provável, a confirmar".
-- **O que não chega:** lembranças, ofertas da loja e progresso das salas. Lembranças e ato continuariam manuais.
-- **Campos úteis:** `player.gold`, `items.slot0` a `items.slot8` (mais os de reserva), `hero.name`,
-  `map.game_state`. Os itens vêm com nome interno (`item_boots`), então precisa de uma tabela para os nomes
-  usados em `data/recipes.json`.
-- **Risco de ban:** em fevereiro de 2023 a Valve declarou que apps que **leem dados do cliente do Dota** podem
-  levar ban permanente. O GSI é o canal oficial, usado por ferramentas de transmissão, e não lê o cliente: é o
-  cliente que envia. Não existe uma garantia escrita da Valve para cada uso. Avaliação: risco baixo, não zero.
+## O que ainda não se sabe (a sonda responde)
+- **O GSI funciona no Circo da Loucura?** Uma fonte da comunidade, não verificada, diz que sim (addon
+  `dark_carnival`, mapa `camp`). A documentação da Valve não fala de modos de evento.
+- Se funciona: o `hero.name` vem certo para os quatro heróis? Os itens do modo aparecem em `items.slot*` com que
+  nomes internos? O ouro do modo é o `player.gold`? Algum campo indica o ato ou a sala? Lembranças aparecem em
+  algum lugar (itens neutros, habilidades, modificadores)?
+- **Se a pasta `sonda` estiver vazia** depois de uma partida com a faixa em "Esperando o Dota": o jogo não
+  enviou nada. Conferir, nesta ordem: o Dota foi reiniciado depois de 16/12; a opção de inicialização; e só
+  então concluir que o modo de evento não envia. Nesse caso a fase 3 para aqui e o Costa é avisado.
 
-## O que muda no projeto
-- O app passaria a **escutar** em `127.0.0.1` (um servidor HTTP local). Hoje ele não usa rede nenhuma e o teste
-  `tests/unit/safety.test.ts` proíbe isso. A fase 3 precisa abrir uma exceção estreita e explícita nesse teste:
-  só `node:http`, só escutar, só em `127.0.0.1`, nunca conectar para fora. **Essa mudança é decisão do Costa.**
-- O mesmo teste proíbe hoje qualquer menção a pastas do jogo no código. A fase 3 precisa permitir só o
-  caminho do arquivo de configuração acima.
+## Depois da sonda (só com o "sim" do Costa)
+1. Tabela `data/gsi-items.json` (nome interno para o nome usado em `data/recipes.json`) e de heróis, com teste
+   cobrindo todos os itens das builds.
+2. O receptor passa a entregar um estado limpo ao painel (herói, ouro, mochila), com a mesma limpeza de
+   `src/shared/state.ts`. Reaproveitar os retratos da sonda como dados de teste.
+3. Na tela: chave "Preencher sozinho" (desligada por padrão), indicador de dados chegando, e o preenchimento
+   manual continua valendo. Se os dados pararem, o painel não apaga nada.
+4. Decisões de experiência a perguntar antes: o que acontece quando o jogo e o que foi marcado à mão
+   discordam; se trocar de herói no jogo troca o herói do painel sozinho; o que continua manual.
+5. Manter a trava: `tests/unit/safety.test.ts` já descreve a exceção (um arquivo, só escutar, só `127.0.0.1`).
 
-## Plano sugerido
-1. **Sonda antes de construir.** Com a confirmação do Costa, criar o arquivo de configuração e rodar um
-   receptor mínimo que só grava o que chegar durante uma partida do Circo. Olhar o JSON real. Se não chegar
-   nada no modo de evento, a fase 3 para aqui e o Costa é avisado.
-2. Tabela `data/gsi-items.json` (nome interno para nome do painel) com teste que cobre todos os itens das builds.
-3. Receptor de verdade: só `127.0.0.1`, porta fixa, token do arquivo de configuração conferido, limite de
-   tamanho do corpo, e o JSON passa por uma limpeza como a de `src/shared/state.ts`.
-4. Na tela: chave "Preencher sozinho" (desligada por padrão), indicador de "recebendo dados do jogo" e o
-   preenchimento manual continua funcionando. Se os dados pararem de chegar, o painel não apaga nada.
-5. Botões "Instalar integração" e "Remover integração" que mostram o caminho completo antes de gravar.
-6. Testes: receptor recusa origem de fora, token errado e corpo grande; ponta a ponta com um JSON gravado na sonda.
+## Risco de ban
+Em fevereiro de 2023 a Valve declarou que programas que **leem dados do cliente do Dota** podem levar ban. O GSI
+é o canal oficial, usado por ferramentas de transmissão, e não lê o cliente: é o cliente que envia. Na pasta do
+jogo do Costa já havia arquivos iguais de outros programas. Não existe garantia escrita da Valve para cada uso.
+Avaliação: risco baixo, não zero.
 
 ## Decisões da fase 2 que valem revisar com o Costa depois de ele jogar
-- Clicar no painel não tira o foco do jogo; o painel só pega o teclado ao digitar num campo (liga e desliga no
-  menu de opções).
+- Clicar no painel não tira o foco do jogo; o painel só pega o teclado ao digitar num campo.
 - Opacidade muda só o fundo; o texto fica sempre legível.
 - No modo compacto aparecem até 4 dicas, com "Ver mais"; a busca fica no topo.
 - Ouro e ato são guardados por herói. "Nova run" zera só o herói atual, com 10 segundos para desfazer.
@@ -64,8 +64,9 @@ preencheria sozinho o **ouro** e a **mochila**.
 ## Prompt para começar a próxima sessão
 ```
 Projeto: projects/circo-overlay (Circo de Bolso). Leia CLAUDE.md e docs/kickoff-fase-3.md.
-Joguei com o painel e aprovo as fases 1 e 2. [Diga aqui o que quer ajustar, se houver.]
-Quero a fase 3 (GSI). Confirmo a criação do arquivo
-<pasta da Steam>\steamapps\common\dota 2 beta\game\dota\cfg\gamestate_integration\gamestate_integration_circo.cfg
-Comece pela sonda: descubra o que o Dota envia numa partida do Circo da Loucura e me mostre antes de construir.
+Joguei uma partida do Circo da Loucura com o painel aberto e a gravação ligada.
+[Conte aqui o que a faixa do topo mostrou e o que achou do painel no jogo.]
+Leia o que a sonda gravou em %APPDATA%\Circo de Bolso\sonda (rode "npm run gsi -- status") e me mostre, em
+português simples, o que o Dota envia nesse modo: herói, itens, ouro, e o que não vem. Depois me diga o que dá
+para preencher sozinho e me pergunte, de uma vez, o que precisar decidir. Não construa antes de eu responder.
 ```
