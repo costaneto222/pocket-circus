@@ -1,7 +1,7 @@
 {
   "name": "circo-de-bolso",
   "productName": "Circo de Bolso",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Overlay de apoio para o modo Circo da Loucura (Midway of Madness) do Dota 2. Só uma janela por cima: não mexe no jogo nem lê a memória dele.",
   "author": "Costa Neto",
   "license": "UNLICENSED",
