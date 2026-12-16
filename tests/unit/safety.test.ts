@@ -7,6 +7,11 @@
  * Exceção aprovada pelo Costa em 16/12/2026 (sonda da fase 3): um único arquivo,
  * src/main/gsi.ts, pode ESCUTAR em 127.0.0.1 o que o próprio Dota envia pelo canal
  * oficial de integração. Ligar para fora continua proibido em todo o app.
+ *
+ * Ampliada pelo Costa em 16/12/2026 (preenchimento automático): "Preencher sozinho" vem
+ * ligado, mas só escuta no PC onde a integração foi instalada (o app só lê o gsi.json,
+ * nunca o cria). Gravar em arquivo continua desligado por padrão, e o texto do chat nunca
+ * é guardado nem chega à tela.
  */
 import { transformSync } from 'esbuild';
 import assert from 'node:assert/strict';
@@ -110,7 +115,7 @@ test('nada de processo externo, memória de outro processo, módulo nativo, rede
   assert.deepEqual(hits, []);
 });
 
-test('exceção aprovada: a sonda só escuta, só neste PC, desligada por padrão, e nada mais no app abre porta', () => {
+test('exceção aprovada: só escuta, só neste PC, só com a integração instalada; gravar vem desligado; nada mais abre porta', () => {
   const probe = stripComments(read(join(root, PROBE_FILE)));
   // Do módulo de rede entra só a peça que cria o receptor. Sem "request" nem "get", não há como ligar para fora.
   assert.equal(probe.match(/node:http/g)?.length, 1);
@@ -126,20 +131,32 @@ test('exceção aprovada: a sonda só escuta, só neste PC, desligada por padrã
   // Só responde a quem está neste PC, e não a páginas abertas no navegador.
   assert.match(probe, /remoteAddress\s*!==\s*LOOPBACK/);
   assert.match(probe, /headers\.origin\s*!==\s*(void 0|undefined)/);
-  // A chave e os dados pessoais não vão para o disco.
+  // A chave, os dados pessoais e o texto do chat não vão para o disco nem para a tela.
   assert.match(probe, /delete payload\.auth/);
   assert.match(probe, /redact\(payload\)/);
+  assert.match(probe, /dropChat\(clean\)/);
 
   for (const file of codeFiles.filter((f) => rel(f) !== PROBE_FILE)) {
     assert.doesNotMatch(stripComments(read(file)), /createServer|\.listen\s*\(/, `${rel(file)} não abre porta`);
   }
 
   const settings = stripComments(read(join(root, 'src', 'main', 'settings.ts')));
-  assert.match(settings, /gsiProbe:\s*false/, 'desligada por padrão');
+  assert.match(settings, /gsiProbe:\s*false/, 'gravar em arquivo vem desligado');
+  assert.match(settings, /gsiLive:\s*true/, 'preencher sozinho vem ligado');
   const main = stripComments(read(join(root, 'src', 'main', 'main.ts')));
   assert.equal(main.match(/new GsiReceiver\(/g)?.length, 1);
-  assert.match(main, /if \(probe \|\| probeStarting \|\| !settings\.gsiProbe\)\s*return;/, 'só liga com a opção ligada');
-  assert.match(main, /if \(settings\.gsiProbe\)\s*runProbe\(\);/);
+  assert.match(main, /return settings\.gsiLive \|\| settings\.gsiProbe;/, 'só escuta com uma das duas opções ligada');
+  assert.match(main, /if \(probe \|\| probeStarting \|\| !wantReceiver\(\)\)\s*return;/);
+  assert.match(main, /if \(wantReceiver\(\)\)\s*runProbe\(\);/);
+  // Sem o arquivo da integração (criado só por "npm run gsi -- install", com o Costa), nada escuta.
+  assert.match(
+    main,
+    /const config = loadGsiConfig\(join\(dir, ["']gsi\.json["']\)\);\s*if \(!config\) \{\s*probeState = ["']missing["'];\s*pushProbe\(\);\s*return;\s*\}/,
+  );
+  assert.equal(main.match(/gsi\.json/g)?.length, 1, 'o app só lê o arquivo da integração, num lugar');
+  for (const file of codeFiles) {
+    assert.doesNotMatch(stripComments(read(file)), /writeFile[^;\n]*gsi\.json/, `${rel(file)} não cria o arquivo da integração`);
+  }
 });
 
 test('o único link que o app abre é uma fonte de dados em https, no navegador do usuário', () => {
