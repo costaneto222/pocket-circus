@@ -1,0 +1,107 @@
+/**
+ * Estado salvo do app. `sanitizeState` aceita qualquer coisa (arquivo antigo,
+ * corrompido ou mexido à mão) e devolve sempre um estado válido.
+ */
+import { DATA } from './data';
+import type { AppState, HeroRun, Inv, Stage } from './types';
+
+export const LIMITS = {
+  gold: 999_999,
+  cogs: 9_999_999,
+  itemQty: 99,
+  extraCount: 40,
+  extraLength: 60,
+};
+
+export function emptyRun(): HeroRun {
+  return { have: {}, extra: [], inv: {}, gold: 0, stage: 1 };
+}
+
+export function defaultState(): AppState {
+  const runs: Record<string, HeroRun> = {};
+  for (const id of DATA.heroes.order) runs[id] = emptyRun();
+  return {
+    v: 1,
+    hero: DATA.heroes.order[0] ?? 'lc',
+    runs,
+    team: [...DATA.teams.defaultTeam],
+    cogs: 0,
+  };
+}
+
+function isObject(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+
+function int(v: unknown, min: number, max: number, fallback: number): number {
+  const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN;
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, Math.trunc(n)));
+}
+
+export function sanitizeRun(heroId: string, raw: unknown): HeroRun {
+  const run = emptyRun();
+  if (!isObject(raw)) return run;
+  const hero = DATA.heroes.heroes[heroId];
+
+  if (isObject(raw.have) && hero) {
+    for (const s of hero.souvenirs) if (raw.have[s.id] === true) run.have[s.id] = true;
+  }
+
+  if (Array.isArray(raw.extra)) {
+    for (const e of raw.extra) {
+      if (typeof e !== 'string') continue;
+      const name = e.trim().slice(0, LIMITS.extraLength);
+      if (name) run.extra.push(name);
+      if (run.extra.length >= LIMITS.extraCount) break;
+    }
+  }
+
+  if (isObject(raw.inv)) {
+    const inv: Inv = {};
+    for (const name of Object.keys(DATA.recipes)) {
+      if (!Object.hasOwn(raw.inv, name)) continue;
+      const qty = int(raw.inv[name], 0, LIMITS.itemQty, 0);
+      if (qty > 0) inv[name] = qty;
+    }
+    run.inv = inv;
+  }
+
+  run.gold = int(raw.gold, 0, LIMITS.gold, 0);
+  run.stage = int(raw.stage, 1, 4, 1) as Stage;
+  return run;
+}
+
+export function sanitizeState(raw: unknown): AppState {
+  const state = defaultState();
+  if (!isObject(raw)) return state;
+
+  if (typeof raw.hero === 'string' && DATA.heroes.order.includes(raw.hero)) state.hero = raw.hero;
+
+  if (isObject(raw.runs)) {
+    for (const id of DATA.heroes.order) state.runs[id] = sanitizeRun(id, raw.runs[id]);
+  }
+
+  if (Array.isArray(raw.team)) {
+    const seen = new Set<string>();
+    state.team = [0, 1, 2, 3].map((i) => {
+      const id = raw.team instanceof Array ? raw.team[i] : undefined;
+      if (typeof id !== 'string' || !Object.hasOwn(DATA.teams.heroes, id) || seen.has(id)) return 'none';
+      seen.add(id);
+      return id;
+    });
+  }
+
+  state.cogs = int(raw.cogs, 0, LIMITS.cogs, 0);
+  return state;
+}
+
+/** Run do herói atual (sempre existe depois de sanitizeState). */
+export function currentRun(state: AppState): HeroRun {
+  let run = state.runs[state.hero];
+  if (!run) {
+    run = emptyRun();
+    state.runs[state.hero] = run;
+  }
+  return run;
+}

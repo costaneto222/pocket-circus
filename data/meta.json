@@ -1,0 +1,25 @@
+{
+  "dataDate": "dezembro de 2026",
+  "note": "Confira depois de cada patch.",
+  "sources": [
+    {
+      "name": "dotacounterpick.com",
+      "url": "https://dotacounterpick.com/midway-of-madness"
+    },
+    {
+      "name": "midwaymadness.org",
+      "url": "https://midwaymadness.org/heroes/legion-commander"
+    },
+    {
+      "name": "dota2aid.com",
+      "url": "https://dota2aid.com/midway-of-madness"
+    },
+    {
+      "name": "esport.vision",
+      "url": "https://esport.vision/news/dota-2-midway-of-madness-tier-list-win-rates-duos-builds"
+    }
+  ],
+  "otherSources": [
+    "guia da Steam de Legion e Marci"
+  ]
+}

@@ -1,0 +1,325 @@
+/**
+ * Regras do painel, sem tela: receitas, mochila, itens mais próximos, dicas,
+ * Engrenagens, composição e busca. Tudo função pura sobre os dados de data/.
+ */
+import { DATA, pt } from './data';
+import type { HeroRun, Inv, Tip, TipCondition, TipEntry } from './types';
+
+const R = DATA.recipes;
+
+export function cloneInv(inv: Inv): Inv {
+  return { ...inv };
+}
+
+export function hasItem(inv: Inv, name: string): boolean {
+  return (inv[name] ?? 0) > 0;
+}
+
+/**
+ * Ouro que falta para montar `name`, gastando o que há em `inv`.
+ * Altera `inv` (passe uma cópia): cada peça da mochila só conta uma vez.
+ */
+export function missingGold(name: string, inv: Inv): number {
+  if (hasItem(inv, name)) {
+    inv[name] = (inv[name] ?? 0) - 1;
+    return 0;
+  }
+  const r = R[name];
+  if (!r) return 0;
+  if (!r.components) return r.cost;
+  let sum = r.recipe ?? 0;
+  for (const c of r.components) sum += missingGold(c, inv);
+  return sum;
+}
+
+export interface ShopEntry {
+  kind: 'item' | 'recipe';
+  /** Nome em inglês do item; para receita, o item que ela monta. */
+  name: string;
+  cost: number;
+}
+
+/** O que falta comprar para montar `name`. Altera `inv` (passe uma cópia). */
+export function shoppingList(name: string, inv: Inv, out: ShopEntry[] = []): ShopEntry[] {
+  if (hasItem(inv, name)) {
+    inv[name] = (inv[name] ?? 0) - 1;
+    return out;
+  }
+  const r = R[name];
+  if (!r) return out;
+  if (!r.components) {
+    out.push({ kind: 'item', name, cost: r.cost });
+    return out;
+  }
+  for (const c of r.components) shoppingList(c, inv, out);
+  if (r.recipe) out.push({ kind: 'recipe', name, cost: r.recipe });
+  return out;
+}
+
+export function shopLabel(entry: ShopEntry): string {
+  return entry.kind === 'recipe' ? `receita de ${pt(entry.name)}` : pt(entry.name);
+}
+
+/** Põe um item na mochila; se for montado, as partes dele saem da mochila. */
+export function addItem(inv: Inv, name: string): void {
+  const r = R[name];
+  if (!r) return;
+  if (r.components) for (const c of r.components) missingGold(c, inv);
+  for (const k of Object.keys(inv)) if ((inv[k] ?? 0) <= 0) delete inv[k];
+  inv[name] = (inv[name] ?? 0) + 1;
+}
+
+export function removeItem(inv: Inv, name: string): void {
+  const n = (inv[name] ?? 0) - 1;
+  if (n > 0) inv[name] = n;
+  else delete inv[name];
+}
+
+export interface ItemRow {
+  name: string;
+  note: string;
+  index: number;
+  total: number;
+  missing: number;
+  /** Progresso de 0 a 100, arredondado. */
+  pct: number;
+  done: boolean;
+}
+
+/** Situação de cada item-alvo do herói, na ordem da build. */
+export function itemRows(heroId: string, inv: Inv): ItemRow[] {
+  const hero = DATA.heroes.heroes[heroId];
+  if (!hero) return [];
+  return hero.items.map((item, index) => {
+    const total = R[item.name]?.cost ?? 0;
+    const missing = missingGold(item.name, cloneInv(inv));
+    return {
+      name: item.name,
+      note: item.note,
+      index,
+      total,
+      missing,
+      pct: total > 0 ? Math.round(((total - missing) / total) * 100) : 0,
+      done: missing === 0,
+    };
+  });
+}
+
+/** Os itens mais perto de ficar prontos: primeiro os já começados (menos ouro faltando), depois a ordem da build. */
+export function nearest(rows: ItemRow[], count = 3): ItemRow[] {
+  return rows
+    .filter((x) => !x.done)
+    .sort((a, b) => {
+      const started = Number(b.pct > 0) - Number(a.pct > 0);
+      if (started) return started;
+      return a.pct > 0 ? a.missing - b.missing : a.index - b.index;
+    })
+    .slice(0, count);
+}
+
+export interface TreeNode {
+  name: string;
+  owned: boolean;
+  cost: number;
+  children?: TreeNode[];
+  recipe?: number;
+}
+
+/** Árvore de componentes de `name`. Altera `inv` (passe uma cópia). */
+export function buildTree(name: string, inv: Inv): TreeNode {
+  const r = R[name];
+  const cost = r?.cost ?? 0;
+  if (hasItem(inv, name)) {
+    inv[name] = (inv[name] ?? 0) - 1;
+    return { name, owned: true, cost };
+  }
+  if (!r?.components) return { name, owned: false, cost };
+  const node: TreeNode = {
+    name,
+    owned: false,
+    cost,
+    children: r.components.map((c) => buildTree(c, inv)),
+  };
+  if (r.recipe) node.recipe = r.recipe;
+  return node;
+}
+
+/** Lembranças marcadas que não são núcleo, mais as anotadas à mão. */
+export function extrasCount(heroId: string, run: HeroRun): number {
+  const hero = DATA.heroes.heroes[heroId];
+  if (!hero) return run.extra.length;
+  return hero.souvenirs.filter((s) => run.have[s.id] && s.tag !== 'n').length + run.extra.length;
+}
+
+function matches(cond: TipCondition | undefined, run: HeroRun, extras: number): boolean {
+  if (!cond) return true;
+  if (cond.have && !cond.have.every((id) => run.have[id])) return false;
+  if (cond.lack && !cond.lack.every((id) => !run.have[id])) return false;
+  if (cond.bag && !cond.bag.every((n) => hasItem(run.inv, n))) return false;
+  if (cond.noBag && !cond.noBag.every((n) => !hasItem(run.inv, n))) return false;
+  if (cond.stageMin !== undefined && run.stage < cond.stageMin) return false;
+  if (cond.stageMax !== undefined && run.stage > cond.stageMax) return false;
+  if (cond.extrasMin !== undefined && extras < cond.extrasMin) return false;
+  return true;
+}
+
+export interface TipOut {
+  text: string;
+  warn: boolean;
+  /** Lembrança que a dica manda buscar (vira o botão "Peguei"). */
+  mark?: string;
+}
+
+function resolveTips(entries: TipEntry[], run: HeroRun, extras: number, out: TipOut[]): void {
+  for (const entry of entries) {
+    const tip: Tip | undefined =
+      'firstOf' in entry
+        ? entry.firstOf.find((t) => matches(t.when, run, extras))
+        : matches(entry.when, run, extras)
+          ? entry
+          : undefined;
+    if (!tip) continue;
+    const warn = Boolean(tip.warn) || (tip.warnFromStage !== undefined && run.stage >= tip.warnFromStage);
+    const res: TipOut = { text: tip.text.replaceAll('{extras}', String(extras)), warn };
+    if (tip.mark && !run.have[tip.mark]) res.mark = tip.mark;
+    out.push(res);
+  }
+}
+
+/** Lista "O que fazer agora" para o herói e a run. */
+export function evalTips(heroId: string, run: HeroRun): TipOut[] {
+  const extras = extrasCount(heroId, run);
+  const out: TipOut[] = [];
+  resolveTips(DATA.tips.heroes[heroId] ?? [], run, extras, out);
+  resolveTips(DATA.tips.general, run, extras, out);
+  return out;
+}
+
+/** Separa "**negrito**" do texto comum, para montar a tela sem HTML solto. */
+export function splitBold(text: string): { text: string; bold: boolean }[] {
+  return text
+    .split('**')
+    .map((part, i) => ({ text: part, bold: i % 2 === 1 }))
+    .filter((p) => p.text !== '');
+}
+
+/** Engrenagens necessárias para ter `points` pontos na Troca Estranha. */
+export function perkCost(points: number): number {
+  const { firstCost, costStep } = DATA.perks;
+  return (points * (2 * firstCost + costStep * (points - 1))) / 2;
+}
+
+/** Pontos que cabem em `cogs` Engrenagens. */
+export function perkPoints(cogs: number): number {
+  let n = 0;
+  while (n < 10_000 && perkCost(n + 1) <= cogs) n++;
+  return n;
+}
+
+export interface TeamCheck {
+  role: string;
+  label: string;
+  count: number;
+  min: number;
+  ok: boolean;
+}
+
+export function teamChecks(team: string[]): TeamCheck[] {
+  const count: Record<string, number> = {};
+  for (const id of team) {
+    for (const role of DATA.teams.heroes[id]?.roles ?? []) count[role] = (count[role] ?? 0) + 1;
+  }
+  return DATA.teams.needs.map((n) => {
+    const c = count[n.role] ?? 0;
+    return { role: n.role, label: n.label, count: c, min: n.min, ok: c >= n.min };
+  });
+}
+
+/** Minúsculas, sem acento, sem apóstrofo e sem pontuação: "Watcher's Gaze" -> "watchers gaze". */
+export function normalize(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/['’`]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+export interface SearchHit {
+  kind: 'item' | 'souvenir';
+  /** Nome em inglês do item ou id da lembrança. */
+  key: string;
+  label: string;
+  sub: string;
+  owned: boolean;
+}
+
+function rank(query: string, candidates: string[]): number {
+  let best = 0;
+  for (const c of candidates) {
+    if (c === query) best = Math.max(best, 4);
+    else if (c.startsWith(query)) best = Math.max(best, 3);
+    else if (c.includes(' ' + query)) best = Math.max(best, 2);
+    else if (c.includes(query)) best = Math.max(best, 1);
+  }
+  return best;
+}
+
+/** Busca itens (nome em português ou inglês) e lembranças do herói. */
+export function search(query: string, heroId: string, run: HeroRun, limit = 6): SearchHit[] {
+  const q = normalize(query);
+  if (!q) return [];
+  const hits: { hit: SearchHit; score: number; order: number }[] = [];
+  let order = 0;
+
+  const hero = DATA.heroes.heroes[heroId];
+  for (const s of hero?.souvenirs ?? []) {
+    const score = rank(q, [normalize(s.name)]);
+    if (score) {
+      hits.push({
+        hit: {
+          kind: 'souvenir',
+          key: s.id,
+          label: s.name,
+          sub: `Lembrança · ${DATA.heroes.tags[s.tag]}`,
+          owned: Boolean(run.have[s.id]),
+        },
+        // Lembrança do herói vem antes de item com a mesma força de casamento.
+        score: score + 0.5,
+        order: order++,
+      });
+    }
+  }
+
+  for (const name of Object.keys(R)) {
+    const ptName = pt(name);
+    const score = rank(q, [normalize(ptName), normalize(name)]);
+    if (score) {
+      const qty = run.inv[name] ?? 0;
+      hits.push({
+        hit: {
+          kind: 'item',
+          key: name,
+          label: ptName,
+          sub: ptName === name ? 'Item' : `Item · ${name}`,
+          owned: qty > 0,
+        },
+        score,
+        order: order++,
+      });
+    }
+  }
+
+  return hits
+    .sort((a, b) => b.score - a.score || a.hit.label.length - b.hit.label.length || a.order - b.order)
+    .slice(0, limit)
+    .map((h) => h.hit);
+}
+
+/** Acha um item pelo nome exato, em português ou inglês (sem ligar para acento ou caixa). */
+export function findItem(name: string): string | undefined {
+  const q = normalize(name);
+  if (!q) return undefined;
+  return Object.keys(R).find((n) => normalize(n) === q || normalize(pt(n)) === q);
+}

@@ -1,0 +1,489 @@
+{
+  "Boots of Speed": {
+    "cost": 500
+  },
+  "Chainmail": {
+    "cost": 500
+  },
+  "Blades of Attack": {
+    "cost": 450
+  },
+  "Gloves of Haste": {
+    "cost": 450
+  },
+  "Helm of Iron Will": {
+    "cost": 975
+  },
+  "Ring of Protection": {
+    "cost": 175
+  },
+  "Sage's Mask": {
+    "cost": 175
+  },
+  "Mantle of Intelligence": {
+    "cost": 140
+  },
+  "Morbid Mask": {
+    "cost": 900
+  },
+  "Voodoo Mask": {
+    "cost": 650
+  },
+  "Splintmail": {
+    "cost": 950
+  },
+  "Platemail": {
+    "cost": 1400
+  },
+  "Hyperstone": {
+    "cost": 2000
+  },
+  "Ring of Health": {
+    "cost": 700
+  },
+  "Vitality Booster": {
+    "cost": 1000
+  },
+  "Wind Lace": {
+    "cost": 225
+  },
+  "Ogre Axe": {
+    "cost": 1000
+  },
+  "Belt of Strength": {
+    "cost": 450
+  },
+  "Robe of the Magi": {
+    "cost": 450
+  },
+  "Staff of Wizardry": {
+    "cost": 1000
+  },
+  "Fluffy Hat": {
+    "cost": 250
+  },
+  "Energy Booster": {
+    "cost": 800
+  },
+  "Void Stone": {
+    "cost": 700
+  },
+  "Point Booster": {
+    "cost": 1200
+  },
+  "Blade of Alacrity": {
+    "cost": 1000
+  },
+  "Mithril Hammer": {
+    "cost": 1600
+  },
+  "Orb of Blight": {
+    "cost": 300
+  },
+  "Claymore": {
+    "cost": 1350
+  },
+  "Demon Edge": {
+    "cost": 2200
+  },
+  "Reaver": {
+    "cost": 2800
+  },
+  "Ultimate Orb": {
+    "cost": 2800
+  },
+  "Mystic Staff": {
+    "cost": 2800
+  },
+  "Tiara of Selemene": {
+    "cost": 1700
+  },
+  "Broadsword": {
+    "cost": 1000
+  },
+  "Circlet": {
+    "cost": 155
+  },
+  "Gauntlets of Strength": {
+    "cost": 140
+  },
+  "Talisman of Evasion": {
+    "cost": 1300
+  },
+  "Power Treads": {
+    "cost": 1400,
+    "components": [
+      "Boots of Speed",
+      "Gloves of Haste",
+      "Belt of Strength"
+    ],
+    "recipe": 0
+  },
+  "Bracer": {
+    "cost": 505,
+    "components": [
+      "Circlet",
+      "Gauntlets of Strength"
+    ],
+    "recipe": 210
+  },
+  "Vambrace": {
+    "cost": 2000,
+    "components": [
+      "Bracer",
+      "Bracer"
+    ],
+    "recipe": 990
+  },
+  "Treads of Ermacor": {
+    "cost": 5400,
+    "components": [
+      "Power Treads",
+      "Vambrace"
+    ],
+    "recipe": 2000
+  },
+  "Pelt of the Old Wolf": {
+    "cost": 1700,
+    "components": [
+      "Wind Lace",
+      "Ring of Protection",
+      "Talisman of Evasion"
+    ],
+    "recipe": 0
+  },
+  "Elven Tunic": {
+    "cost": 5500,
+    "components": [
+      "Pelt of the Old Wolf",
+      "Hyperstone",
+      "Talisman of Evasion"
+    ],
+    "recipe": 500
+  },
+  "Enchanted Quiver": {
+    "cost": 2700,
+    "components": [
+      "Broadsword",
+      "Staff of Wizardry"
+    ],
+    "recipe": 700
+  },
+  "Dragon Lance": {
+    "cost": 2000,
+    "components": [
+      "Blade of Alacrity",
+      "Belt of Strength"
+    ],
+    "recipe": 550
+  },
+  "Ballista": {
+    "cost": 6500,
+    "components": [
+      "Enchanted Quiver",
+      "Dragon Lance"
+    ],
+    "recipe": 1800
+  },
+  "Fairy's Trinket": {
+    "cost": 850,
+    "components": [
+      "Fluffy Hat",
+      "Mantle of Intelligence"
+    ],
+    "recipe": 460
+  },
+  "Timeless Relic": {
+    "cost": 4650,
+    "components": [
+      "Fairy's Trinket",
+      "Mystic Staff"
+    ],
+    "recipe": 1000
+  },
+  "Phase Boots": {
+    "cost": 1450,
+    "components": [
+      "Boots of Speed",
+      "Chainmail",
+      "Blades of Attack"
+    ],
+    "recipe": 0
+  },
+  "Armlet of Mordiggian": {
+    "cost": 2500,
+    "components": [
+      "Helm of Iron Will",
+      "Gloves of Haste",
+      "Blades of Attack"
+    ],
+    "recipe": 625
+  },
+  "Sabatons of Mordiggian": {
+    "cost": 5950,
+    "components": [
+      "Phase Boots",
+      "Armlet of Mordiggian"
+    ],
+    "recipe": 2000
+  },
+  "Buckler": {
+    "cost": 425,
+    "components": [
+      "Ring of Protection"
+    ],
+    "recipe": 250
+  },
+  "Assault Cuirass": {
+    "cost": 5125,
+    "components": [
+      "Platemail",
+      "Hyperstone",
+      "Buckler"
+    ],
+    "recipe": 1300
+  },
+  "Sange": {
+    "cost": 2000,
+    "components": [
+      "Ogre Axe",
+      "Belt of Strength"
+    ],
+    "recipe": 550
+  },
+  "Vanguard": {
+    "cost": 1700,
+    "components": [
+      "Ring of Health",
+      "Vitality Booster"
+    ],
+    "recipe": 0
+  },
+  "Minotaur Horn": {
+    "cost": 3925,
+    "components": [
+      "Sange",
+      "Vanguard",
+      "Wind Lace"
+    ],
+    "recipe": 0
+  },
+  "Vampire Fangs": {
+    "cost": 1850,
+    "components": [
+      "Morbid Mask",
+      "Voodoo Mask"
+    ],
+    "recipe": 300
+  },
+  "Paladin Sword": {
+    "cost": 4850,
+    "components": [
+      "Sange",
+      "Vampire Fangs"
+    ],
+    "recipe": 1000
+  },
+  "Aghanim's Scepter": {
+    "cost": 4200,
+    "components": [
+      "Point Booster",
+      "Staff of Wizardry",
+      "Ogre Axe",
+      "Blade of Alacrity"
+    ],
+    "recipe": 0
+  },
+  "Desolator": {
+    "cost": 3500,
+    "components": [
+      "Mithril Hammer",
+      "Mithril Hammer",
+      "Orb of Blight"
+    ],
+    "recipe": 0
+  },
+  "Watcher's Gaze": {
+    "cost": 5975,
+    "components": [
+      "Desolator",
+      "Helm of Iron Will"
+    ],
+    "recipe": 1500
+  },
+  "Giant's Ring": {
+    "cost": 5700,
+    "components": [
+      "Ring of Health",
+      "Reaver",
+      "Ogre Axe"
+    ],
+    "recipe": 1200
+  },
+  "Crystalys": {
+    "cost": 2000,
+    "components": [
+      "Claymore",
+      "Blades of Attack"
+    ],
+    "recipe": 200
+  },
+  "Daedalus": {
+    "cost": 5200,
+    "components": [
+      "Crystalys",
+      "Demon Edge"
+    ],
+    "recipe": 1000
+  },
+  "Ring of Basilius": {
+    "cost": 425,
+    "components": [
+      "Sage's Mask"
+    ],
+    "recipe": 250
+  },
+  "Vladmir's Offering": {
+    "cost": 2200,
+    "components": [
+      "Buckler",
+      "Ring of Basilius",
+      "Morbid Mask",
+      "Blades of Attack"
+    ],
+    "recipe": 0
+  },
+  "Ristul's Devotion": {
+    "cost": 3800,
+    "components": [
+      "Vladmir's Offering",
+      "Splintmail",
+      "Voodoo Mask"
+    ],
+    "recipe": 0
+  },
+  "Satanic": {
+    "cost": 5050,
+    "components": [
+      "Reaver",
+      "Claymore",
+      "Morbid Mask"
+    ],
+    "recipe": 0
+  },
+  "Force Staff": {
+    "cost": 2200,
+    "components": [
+      "Staff of Wizardry",
+      "Fluffy Hat"
+    ],
+    "recipe": 950
+  },
+  "Aether Lens": {
+    "cost": 2100,
+    "components": [
+      "Energy Booster",
+      "Void Stone"
+    ],
+    "recipe": 600
+  },
+  "Force Boots": {
+    "cost": 4800,
+    "components": [
+      "Boots of Speed",
+      "Force Staff",
+      "Aether Lens"
+    ],
+    "recipe": 0
+  },
+  "Perseverance": {
+    "cost": 1400,
+    "components": [
+      "Ring of Health",
+      "Void Stone"
+    ],
+    "recipe": 0
+  },
+  "Quickening Charm": {
+    "cost": 2000,
+    "components": [
+      "Perseverance"
+    ],
+    "recipe": 600
+  },
+  "Spell Prism": {
+    "cost": 5400,
+    "components": [
+      "Quickening Charm",
+      "Ultimate Orb"
+    ],
+    "recipe": 600
+  },
+  "Kaya": {
+    "cost": 2000,
+    "components": [
+      "Staff of Wizardry",
+      "Robe of the Magi"
+    ],
+    "recipe": 550
+  },
+  "Wand of the Brine": {
+    "cost": 5400,
+    "components": [
+      "Mystic Staff",
+      "Kaya"
+    ],
+    "recipe": 600
+  },
+  "Keen Optic": {
+    "cost": 515,
+    "components": [
+      "Sage's Mask",
+      "Mantle of Intelligence"
+    ],
+    "recipe": 200
+  },
+  "Telescope": {
+    "cost": 5415,
+    "components": [
+      "Keen Optic",
+      "Aether Lens",
+      "Ultimate Orb"
+    ],
+    "recipe": 0
+  },
+  "Veil of Discord": {
+    "cost": 1700,
+    "components": [
+      "Voodoo Mask",
+      "Robe of the Magi",
+      "Fluffy Hat"
+    ],
+    "recipe": 350
+  },
+  "Soul Booster": {
+    "cost": 3000,
+    "components": [
+      "Point Booster",
+      "Vitality Booster",
+      "Energy Booster"
+    ],
+    "recipe": 0
+  },
+  "Bloodstone": {
+    "cost": 4700,
+    "components": [
+      "Veil of Discord",
+      "Soul Booster"
+    ],
+    "recipe": 0
+  },
+  "Octarine Core": {
+    "cost": 5100,
+    "components": [
+      "Soul Booster",
+      "Tiara of Selemene"
+    ],
+    "recipe": 400
+  }
+}

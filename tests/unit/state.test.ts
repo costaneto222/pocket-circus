@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { currentRun, defaultState, LIMITS, sanitizeState } from '../../src/shared/state';
+
+test('estado padrão: um run vazio por herói', () => {
+  const s = defaultState();
+  assert.equal(s.hero, 'lc');
+  assert.deepEqual(Object.keys(s.runs), ['lc', 'largo', 'gyro', 'mirana']);
+  assert.deepEqual(s.runs.lc, { have: {}, extra: [], inv: {}, gold: 0, stage: 1 });
+  assert.deepEqual(s.team, ['lc', 'largo', 'timber', 'gyro']);
+});
+
+test('lixo vira estado padrão', () => {
+  for (const junk of [null, undefined, 42, 'x', [], { runs: 'oi' }, { hero: 7, runs: { lc: [] } }]) {
+    assert.deepEqual(sanitizeState(junk), defaultState());
+  }
+});
+
+test('estado válido passa sem mudar e cada herói guarda a própria run', () => {
+  const s = defaultState();
+  s.hero = 'gyro';
+  s.runs.gyro = { have: { rig: true }, extra: ['Achado'], inv: { Hyperstone: 1 }, gold: 1250, stage: 3 };
+  s.runs.lc = { have: { warhorn: true }, extra: [], inv: { Sange: 2 }, gold: 300, stage: 2 };
+  s.team = ['lc', 'none', 'gyro', 'none'];
+  s.cogs = 480;
+  const out = sanitizeState(JSON.parse(JSON.stringify(s)));
+  assert.deepEqual(out, s);
+  assert.equal(currentRun(out).gold, 1250);
+});
+
+test('valores fora do limite, itens e lembranças desconhecidos são descartados', () => {
+  const out = sanitizeState({
+    hero: 'pudge',
+    runs: {
+      lc: {
+        have: { warhorn: true, inventado: true, gauntlet: 'sim' },
+        extra: ['  ok  ', '', 5, 'x'.repeat(500)],
+        inv: { Sange: 3.9, 'Item Falso': 2, Kaya: -1, Reaver: 1e9, __proto__: 4 },
+        gold: -50,
+        stage: 9,
+      },
+      pudge: { gold: 1 },
+    },
+    team: ['lc', 'lc', 'pudge', 'gyro', 'largo'],
+    cogs: 'muitas',
+  });
+  assert.equal(out.hero, 'lc');
+  assert.deepEqual(out.runs.lc?.have, { warhorn: true });
+  assert.deepEqual(out.runs.lc?.extra, ['ok', 'x'.repeat(LIMITS.extraLength)]);
+  assert.deepEqual(out.runs.lc?.inv, { Sange: 3, Reaver: LIMITS.itemQty });
+  assert.equal(out.runs.lc?.gold, 0);
+  assert.equal(out.runs.lc?.stage, 4);
+  assert.equal(out.runs.pudge, undefined);
+  assert.deepEqual(out.team, ['lc', 'none', 'none', 'gyro']);
+  assert.equal(out.cogs, 0);
+});
+
+test('ouro e ato aceitam texto numérico (campo de formulário)', () => {
+  const out = sanitizeState({ runs: { lc: { gold: '1500', stage: '2' } }, cogs: '300' });
+  assert.equal(out.runs.lc?.gold, 1500);
+  assert.equal(out.runs.lc?.stage, 2);
+  assert.equal(out.cogs, 300);
+});

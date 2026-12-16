@@ -1,0 +1,22 @@
+{
+  "firstCost": 20,
+  "costStep": 2,
+  "note": "O primeiro ponto custa 20 Engrenagens e cada um depois custa 2 a mais. Redistribuir é grátis, então troque quando mudar de herói. Desbloquear Largo ou Mirana custa 100 Engrenagens à parte.",
+  "steps": [
+    {
+      "points": 6,
+      "title": "❤ Adicional",
+      "note": "Uma vida a mais no começo de toda run. Compre primeiro."
+    },
+    {
+      "points": 15,
+      "title": "Antes do Bobo da Corte",
+      "note": "Mantenha o ❤ Adicional e espalhe mais 9 pontos em Poder, Sobrevivência e Loja."
+    },
+    {
+      "points": 40,
+      "title": "Linha da sua função",
+      "note": "Sobrevivência e Ataque para a Legion; Habilidades para Largo e Mirana; Ataque para o Gyrocopter."
+    }
+  ]
+}

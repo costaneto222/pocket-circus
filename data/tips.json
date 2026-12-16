@@ -1,0 +1,206 @@
+{
+  "_doc": "Dicas de 'O que fazer agora'. Cada entrada é uma dica ou um grupo 'firstOf' (vale só a primeira que casar). Condições em 'when' (todas precisam valer): have/lack = lembranças marcadas/não marcadas (id); bag/noBag = itens na mochila/fora dela (nome em inglês); stageMin/stageMax = ato (1 a 3, 4 = Cogliacci); extrasMin = lembranças não núcleo marcadas. 'warn' destaca; 'warnFromStage' destaca só a partir do ato. 'mark' cria o botão 'Peguei' para a lembrança. **texto** fica em negrito; {extras} vira a contagem.",
+  "heroes": {
+    "lc": [
+      {
+        "firstOf": [
+          {
+            "when": { "lack": ["warhorn"] },
+            "text": "Procure o **Commander's Warhorn**. No Sigilo, se ainda não tiver, pegue-o (ou outra lembrança núcleo).",
+            "warn": true,
+            "mark": "warhorn"
+          },
+          {
+            "text": "Com o Warhorn, abra a arena onde houver adds ou caixas e jogue no grupo mais denso: o dano ganho é permanente."
+          }
+        ]
+      },
+      {
+        "when": { "have": ["warhorn"], "stageMax": 2 },
+        "text": "No Sigilo, pegue o **aprimoramento raro** em vez de outra lembrança."
+      },
+      {
+        "when": { "lack": ["gauntlet"] },
+        "text": "**Stonehall Gauntlet** é a outra lembrança núcleo: pegue quando aparecer.",
+        "mark": "gauntlet"
+      },
+      {
+        "when": { "have": ["pyre"], "lack": ["circlet"] },
+        "text": "Você pegou Pyrebrand: ela escala com regeneração de vida, então Anel do Gigante e Espada Paladina ficam ainda melhores."
+      },
+      {
+        "firstOf": [
+          {
+            "when": { "noBag": ["Sabatons of Mordiggian"] },
+            "text": "Primeiro item: **Escarpes de Mordiggian**, depois Couraça de Combate."
+          },
+          {
+            "when": { "noBag": ["Assault Cuirass"] },
+            "text": "Próximo item: **Couraça de Combate**."
+          },
+          {
+            "when": { "noBag": ["Minotaur Horn", "Paladin Sword"] },
+            "text": "Hora da primeira antiguidade: **Chifre de Minotauro** para grudar nos inimigos ou **Espada Paladina** para sustento."
+          }
+        ]
+      },
+      {
+        "when": { "have": ["backplate"] },
+        "text": "Rigwarl's Backplate reduz a vitória da Legion. Na próxima, pule.",
+        "warn": true
+      },
+      {
+        "text": "Use Forçar o Ataque no aliado no meio do grupo, depois de levar dano grande: cura e dissipa efeitos."
+      }
+    ],
+    "largo": [
+      {
+        "when": { "lack": ["threads"] },
+        "text": "Procure **Fundamental Threads** e fique grudado no seu carry.",
+        "warn": true,
+        "mark": "threads"
+      },
+      {
+        "when": { "lack": ["gullet"] },
+        "text": "**Bottomless Gullet** é a outra lembrança núcleo: cada abate com Linguada te deixa mais forte.",
+        "mark": "gullet"
+      },
+      {
+        "when": { "have": ["gullet"], "lack": ["flippers"] },
+        "text": "Com o Gullet, **Frogling Flippers** vira ótimo: a Força acumulada aumenta o Batidão Sapoide.",
+        "mark": "flippers"
+      },
+      {
+        "when": { "have": ["metro"] },
+        "text": "Com o Metronome, coloque o ult no nível 1 e acerte as músicas no ritmo."
+      },
+      {
+        "firstOf": [
+          {
+            "when": { "noBag": ["Force Boots"] },
+            "text": "Primeira antiguidade: **Botas de Força** para alcançar aliados separados."
+          },
+          {
+            "when": { "noBag": ["Spell Prism"] },
+            "text": "Próximo: **Prisma Enfeitiçado** (termine antes da Varinha de Salmoura)."
+          },
+          {
+            "when": { "noBag": ["Wand of the Brine"] },
+            "text": "Próximo: **Varinha de Salmoura**, para salvar aliados das mecânicas letais."
+          }
+        ]
+      },
+      {
+        "text": "Fique ao alcance da linha de frente e jogue o Batidão Sapoide nos grupos."
+      }
+    ],
+    "gyro": [
+      {
+        "firstOf": [
+          {
+            "when": { "lack": ["rig"] },
+            "text": "Procure o **Rocket Rig**: com ele a Artilharia de Foguetes vai num aliado da linha de frente enquanto você atira de trás.",
+            "warn": true,
+            "mark": "rig"
+          },
+          {
+            "text": "Com o Rocket Rig, coloque a Artilharia de Foguetes no tanque ou deixe uma torre no chão perto do chefe."
+          }
+        ]
+      },
+      {
+        "when": { "lack": ["napalm"] },
+        "text": "**Napalm Array** é a outra lembrança núcleo: dano em área enorme com o Canhão Antiaéreo.",
+        "mark": "napalm"
+      },
+      {
+        "when": { "have": ["radio"] },
+        "text": "Com o Aviator's Radio, ponha o ult no nível 1: cada Míssil Teleguiado chama um Lançamento Aéreo extra."
+      },
+      {
+        "firstOf": [
+          {
+            "when": { "noBag": ["Treads of Ermacor"] },
+            "text": "Primeira antiguidade: **Coturnos de Ermacor** (comece pelas botas)."
+          },
+          {
+            "when": { "noBag": ["Elven Tunic", "Ballista"] },
+            "text": "Próximo: **Túnica Élfica** se já tiver Pedra do Ímpeto, senão **Balista**."
+          }
+        ]
+      },
+      {
+        "when": { "stageMin": 3, "noBag": ["Watcher's Gaze"] },
+        "text": "Para o Cogliacci, monte o **Olhar do Observador**: ele tem 65 de armadura.",
+        "warn": true
+      },
+      {
+        "text": "Use o Canhão Antiaéreo quando vários inimigos entrarem no alcance e jogue o Lançamento Aéreo onde eles vão ficar agrupados."
+      },
+      {
+        "text": "Contra o Cogliacci, não fique parado: kite em círculos e desvie do Roda a Roda."
+      }
+    ],
+    "mirana": [
+      {
+        "when": { "lack": ["sunburst"] },
+        "text": "Procure o **Sunburst Quiver**: Explosão Solar no nível 1 e bônus mágico para o time.",
+        "warn": true,
+        "mark": "sunburst"
+      },
+      {
+        "when": { "lack": ["sidegun"] },
+        "text": "**Artilharia Lateral** é a outra lembrança núcleo: dano extra automático a run toda.",
+        "mark": "sidegun"
+      },
+      {
+        "when": { "have": ["fletching"] },
+        "text": "Com o Moonlit Fletching, segure a Flecha Sagrada para finalizar Capitães e chefes."
+      },
+      {
+        "firstOf": [
+          {
+            "when": { "noBag": ["Ballista"] },
+            "text": "Primeira antiguidade: **Balista**."
+          },
+          {
+            "when": { "noBag": ["Spell Prism"] },
+            "text": "Próximo: **Prisma Enfeitiçado**."
+          },
+          {
+            "when": { "noBag": ["Timeless Relic"] },
+            "text": "Próximo: **Relíquia Atemporal**."
+          }
+        ]
+      },
+      {
+        "text": "Mire a Flecha Sagrada com o caminho livre até o alvo."
+      },
+      {
+        "text": "Guarde sempre um Salto: para quando a frente cair e para escapar do Escapismo (a caixa) do Cogliacci.",
+        "warnFromStage": 4
+      }
+    ]
+  },
+  "general": [
+    {
+      "when": { "extrasMin": 2, "stageMax": 2 },
+      "text": "Você tem {extras} lembranças extras. Antes do Sigilo, não acumule 2 ou mais, ou o aprimoramento pode cair numa aleatória.",
+      "warn": true
+    },
+    {
+      "when": { "stageMin": 1, "stageMax": 1 },
+      "text": "Ato 1: limpe a arena antes do timer, ou o Roshan vem atrás do time."
+    },
+    {
+      "when": { "stageMin": 3, "stageMax": 3 },
+      "text": "Ato 3: comece a guardar ouro. Não há Santuário no final nem no Bis.",
+      "warn": true
+    },
+    {
+      "when": { "stageMin": 4, "stageMax": 4 },
+      "text": "Cogliacci: guarde 500 a 800 de ouro para uma vida e chegue com tudo fora de recarga. Depois do falso \"Vitória?\" vem o Bis em cerca de 2s.",
+      "warn": true
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "circo-de-bolso",
+  "productName": "Circo de Bolso",
+  "version": "0.1.0",
+  "description": "Overlay de apoio para o modo Circo da Loucura (Midway of Madness) do Dota 2. Só uma janela por cima: não lê nem altera o jogo.",
+  "author": "Costa Neto",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "dist/main.js",
+  "scripts": {
+    "extract": "node scripts/extract-data.mjs",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "start": "npm run build && electron .",
+    "test": "npm run typecheck && node scripts/test.mjs unit",
+    "test:migration": "node scripts/test.mjs migration",
+    "test:e2e": "npm run build && node scripts/test.mjs e2e",
+    "icons": "electron scripts/make-icons.cjs",
+    "dist": "npm run test && npm run build && electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "5.3.2",
+    "@fontsource/rye": "5.3.1",
+    "@types/node": "26.6.12",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.0",
+    "typescript": "7.0.2"
+  }
+}

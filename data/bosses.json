@@ -1,0 +1,65 @@
+{
+  "intro": "A run tem três atos com três arenas cada. No Ato 1, quando o timer da arena acaba, o Roshan persegue o time até a saída: limpe rápido.",
+  "bosses": [
+    {
+      "name": "Messias Mecânico (Pugna)",
+      "when": "Chefe 1 (uma das opções)",
+      "tips": [
+        "Concentre o dano e mate rápido.",
+        "Não fique tomando Dreno de Vida com pouca vida."
+      ]
+    },
+    {
+      "name": "Fabricação de Maelrawn (Tidehunter)",
+      "when": "Chefe 1 (uma das opções)",
+      "tips": [
+        "Conte o Devastar: cerca de 15s entre um e outro.",
+        "Descarregue o dano na janela entre um Devastar e outro."
+      ]
+    },
+    {
+      "name": "Dois Lifestealers",
+      "when": "Chefe 1 (uma das opções)",
+      "tips": [
+        "Foque um de cada vez.",
+        "Nunca deixe os dois enfurecidos. A arena da Legion no primeiro ajuda."
+      ]
+    },
+    {
+      "name": "Construto de Ethreain (Lich)",
+      "when": "Chefe 2 (uma das opções)",
+      "tips": [
+        "Fique a mais de 550 das Espirais de Gelo.",
+        "Botas de Força ou Capa do Trapaceiro ajudam."
+      ]
+    },
+    {
+      "name": "Réplica Rebelde (Sven)",
+      "when": "Chefe 2 (uma das opções)",
+      "tips": [
+        "Recue durante a Força Divina e não bata corpo a corpo.",
+        "Botas de Força ou Túnica Élfica ajudam a fugir dele."
+      ]
+    },
+    {
+      "name": "Mimictron Elemental (Morphling)",
+      "when": "Chefe 2 (uma das opções)",
+      "tips": [
+        "Não fique usando magia sem parar.",
+        "Ataque básico funciona bem."
+      ]
+    }
+  ],
+  "final": {
+    "name": "Cogliacci",
+    "when": "Chefe final. A partir do Arlequim tem a segunda fase, o Bis.",
+    "tips": [
+      "Tem 65 de armadura: use Couraça de Combate, Olhar do Observador e dano puro ou mágico (Contraespiral).",
+      "Reabasteça antes: nem o final nem o Bis têm Santuário. Guarde 500 a 800 de ouro para uma vida.",
+      "Depois do falso \"Vitória?\", o Bis começa em cerca de 2s. Não gaste o ult e saia do centro.",
+      "Se o Cogliacci encaixotar um aliado, troquem de alvo juntos e quebrem a caixa para revivê-lo. O Chifre de Minotauro também quebra.",
+      "Guarde a dissipação do Forçar o Ataque para aliados presos pelo Gancho de Carne.",
+      "Com névoa no chão, fique dentro do anel de holofote que se move."
+    ]
+  }
+}

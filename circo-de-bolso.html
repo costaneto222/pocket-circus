@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circo de bolso</title>
+<meta name="claude:search" content="Painel de apoio para o modo Circo da Loucura (Midway of Madness) do Dota 2, focado em Legion Commander, Largo, Gyrocopter e Mirana. Marque as lembranças e os componentes de itens que encontrou na run, veja a árvore de receitas de cada item, quanto ouro falta e qual está mais perto de ficar pronto, monte composições de time de quatro, planeje perks com Cogs e consulte dicas de chefes. Visual de circo com listras vermelhas, em português.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170a0f);--ink:light-dark(#1d1014,#f6ecee);--soft:light-dark(#f6eff1,#241319);--line:light-dark(#e6d6da,#3b2128);--red:#c4162f;--teal:light-dark(#0b7f77,#2cc4b8);--mut:light-dark(#6d5a60,#b59ea5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Rye,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:12px}
+h3{font-size:17px;margin:18px 0 8px}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.mut{color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:repeating-linear-gradient(100deg,var(--red) 0 46px,#a50f26 46px 92px);color:#fff}
+header h1{font-size:clamp(32px,6vw,52px)}
+header p{margin:6px 0 16px;max-width:60ch;opacity:.92}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero{min-height:48px;padding:8px 18px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font-weight:800}
+.hero[aria-pressed=true]{background:#fff;color:var(--red)}
+.pick select{min-height:48px;border-radius:999px;border:2px solid #fff;background:rgba(0,0,0,.18);color:#fff;padding:0 14px}
+.pick select option{color:#1d1014}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav a{flex:none;padding:14px 14px;color:var(--ink);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav a[aria-current=page]{border-color:var(--red);color:var(--red)}
+</style>
+<header class="band">
+ <div class="wrap">
+  <h1>Circo de bolso</h1>
+  <p>Marque o que você pegou na run e o painel diz o que buscar a seguir. Fica salvo neste navegador.</p>
+  <div class="pick">
+   <button class="hero" id="h-lc" data-h="lc" aria-pressed="true">Legion Commander</button>
+   <button class="hero" id="h-largo" data-h="largo" aria-pressed="false">Largo</button>
+   <button class="hero" id="h-gyro" data-h="gyro" aria-pressed="false">Gyrocopter</button>
+   <button class="hero" id="h-mirana" data-h="mirana" aria-pressed="false">Mirana</button>
+   <select id="stage" aria-label="Momento da run">
+    <option value="1">Ato 1</option><option value="2">Ato 2</option><option value="3">Ato 3</option><option value="4">Cogliacci</option>
+   </select>
+  </div>
+ </div>
+</header>
+<nav><div class="wrap">
+ <a href="#run" data-v="run">Run atual</a>
+ <a href="#time" data-v="time">Composição</a>
+ <a href="#perks" data-v="perks">Troca Estranha</a>
+ <a href="#chefes" data-v="chefes">Chefes</a>
+</div></nav>
+
+<style>
+.view{display:none}.view.on{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.next{background:var(--soft);border-radius:14px;padding:18px;position:sticky;top:64px}
+@media(max-width:820px){.next{position:static}}
+.next ol{margin:0;padding-left:20px}.next li{margin:8px 0}
+.next .warn{color:var(--red);font-weight:600}
+.sk{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.sk span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:14px}
+.list{display:grid;gap:8px}
+.it{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.it.have{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--bg))}
+.it.bad{opacity:.75}
+.ck{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:20px}
+.it.have .ck{background:var(--teal);border-color:var(--teal);color:#fff}
+.it b{display:block}.it small{display:block;color:var(--mut);font-size:14px;line-height:1.4}
+.tag{font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.t-n{background:var(--teal);color:#fff}.t-b{background:color-mix(in srgb,var(--teal) 18%,var(--bg));color:var(--teal)}
+.t-t{background:var(--soft);color:var(--mut)}.t-e{border:1.5px solid var(--red);color:var(--red)}
+.add{display:flex;gap:8px;margin-top:8px}
+.add input{flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg)}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--red);color:#fff;font-weight:700}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.near{display:grid;gap:8px;margin-bottom:12px}
+.near .nr{padding:12px 14px;border-radius:12px;background:var(--soft)}
+.near .nr.ok{background:color-mix(in srgb,var(--teal) 16%,var(--bg))}
+.pb{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0 2px}
+.pb i{display:block;height:100%;background:var(--teal)}
+.bag{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.gl{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+.gl input{width:110px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{min-height:40px;border-radius:999px;border:1px solid var(--teal);background:color-mix(in srgb,var(--teal) 12%,var(--bg));padding:4px 12px;font-size:14px}
+.tg{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.tg[open]{border-color:var(--mut)}
+.tg summary{list-style:none;cursor:pointer;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+.tg summary::-webkit-details-marker{display:none}
+.tg summary small{color:var(--mut);font-size:14px}
+.tg summary .m{text-align:right;font-weight:700;white-space:nowrap}
+.tg summary .pb{grid-column:1/-1}
+.tg.done summary .m{color:var(--teal)}
+.tree{padding:0 12px 12px}
+.tree ul{list-style:none;margin:0;padding-left:14px;border-left:2px solid var(--line)}
+.tree>ul{padding-left:0;border:0}
+.nd{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 10px;margin:4px 0}
+.nd .c{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap}
+.nd .b{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:14px;font-weight:800}
+.nd.on{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,var(--bg))}
+.nd.on .b{background:var(--teal);border-color:var(--teal);color:#fff}
+.rc{font-size:14px;color:var(--mut);padding:2px 10px 6px}
+</style>
+<main>
+<section class="view band" id="v-run"><div class="wrap">
+ <div class="grid">
+  <div>
+   <div class="row"><h2 id="run-title">Sua run</h2><button class="btn ghost" id="reset">Nova run</button></div>
+   <p class="mut" id="tier" style="margin:0"></p>
+   <h3>Lembranças</h3>
+   <p class="mut" style="margin-top:0">Os nomes de itens, habilidades e chefes estão como no Dota em português. Algumas lembranças só têm nome em inglês nos arquivos do jogo que consegui ler, então ficaram em inglês.</p>
+   <div class="list" id="souv"></div>
+   <div class="add"><input id="custom" placeholder="Achou outro? Digite o nome" aria-label="Lembrança encontrada"><button class="btn" id="addc">Anotar</button></div>
+   <div class="list" id="extra" style="margin-top:8px"></div>
+   <h3>Antiguidades e itens</h3>
+   <p class="mut" style="margin-top:0">Abra um item para ver a árvore de componentes. Toque em cada peça que você já tem: o painel desconta do que falta. Quando marcar uma peça montada (como Sange), as partes dela saem da mochila sozinhas.</p>
+   <div class="near" id="near"></div>
+   <div class="bag">
+    <div class="row"><b>Sua mochila</b><label class="gl" for="gold">Ouro agora <input id="gold" type="number" min="0" step="50" inputmode="numeric"></label></div>
+    <div class="chips" id="bag"></div>
+    <div class="add"><input id="addi" list="alln" placeholder="Achou um item? Digite o nome" aria-label="Adicionar item à mochila"><button class="btn" id="addib">Adicionar</button></div>
+    <datalist id="alln"></datalist>
+   </div>
+   <div class="list" id="items"></div>
+  </div>
+  <aside class="next" aria-live="polite">
+   <h2>O que fazer agora</h2>
+   <ol id="todo"></ol>
+   <h3>Skills</h3><div id="skills"></div>
+   <h3>Troca Estranha</h3><div class="sk" id="exch"></div>
+   <h3>Aprimoramentos por fase</h3><div id="aug" class="mut"></div>
+  </aside>
+ </div>
+</div></section>
+
+<style>
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.slot select{width:100%;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:0 8px}
+.slot .r{font-size:13px;color:var(--mut);margin-top:4px}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:16px 0}
+.cbox{padding:12px;border-radius:12px;background:var(--soft);border-left:0}
+.cbox strong{display:block;font-size:22px}
+.cbox.ok strong{color:var(--teal)}.cbox.no strong{color:var(--red)}
+.presets{display:grid;gap:8px}
+.pre{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--line);border-radius:12px}
+.pre .bar{flex:1 1 140px;height:10px;background:var(--soft);border-radius:6px;overflow:hidden}
+.pre .bar i{display:block;height:100%;background:var(--teal)}
+</style>
+<section class="view band" id="v-time"><div class="wrap">
+ <h2>Monte o time de quatro</h2>
+ <p class="mut">A regra que mais ganha: dois heróis de dano em área, um tanque ou disabler e um matador de chefe. Um curandeiro ajuda muito nas dificuldades altas.</p>
+ <div class="slots" id="slots"></div>
+ <div class="checks" id="checks"></div>
+ <h3>Composições testadas</h3>
+ <div class="presets" id="presets"></div>
+ <p class="mut">Os papéis de cada herói são uma aproximação minha a partir dos guias. As taxas de vitória vêm dos sites citados no rodapé e mudam a cada patch.</p>
+</div></section>
+
+<style>
+.cog{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:14px}
+.cog label{display:grid;gap:4px;font-weight:600}
+.cog input{width:150px;min-height:48px;border:2px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg)}
+.big{font-size:clamp(36px,6vw,52px);font-weight:800;line-height:1;color:var(--red)}
+.steps{display:grid;gap:10px;margin-top:16px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px;border-radius:12px;border:1px solid var(--line)}
+.st .bar{grid-column:1/-1;height:12px;border-radius:6px;background:var(--soft);overflow:hidden}
+.st .bar i{display:block;height:100%;background:var(--teal)}
+.st.done{border-color:var(--teal)}
+</style>
+<section class="view band" id="v-perks"><div class="wrap">
+ <h2>Troca Estranha: onde gastar as Engrenagens</h2>
+ <div class="cog">
+  <label for="cogs">Engrenagens gastas<input id="cogs" type="number" min="0" step="10" inputmode="numeric" value="0"></label>
+  <div><div class="big" id="pts">0</div><div class="mut">pontos com esse valor</div></div>
+ </div>
+ <p class="mut">O primeiro ponto custa 20 Engrenagens e cada um depois custa 2 a mais. Redistribuir é grátis, então troque quando mudar de herói. Desbloquear Largo ou Mirana custa 100 Engrenagens à parte.</p>
+ <div class="steps" id="steps"></div>
+</div></section>
+
+<style>
+.boss{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.bc{padding:16px;border-radius:14px;background:var(--soft)}
+.bc h3{margin:0 0 4px;font-family:Rye,Georgia,serif;font-weight:400;font-size:20px}
+.bc .w{font-size:13px;color:var(--mut);margin-bottom:6px}
+.bc ul{margin:0;padding-left:18px}.bc li{margin:4px 0}
+.bc.final{grid-column:1/-1;background:var(--red);color:#fff}
+.bc.final .w{color:#ffe3e7}
+footer{border-top:1px solid var(--line)}
+footer a{color:var(--teal)}
+</style>
+<section class="view band" id="v-chefes"><div class="wrap">
+ <h2>Cola dos chefes</h2>
+ <p class="mut">A run tem três atos com três arenas cada. No Ato 1, quando o timer da arena acaba, o Roshan persegue o time até a saída: limpe rápido.</p>
+ <div class="boss" id="boss"></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap mut">
+ Fontes: <a href="https://dotacounterpick.com/midway-of-madness">dotacounterpick.com</a> ·
+ <a href="https://midwaymadness.org/heroes/legion-commander">midwaymadness.org</a> ·
+ <a href="https://dota2aid.com/midway-of-madness">dota2aid.com</a> ·
+ <a href="https://esport.vision/news/dota-2-midway-of-madness-tier-list-win-rates-duos-builds">esport.vision</a> ·
+ guia da Steam de Legion e Marci. Dados de dezembro de 2026; confira depois de cada patch.
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TAG={n:['Núcleo','t-n'],b:['Bom','t-b'],t:['Talvez','t-t'],e:['Evite','t-e']};
+
+const H={
+ lc:{name:'Legion Commander',
+  souv:[
+   ['warhorn',"Commander's Warhorn",'n','Gladiators, Unite! (o ult que substitui o Duelo) no nível 1 e +1 nível máximo. Invoca 3 soldados invulneráveis que lutam na arena.'],
+   ['gauntlet','Stonehall Gauntlet','n','25% de chance do seu ataque ativar Momento de Coragem. Aliados ganham metade da chance de contra-atacar.'],
+   ['emblem','Bronze Legion Emblem','b','A cada 3s, uma Desigualdade Esmagadora menor atinge um inimigo no raio.'],
+   ['snowball','Snowball from Cobalt','b','Boa escolha mais para o fim da run.'],
+   ['katana',"Yurnero's Katana",'b','Boa escolha mais para o fim da run.'],
+   ['helix','Contraespiral','b','Dano puro: ótimo contra a armadura de 65 do Cogliacci.'],
+   ['veil','Veil of Avernus','b','Aparece nas builds fortes da Legion.'],
+   ['tooth',"Strygwyr's Tooth",'b','Sustento para a build física.'],
+   ['pyre','Pyrebrand','t','Forçar o Ataque queima inimigos a 600 de alcance com dano mágico. A build física costuma render mais.'],
+   ['circlet','Circlet of the Omniscience','t','Cura vira dano mágico em volta (75% da cura, raio 450).'],
+   ['cutlass',"Admiral's Cutlass",'t','Um site sugere, outro marca como "geralmente não vale". Só se faltar opção.'],
+   ['tagteam','Marcar Posição','t','Opção de reserva.'],
+   ['backplate',"Rigwarl's Backplate",'e','A Legion ganha menos partidas com ela.'],
+   ['skip',"Shopkeeper's Favor, Goblin's Greed, Monociclo, Old Pebble, Gummy Vitamin, Conexão, Persuasão Sagrada, Spectral Prowlers",'e','Pule todas essas.']
+  ],
+  items:[
+   ['Sabatons of Mordiggian','Primeiro item da build física.'],
+   ['Assault Cuirass','Velocidade de ataque e reduz armadura (essencial no Cogliacci).'],
+   ['Minotaur Horn','Antiguidade. Investida com imunidade a efeitos negativos; quebra as caixas do Cogliacci.'],
+   ['Paladin Sword','Antiguidade. Roubo de vida de ataque e de magia.'],
+   ["Aghanim's Scepter",'Terceiro item da build física.'],
+   ["Watcher's Gaze",'Antiguidade. Petrifica em cone e +25% de dano físico recebido.'],
+   ["Giant's Ring",'Antiguidade de sustento para a linha de frente.'],
+   ['Daedalus','Crítico para fechar a build.'],
+   ["Ristul's Devotion",'Aura de roubo de vida e armadura para o time.'],
+   ['Satanic','Último item: sustento no fim.']
+  ],
+  skills:['Desigualdade Esmagadora no máximo primeiro','Depois Momento de Coragem','Por último Forçar o Ataque','Ult sempre que puder (nível 1 com o Warhorn)'],
+  skillNote:'O guia da Steam põe Forçar o Ataque antes de Momento de Coragem. Eu sigo o dotacounterpick, que usa dados de milhões de runs.',
+  exch:['Sobrevivência','Poder','Ataque'],
+  aug:'Início: roubo de vida no Momento de Coragem (ou níveis extras dele). Meio: raio do Forçar o Ataque e Amplificador de aprimoramento. Fim: Crescer (+25% de vida máxima).'
+ },
+ largo:{name:'Largo',
+  souv:[
+   ['threads','Fundamental Threads','n','Liga você ao aliado mais próximo (600): os dois ganham velocidade e dividem parte da cura e da mana.'],
+   ['gullet','Bottomless Gullet','n','Matar o alvo com Linguada dá Força permanente e um escudo de 5x a sua Força.'],
+   ['metro','Stomping Metronome','b','Rapsódia Anfíbia no nível 1. Músicas no ritmo soltam Batidões Sapoides extras (nerfado para 30% do dano).'],
+   ['flippers','Frogling Flippers','b','Batidão Sapoide ganha 1% de dano a cada 2 de Força.'],
+   ['ball','Ball of Light','b','Boa escolha no começo da run.'],
+   ['totem','Nishai Totem','b','Boa escolha no começo da run.'],
+   ['staff','Cajado do Descendente','b','Boa escolha mais para o fim da run.'],
+   ['circlet','Circlet of the Omniscience','b','Sua cura vira dano mágico em volta. Muito bom num curandeiro.'],
+   ['swan','Swan Song Score','t','Inimigos que morrem com Coaxado Genial explodem. Bom com inimigos agrupados.'],
+   ['shop',"Shopkeeper's Favor",'t','2 trocas grátis da loja por fase. Um site recomenda para o Largo; para a Legion é pular.'],
+   ['skip',"Monociclo, Explosive Boots, Old Pebble, Aiushtha's Pendant, Admiral's Cutlass",'e','Geralmente não valem a pena.']
+  ],
+  items:[
+   ['Force Boots','Antiguidade. Alcança aliados separados e dissipa efeitos.'],
+   ['Spell Prism','Antiguidade. 20% de redução de recarga.'],
+   ['Wand of the Brine','Antiguidade. Bolha invulnerável de 3s num aliado: salva de mecânicas letais.'],
+   ['Telescope','Antiguidade. +150 de alcance para o time.'],
+   ['Bloodstone','Fechamento comum da build.'],
+   ['Octarine Core','Pode substituir a Pedra de Sangue como último item.']
+  ],
+  skills:['Batidão Sapoide é o centro do kit: aumente cedo','Linguada para finalizar alvos fracos (ativa o Gullet)','Rapsódia Anfíbia no nível 1 se tiver o Metronome'],
+  skillNote:'Aprimoramentos de Batidão Sapoide com níveis extras, raio e dano são a prioridade no início.',
+  exch:['Habilidades','Recursos','Sobrevivência'],
+  aug:'Início: Batidão Sapoide (níveis extras, raio, dano). Meio: Melodia Medicinal (cura) e Amplificador adjacente. Fim: resistência mágica se o dano mágico estiver te matando.'
+ },
+ gyro:{name:'Gyrocopter',
+  souv:[
+   ['rig','Rocket Rig','n','Artilharia de Foguetes dura 1s a mais e pode ir num aliado ou no chão: um aliado dispara por você, ou vira uma torre invulnerável.'],
+   ['napalm','Napalm Array','n','O primeiro ataque do Canhão Antiaéreo deixa um rastro de fogo de 4s com 50% do dano de ataque a cada 0,5s.'],
+   ['cape',"Zaru'Kina Cape",'n','Recomendada tanto no começo quanto no fim da run.'],
+   ['radio',"Aviator's Radio",'b','Ult no nível 1. Cada Míssil Teleguiado chama um Lançamento Aéreo menor (buffado para 60% em 14/12).'],
+   ['jaw','Jaw of the Vile','b','Boa escolha no começo da run.'],
+   ['staff','Cajado do Descendente','b','Boa escolha no começo da run.'],
+   ['tachi','Flightless Tachi','b','Boa escolha mais para o fim da run.'],
+   ['gatling','Gatling Core','b','+20 de velocidade de ataque por ataque, até 10 acúmulos.'],
+   ['wingman',"Wingman's Badge",'t','Lançamento Aéreo no nível 1; cada impacto invoca um ala que solta Artilharia de Foguetes.'],
+   ['glaive','Nightsilver Glaive','t','Ataque quica 3 vezes, com 50% a menos de dano por quique.']
+  ],
+  items:[
+   ['Treads of Ermacor','Antiguidade. Comece pelas botas.'],
+   ['Elven Tunic','Antiguidade. Se a Pedra do Ímpeto aparecer antes da Lança Dracônica, ela fica pronta antes da Balista.'],
+   ['Ballista','Antiguidade. +400 de alcance de ataque, empurrão e acerto garantido.'],
+   ["Watcher's Gaze",'Antiguidade. No Gyrocopter ela substitui a Desoladora na loja. Fura a armadura de 65 do Cogliacci.'],
+   ['Paladin Sword','Antiguidade. Roubo de vida para aguentar as fases finais.']
+  ],
+  skills:['Canhão Antiaéreo é a prioridade: aprimoramentos de níveis extras e alvos adicionais','Artilharia de Foguetes com níveis extras e raio quando aparecer','Ult no nível 1 se tiver Aviator\'s Radio ou Wingman\'s Badge'],
+  skillNote:'Nenhum dos guias dá uma ordem fixa de habilidades para o Gyrocopter no modo.',
+  exch:['Ataque','Habilidades','Poder'],
+  aug:'Início: alvos adicionais do Canhão Antiaéreo. Meio: Artilharia Lateral e atributos base do item. Fim: Glass Cannon (+10% de dano causado e recebido).'
+ },
+ mirana:{name:'Mirana',
+  souv:[
+   ['sunburst','Sunburst Quiver','n','Explosão Solar no nível 1 e +1 nível máximo. Ao usar, você e os aliados ganham metade do bônus mágico da Aljava Celestial.'],
+   ['sidegun','Artilharia Lateral','n','Ataca inimigos sozinha a cada 1,5s. Recomendada no começo e no fim da run.'],
+   ['cape',"Zaru'Kina Cape",'b','Boa escolha mais para o fim da run.'],
+   ['starcaller',"Starcaller's Sight",'b','Chuva Estelar vira canalização a até 800 de distância: um meteoro a cada 0,25s por até 4s.'],
+   ['saddle','Moonstrider Saddle','b','Imune a dano e efeitos negativos durante o Salto; aliados a 300 ganham o bônus, Sombra Lunar e 20% de resistência mágica.'],
+   ['fletching','Moonlit Fletching','t','Matar Capitão ou chefe com Flecha Sagrada dá +2% de dano permanente na flecha.'],
+   ['beacon','Keen Beacon','t','A cada 3 magias, solta 2 torres em volta.']
+  ],
+  items:[
+   ['Ballista','Antiguidade. Alcance e acerto garantido para matar chefe de longe.'],
+   ['Spell Prism','Antiguidade. 20% de redução de recarga para flecha, Chuva Estelar e Salto.'],
+   ['Timeless Relic','Antiguidade. +15% de dano de magia.'],
+   ['Force Boots','Antiguidade. Mobilidade extra e dissipa efeitos em aliado.']
+  ],
+  skills:['Explosão Solar no nível 1 se tiver Sunburst Quiver','Flecha Sagrada: aprimoramentos de dano bônus máximo ou níveis extras','Chuva Estelar: aprimoramento de recarga e custo de mana'],
+  skillNote:'O site não dá ordem de habilidades; estas são as prioridades de aprimoramento indicadas.',
+  exch:['Habilidades','Ataque','Poder'],
+  aug:'Flecha Sagrada: dano bônus máximo (90 a 225) ou níveis extras. Chuva Estelar: recarga e custo de mana.'
+ }
+};
+
+const PT={
+ 'Boots of Speed':'Botas de Velocidade','Chainmail':'Cota de Malha','Blades of Attack':'Garras de Ataque','Gloves of Haste':'Luvas de Ímpeto',
+ 'Helm of Iron Will':'Elmo da Vontade Férrea','Ring of Protection':'Anel de Proteção',"Sage's Mask":'Máscara do Sábio','Mantle of Intelligence':'Manto da Inteligência',
+ 'Morbid Mask':'Máscara Mórbida','Voodoo Mask':'Máscara de Vudu','Splintmail':'Armadura de Talas','Platemail':'Armadura de Placas','Hyperstone':'Pedra do Ímpeto',
+ 'Ring of Health':'Anel de Vida','Vitality Booster':'Amplificador de Vitalidade','Wind Lace':'Fita Eólica','Ogre Axe':'Machado do Ogro','Belt of Strength':'Cinturão da Força',
+ 'Robe of the Magi':'Túnica dos Magos','Staff of Wizardry':'Cajado da Feitiçaria','Fluffy Hat':'Chapéu Fofinho','Energy Booster':'Amplificador de Energia','Void Stone':'Pedra do Vazio',
+ 'Point Booster':'Amplificador de Pontos','Blade of Alacrity':'Lâmina da Alacridade','Mithril Hammer':'Martelo de Mítrio','Orb of Blight':'Orbe Enferrujado','Claymore':'Claymore',
+ 'Demon Edge':'Lâmina Demoníaca','Reaver':'Devastador','Ultimate Orb':'Orbe Supremo','Mystic Staff':'Cajado Místico','Tiara of Selemene':'Tiara de Selemene','Broadsword':'Espada Larga',
+ 'Circlet':'Tiara','Gauntlets of Strength':'Manoplas da Força','Talisman of Evasion':'Talismã de Evasão','Phase Boots':'Botas de Fase','Armlet of Mordiggian':'Bracelete de Mordiggian',
+ 'Sabatons of Mordiggian':'Escarpes de Mordiggian','Buckler':'Broquel','Assault Cuirass':'Couraça de Combate','Sange':'Sange','Vanguard':'Vanguarda','Minotaur Horn':'Chifre de Minotauro',
+ 'Vampire Fangs':'Presas Vampíricas','Paladin Sword':'Espada Paladina',"Aghanim's Scepter":'Cetro de Aghanim','Desolator':'Desoladora',"Watcher's Gaze":'Olhar do Observador',
+ "Giant's Ring":'Anel do Gigante','Crystalys':'Cristális','Daedalus':'Dédalo','Ring of Basilius':'Anel de Basílio',"Vladmir's Offering":'Oferenda de Vladmir',"Ristul's Devotion":'Devoção de Ristul',
+ 'Satanic':'Satânico','Force Staff':'Cajado de Força','Aether Lens':'Lente do Éter','Force Boots':'Botas de Força','Perseverance':'Perseverança','Quickening Charm':'Amuleto da Aceleração',
+ 'Spell Prism':'Prisma Enfeitiçado','Kaya':'Kaya','Wand of the Brine':'Varinha de Salmoura','Keen Optic':'Visor Keen','Telescope':'Telescópio','Veil of Discord':'Véu da Discórdia',
+ 'Soul Booster':'Amplificador Espiritual','Bloodstone':'Pedra de Sangue','Octarine Core':'Núcleo Octarina','Power Treads':'Coturnos do Poder','Bracer':'Braçadeira','Vambrace':'Avambraço',
+ 'Treads of Ermacor':'Coturnos de Ermacor','Pelt of the Old Wolf':'Pele do Velho Lobo','Elven Tunic':'Túnica Élfica','Enchanted Quiver':'Aljava Encantada','Dragon Lance':'Lança Dracônica',
+ 'Ballista':'Balista',"Fairy's Trinket":'Pingente de Fada','Timeless Relic':'Relíquia Atemporal'
+};
+const t=n=>PT[n]||n;
+
+/* receitas: nome -> [custo total, componentes, ouro da receita]; sem componentes = item básico */
+const R={
+ 'Boots of Speed':[500],'Chainmail':[500],'Blades of Attack':[450],'Gloves of Haste':[450],'Helm of Iron Will':[975],
+ 'Ring of Protection':[175],'Sage\'s Mask':[175],'Mantle of Intelligence':[140],'Morbid Mask':[900],'Voodoo Mask':[650],
+ 'Splintmail':[950],'Platemail':[1400],'Hyperstone':[2000],'Ring of Health':[700],'Vitality Booster':[1000],'Wind Lace':[225],
+ 'Ogre Axe':[1000],'Belt of Strength':[450],'Robe of the Magi':[450],'Staff of Wizardry':[1000],'Fluffy Hat':[250],
+ 'Energy Booster':[800],'Void Stone':[700],'Point Booster':[1200],'Blade of Alacrity':[1000],'Mithril Hammer':[1600],
+ 'Orb of Blight':[300],'Claymore':[1350],'Demon Edge':[2200],'Reaver':[2800],'Ultimate Orb':[2800],'Mystic Staff':[2800],
+ 'Tiara of Selemene':[1700],'Broadsword':[1000],'Circlet':[155],'Gauntlets of Strength':[140],'Talisman of Evasion':[1300],
+ 'Power Treads':[1400,['Boots of Speed','Gloves of Haste','Belt of Strength'],0],
+ 'Bracer':[505,['Circlet','Gauntlets of Strength'],210],
+ 'Vambrace':[2000,['Bracer','Bracer'],990],
+ 'Treads of Ermacor':[5400,['Power Treads','Vambrace'],2000],
+ 'Pelt of the Old Wolf':[1700,['Wind Lace','Ring of Protection','Talisman of Evasion'],0],
+ 'Elven Tunic':[5500,['Pelt of the Old Wolf','Hyperstone','Talisman of Evasion'],500],
+ 'Enchanted Quiver':[2700,['Broadsword','Staff of Wizardry'],700],
+ 'Dragon Lance':[2000,['Blade of Alacrity','Belt of Strength'],550],
+ 'Ballista':[6500,['Enchanted Quiver','Dragon Lance'],1800],
+ "Fairy's Trinket":[850,['Fluffy Hat','Mantle of Intelligence'],460],
+ 'Timeless Relic':[4650,["Fairy's Trinket",'Mystic Staff'],1000],
+ 'Phase Boots':[1450,['Boots of Speed','Chainmail','Blades of Attack'],0],
+ 'Armlet of Mordiggian':[2500,['Helm of Iron Will','Gloves of Haste','Blades of Attack'],625],
+ 'Sabatons of Mordiggian':[5950,['Phase Boots','Armlet of Mordiggian'],2000],
+ 'Buckler':[425,['Ring of Protection'],250],
+ 'Assault Cuirass':[5125,['Platemail','Hyperstone','Buckler'],1300],
+ 'Sange':[2000,['Ogre Axe','Belt of Strength'],550],
+ 'Vanguard':[1700,['Ring of Health','Vitality Booster'],0],
+ 'Minotaur Horn':[3925,['Sange','Vanguard','Wind Lace'],0],
+ 'Vampire Fangs':[1850,['Morbid Mask','Voodoo Mask'],300],
+ 'Paladin Sword':[4850,['Sange','Vampire Fangs'],1000],
+ "Aghanim's Scepter":[4200,['Point Booster','Staff of Wizardry','Ogre Axe','Blade of Alacrity'],0],
+ 'Desolator':[3500,['Mithril Hammer','Mithril Hammer','Orb of Blight'],0],
+ "Watcher's Gaze":[5975,['Desolator','Helm of Iron Will'],1500],
+ "Giant's Ring":[5700,['Ring of Health','Reaver','Ogre Axe'],1200],
+ 'Crystalys':[2000,['Claymore','Blades of Attack'],200],
+ 'Daedalus':[5200,['Crystalys','Demon Edge'],1000],
+ 'Ring of Basilius':[425,["Sage's Mask"],250],
+ "Vladmir's Offering":[2200,['Buckler','Ring of Basilius','Morbid Mask','Blades of Attack'],0],
+ "Ristul's Devotion":[3800,["Vladmir's Offering",'Splintmail','Voodoo Mask'],0],
+ 'Satanic':[5050,['Reaver','Claymore','Morbid Mask'],0],
+ 'Force Staff':[2200,['Staff of Wizardry','Fluffy Hat'],950],
+ 'Aether Lens':[2100,['Energy Booster','Void Stone'],600],
+ 'Force Boots':[4800,['Boots of Speed','Force Staff','Aether Lens'],0],
+ 'Perseverance':[1400,['Ring of Health','Void Stone'],0],
+ 'Quickening Charm':[2000,['Perseverance'],600],
+ 'Spell Prism':[5400,['Quickening Charm','Ultimate Orb'],600],
+ 'Kaya':[2000,['Staff of Wizardry','Robe of the Magi'],550],
+ 'Wand of the Brine':[5400,['Mystic Staff','Kaya'],600],
+ 'Keen Optic':[515,["Sage's Mask",'Mantle of Intelligence'],200],
+ 'Telescope':[5415,['Keen Optic','Aether Lens','Ultimate Orb'],0],
+ 'Veil of Discord':[1700,['Voodoo Mask','Robe of the Magi','Fluffy Hat'],350],
+ 'Soul Booster':[3000,['Point Booster','Vitality Booster','Energy Booster'],0],
+ 'Bloodstone':[4700,['Veil of Discord','Soul Booster'],0],
+ 'Octarine Core':[5100,['Soul Booster','Tiara of Selemene'],400]
+};
+const NAMES=Object.keys(R).sort();
+const gold=n=>n.toLocaleString('pt-BR');
+/* quanto falta de ouro para montar `n`, gastando o que já está em `inv` */
+function miss(n,inv){
+ if(inv[n]>0){inv[n]--;return 0}
+ const r=R[n];if(!r)return 0;
+ if(!r[1])return r[0];
+ return r[1].reduce((s,c)=>s+miss(c,inv),0)+r[2];
+}
+
+const KEY='midway-bolso-v1';
+let S={hero:'lc',stage:'1',have:{lc:{},largo:{}},extra:{lc:[],largo:[]},inv:{lc:{},largo:{}},gold:0,team:['lc','largo','timber','gyro'],cogs:0};
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r)S=Object.assign(S,r)}catch(e){}
+S.inv=S.inv||{};
+Object.keys(H).forEach(k=>{S.have[k]=S.have[k]||{};S.extra[k]=S.extra[k]||[];S.inv[k]=S.inv[k]||{}});
+if(!H[S.hero])S.hero='lc';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const has=n=>(S.inv[S.hero][n]||0)>0;
+
+function todo(){
+ const h=S.hero,g=S.have[h],st=+S.stage,o=[];
+ const extras=H[h].souv.filter(s=>g[s[0]]&&s[2]!=='n').length+S.extra[h].length;
+ if(h==='lc'){
+  if(!g.warhorn)o.push(['Procure o <b>Commander\'s Warhorn</b>. No Sigilo, se ainda não tiver, pegue-o (ou outra lembrança núcleo).',1]);
+  else o.push(['Com o Warhorn, abra a arena onde houver adds ou caixas e jogue no grupo mais denso: o dano ganho é permanente.']);
+  if(g.warhorn&&st<3)o.push(['No Sigilo, pegue o <b>aprimoramento raro</b> em vez de outra lembrança.']);
+  if(!g.gauntlet)o.push(['<b>Stonehall Gauntlet</b> é a outra lembrança núcleo: pegue quando aparecer.']);
+  if(g.pyre&&!g.circlet)o.push(['Você pegou Pyrebrand: ela escala com regeneração de vida, então Anel do Gigante e Espada Paladina ficam ainda melhores.']);
+  if(!has('Sabatons of Mordiggian'))o.push(['Primeiro item: <b>Escarpes de Mordiggian</b>, depois Couraça de Combate.']);
+  else if(!has('Assault Cuirass'))o.push(['Próximo item: <b>Couraça de Combate</b>.']);
+  else if(!has('Minotaur Horn')&&!has('Paladin Sword'))o.push(['Hora da primeira antiguidade: <b>Chifre de Minotauro</b> para grudar nos inimigos ou <b>Espada Paladina</b> para sustento.']);
+  if(g.backplate)o.push(['Rigwarl\'s Backplate reduz a vitória da Legion. Na próxima, pule.',1]);
+  o.push(['Use Forçar o Ataque no aliado no meio do grupo, depois de levar dano grande: cura e dissipa efeitos.']);
+ }else if(h==='largo'){
+  if(!g.threads)o.push(['Procure <b>Fundamental Threads</b> e fique grudado no seu carry.',1]);
+  if(!g.gullet)o.push(['<b>Bottomless Gullet</b> é a outra lembrança núcleo: cada abate com Linguada te deixa mais forte.']);
+  if(g.gullet&&!g.flippers)o.push(['Com o Gullet, <b>Frogling Flippers</b> vira ótimo: a Força acumulada aumenta o Batidão Sapoide.']);
+  if(g.metro)o.push(['Com o Metronome, coloque o ult no nível 1 e acerte as músicas no ritmo.']);
+  if(!has('Force Boots'))o.push(['Primeira antiguidade: <b>Botas de Força</b> para alcançar aliados separados.']);
+  else if(!has('Spell Prism'))o.push(['Próximo: <b>Prisma Enfeitiçado</b> (termine antes da Varinha de Salmoura).']);
+  else if(!has('Wand of the Brine'))o.push(['Próximo: <b>Varinha de Salmoura</b>, para salvar aliados das mecânicas letais.']);
+  o.push(['Fique ao alcance da linha de frente e jogue o Batidão Sapoide nos grupos.']);
+ }else if(h==='gyro'){
+  if(!g.rig)o.push(['Procure o <b>Rocket Rig</b>: com ele a Artilharia de Foguetes vai num aliado da linha de frente enquanto você atira de trás.',1]);
+  else o.push(['Com o Rocket Rig, coloque a Artilharia de Foguetes no tanque ou deixe uma torre no chão perto do chefe.']);
+  if(!g.napalm)o.push(['<b>Napalm Array</b> é a outra lembrança núcleo: dano em área enorme com o Canhão Antiaéreo.']);
+  if(g.radio)o.push(['Com o Aviator\'s Radio, ponha o ult no nível 1: cada Míssil Teleguiado chama um Lançamento Aéreo extra.']);
+  if(!has('Treads of Ermacor'))o.push(['Primeira antiguidade: <b>Coturnos de Ermacor</b> (comece pelas botas).']);
+  else if(!has('Elven Tunic')&&!has('Ballista'))o.push(['Próximo: <b>Túnica Élfica</b> se já tiver Pedra do Ímpeto, senão <b>Balista</b>.']);
+  if(st>=3&&!has("Watcher's Gaze"))o.push(['Para o Cogliacci, monte o <b>Olhar do Observador</b>: ele tem 65 de armadura.',1]);
+  o.push(['Use o Canhão Antiaéreo quando vários inimigos entrarem no alcance e jogue o Lançamento Aéreo onde eles vão ficar agrupados.']);
+  o.push(['Contra o Cogliacci, não fique parado: kite em círculos e desvie do Roda a Roda.']);
+ }else{
+  if(!g.sunburst)o.push(['Procure o <b>Sunburst Quiver</b>: Explosão Solar no nível 1 e bônus mágico para o time.',1]);
+  if(!g.sidegun)o.push(['<b>Artilharia Lateral</b> é a outra lembrança núcleo: dano extra automático a run toda.']);
+  if(g.fletching)o.push(['Com o Moonlit Fletching, segure a Flecha Sagrada para finalizar Capitães e chefes.']);
+  if(!has('Ballista'))o.push(['Primeira antiguidade: <b>Balista</b>.']);
+  else if(!has('Spell Prism'))o.push(['Próximo: <b>Prisma Enfeitiçado</b>.']);
+  else if(!has('Timeless Relic'))o.push(['Próximo: <b>Relíquia Atemporal</b>.']);
+  o.push(['Mire a Flecha Sagrada com o caminho livre até o alvo.']);
+  o.push(['Guarde sempre um Salto: para quando a frente cair e para escapar do Escapismo (a caixa) do Cogliacci.',st===4?1:0]);
+ }
+ if(extras>=2&&st<3)o.push(['Você tem '+extras+' lembranças extras. Antes do Sigilo, não acumule 2 ou mais, ou o aprimoramento pode cair numa aleatória.',1]);
+ if(st===1)o.push(['Ato 1: limpe a arena antes do timer, ou o Roshan vem atrás do time.']);
+ if(st===3)o.push(['Ato 3: comece a guardar ouro. Não há Santuário no final nem no Bis.',1]);
+ if(st===4)o.push(['Cogliacci: guarde 500 a 800 de ouro para uma vida e chegue com tudo fora de recarga. Depois do falso "Vitória?" vem o Bis em cerca de 2s.',1]);
+ $('#todo').innerHTML=o.map(x=>'<li'+(x[1]?' class="warn"':'')+'>'+x[0]+'</li>').join('');
+}
+
+const TIER={
+ lc:'Melhor herói do momento: +8,8 acima da média no dotacounterpick. Grátis.',
+ largo:'Muito bom: +7,4 no dotacounterpick. Custa 100 Engrenagens.',
+ gyro:'Os sites discordam: S no dota2aid, mas B no dotacounterpick (+0,5) e no esport.vision (−0,1, caiu depois de um nerf).',
+ mirana:'A no dotacounterpick (+3,1); B no dota2aid e no esport.vision. Legion + Mirana vence 65,1%. Custa 100 Engrenagens.'
+};
+const OPEN=new Set();
+const clone=o=>Object.assign({},o);
+function shop(n,inv,out){
+ if(inv[n]>0){inv[n]--;return out}
+ const r=R[n];if(!r)return out;
+ if(!r[1]){out.push(t(n));return out}
+ r[1].forEach(c=>shop(c,inv,out));
+ if(r[2])out.push('receita de '+t(n));
+ return out;
+}
+function node(n,inv){
+ const r=R[n];
+ if(inv[n]>0){inv[n]--;return '<li><button class="nd on" data-n="'+esc(n)+'" data-on="1"><span class="b">✓</span>'+esc(t(n))+'<span class="c">tenho</span></button></li>'}
+ const btn='<button class="nd" data-n="'+esc(n)+'"><span class="b"></span>'+esc(t(n))+'<span class="c">'+gold(r[0])+'</span></button>';
+ if(!r[1])return '<li>'+btn+'</li>';
+ return '<li>'+btn+'<ul>'+r[1].map(c=>node(c,inv)).join('')+(r[2]?'<li class="rc">+ receita '+gold(r[2])+'</li>':'')+'</ul></li>';
+}
+function items(){
+ const h=S.hero,inv=S.inv[h],list=H[h].items;
+ const rows=list.map((t,i)=>{const tot=R[t[0]][0],m=miss(t[0],clone(inv));return {n:t[0],note:t[1],i,tot,m,p:Math.round((tot-m)/tot*100),done:m===0}});
+ $('#items').innerHTML=rows.map(x=>'<details class="tg'+(x.done?' done':'')+'" data-t="'+esc(x.n)+'"'+(OPEN.has(x.n)?' open':'')+'><summary><span><b>'+(x.i+1)+'. '+esc(t(x.n))+'</b><br><small>'+esc(x.note)+' Total '+gold(x.tot)+'.</small></span><span class="m">'+(x.done?'Pronto':'falta '+gold(x.m))+'</span><span class="pb" aria-hidden="true"><i style="width:'+x.p+'%"></i></span></summary><div class="tree"><ul>'+node(x.n,clone(inv))+'</ul></div></details>').join('');
+ const g=+S.gold||0;
+ const near=rows.filter(x=>!x.done).sort((a,b)=>(b.p>0)-(a.p>0)||(a.p>0?a.m-b.m:a.i-b.i)).slice(0,3);
+ $('#near').innerHTML=near.length?'<b>Mais perto de concluir</b>'+near.map(x=>{const buy=shop(x.n,clone(inv),[]);return '<div class="nr'+(g&&g>=x.m?' ok':'')+'"><div class="row"><b>'+esc(t(x.n))+'</b><span>'+x.p+'% · falta '+gold(x.m)+'</span></div><div class="pb"><i style="width:'+x.p+'%"></i></div><small class="mut">'+(g&&g>=x.m?'Dá para fechar agora. ':'')+'Compre: '+esc(buy.join(', '))+'</small></div>'}).join(''):'<b>Todos os itens da lista estão prontos.</b>';
+ const ks=Object.keys(inv).filter(k=>inv[k]>0).sort();
+ $('#bag').innerHTML=ks.length?ks.map(k=>'<button class="chip" data-r="'+esc(k)+'" aria-label="Tirar '+esc(t(k))+' da mochila">'+esc(t(k))+(inv[k]>1?' ×'+inv[k]:'')+' ✕</button>').join(''):'<span class="mut">Vazia. Toque nas peças das árvores abaixo ou adicione pelo nome.</span>';
+ if(document.activeElement!==$('#gold'))$('#gold').value=S.gold||'';
+}
+function addItem(n){
+ const inv=S.inv[S.hero],r=R[n];
+ if(r&&r[1])r[1].forEach(c=>miss(c,inv));
+ Object.keys(inv).forEach(k=>{if(inv[k]<=0)delete inv[k]});
+ inv[n]=(inv[n]||0)+1;
+}
+function delItem(n){const inv=S.inv[S.hero];if(inv[n]>0)inv[n]--;if(!(inv[n]>0))delete inv[n]}
+$('#items').addEventListener('click',e=>{
+ const b=e.target.closest('.nd');if(!b)return;
+ if(b.dataset.on)delItem(b.dataset.n);else addItem(b.dataset.n);
+ save();items();todo();
+});
+$('#items').addEventListener('toggle',e=>{const t=e.target.dataset.t;if(!t)return;e.target.open?OPEN.add(t):OPEN.delete(t)},true);
+$('#bag').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;delItem(b.dataset.r);save();items();todo()});
+$('#gold').addEventListener('input',e=>{S.gold=+e.target.value||0;save();items()});
+$('#alln').innerHTML=NAMES.map(n=>'<option value="'+esc(t(n))+'">').join('');
+const addI=()=>{const v=$('#addi').value.trim();const n=NAMES.find(x=>t(x).toLowerCase()===v.toLowerCase()||x.toLowerCase()===v.toLowerCase());if(!n){$('#addi').setCustomValidity('Item não encontrado na lista');$('#addi').reportValidity();return}$('#addi').setCustomValidity('');$('#addi').value='';addItem(n);save();items();todo()};
+$('#addib').addEventListener('click',addI);
+$('#addi').addEventListener('keydown',e=>{if(e.key==='Enter')addI()});
+$('#addi').addEventListener('input',e=>e.target.setCustomValidity(''));
+
+function run(){
+ const h=S.hero,d=H[h],g=S.have[h];
+ $('#run-title').textContent='Sua run de '+d.name;
+ $('#tier').textContent=TIER[h];
+ $('#souv').innerHTML=d.souv.map(s=>{
+  const t=TAG[s[2]],on=g[s[0]];
+  return '<div class="it'+(on?' have':'')+(s[2]==='e'?' bad':'')+'"><button class="ck" data-k="'+s[0]+'" aria-pressed="'+!!on+'" aria-label="Marcar '+esc(s[1])+'">'+(on?'✓':'')+'</button><div><b>'+esc(s[1])+'</b><small>'+esc(s[3])+'</small></div><span class="tag '+t[1]+'">'+t[0]+'</span></div>';
+ }).join('');
+ $('#extra').innerHTML=S.extra[h].map((n,i)=>'<div class="it have"><button class="ck" data-x="'+i+'" aria-label="Remover '+esc(n)+'">✓</button><div><b>'+esc(n)+'</b><small>Anotado por você</small></div><span class="tag t-t">Extra</span></div>').join('');
+ items();
+ $('#skills').innerHTML='<ol style="margin:0;padding-left:20px">'+d.skills.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><p class="mut">'+esc(d.skillNote)+'</p>';
+ $('#exch').innerHTML=d.exch.map((x,i)=>'<span>'+(i+1)+'º '+x+'</span>').join('');
+ $('#aug').textContent=d.aug;
+ document.querySelectorAll('.hero').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===h));
+ $('#stage').value=S.stage;
+ todo();
+}
+
+$('#v-run').addEventListener('click',e=>{
+ const b=e.target.closest('.ck');if(!b)return;
+ const h=S.hero;
+ if(b.dataset.k){S.have[h][b.dataset.k]=!S.have[h][b.dataset.k]}
+ else if(b.dataset.x){S.extra[h].splice(+b.dataset.x,1)}
+ save();run();
+});
+document.querySelectorAll('.hero').forEach(b=>b.addEventListener('click',()=>{S.hero=b.dataset.h;save();run()}));
+$('#stage').addEventListener('change',e=>{S.stage=e.target.value;save();todo()});
+const addC=()=>{const v=$('#custom').value.trim();if(!v)return;S.extra[S.hero].push(v);$('#custom').value='';save();run()};
+$('#addc').addEventListener('click',addC);
+$('#custom').addEventListener('keydown',e=>{if(e.key==='Enter')addC()});
+let undo=null;
+$('#reset').addEventListener('click',()=>{
+ const b=$('#reset');
+ if(undo){S.have[S.hero]=undo.h;S.extra[S.hero]=undo.x;S.inv[S.hero]=undo.i;S.gold=undo.g;undo=null;b.textContent='Nova run';save();run();return}
+ undo={h:S.have[S.hero],x:S.extra[S.hero],i:S.inv[S.hero],g:S.gold};S.have[S.hero]={};S.extra[S.hero]=[];S.inv[S.hero]={};S.gold=0;S.stage='1';save();run();
+ b.textContent='Desfazer';setTimeout(()=>{undo=null;b.textContent='Nova run'},6000);
+});
+
+/* time */
+const HE={
+ lc:['Legion Commander','tank boss'],largo:['Largo','heal'],timber:['Timbersaw','tank aoe'],gyro:['Gyrocopter','aoe boss'],
+ lina:['Lina','aoe'],sniper:['Sniper','boss'],muerta:['Muerta','aoe boss'],kunkka:['Kunkka','tank'],veno:['Venomancer','aoe'],
+ marci:['Marci','boss'],mirana:['Mirana','boss'],hood:['Hoodwink','boss'],troll:['Troll Warlord','boss'],ds:['Dark Seer','aoe tank'],wr:['Windranger','boss'],
+ none:['Vazio','']
+};
+const RN={tank:'Tanque/disable',aoe:'Dano em área',boss:'Matador de chefe',heal:'Cura'};
+const PRE=[
+ [['lc','largo','timber'],'Largo + Legion + Timbersaw',70,'cerca de 70% no Bobo da Corte'],
+ [['lc','largo'],'Legion + Largo',67.5,'67,5%, a dupla com mais vitórias'],
+ [['largo','lc','gyro','kunkka'],'Largo + Legion + Gyrocopter + Kunkka',null,'modelo recomendado para Arlequim e Rei Boneco'],
+ [['lc','mirana'],'Legion + Mirana',65.1,'65,1%'],
+ [['lc','hood'],'Legion + Hoodwink',64,'64%, melhor dupla sem gastar Engrenagens'],
+ [['largo','lina'],'Largo + Lina',64.2,'64,2%'],
+ [['lc','timber','gyro','ds'],'Legion + Timbersaw + Gyrocopter + Dark Seer',null,'time inicial sem gastar Engrenagens']
+];
+function team(){
+ const opts=Object.keys(HE).map(k=>'<option value="'+k+'">'+HE[k][0]+'</option>').join('');
+ $('#slots').innerHTML=S.team.map((k,i)=>'<div class="slot"><select id="slot'+i+'" data-i="'+i+'" aria-label="Herói '+(i+1)+'">'+opts+'</select><div class="r">'+(HE[k][1]?HE[k][1].split(' ').map(r=>RN[r]).join(' · '):'—')+'</div></div>').join('');
+ S.team.forEach((k,i)=>$('#slot'+i).value=k);
+ const c={tank:0,aoe:0,boss:0,heal:0};
+ S.team.forEach(k=>HE[k][1].split(' ').forEach(r=>{if(r)c[r]++}));
+ const need=[['aoe',2,'Dano em área'],['tank',1,'Tanque ou disable'],['boss',1,'Matador de chefe'],['heal',1,'Cura (opcional)']];
+ $('#checks').innerHTML=need.map(n=>'<div class="cbox '+(c[n[0]]>=n[1]?'ok':'no')+'"><strong>'+c[n[0]]+' / '+n[1]+'</strong>'+n[2]+'</div>').join('');
+ $('#presets').innerHTML=PRE.map((p,i)=>'<div class="pre"><div><b>'+p[1]+'</b><div class="mut">'+p[3]+'</div></div>'+(p[2]?'<div class="bar" aria-hidden="true"><i style="width:'+p[2]+'%"></i></div>':'')+'<button class="btn ghost" data-p="'+i+'">Usar</button></div>').join('');
+}
+$('#v-time').addEventListener('change',e=>{if(e.target.dataset.i!=null){S.team[+e.target.dataset.i]=e.target.value;save();team()}});
+$('#v-time').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PRE[+b.dataset.p][0];S.team=[0,1,2,3].map(i=>p[i]||'none');save();team()});
+
+/* perks */
+const cost=n=>n*(20+(20+2*(n-1)))/2;
+const STEPS=[[6,'❤ Adicional','Uma vida a mais no começo de toda run. Compre primeiro.'],[15,'Antes do Bobo da Corte','Mantenha o ❤ Adicional e espalhe mais 9 pontos em Poder, Sobrevivência e Loja.'],[40,'Linha da sua função','Sobrevivência e Ataque para a Legion; Habilidades para Largo e Mirana; Ataque para o Gyrocopter.']];
+function perks(){
+ const v=Math.max(0,+$('#cogs').value||0);let n=0;while(cost(n+1)<=v)n++;
+ $('#pts').textContent=n;
+ $('#steps').innerHTML=STEPS.map(s=>{const c=cost(s[0]),p=Math.min(100,v/c*100);return '<div class="st'+(n>=s[0]?' done':'')+'"><div><b>'+s[1]+'</b> · '+s[0]+' pontos<div class="mut">'+s[2]+'</div></div><b>'+c.toLocaleString('pt-BR')+' Engrenagens</b><div class="bar"><i style="width:'+p+'%"></i></div></div>'}).join('');
+}
+$('#cogs').value=S.cogs;
+$('#cogs').addEventListener('input',e=>{S.cogs=+e.target.value||0;save();perks()});
+
+/* chefes */
+const B=[
+ ['Messias Mecânico (Pugna)','Chefe 1 (uma das opções)',['Concentre o dano e mate rápido.','Não fique tomando Dreno de Vida com pouca vida.']],
+ ['Fabricação de Maelrawn (Tidehunter)','Chefe 1 (uma das opções)',['Conte o Devastar: cerca de 15s entre um e outro.','Descarregue o dano na janela entre um Devastar e outro.']],
+ ['Dois Lifestealers','Chefe 1 (uma das opções)',['Foque um de cada vez.','Nunca deixe os dois enfurecidos. A arena da Legion no primeiro ajuda.']],
+ ['Construto de Ethreain (Lich)','Chefe 2 (uma das opções)',['Fique a mais de 550 das Espirais de Gelo.','Botas de Força ou Capa do Trapaceiro ajudam.']],
+ ['Réplica Rebelde (Sven)','Chefe 2 (uma das opções)',['Recue durante a Força Divina e não bata corpo a corpo.','Botas de Força ou Túnica Élfica ajudam a fugir dele.']],
+ ['Mimictron Elemental (Morphling)','Chefe 2 (uma das opções)',['Não fique usando magia sem parar.','Ataque básico funciona bem.']]
+];
+const FIN=['Tem 65 de armadura: use Couraça de Combate, Olhar do Observador e dano puro ou mágico (Contraespiral).','Reabasteça antes: nem o final nem o Bis têm Santuário. Guarde 500 a 800 de ouro para uma vida.','Depois do falso "Vitória?", o Bis começa em cerca de 2s. Não gaste o ult e saia do centro.','Se o Cogliacci encaixotar um aliado, troquem de alvo juntos e quebrem a caixa para revivê-lo. O Chifre de Minotauro também quebra.','Guarde a dissipação do Forçar o Ataque para aliados presos pelo Gancho de Carne.','Com névoa no chão, fique dentro do anel de holofote que se move.'];
+$('#boss').innerHTML=B.map(b=>'<div class="bc"><h3>'+b[0]+'</h3><div class="w">'+b[1]+'</div><ul>'+b[2].map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('')+'<div class="bc final"><h3>Cogliacci</h3><div class="w">Chefe final. A partir do Arlequim tem a segunda fase, o Bis.</div><ul>'+FIN.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+
+/* rotas */
+const V=['run','time','perks','chefes'];
+function route(){
+ const v=V.includes(location.hash.slice(1))?location.hash.slice(1):'run';
+ V.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+ document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+}
+window.addEventListener('hashchange',route);
+run();team();perks();route();
+}
+</script>
+</body>
+</html>

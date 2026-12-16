@@ -1,0 +1,204 @@
+// Prova de que a extração e o motor novo dão o mesmo resultado do painel original
+// (circo-de-bolso.html). Vale enquanto os dados não forem atualizados: depois de
+// editar data/*.json por causa de um patch, este teste deixa de fazer sentido.
+import assert from 'node:assert/strict';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { loadLegacyPanel } from '../../scripts/lib/legacy-panel.mjs';
+import { DATA } from '../../src/shared/data';
+import {
+  addItem,
+  cloneInv,
+  evalTips,
+  itemRows,
+  missingGold,
+  nearest,
+  perkCost,
+  removeItem,
+  shopLabel,
+  shoppingList,
+  teamChecks,
+} from '../../src/shared/engine';
+import type { HeroRun, Inv, Stage } from '../../src/shared/types';
+
+const panel = loadLegacyPanel(join(process.cwd(), 'circo-de-bolso.html'));
+const { H, PT, R, TAG, TIER, HE, RN, PRE, STEPS, B, FIN } = panel.data;
+
+/** Gerador pseudoaleatório com semente fixa, para o teste ser reproduzível. */
+function rng(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const ALL_ITEMS = Object.keys(R);
+
+function randomInv(rand: () => number, pool: string[], max: number): Inv {
+  const inv: Inv = {};
+  const n = Math.floor(rand() * (max + 1));
+  for (let i = 0; i < n; i++) {
+    const name = pool[Math.floor(rand() * pool.length)] as string;
+    inv[name] = (inv[name] ?? 0) + 1;
+  }
+  return inv;
+}
+
+test('dados: heróis, lembranças, itens, skills e avaliação iguais ao painel', () => {
+  assert.deepEqual(DATA.heroes.order, Object.keys(H));
+  for (const [id, h] of Object.entries(H)) {
+    const d = DATA.heroes.heroes[id];
+    assert.ok(d, id);
+    assert.equal(d.name, h.name);
+    assert.equal(d.rating, TIER[id]);
+    assert.deepEqual(
+      d.souvenirs.map((s) => [s.id, s.name, s.tag, s.note]),
+      h.souv,
+    );
+    assert.deepEqual(
+      d.items.map((i) => [i.name, i.note]),
+      h.items,
+    );
+    assert.deepEqual(d.skills, h.skills);
+    assert.equal(d.skillNote, h.skillNote);
+    assert.deepEqual(d.exchange, h.exch);
+    assert.equal(d.augments, h.aug);
+  }
+  assert.deepEqual(
+    DATA.heroes.tags,
+    Object.fromEntries(Object.entries(TAG).map(([k, v]) => [k, v[0]])),
+  );
+});
+
+test('dados: receitas, nomes em português, chefes, composição e Troca Estranha iguais ao painel', () => {
+  assert.deepEqual(Object.keys(DATA.recipes), Object.keys(R));
+  for (const [name, r] of Object.entries(R)) {
+    const d = DATA.recipes[name];
+    assert.deepEqual([d?.cost, d?.components, d?.recipe], [r[0], r[1], r[2]], name);
+  }
+  assert.deepEqual(DATA.ptBr.items, PT);
+  assert.deepEqual(
+    DATA.bosses.bosses.map((b) => [b.name, b.when, b.tips]),
+    B,
+  );
+  assert.deepEqual(DATA.bosses.final.tips, FIN);
+  assert.deepEqual(DATA.teams.roles, RN);
+  for (const [id, [name, roles]] of Object.entries(HE)) {
+    if (id === 'none') continue;
+    assert.equal(DATA.teams.heroes[id]?.name, name);
+    assert.equal(DATA.teams.heroes[id]?.roles.join(' '), roles);
+  }
+  assert.deepEqual(
+    DATA.teams.presets.map((p) => [p.heroes, p.name, p.winRate, p.note]),
+    PRE,
+  );
+  assert.deepEqual(
+    DATA.perks.steps.map((s) => [s.points, s.title, s.note]),
+    STEPS,
+  );
+  for (const n of [0, 1, 2, 6, 15, 40, 99]) assert.equal(perkCost(n), panel.cost(n), `custo de ${n} pontos`);
+});
+
+test('motor: ouro que falta e lista de compras iguais ao painel (inventários aleatórios)', () => {
+  const rand = rng(20261216);
+  for (let i = 0; i < 4000; i++) {
+    const target = ALL_ITEMS[Math.floor(rand() * ALL_ITEMS.length)] as string;
+    const inv = randomInv(rand, ALL_ITEMS, 8);
+    assert.equal(missingGold(target, cloneInv(inv)), panel.miss(target, inv), `${target} com ${JSON.stringify(inv)}`);
+    assert.deepEqual(
+      shoppingList(target, cloneInv(inv)).map(shopLabel),
+      panel.shop(target, inv),
+      `compras de ${target} com ${JSON.stringify(inv)}`,
+    );
+  }
+});
+
+test('motor: adicionar e tirar da mochila iguais ao painel', () => {
+  const rand = rng(7);
+  for (let i = 0; i < 1500; i++) {
+    const start = randomInv(rand, ALL_ITEMS, 6);
+    const ops: ['add' | 'del', string][] = [];
+    const mine = cloneInv(start);
+    for (let k = 0; k < 6; k++) {
+      const name = ALL_ITEMS[Math.floor(rand() * ALL_ITEMS.length)] as string;
+      const op = rand() < 0.7 ? 'add' : 'del';
+      ops.push([op, name]);
+      if (op === 'add') addItem(mine, name);
+      else removeItem(mine, name);
+    }
+    assert.deepEqual(mine, panel.applyInv('lc', start, ops), `${JSON.stringify(start)} + ${JSON.stringify(ops)}`);
+  }
+});
+
+test('motor: "mais perto de concluir" na mesma ordem do painel', () => {
+  // Reproduz a ordenação do painel a partir das funções originais miss() e R.
+  const rand = rng(99);
+  for (const hero of Object.keys(H)) {
+    const targets = (H[hero]?.items ?? []).map((t) => t[0]);
+    const pool = [...new Set(targets.flatMap((t) => closure(t)))];
+    for (let i = 0; i < 800; i++) {
+      const inv = randomInv(rand, pool, 7);
+      const legacy = targets
+        .map((n, idx) => {
+          const tot = (R[n] as [number])[0];
+          const m = panel.miss(n, inv);
+          return { n, i: idx, m, p: Math.round(((tot - m) / tot) * 100), done: m === 0 };
+        })
+        .filter((x) => !x.done)
+        .sort((a, b) => Number(b.p > 0) - Number(a.p > 0) || (a.p > 0 ? a.m - b.m : a.i - b.i))
+        .slice(0, 3)
+        .map((x) => [x.n, x.m, x.p]);
+      const mine = nearest(itemRows(hero, inv)).map((r) => [r.name, r.missing, r.pct]);
+      assert.deepEqual(mine, legacy, `${hero} com ${JSON.stringify(inv)}`);
+    }
+  }
+});
+
+function closure(name: string): string[] {
+  const r = R[name];
+  return [name, ...((r && r[1]) || []).flatMap((c) => closure(c))];
+}
+
+test('dicas "O que fazer agora" idênticas ao painel (estados aleatórios)', () => {
+  const rand = rng(424242);
+  const toHtml = (hero: string, run: HeroRun) =>
+    evalTips(hero, run)
+      .map((t) => `<li${t.warn ? ' class="warn"' : ''}>${t.text.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</li>`)
+      .join('');
+
+  let cases = 0;
+  for (const hero of Object.keys(H)) {
+    const souv = (H[hero]?.souv ?? []).map((s) => s[0]);
+    const targets = (H[hero]?.items ?? []).map((t) => t[0]);
+    for (let i = 0; i < 3000; i++) {
+      const have: Record<string, boolean> = {};
+      const density = rand();
+      for (const id of souv) if (rand() < density) have[id] = true;
+      const extra = Array.from({ length: Math.floor(rand() * 4) }, (_, k) => `Extra ${k}`);
+      const inv = randomInv(rand, rand() < 0.8 ? targets : ALL_ITEMS, 5);
+      const stage = (1 + Math.floor(rand() * 4)) as Stage;
+      const run: HeroRun = { have, extra, inv, gold: 0, stage };
+      assert.equal(
+        toHtml(hero, run),
+        panel.todoHtml({ hero, stage, have, extra, inv }),
+        `${hero} ato ${stage} ${JSON.stringify({ have, extra, inv })}`,
+      );
+      cases++;
+    }
+  }
+  assert.equal(cases, 12000);
+});
+
+test('composição: contagem de papéis igual à do painel', () => {
+  const ids = Object.keys(HE);
+  const rand = rng(5);
+  for (let i = 0; i < 500; i++) {
+    const team = [0, 1, 2, 3].map(() => ids[Math.floor(rand() * ids.length)] as string);
+    const c: Record<string, number> = { tank: 0, aoe: 0, boss: 0, heal: 0 };
+    for (const k of team) for (const r of (HE[k]?.[1] ?? '').split(' ')) if (r) c[r] = (c[r] ?? 0) + 1;
+    for (const check of teamChecks(team)) assert.equal(check.count, c[check.role], `${team} ${check.role}`);
+  }
+});
