@@ -1,7 +1,8 @@
-# Instalador para Windows. Rode: npm run dist  (sai em release/)
+# Instalador para Windows. Rode: npm run dist  (sai em release/). As versões públicas são montadas
+# pelo GitHub (.github/workflows/release.yml), a partir do código público.
 appId: com.costaneto.circodebolso
-productName: Circo de Bolso
-copyright: Ferramenta pessoal, sem vínculo com a Valve.
+productName: Pocket Circus
+copyright: Copyright © 2026 Costa Neto. MIT License. Not affiliated with Valve.
 
 directories:
   output: release
@@ -18,8 +19,11 @@ removePackageScripts: true
 # Usa o Electron já instalado no projeto, na versão exata do package-lock.
 electronDist: node_modules/electron/dist
 electronLanguages:
-  - pt-BR
   - en-US
+  - pt-BR
+  - es
+  - es-419
+  - ru
 publish: null
 
 win:
@@ -37,21 +41,25 @@ nsis:
   perMachine: false
   allowElevation: false
   packElevateHelper: false
-  language: "1046"
+  # Um clique: a língua do Windows escolhe os textos (inclusive a pergunta do preenchimento automático).
+  language: "1033"
   installerLanguages:
+    - en_US
     - pt_BR
+    - es_ES
+    - ru_RU
   createDesktopShortcut: true
   createStartMenuShortcut: true
-  shortcutName: Circo de Bolso
-  uninstallDisplayName: Circo de Bolso
+  shortcutName: Pocket Circus
+  uninstallDisplayName: Pocket Circus
   runAfterFinish: true
-  # Desinstalar não apaga as runs salvas.
+  # Desinstalar não apaga as runs salvas (a integração com o Dota, sim: build/installer.nsh).
   deleteAppDataOnUninstall: false
   # O app não se atualiza sozinho: dispensa o formato de atualização em pedaços (instalador menor)
   # e apaga a cópia do instalador que o modelo guardaria em %LOCALAPPDATA% (build/installer.nsh).
   differentialPackage: false
   include: build/installer.nsh
-  artifactName: Circo-de-Bolso-Instalador-${version}.${ext}
+  artifactName: Pocket-Circus-Setup-${version}.${ext}
 
 # Trava o executável: ele só roda o app que veio no instalador.
 electronFuses:
