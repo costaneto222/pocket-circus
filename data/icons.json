@@ -1,0 +1,1297 @@
+{
+  "note": "Ícones dos itens e das lembranças (arte da Valve, fora da licença MIT: assets/items/NOTICE.md). Gerado por \"npm run mode -- write\" a partir dos arquivos do jogo. Não edite à mão.",
+  "recipe": "recipe",
+  "items": {
+    "Aether Lens": "aether_lens",
+    "Aghanim's Scepter": "ultimate_scepter",
+    "Apex": "apex",
+    "Arcane Blink": "arcane_blink",
+    "Arcanist's Armor": "force_field",
+    "Armlet of Mordiggian": "armlet",
+    "Assault Cuirass": "assault",
+    "Ballista": "ballista",
+    "Band of Elvenskin": "boots_of_elves",
+    "Belt of Strength": "belt_of_strength",
+    "Black King Bar": "black_king_bar",
+    "Blade of Alacrity": "blade_of_alacrity",
+    "Blades of Attack": "blades_of_attack",
+    "Blink Dagger": "blink",
+    "Blitz Knuckles": "blitz_knuckles",
+    "Bloodstone": "bloodstone",
+    "Bloodthorn": "bloodthorn",
+    "Boots of Bearing": "boots_of_bearing",
+    "Boots of Speed": "boots",
+    "Bracer": "bracer",
+    "Broadsword": "broadsword",
+    "Broom Handle": "broom_handle",
+    "Buckler": "buckler",
+    "Butterfly": "butterfly",
+    "Chainmail": "chainmail",
+    "Chasm Stone": "chasm_stone",
+    "Circlet": "circlet",
+    "Claymore": "claymore",
+    "Cloak": "cloak",
+    "Consecrated Wraps": "consecrated_wraps",
+    "Crimson Guard": "crimson_guard",
+    "Crown": "crown",
+    "Crystalys": "lesser_crit",
+    "Daedalus": "greater_crit",
+    "Demon Edge": "demon_edge",
+    "Desolator": "desolator",
+    "Diadem": "diadem",
+    "Dragon Lance": "dragon_lance",
+    "Drum of Endurance": "ancient_janggo",
+    "Eaglesong": "eagle",
+    "Elven Tunic": "dc_elven_tunic",
+    "Enchanted Quiver": "dc_enchanted_quiver",
+    "Energy Booster": "energy_booster",
+    "Eul's Scepter of Divinity": "cyclone",
+    "Eye of Skadi": "skadi",
+    "Fairy's Trinket": "dc_fairy_trinket",
+    "Falcon Blade": "falcon_blade",
+    "Fluffy Hat": "fluffy_hat",
+    "Force Boots": "force_boots",
+    "Force Staff": "force_staff",
+    "Gauntlets of Strength": "gauntlets",
+    "Giant's Ring": "dc_giants_ring",
+    "Glimmer Cape": "glimmer_cape",
+    "Gloves of Haste": "gloves",
+    "Havoc Hammer": "havoc_hammer",
+    "Headdress": "headdress",
+    "Helm of Iron Will": "helm_of_iron_will",
+    "Hydra's Breath": "hydras_breath",
+    "Hyperstone": "hyperstone",
+    "Kaya": "kaya",
+    "Keen Optic": "keen_optic",
+    "Khanda": "angels_demise",
+    "Mage Slayer": "mage_slayer",
+    "Mantle of Intelligence": "mantle",
+    "Mask of Madness": "mask_of_madness",
+    "Meteor Hammer": "meteor_hammer",
+    "Minotaur Horn": "minotaur_horn",
+    "Mithril Hammer": "mithril_hammer",
+    "Monkey King Bar": "monkey_king_bar",
+    "Moon Shard": "moon_shard",
+    "Morbid Mask": "lifesteal",
+    "Mystic Staff": "mystic_staff",
+    "Oblivion Staff": "oblivion_staff",
+    "Octarine Core": "octarine_core",
+    "Ogre Axe": "ogre_axe",
+    "Orb of Blight": "blight_stone",
+    "Orb of Frost": "orb_of_frost",
+    "Orb of Venom": "orb_of_venom",
+    "Orchid Malevolence": "orchid",
+    "Paladin Sword": "dc_paladin_sword",
+    "Parasma": "devastator",
+    "Pavise": "pavise",
+    "Pelt of the Old Wolf": "pelt_of_the_old_wolf",
+    "Penta-Edged Sword": "penta_edged_sword",
+    "Perseverance": "pers",
+    "Phase Boots": "phase_boots",
+    "Phylactery": "phylactery",
+    "Pipe of Insight": "pipe",
+    "Platemail": "platemail",
+    "Point Booster": "point_booster",
+    "Power Treads": "power_treads",
+    "Prince's Knife": "princes_knife",
+    "Quarterstaff": "quarterstaff",
+    "Quelling Blade": "quelling_blade",
+    "Quickening Charm": "dc_quickening_charm",
+    "Radiance": "radiance",
+    "Reaver": "reaver",
+    "Ring of Basilius": "ring_of_basilius",
+    "Ring of Health": "ring_of_health",
+    "Ring of Protection": "ring_of_protection",
+    "Ring of Regen": "ring_of_regen",
+    "Ring of Tarrasque": "ring_of_tarrasque",
+    "Ristul's Devotion": "ristuls_devotion",
+    "Robe of the Magi": "robe",
+    "Sabatons of Mordiggian": "berserkers_sabatons",
+    "Sacred Relic": "relic",
+    "Sage's Mask": "sobi_mask",
+    "Sange": "sange",
+    "Sange and Yasha": "sange_and_yasha",
+    "Satanic": "satanic",
+    "Shadow Amulet": "shadow_amulet",
+    "Shawl": "shawl",
+    "Shiva's Guard": "shivas_guard",
+    "Slippers of the Abyss": "slippers_of_the_abyss",
+    "Solar Crest": "solar_crest",
+    "Soul Booster": "soul_booster",
+    "Specialist's Array": "specialists_array",
+    "Spell Prism": "dc_spell_prism",
+    "Splintmail": "splintmail",
+    "Staff of Wizardry": "staff_of_wizardry",
+    "Starforge": "starforge",
+    "Swift Blink": "swift_blink",
+    "Talisman of Evasion": "talisman_of_evasion",
+    "Telescope": "spy_gadget",
+    "Tiara of Selemene": "tiara_of_selemene",
+    "Timeless Relic": "dc_timeless_relic",
+    "Tranquil Boots": "tranquil_boots",
+    "Treads of Ermacor": "treads_of_ermacor",
+    "Trickster Cloak": "dc_trickster_cloak",
+    "Trident": "dc_trident",
+    "Ultimate Orb": "ultimate_orb",
+    "Vambrace": "vambrace",
+    "Vampire Fangs": "vampire_fangs",
+    "Vanguard": "vanguard",
+    "Veil of Discord": "veil_of_discord",
+    "Vermillion Robe": "vermillion_robe",
+    "Vindicator's Axe": "vindicators_axe",
+    "Vitality Booster": "vitality_booster",
+    "Vladmir's Offering": "vladmir",
+    "Void Stone": "void_stone",
+    "Voodoo Mask": "voodoo_mask",
+    "Wand of the Brine": "wand_of_the_brine",
+    "Watcher's Gaze": "watchers_gaze",
+    "Wind Lace": "wind_lace",
+    "Wind Waker": "wind_waker",
+    "Witch Blade": "witch_blade",
+    "Wizard Hat": "wizard_hat",
+    "Yasha": "yasha"
+  },
+  "souvenirs": {
+    "lc": {
+      "gauntlet": [
+        "dark_carnival_relic_stonehall_gauntlet"
+      ],
+      "warhorn": [
+        "dark_carnival_relic_commanders_warhorn"
+      ],
+      "pole": [
+        "dark_carnival_relic_kraken_shell"
+      ],
+      "katana": [
+        "dark_carnival_relic_blade_dance"
+      ],
+      "prowlers": [
+        "dark_carnival_relic_spectral_prowlers"
+      ],
+      "emblem": [
+        "dark_carnival_relic_bronze_legion_emblem"
+      ],
+      "helix": [
+        "dark_carnival_relic_counter_helix"
+      ],
+      "shop": [
+        "dark_carnival_relic_shopkeepers_favor"
+      ],
+      "snowball": [
+        "dark_carnival_relic_tag_team"
+      ],
+      "pyre": [
+        "dark_carnival_relic_pyrebrand"
+      ],
+      "circlet": [
+        "dark_carnival_relic_purification"
+      ],
+      "cutlass": [
+        "dark_carnival_relic_admirals_cutlass"
+      ],
+      "veil": [
+        "dark_carnival_relic_veil_of_avernus"
+      ],
+      "backplate": [
+        "dark_carnival_relic_bristleback"
+      ],
+      "skip": [
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_old_pebble",
+        "dark_carnival_relic_holy_persuasion",
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_gummy_vitamin"
+      ]
+    },
+    "arc": {
+      "blastfire": [
+        "dark_carnival_relic_blastfire_wraith"
+      ],
+      "bubble": [
+        "dark_carnival_relic_double_bubble"
+      ],
+      "gatling": [
+        "dark_carnival_relic_gatling_core"
+      ],
+      "sidegun": [
+        "dark_carnival_relic_side_gunner"
+      ],
+      "tachi": [
+        "dark_carnival_relic_kazurai_katana"
+      ],
+      "attune": [
+        "dark_carnival_relic_attunement_core"
+      ],
+      "flux": [
+        "dark_carnival_relic_flux_repulsor"
+      ],
+      "beacon": [
+        "dark_carnival_relic_deploy_turrets"
+      ],
+      "skip": [
+        "dark_carnival_relic_shopkeepers_favor",
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_gummy_vitamin",
+        "dark_carnival_relic_old_pebble",
+        "dark_carnival_relic_proximity_mine",
+        "dark_carnival_relic_spectral_prowlers"
+      ]
+    },
+    "axe": {
+      "rotor": [
+        "dark_carnival_relic_raging_rotor"
+      ],
+      "spear": [
+        "dark_carnival_relic_berserkers_blood"
+      ],
+      "banner": [
+        "dark_carnival_relic_red_mist_war_drum"
+      ],
+      "saw": [
+        "dark_carnival_relic_whirling_death"
+      ],
+      "chasuble": [
+        "dark_carnival_relic_shadow_wave"
+      ],
+      "stew": [
+        "dark_carnival_relic_bloody_stew"
+      ],
+      "whetstone": [
+        "dark_carnival_relic_executioners_whetstone"
+      ],
+      "pole": [
+        "dark_carnival_relic_kraken_shell"
+      ],
+      "cutlass": [
+        "dark_carnival_relic_admirals_cutlass"
+      ],
+      "backplate": [
+        "dark_carnival_relic_bristleback"
+      ],
+      "skip": [
+        "dark_carnival_relic_shopkeepers_favor",
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_gummy_vitamin",
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_old_pebble",
+        "dark_carnival_relic_proximity_mine"
+      ]
+    },
+    "bex": {
+      "orb": [
+        "bex_howling_mass"
+      ],
+      "staff": [
+        "dark_carnival_relic_arcane_bolt"
+      ],
+      "voodoo": [
+        "dark_carnival_relic_death_ward"
+      ],
+      "gorgon": [
+        "dark_carnival_relic_gorgons_gem"
+      ],
+      "runes": [
+        "dark_carnival_relic_runic_infusion"
+      ],
+      "bilesac": [
+        "bex_cosmic_horrors"
+      ],
+      "whistle": [
+        "bex_shriek"
+      ],
+      "wraps": [
+        "bex_eldritch_grasp"
+      ],
+      "skip": [
+        "dark_carnival_relic_shopkeepers_favor",
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_old_pebble",
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_proximity_mine"
+      ]
+    },
+    "cm": {
+      "beacon": [
+        "dark_carnival_relic_deploy_turrets"
+      ],
+      "bell": [
+        "dark_carnival_relic_froglings"
+      ],
+      "staff": [
+        "dark_carnival_relic_arcane_bolt"
+      ],
+      "gorgon": [
+        "dark_carnival_relic_gorgons_gem"
+      ],
+      "locket": [
+        "dark_carnival_relic_frosty_locket"
+      ],
+      "coat": [
+        "dark_carnival_relic_arctic_coat"
+      ],
+      "cane": [
+        "dark_carnival_relic_chilling_cane"
+      ],
+      "igloo": [
+        "dark_carnival_relic_miniature_igloo"
+      ],
+      "skip": [
+        "dark_carnival_relic_shopkeepers_favor",
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_aggrons_lucky_tibia",
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_proximity_mine"
+      ]
+    },
+    "ds": {
+      "mirror": [
+        "dark_carnival_relic_pocket_mirror"
+      ],
+      "claws": [
+        "dark_carnival_relic_trample_hooves"
+      ],
+      "staff": [
+        "dark_carnival_relic_arcane_bolt"
+      ],
+      "frost": [
+        "dark_carnival_relic_frostbite_skull"
+      ],
+      "runes": [
+        "dark_carnival_relic_runic_infusion"
+      ],
+      "gorgon": [
+        "dark_carnival_relic_gorgons_gem"
+      ],
+      "kaleido": [
+        "dark_carnival_relic_ishkafels_kaleidoscope"
+      ],
+      "knuckles": [
+        "dark_carnival_relic_quantum_knuckles"
+      ],
+      "belt": [
+        "dark_carnival_relic_damathryx_belt"
+      ],
+      "grimoire": [
+        "dark_carnival_relic_bone_guard"
+      ],
+      "skip": [
+        "dark_carnival_relic_shopkeepers_favor",
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_unicycle"
+      ]
+    },
+    "dawn": {
+      "battery": [
+        "dawnbreaker_luminosity"
+      ],
+      "pulsar": [
+        "dawnbreaker_solar_guardian"
+      ],
+      "runes": [
+        "dark_carnival_relic_runic_infusion"
+      ],
+      "saw": [
+        "dark_carnival_relic_whirling_death"
+      ],
+      "circlet": [
+        "dark_carnival_relic_purification"
+      ],
+      "hammer": [
+        "dawnbreaker_celestial_hammer"
+      ],
+      "sunward": [
+        "dawnbreaker_fire_wreath"
+      ],
+      "veil": [
+        "dark_carnival_relic_veil_of_avernus"
+      ],
+      "pebble": [
+        "dark_carnival_relic_old_pebble"
+      ],
+      "slom": [
+        "dark_carnival_relic_wild_raptors"
+      ],
+      "skip": [
+        "dark_carnival_relic_shopkeepers_favor",
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_gummy_vitamin"
+      ]
+    },
+    "dazzle": {
+      "bell": [
+        "dark_carnival_relic_froglings"
+      ],
+      "orchid": [
+        "dark_carnival_relic_hexbloom_orchid"
+      ],
+      "circlet": [
+        "dark_carnival_relic_purification"
+      ],
+      "paragon": [
+        "dark_carnival_relic_healing_hammer"
+      ],
+      "dezun": [
+        "dark_carnival_relic_dezun_charm"
+      ],
+      "sigil": [
+        "dark_carnival_relic_nothl_sigil"
+      ],
+      "staff": [
+        "dark_carnival_relic_arcane_bolt"
+      ],
+      "cloak": [
+        "dark_carnival_relic_gravediggers_cloak"
+      ],
+      "skip": [
+        "dark_carnival_relic_shopkeepers_favor",
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_unicycle"
+      ]
+    },
+    "gyro": {
+      "cape": [
+        "dark_carnival_relic_tailwind"
+      ],
+      "rig": [
+        "dark_carnival_relic_rocket_rig"
+      ],
+      "staff": [
+        "dark_carnival_relic_arcane_bolt"
+      ],
+      "gauntlets": [
+        "dark_carnival_relic_lightning_hands"
+      ],
+      "napalm": [
+        "dark_carnival_relic_napalm_array"
+      ],
+      "tachi": [
+        "dark_carnival_relic_kazurai_katana"
+      ],
+      "gatling": [
+        "dark_carnival_relic_gatling_core"
+      ],
+      "radio": [
+        "dark_carnival_relic_aviators_radio"
+      ],
+      "wingman": [
+        "dark_carnival_relic_wingmans_badge"
+      ],
+      "glaive": [
+        "dark_carnival_relic_moon_glaive"
+      ],
+      "jaw": [
+        "dark_carnival_relic_jaw_of_the_vile"
+      ],
+      "skip": [
+        "dark_carnival_relic_shopkeepers_favor",
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_gummy_vitamin"
+      ]
+    },
+    "hood": {
+      "seed": [
+        "dark_carnival_relic_seed_repeater"
+      ],
+      "sidegun": [
+        "dark_carnival_relic_side_gunner"
+      ],
+      "katana": [
+        "dark_carnival_relic_blade_dance"
+      ],
+      "scope": [
+        "dark_carnival_relic_squirrel_scope"
+      ],
+      "caltrops": [
+        "dark_carnival_relic_conifer_caltrops"
+      ],
+      "shop": [
+        "dark_carnival_relic_shopkeepers_favor"
+      ],
+      "beacon": [
+        "dark_carnival_relic_deploy_turrets"
+      ],
+      "skull": [
+        "dark_carnival_relic_frostbite_skull"
+      ],
+      "net": [
+        "dark_carnival_relic_bandits_net"
+      ],
+      "skip": [
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_old_pebble",
+        "dark_carnival_relic_proximity_mine"
+      ]
+    },
+    "invoker": {
+      "gauntlets": [
+        "dark_carnival_relic_lightning_hands"
+      ],
+      "scion": [
+        "dark_carnival_relic_arcane_bolt"
+      ],
+      "lens": [
+        "dark_carnival_relic_emberfall_gauntlets"
+      ],
+      "sidegun": [
+        "dark_carnival_relic_side_gunner"
+      ],
+      "gem": [
+        "dark_carnival_relic_gorgons_gem"
+      ],
+      "boots": [
+        "dark_carnival_relic_proximity_mine"
+      ],
+      "meteor": [
+        "dark_carnival_relic_meteoric_lodestone"
+      ],
+      "mirror": [
+        "dark_carnival_relic_solar_mirror"
+      ],
+      "splinter": [
+        "dark_carnival_relic_frostbound_compass"
+      ],
+      "magus": [
+        "dark_carnival_relic_curiosity"
+      ],
+      "calming": [
+        "dark_carnival_relic_healing_ward"
+      ],
+      "skip": [
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_holy_persuasion"
+      ]
+    },
+    "kotl": {
+      "wstaff": [
+        "dark_carnival_relic_wizards_staff"
+      ],
+      "gem": [
+        "dark_carnival_relic_gorgons_gem"
+      ],
+      "circlet": [
+        "dark_carnival_relic_purification"
+      ],
+      "scion": [
+        "dark_carnival_relic_arcane_bolt"
+      ],
+      "beads": [
+        "dark_carnival_relic_prayer_beads"
+      ],
+      "shroud": [
+        "dark_carnival_relic_sanctified_shroud"
+      ],
+      "saddle": [
+        "dark_carnival_relic_celestial_saddle"
+      ],
+      "threads": [
+        "dark_carnival_relic_tether"
+      ],
+      "magus": [
+        "dark_carnival_relic_curiosity"
+      ],
+      "skip": [
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_proximity_mine"
+      ]
+    },
+    "kez": {
+      "katana": [
+        "dark_carnival_relic_blade_dance"
+      ],
+      "spear": [
+        "dark_carnival_relic_juxtapose"
+      ],
+      "snowball": [
+        "dark_carnival_relic_tag_team"
+      ],
+      "charm": [
+        "dark_carnival_relic_shadowhawks_charm"
+      ],
+      "uchi": [
+        "dark_carnival_relic_resonant_uchigatana"
+      ],
+      "sidegun": [
+        "dark_carnival_relic_side_gunner"
+      ],
+      "cape": [
+        "dark_carnival_relic_tailwind"
+      ],
+      "jaw": [
+        "dark_carnival_relic_jaw_of_the_vile"
+      ],
+      "kraw": [
+        "dark_carnival_relic_kraws_old_faithful"
+      ],
+      "talon": [
+        "dark_carnival_relic_adepts_talon"
+      ],
+      "slyrak": [
+        "dark_carnival_relic_eldwurms_heart"
+      ],
+      "shop": [
+        "dark_carnival_relic_shopkeepers_favor"
+      ],
+      "skip": [
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_admirals_cutlass",
+        "dark_carnival_relic_old_pebble"
+      ]
+    },
+    "kunkka": {
+      "wheel": [
+        "dark_carnival_relic_captains_wheel"
+      ],
+      "katana": [
+        "dark_carnival_relic_blade_dance"
+      ],
+      "magus": [
+        "dark_carnival_relic_curiosity"
+      ],
+      "scion": [
+        "dark_carnival_relic_arcane_bolt"
+      ],
+      "snowball": [
+        "dark_carnival_relic_tag_team"
+      ],
+      "boat": [
+        "dark_carnival_relic_tiny_boat"
+      ],
+      "cutlass": [
+        "dark_carnival_relic_claddish_cutlass"
+      ],
+      "legs": [
+        "dark_carnival_relic_sea_legs"
+      ],
+      "backplate": [
+        "dark_carnival_relic_bristleback"
+      ],
+      "shop": [
+        "dark_carnival_relic_shopkeepers_favor"
+      ],
+      "skip": [
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_old_pebble",
+        "dark_carnival_relic_proximity_mine"
+      ]
+    },
+    "largo": {
+      "totem": [
+        "dark_carnival_relic_nishai_totem"
+      ],
+      "threads": [
+        "dark_carnival_relic_tether"
+      ],
+      "swan": [
+        "dark_carnival_relic_swan_song_score"
+      ],
+      "flippers": [
+        "dark_carnival_relic_frogling_flippers"
+      ],
+      "staff": [
+        "dark_carnival_relic_arcane_bolt"
+      ],
+      "frostburn": [
+        "dark_carnival_relic_frostbite_skull"
+      ],
+      "circlet": [
+        "dark_carnival_relic_purification"
+      ],
+      "gullet": [
+        "dark_carnival_relic_bottomless_gullet"
+      ],
+      "metro": [
+        "dark_carnival_relic_stomping_metronome"
+      ],
+      "ball": [
+        "dark_carnival_relic_wisp_spirits"
+      ],
+      "shop": [
+        "dark_carnival_relic_shopkeepers_favor"
+      ],
+      "skip": [
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_proximity_mine",
+        "dark_carnival_relic_old_pebble"
+      ]
+    },
+    "lina": {
+      "bolt": [
+        "dark_carnival_relic_splintered_bolt"
+      ],
+      "hat": [
+        "dark_carnival_relic_overload"
+      ],
+      "storm": [
+        "dark_carnival_relic_stormcrafters_armor"
+      ],
+      "gem": [
+        "dark_carnival_relic_gorgons_gem"
+      ],
+      "cape": [
+        "dark_carnival_relic_tailwind"
+      ],
+      "gunner": [
+        "dark_carnival_relic_side_gunner"
+      ],
+      "core": [
+        "dark_carnival_relic_brightest_core"
+      ],
+      "wings": [
+        "dark_carnival_relic_dancing_dragon"
+      ],
+      "beacon": [
+        "dark_carnival_relic_deploy_turrets"
+      ],
+      "magus": [
+        "dark_carnival_relic_curiosity"
+      ],
+      "smolder": [
+        "dark_carnival_relic_smoldering_soul"
+      ],
+      "shop": [
+        "dark_carnival_relic_shopkeepers_favor"
+      ],
+      "skip": [
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_old_pebble"
+      ]
+    },
+    "marci": {
+      "tempest": [
+        "dark_carnival_relic_tempest_wraps"
+      ],
+      "springstep": [
+        "dark_carnival_relic_springstep_boots"
+      ],
+      "cape": [
+        "dark_carnival_relic_tailwind"
+      ],
+      "tachi": [
+        "dark_carnival_relic_kazurai_katana"
+      ],
+      "prowlers": [
+        "dark_carnival_relic_spectral_prowlers"
+      ],
+      "sash": [
+        "dark_carnival_relic_royal_escort_sash"
+      ],
+      "cutlass": [
+        "dark_carnival_relic_admirals_cutlass"
+      ],
+      "porter": [
+        "dark_carnival_relic_porters_gauntlets"
+      ],
+      "skip": [
+        "dark_carnival_relic_shopkeepers_favor",
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_gummy_vitamin"
+      ]
+    },
+    "mars": {
+      "colosseum": [
+        "dark_carnival_relic_colosseum"
+      ],
+      "saw": [
+        "dark_carnival_relic_whirling_death"
+      ],
+      "snowball": [
+        "dark_carnival_relic_tag_team"
+      ],
+      "boomstick": [
+        "dark_carnival_relic_boomstick"
+      ],
+      "standard": [
+        "dark_carnival_relic_legion_standard"
+      ],
+      "rebuke": [
+        "dark_carnival_relic_total_rebuke"
+      ],
+      "pole": [
+        "dark_carnival_relic_kraken_shell"
+      ],
+      "cutlass": [
+        "dark_carnival_relic_admirals_cutlass"
+      ],
+      "skip": [
+        "dark_carnival_relic_shopkeepers_favor",
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_gummy_vitamin"
+      ]
+    },
+    "mirana": {
+      "sunburst": [
+        "dark_carnival_relic_sunburst_quiver"
+      ],
+      "sidegun": [
+        "dark_carnival_relic_side_gunner"
+      ],
+      "tachi": [
+        "dark_carnival_relic_kazurai_katana"
+      ],
+      "cape": [
+        "dark_carnival_relic_tailwind"
+      ],
+      "starcaller": [
+        "dark_carnival_relic_starcallers_sight"
+      ],
+      "saddle": [
+        "dark_carnival_relic_moonstrider_saddle"
+      ],
+      "fletching": [
+        "dark_carnival_relic_moonlit_fletching"
+      ],
+      "beacon": [
+        "dark_carnival_relic_deploy_turrets"
+      ],
+      "skip": [
+        "dark_carnival_relic_shopkeepers_favor",
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_gummy_vitamin"
+      ]
+    },
+    "muerta": {
+      "gorgon": [
+        "dark_carnival_relic_gorgons_gem"
+      ],
+      "gatling": [
+        "dark_carnival_relic_gatling_core"
+      ],
+      "sidegun": [
+        "dark_carnival_relic_side_gunner"
+      ],
+      "storm": [
+        "dark_carnival_relic_stormcrafters_armor"
+      ],
+      "flintlocks": [
+        "dark_carnival_relic_deadeye_flintlocks"
+      ],
+      "shroud": [
+        "dark_carnival_relic_veilwalkers_shroud"
+      ],
+      "round": [
+        "dark_carnival_relic_restless_round"
+      ],
+      "charm": [
+        "dark_carnival_relic_revenant_charm"
+      ],
+      "pincer": [
+        "dark_carnival_relic_caustic_finale"
+      ],
+      "skip": [
+        "dark_carnival_relic_shopkeepers_favor",
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_gummy_vitamin"
+      ]
+    },
+    "oracle": {
+      "manuscripts": [
+        "dark_carnival_relic_false_prophets_manuscripts"
+      ],
+      "spark": [
+        "dark_carnival_relic_pyromancers_flint"
+      ],
+      "bell": [
+        "dark_carnival_relic_froglings"
+      ],
+      "scion": [
+        "dark_carnival_relic_arcane_bolt"
+      ],
+      "threads": [
+        "dark_carnival_relic_fatespinners_threads"
+      ],
+      "wheel": [
+        "dark_carnival_relic_wheel_of_fortune"
+      ],
+      "mask": [
+        "dark_carnival_relic_healing_ward"
+      ],
+      "favor": [
+        "dark_carnival_relic_shopkeepers_favor"
+      ],
+      "skip": [
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_admirals_cutlass",
+        "dark_carnival_relic_old_pebble",
+        "dark_carnival_relic_proximity_mine",
+        "dark_carnival_relic_holy_persuasion"
+      ]
+    },
+    "snap": {
+      "spread": [
+        "dark_carnival_relic_spread_shooter"
+      ],
+      "gunner": [
+        "dark_carnival_relic_side_gunner"
+      ],
+      "gauntlets": [
+        "dark_carnival_relic_lightning_hands"
+      ],
+      "skull": [
+        "dark_carnival_relic_frostbite_skull"
+      ],
+      "autocannon": [
+        "dark_carnival_relic_autocannon"
+      ],
+      "glaive": [
+        "dark_carnival_relic_moon_glaive"
+      ],
+      "shells": [
+        "dark_carnival_relic_dragon_shells"
+      ],
+      "sugar": [
+        "dark_carnival_relic_sugarsnaps"
+      ],
+      "beacon": [
+        "dark_carnival_relic_deploy_turrets"
+      ],
+      "skip": [
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_admirals_cutlass",
+        "dark_carnival_relic_old_pebble",
+        "dark_carnival_relic_proximity_mine",
+        "dark_carnival_relic_holy_persuasion"
+      ]
+    },
+    "sniper": {
+      "scope": [
+        "dark_carnival_relic_training_scope"
+      ],
+      "cape": [
+        "dark_carnival_relic_tailwind"
+      ],
+      "drum": [
+        "dark_carnival_relic_drum_magazine"
+      ],
+      "ball": [
+        "dark_carnival_relic_wisp_spirits"
+      ],
+      "gunner": [
+        "dark_carnival_relic_side_gunner"
+      ],
+      "hammer": [
+        "dark_carnival_relic_healing_hammer"
+      ],
+      "gatling": [
+        "dark_carnival_relic_gatling_core"
+      ],
+      "barrel": [
+        "dark_carnival_relic_sawed_off_barrel"
+      ],
+      "flak": [
+        "dark_carnival_relic_flak_bombs"
+      ],
+      "skull": [
+        "dark_carnival_relic_frostbite_skull"
+      ],
+      "skip": [
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_admirals_cutlass",
+        "dark_carnival_relic_old_pebble",
+        "dark_carnival_relic_proximity_mine",
+        "dark_carnival_relic_holy_persuasion"
+      ]
+    },
+    "sb": {
+      "gauntlets": [
+        "dark_carnival_relic_planeshifting_gauntlets"
+      ],
+      "whistle": [
+        "dark_carnival_relic_frenzied_whistle"
+      ],
+      "regalia": [
+        "dark_carnival_relic_imperators_regalia"
+      ],
+      "dice": [
+        "dark_carnival_relic_heavy_dice"
+      ],
+      "runes": [
+        "dark_carnival_relic_runic_infusion"
+      ],
+      "cape": [
+        "dark_carnival_relic_tailwind"
+      ],
+      "prowlers": [
+        "dark_carnival_relic_spectral_prowlers"
+      ],
+      "claws": [
+        "dark_carnival_relic_trample_hooves"
+      ],
+      "voodoo": [
+        "dark_carnival_relic_death_ward"
+      ],
+      "skip": [
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_admirals_cutlass",
+        "dark_carnival_relic_old_pebble",
+        "dark_carnival_relic_proximity_mine",
+        "dark_carnival_relic_holy_persuasion"
+      ]
+    },
+    "techies": {
+      "coil": [
+        "dark_carnival_relic_spare_coil"
+      ],
+      "gorgon": [
+        "dark_carnival_relic_gorgons_gem"
+      ],
+      "storm": [
+        "dark_carnival_relic_stormcrafters_armor"
+      ],
+      "cluster": [
+        "dark_carnival_relic_cluster_charge"
+      ],
+      "beacon": [
+        "dark_carnival_relic_deploy_turrets"
+      ],
+      "ordnance": [
+        "dark_carnival_relic_bombastic_ordnance"
+      ],
+      "medic": [
+        "dark_carnival_relic_medic_spring"
+      ],
+      "magus": [
+        "dark_carnival_relic_curiosity"
+      ],
+      "skip": [
+        "dark_carnival_relic_shopkeepers_favor",
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_old_pebble"
+      ]
+    },
+    "timber": {
+      "warped": [
+        "dark_carnival_relic_warped_saw"
+      ],
+      "gorgon": [
+        "dark_carnival_relic_gorgons_gem"
+      ],
+      "beacon": [
+        "dark_carnival_relic_deploy_turrets"
+      ],
+      "slom": [
+        "dark_carnival_relic_wild_raptors"
+      ],
+      "storm": [
+        "dark_carnival_relic_stormcrafters_armor"
+      ],
+      "voodoo": [
+        "dark_carnival_relic_death_ward"
+      ],
+      "lifeline": [
+        "dark_carnival_relic_lifeline_chain"
+      ],
+      "rig": [
+        "dark_carnival_relic_sappers_blade"
+      ],
+      "barbed": [
+        "dark_carnival_relic_barbed_plate"
+      ],
+      "trample": [
+        "dark_carnival_relic_trample_hooves"
+      ],
+      "frost": [
+        "dark_carnival_relic_frostbite_skull"
+      ],
+      "skip": [
+        "dark_carnival_relic_shopkeepers_favor",
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_old_pebble"
+      ]
+    },
+    "troll": {
+      "katana": [
+        "dark_carnival_relic_blade_dance"
+      ],
+      "snowball": [
+        "dark_carnival_relic_tag_team"
+      ],
+      "sidegun": [
+        "dark_carnival_relic_side_gunner"
+      ],
+      "prowlers": [
+        "dark_carnival_relic_spectral_prowlers"
+      ],
+      "paragon": [
+        "dark_carnival_relic_healing_hammer"
+      ],
+      "rageband": [
+        "dark_carnival_relic_rage_band"
+      ],
+      "tachi": [
+        "dark_carnival_relic_kazurai_katana"
+      ],
+      "salts": [
+        "dark_carnival_relic_hypnotic_salts"
+      ],
+      "kit": [
+        "dark_carnival_relic_berserkers_kit"
+      ],
+      "hatchets": [
+        "dark_carnival_relic_trick_hatchets"
+      ],
+      "gatling": [
+        "dark_carnival_relic_gatling_core"
+      ],
+      "skip": [
+        "dark_carnival_relic_shopkeepers_favor",
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_old_pebble"
+      ]
+    },
+    "ursa": {
+      "shredders": [
+        "dark_carnival_relic_sharp_shredders"
+      ],
+      "katana": [
+        "dark_carnival_relic_blade_dance"
+      ],
+      "paws": [
+        "dark_carnival_relic_rampage_paws"
+      ],
+      "prowlers": [
+        "dark_carnival_relic_spectral_prowlers"
+      ],
+      "snowball": [
+        "dark_carnival_relic_tag_team"
+      ],
+      "jaw": [
+        "dark_carnival_relic_jaw_of_the_vile"
+      ],
+      "sash": [
+        "dark_carnival_relic_bear_scouts_sash"
+      ],
+      "claws": [
+        "dark_carnival_relic_dirty_claws"
+      ],
+      "cutlass": [
+        "dark_carnival_relic_admirals_cutlass"
+      ],
+      "skip": [
+        "dark_carnival_relic_shopkeepers_favor",
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_old_pebble"
+      ]
+    },
+    "veno": {
+      "beacon": [
+        "dark_carnival_relic_deploy_turrets"
+      ],
+      "locket": [
+        "dark_carnival_relic_serpent_locket"
+      ],
+      "scion": [
+        "dark_carnival_relic_arcane_bolt"
+      ],
+      "sidegun": [
+        "dark_carnival_relic_side_gunner"
+      ],
+      "gorgon": [
+        "dark_carnival_relic_gorgons_gem"
+      ],
+      "bell": [
+        "dark_carnival_relic_froglings"
+      ],
+      "urn": [
+        "dark_carnival_relic_nesting_urn"
+      ],
+      "miasma": [
+        "dark_carnival_relic_miasma_fang"
+      ],
+      "spite": [
+        "dark_carnival_relic_spiteblood_gland"
+      ],
+      "hellchains": [
+        "dark_carnival_relic_fatal_bonds"
+      ],
+      "pincer": [
+        "dark_carnival_relic_caustic_finale"
+      ],
+      "skip": [
+        "dark_carnival_relic_shopkeepers_favor",
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_oyo_malt_draught",
+        "dark_carnival_relic_unicycle"
+      ]
+    },
+    "void": {
+      "dimblade": [
+        "dark_carnival_relic_dimensional_blade"
+      ],
+      "xin": [
+        "dark_carnival_relic_fire_remnant"
+      ],
+      "voodoo": [
+        "dark_carnival_relic_death_ward"
+      ],
+      "scion": [
+        "dark_carnival_relic_arcane_bolt"
+      ],
+      "saw": [
+        "dark_carnival_relic_whirling_death"
+      ],
+      "echoes": [
+        "dark_carnival_relic_aether_echoes"
+      ],
+      "nishai": [
+        "dark_carnival_relic_nishai_totem"
+      ],
+      "gloves": [
+        "dark_carnival_relic_reverberating_gloves"
+      ],
+      "riftkit": [
+        "dark_carnival_relic_rift_aid_kit"
+      ],
+      "cutlass": [
+        "dark_carnival_relic_admirals_cutlass"
+      ],
+      "skip": [
+        "dark_carnival_relic_shopkeepers_favor",
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_gummy_vitamin",
+        "dark_carnival_relic_unicycle"
+      ]
+    },
+    "wr": {
+      "fletch": [
+        "dark_carnival_relic_bladed_fletchettes"
+      ],
+      "olympian": [
+        "dark_carnival_relic_lightning_hands"
+      ],
+      "twine": [
+        "dark_carnival_relic_sunbreeze_twine"
+      ],
+      "sidegun": [
+        "dark_carnival_relic_side_gunner"
+      ],
+      "tachi": [
+        "dark_carnival_relic_kazurai_katana"
+      ],
+      "prism": [
+        "dark_carnival_relic_scattering_prism"
+      ],
+      "sinew": [
+        "dark_carnival_relic_behemoths_sinew"
+      ],
+      "beacon": [
+        "dark_carnival_relic_deploy_turrets"
+      ],
+      "skip": [
+        "dark_carnival_relic_shopkeepers_favor",
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_holy_persuasion",
+        "dark_carnival_relic_unicycle"
+      ]
+    }
+  }
+}

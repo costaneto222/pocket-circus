@@ -34,21 +34,33 @@ function lz4(src, size) {
   return out;
 }
 
-/** Devolve o objeto do bloco DATA de um recurso compilado do Source 2. */
-export function decodeResourceKV3(buf) {
+function resourceBlock(buf, block) {
   const blockTable = 8 + buf.readUInt32LE(8);
   const blockCount = buf.readUInt32LE(12);
   for (let i = 0; i < blockCount; i++) {
     const o = blockTable + i * 12;
-    if (buf.toString('latin1', o, o + 4) === 'DATA') {
+    if (buf.toString('latin1', o, o + 4) === block) {
       const start = o + 4 + buf.readUInt32LE(o + 4);
-      return decodeKV3v5(buf.subarray(start, start + buf.readUInt32LE(o + 8)));
+      return buf.subarray(start, start + buf.readUInt32LE(o + 8));
     }
   }
-  throw new Error('recurso sem bloco DATA');
+  throw new Error(`recurso sem bloco ${block}`);
 }
 
-function decodeKV3v5(D) {
+/** Devolve o objeto do bloco DATA de um recurso compilado do Source 2. */
+export function decodeResourceKV3(buf) {
+  return decodeKV3v5(resourceBlock(buf, 'DATA'));
+}
+
+/**
+ * Só os textos de um bloco KV3 (sem montar o objeto). Serve para o bloco RED2 das texturas, onde o
+ * compilador registra como a imagem foi gravada (por exemplo, em YCoCg).
+ */
+export function resourceStrings(buf, block) {
+  return decodeKV3v5(resourceBlock(buf, block), { stringsOnly: true });
+}
+
+function decodeKV3v5(D, { stringsOnly = false } = {}) {
   const magic = D.readUInt32LE(0);
   if (magic !== 0x4b563305) throw new Error(`KV3 0x${magic.toString(16)}: só a versão 5 binária é conhecida`);
   let o = 20; // magic + GUID do formato
@@ -77,6 +89,7 @@ function decodeKV3v5(D) {
   const d0 = al(i0 + h.ints0 * 4, 8);
   const strCount = b0.readInt32LE(i0);
   const strings = b0.subarray(0, h.bytes0).toString('utf8').split('\0').slice(0, strCount);
+  if (stringsOnly) return strings;
   // buffer 1: membros por objeto | bytes | shorts | ints | doubles | tipos | 0xFFEEDD00
   const by1 = h.objects1 * 4;
   const sh1 = al(by1 + h.bytes1, 2);

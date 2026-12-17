@@ -306,6 +306,33 @@ class LayeredReader { // first reader that has the file wins (loose files overri
   label(rel) { const r = this.pick(rel); return r ? r.label(rel) : rel; }
 }
 
+/**
+ * Imagens dos itens (ícones da loja e das lembranças), só leitura: arquivos soltos do modo, depois os do
+ * jogo base, depois o pacote pak01_dir.vpk. iconPath(textura) diz onde o jogo guarda o ícone de um item
+ * (o nome de AbilityTextureName, ou o nome interno sem "item_"; algumas lembranças apontam direto para
+ * uma imagem, "file://{images}/spellicons/x.png"); null se o jogo não tem a imagem.
+ */
+export function openItemImages(modeDirArg, baseDirArg) {
+  const readers = [new DiskReader(path.resolve(modeDirArg), 'mode')];
+  if (baseDirArg) {
+    const baseDir = path.resolve(baseDirArg);
+    readers.push(new DiskReader(baseDir, 'base'));
+    const vpkFile = path.join(baseDir, 'pak01_dir.vpk');
+    if (fs.existsSync(vpkFile)) readers.push(new VpkReader(vpkFile, 'base-vpk', (p) => /^panorama\/images\/(items|spellicons)\//.test(p)));
+  }
+  const reader = new LayeredReader(readers);
+  const iconPath = (texture) => {
+    if (!texture) return null;
+    const direct = /^file:\/\/\{images\}\/([\w/]+)\.(png|psd)$/i.exec(texture);
+    if (!direct && /[:{}]/.test(texture)) return null;
+    const rel = direct
+      ? `panorama/images/${direct[1]}_${direct[2].toLowerCase()}.vtex_c`
+      : `panorama/images/items/${texture.replace(/^item_/, '')}_png.vtex_c`;
+    return reader.exists(rel) ? rel : null;
+  };
+  return { iconPath, read: (rel) => reader.read(rel), label: (rel) => reader.label(rel) };
+}
+
 // ---------------------------------------------------------------------------------------------
 // Loading KV trees with #base, keeping per-entry origin
 // ---------------------------------------------------------------------------------------------
@@ -691,6 +718,7 @@ export function extractMode(modeDirArg, baseDirArg, opts = {}) {
       antique: flag(gv(d, 'IsAntique')),
       obsolete,
       quality: gv(d, 'ItemQuality') ?? null,
+      texture: gv(d, 'AbilityTextureName') ?? null,
       ...(flag(gv(d, 'DarkCarnivalTome')) ? { tome: true, tomeLinkedAbility: gv(d, 'DarkCarnivalTomeLinkedAbility') ?? null } : {}),
       inLevelsOverride: levelsOverride.has(name),
       modeDefines: eff.layers.includes('custom'),
@@ -757,6 +785,7 @@ export function extractMode(modeDirArg, baseDirArg, opts = {}) {
       aliases: souvenirAliases(name),
       cost: num(gv(d, 'ItemCost')),
       relicHero: gv(d, 'RelicHero') ?? null,
+      texture: gv(d, 'AbilityTextureName') ?? null,
       passive: flag(gv(d, 'ItemIsNeutralPassiveDrop')),
       active: flag(gv(d, 'ItemIsNeutralActiveDrop')),
       maxLevel: num(gv(d, 'MaxLevel')),

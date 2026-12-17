@@ -8,6 +8,8 @@
 //                                                         app), data/tree.json (a árvore da Troca Estranha, com
 //                                                         os textos nas línguas do app) e data/mode-source.json
 //                                                         (e acrescenta a data/recipes.json o que as builds usam)
+//                                                         e os ícones dos itens e das lembranças: data/icons.json
+//                                                         e assets/items/*.png (arte da Valve: assets/items/NOTICE.md)
 //   npm run mode -- dump  [--dota "<pasta do Dota 2>"]   imprime tudo o que foi lido (JSON grande)
 //   npm run mode -- acts [--write]   quanto o palpite de ato acertou nas partidas guardadas; com
 //                                    --write, junta os pontos delas em data/acts.json
@@ -19,9 +21,10 @@
 // diferenças. Roteiro completo para patch novo: .claude/skills/dota-patch-update/SKILL.md.
 //
 // Nada aqui grava na pasta do jogo, e nada em src/ conhece a pasta do jogo.
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { extractMode } from './mode/extract.mjs';
+import { extractMode, openItemImages } from './mode/extract.mjs';
+import { buildIcons, ICON_DIR } from './mode/icons.mjs';
 
 // Mesma regra do app (src/main/data-dir.ts): a pasta nova, a não ser que só exista a do nome antigo.
 function appDataDir() {
@@ -38,6 +41,8 @@ const namesFile = join(dataDir, 'game-names.json');
 const sourceFile = join(dataDir, 'mode-source.json');
 const treeFile = join(dataDir, 'tree.json');
 const i18nFile = join(dataDir, 'game-names-i18n.json');
+const iconsFile = join(dataDir, 'icons.json');
+const iconDir = join(root, ...ICON_DIR.split('/'));
 const userDir = resolve(process.env.CIRCO_USER_DATA ?? appDataDir());
 
 const [command, ...rest] = process.argv.slice(2);
@@ -386,7 +391,8 @@ function newShopItems(mode, chosen) {
     .map((i) => `${i.ptBr ?? i.en} (${i.en}, ${i.totalCost ?? i.cost ?? '?'} de ouro${i.antique ? ', antiguidade' : ''})`);
 }
 
-function souvenirFindings(mode) {
+/** Acha a lembrança do modo pelo nome que o painel usa (português, inglês, a habilidade que ela copia). */
+function souvenirFinder(mode) {
   const index = new Map();
   const add = (text, s) => {
     if (!text) return;
@@ -403,7 +409,11 @@ function souvenirFindings(mode) {
     }
   }
   const slug = (t) => norm(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/'/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
-  const find = (text) => index.get(norm(text)) ?? new Set(mode.souvenirs.filter((s) => s.name.endsWith(`_relic_${slug(text)}`)).map((s) => s.name));
+  return (text) => index.get(norm(text)) ?? new Set(mode.souvenirs.filter((s) => s.name.endsWith(`_relic_${slug(text)}`)).map((s) => s.name));
+}
+
+function souvenirFindings(mode) {
+  const find = souvenirFinder(mode);
   const lines = [];
   for (const id of heroesData.order) {
     const seen = new Map();
@@ -419,6 +429,31 @@ function souvenirFindings(mode) {
       }
     }
   }
+  return lines;
+}
+
+/** O que o write muda em data/icons.json e em assets/items. */
+function iconChanges(icons) {
+  const lines = [];
+  const old = readJson(iconsFile, null);
+  if (JSON.stringify(old) !== JSON.stringify(icons.manifest)) {
+    const o = old?.items ?? {};
+    const n = icons.manifest.items;
+    for (const k of Object.keys(n)) if (o[k] !== n[k]) lines.push(`${k}: ${o[k] ?? '(sem ícone)'} → ${n[k]}`);
+    for (const k of Object.keys(o)) if (!(k in n)) lines.push(`${k}: perde o ícone`);
+    if (JSON.stringify(old?.souvenirs) !== JSON.stringify(icons.manifest.souvenirs)) lines.push('ícones das lembranças mudaram');
+    if (old?.recipe !== icons.manifest.recipe) lines.push('ícone da receita mudou');
+    if (!lines.length) lines.push('data/icons.json muda');
+  }
+  const onDisk = existsSync(iconDir) ? readdirSync(iconDir).filter((f) => f.endsWith('.png')) : [];
+  let changed = 0;
+  for (const [file, buf] of icons.files) {
+    const p = join(iconDir, file);
+    if (!existsSync(p) || !readFileSync(p).equals(buf)) changed++;
+  }
+  const extra = onDisk.filter((f) => !icons.files.has(f));
+  if (changed) lines.push(`${changed} imagem(ns) nova(s) ou mudada(s) em ${ICON_DIR}`);
+  if (extra.length) lines.push(`${extra.length} imagem(ns) sobrando em ${ICON_DIR} (o write apaga)`);
   return lines;
 }
 
@@ -642,7 +677,16 @@ const nameChanges = diffNames(oldNames, names);
 const missing = Object.entries(chosen).filter(([, v]) => !v).map(([en]) => en);
 const { i18n, fallbacks: i18nFallbacks } = buildI18n(mode, names, chosen, byName);
 const i18nChanges = diffI18n(readJson(i18nFile, null), i18n);
-const stale = nameChanges.length || missing.length || Object.keys(newRecipes).length || treeStale || i18nChanges.length;
+const icons = buildIcons({
+  mode,
+  chosen,
+  recipes,
+  heroesData,
+  findSouvenir: souvenirFinder(mode),
+  images: openItemImages(folders.mode, mode.baseGameUsed ? folders.base : null),
+});
+const iconChangeLines = iconChanges(icons);
+const stale = nameChanges.length || missing.length || Object.keys(newRecipes).length || treeStale || i18nChanges.length || iconChangeLines.length;
 
 say(`Modo lido de: ${folders.mode}`);
 say(`${mode.counts.items} itens, ${mode.counts.heroes} heróis, ${mode.counts.souvenirs} lembranças, ${mode.counts.bosses} chefes.`);
@@ -670,6 +714,8 @@ section('Lembranças das dicas (data/heroes.json)', souvenirFindings(mode));
 section('Chefes (data/bosses.json)', bossFindings(mode));
 section('Árvore da Troca Estranha (data/tree.json): o que "write" muda', treeChanges);
 section('Nomes nas 5 línguas do app (data/game-names-i18n.json): o que "write" muda', i18nChanges);
+section(`Ícones (data/icons.json e ${ICON_DIR}): o que "write" muda`, iconChangeLines);
+section('Ícones que faltam', icons.problems);
 {
   const count = (o) => LANGS.filter((l) => l !== 'en').map((l) => `${l} ${o[l] ?? 0}`).join(', ');
   section('Nomes que o jogo não traduz e ficam em inglês (só aviso)', [
@@ -687,13 +733,20 @@ if (command === 'write') {
   writeFileSync(i18nFile, `${JSON.stringify(i18n, null, 2)}\n`);
   if (tree) writeFileSync(treeFile, `${JSON.stringify(tree, null, 2)}\n`);
   if (Object.keys(newRecipes).length) writeFileSync(recipesFile, `${JSON.stringify(recipes, null, 2)}\n`);
+  writeFileSync(iconsFile, `${JSON.stringify(icons.manifest, null, 2)}\n`);
+  mkdirSync(iconDir, { recursive: true });
+  for (const f of readdirSync(iconDir)) if (f.endsWith('.png') && !icons.files.has(f)) rmSync(join(iconDir, f));
+  for (const [file, buf] of icons.files) {
+    const p = join(iconDir, file);
+    if (!existsSync(p) || !readFileSync(p).equals(buf)) writeFileSync(p, buf);
+  }
   const source = {
     note: 'Arquivos do modo lidos pela última vez por "npm run mode -- write", com o SHA-1 de cada um. Serve para o check dizer o que um patch mudou.',
     generatedAt: new Date().toISOString(),
     inputs: sortKeys(Object.fromEntries(mode.inputs.map((i) => [i.file, i.sha1]))),
   };
   writeFileSync(sourceFile, `${JSON.stringify(source, null, 2)}\n`);
-  say(`\nGravei ${namesFile}, ${i18nFile}${tree ? `, ${treeFile}` : ''} e ${sourceFile}${Object.keys(newRecipes).length ? ` e acrescentei ${Object.keys(newRecipes).length} item(ns) a ${recipesFile}` : ''}.`);
+  say(`\nGravei ${namesFile}, ${i18nFile}${tree ? `, ${treeFile}` : ''}, ${iconsFile} (${icons.files.size} ícones em ${ICON_DIR}) e ${sourceFile}${Object.keys(newRecipes).length ? ` e acrescentei ${Object.keys(newRecipes).length} item(ns) a ${recipesFile}` : ''}.`);
   say('Agora rode "npm test" e "npm run test:migration".');
 } else if (stale) {
   say('\nA tabela está desatualizada: rode "npm run mode -- write".');
