@@ -91,6 +91,8 @@ outro programa.
   `package.json`, escreva `docs/release-notes/<versão>.md` e empurre a tag `v<versão>`; o
   `.github/workflows/release.yml` monta, gera `SHA256SUMS.txt`, a atestação de origem e publica o release.
 - `npm run gsi -- status`: mostra se a integração com o Dota está instalada e quantas sessões foram gravadas.
+- `npm run stats`: guarda por dia os números do GitHub (downloads, estrelas, visitas) **fora do repositório**, em
+  `Documentos\Pocket Circus stats`, e mostra um resumo. Só roda à mão; nada identifica quem baixou ou visitou.
 - `npm run mode -- check`: compara nomes, receitas, habilidades, lembranças e chefes com os arquivos do modo e
   lista o que o jogo mandou e a tabela não conhece. `npm run mode -- acts`: acerto do palpite de ato.
 - Depois de um `npm ci`, o npm 11 não roda scripts de instalação: baixe o Electron com

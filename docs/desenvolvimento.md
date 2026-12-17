@@ -22,6 +22,7 @@ npm run mode -- check               # compara a tabela de nomes e as receitas co
 npm run mode -- acts                # quanto o palpite de ato acertou nas partidas guardadas
 npm run heroes -- ref <pasta>       # material de referência para refazer as builds (roteiro na skill)
 npm run heroes -- merge <pasta>     # junta a pesquisa das builds em data/
+npm run stats                       # guarda os números do GitHub fora do repositório e mostra um resumo
 ```
 
 O que cada teste garante:
@@ -98,6 +99,31 @@ Cada língua tem a sua página (`/`, `/pt-br/`, `/es/`, `/ru/`) com título, des
 cartão (`scripts/social-cards.mjs`) é o app de verdade na língua, recebendo um trecho da partida gravada, com o
 título e a linha de segurança da página. Refaça os cartões quando a tela do app ou esses textos mudarem. O Reddit
 lê a prévia uma vez só, na hora em que o post é criado: publique o site antes de postar.
+
+## Números do GitHub (`npm run stats`)
+
+Roda só quando alguém chama, sem agendador. Lê pelo comando `gh` (já logado na conta dona do repositório) os
+números que o GitHub já dá somados: estrelas, forks, quem acompanha, downloads de cada versão e, dos últimos 14
+dias, visitas, clones, de onde vieram as visitas e as páginas mais vistas. Sem o `gh`, lê só o que é público
+(repositório e versões) e avisa que pulou visitas e clones. Nada identifica quem baixou ou visitou, e a chave do
+`gh` nunca é lida nem guardada. A página do projeto no GitHub Pages não tem contador: o GitHub não informa essas
+visitas e o projeto não rastreia ninguém.
+
+Tudo fica **fora do repositório**, em `Documentos\Pocket Circus stats` (a pasta Documentos de verdade do
+Windows, mesmo quando ela está no OneDrive). `POCKET_STATS_DIR` troca a pasta inteira; uma pasta dentro do
+repositório é recusada.
+
+- `raw\AAAA-MM-DD.json`: a leitura do dia, como o GitHub respondeu. Rodar de novo no mesmo dia regrava a do dia.
+- `days.csv`: uma linha por dia, refeito a partir de todas as leituras (separador `;`, abre direto no Excel).
+  Downloads do instalador (só o `.exe`, todas as versões), novos desde a leitura anterior, estrelas, forks,
+  quem acompanha, visitas, visitantes únicos, clones e clones únicos. Os dias de visitas e clones são do GitHub
+  (em UTC) e vêm da leitura mais nova que traz cada dia; os outros números só existem nos dias com leitura.
+- `referrers.csv`: de onde vieram as visitas, os 14 dias de cada leitura.
+
+O resumo mostra os downloads no total e por versão, os novos desde a leitura anterior e os dos últimos 7 e 30
+dias (com "desde DD/MM" quando o histórico é mais curto ou falta a leitura daquele dia). Como o GitHub só guarda
+14 dias de visitas, rodar ao menos uma vez a cada duas semanas não deixa buraco. As contas ficam em
+`scripts/lib/stats.mjs` (sem ler nem gravar nada) e são testadas em `tests/unit/stats.test.ts`.
 
 ## Desempenho (medido em 17/12/2026, versão 0.7.0)
 

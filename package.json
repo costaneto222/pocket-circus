@@ -30,6 +30,7 @@
     "heroes": "node scripts/hero-data.mjs",
     "i18n": "node scripts/i18n.mjs",
     "site": "node scripts/site.mjs",
+    "stats": "node scripts/stats.mjs",
     "dist": "npm run test && npm run build && electron-builder --win nsis --x64 --publish never"
   },
   "devDependencies": {
