@@ -1,0 +1,120 @@
+{
+  "meta.title": "Pocket Circus: a free pocket guide for Dota 2's Midway of Madness",
+  "meta.description": "A small window on top of Dota 2 that tells you what to do in Midway of Madness: tips for your hero and act, your build, what you can buy now and your next skill. Free, open source, no memory reading.",
+  "lang.name": "English",
+  "nav.label": "Sections",
+  "nav.how": "How to use",
+  "nav.ban": "Can I get banned?",
+  "nav.safe": "Is it safe?",
+  "nav.faq": "FAQ",
+  "nav.donate": "Donate",
+  "hero.tagline": "A free pocket guide for Dota 2's Midway of Madness",
+  "hero.lead": "A small window that sits on top of the game and tells you what to do now: tips for your hero and act, the next item in your build, what your gold can buy right now and where your next skill point goes. All 31 heroes of the mode.",
+  "hero.why": "Made for people who only get to play one or two matches a week and still want to learn fast and have fun.",
+  "hero.download": "Download for Windows",
+  "hero.donate": "Support the project",
+  "hero.source": "Source code",
+  "hero.fine": "Free and open source (MIT license) · Windows 10 and 11 · Not affiliated with Valve",
+  "what.title": "What it shows",
+  "what.items": [
+    "**What to do now:** tips that change with your hero, the act, the souvenirs you picked and the items in your bag. Urgent ones in red.",
+    "**Your build, in order:** the next item to buy, how much gold is missing, and what you can buy right now with the gold you have.",
+    "**Next skill point**, following the build for your hero.",
+    "**Team composition:** the best partners for your hero.",
+    "**Bosses cheat sheet** and where to spend your points between runs.",
+    "**Fills in by itself:** with Dota's official integration turned on, hero, gold, items and act come straight from the game."
+  ],
+  "what.appLanguage": "The app itself is in Brazilian Portuguese for now. English, Spanish and Russian versions are on the way.",
+  "donate.title": "Support the project",
+  "donate.lead": "Pocket Circus is free and will stay free. If it helped you have more fun, a donation of any amount helps me keep the builds and tips up to date after every patch.",
+  "donate.copy": "Copy",
+  "donate.copied": "Copied!",
+  "donate.pix.title": "Pix (Brazil)",
+  "donate.pix.text": "Scan the QR code in your bank app, or use Pix copy and paste. You choose the amount.",
+  "donate.pix.label": "Copy Pix code (copy and paste)",
+  "donate.pix.note": "Random Pix key: no personal document or phone number is exposed. Your bank will show the receiver's name, as with any Pix.",
+  "donate.btc.title": "Bitcoin (BTC)",
+  "donate.btc.text": "Send only on the Bitcoin network.",
+  "donate.btc.label": "Bitcoin address",
+  "donate.evm.title": "Ethereum (ETH) · BNB Smart Chain (BSC)",
+  "donate.evm.text": "The same address works on both networks. Send only on **Ethereum** or **BNB Smart Chain (BEP-20)**.",
+  "donate.evm.label": "ETH / BSC address",
+  "donate.evm.note": "Do not send from other networks (Tron, Solana and others): the funds would be lost.",
+  "donate.card.title": "Card or PayPal (international)",
+  "donate.card.text": "One-off or monthly, from anywhere in the world.",
+  "donate.card.sponsors": "GitHub Sponsors",
+  "donate.card.kofi": "Ko-fi",
+  "donate.qrAlt": "QR code",
+  "donate.thanks": "Thank you! Every donation, big or small, keeps the project alive.",
+  "how.title": "How to use",
+  "how.s1.title": "Download and install",
+  "how.s1.text": "Download the installer from the [releases page]({releases}) and open it. It installs only for your user, does not ask for an administrator password and opens the panel when it finishes.",
+  "how.s1.smartscreen": "Windows may show **\"Windows protected your PC\"** because the installer does not have a paid digital signature yet. Click **More info** and **Run anyway**. Before that, you can [check that the file is genuine](#safe).",
+  "how.s2.title": "Put Dota in borderless window",
+  "how.s2.text": "In Dota: **Settings**, **Video** tab, turn on the advanced settings and set the **display mode** to **Borderless window**. In exclusive fullscreen the game takes over the screen and no window can appear on top of it.",
+  "how.s3.title": "Optional: let it fill in by itself",
+  "how.s3.text": "Dota has an official feature, Game State Integration, that sends your own hero's state to a program on your PC. To turn it on:",
+  "how.s3.steps": [
+    "In Steam, right-click **Dota 2**, **Properties**, and add `-gamestateintegration` to **Launch options**.",
+    "In the Start menu, open **Pocket Circus (Dota integration)** and confirm. It shows the exact file it creates in the Dota folder before doing anything.",
+    "Close and reopen Dota. In a match, the top of the panel says the data is coming from the game."
+  ],
+  "how.s3.note": "Without this, everything works by hand: choose your hero, type your gold and mark your items.",
+  "how.keys.title": "Shortcuts (they work while you play)",
+  "how.keys.o": "Show or hide the panel",
+  "how.keys.m": "Switch between compact and full mode",
+  "how.keys.c": "Click-through: clicks go straight to the game",
+  "how.keys.note": "Clicking the panel does not take focus away from Dota: your keys keep going to the game. The tent icon in the Windows tray also shows, hides and closes the app.",
+  "ban.title": "Can I get banned?",
+  "ban.lead": "Pocket Circus is built to stay away from everything Valve punishes. Here is exactly what it does and does not do:",
+  "ban.items": [
+    "**It is just a window.** It does not read the game's memory, inject code, open or inspect the Dota process, capture the screen or change any game file. In February 2023 Valve banned 40,000 accounts that used programs to read hidden data from the Dota client's memory. Pocket Circus does nothing like that.",
+    "**Auto-fill uses an official Valve feature.** With Game State Integration, Dota itself sends your own hero's data (things already on your screen) to a program on your PC, and only if you turn it on. Streaming tools, RGB keyboards and coaching apps have used it for years.",
+    "**The tips are a guide**, the same kind Valve itself shows in the game: builds, skill order and advice. Nothing is automated: you still play every click.",
+    "**Midway of Madness is co-op against the computer.** Nobody gains an edge over another player.",
+    "**It never goes online.** The only network activity is listening on `127.0.0.1`, an address that exists only inside your PC, for what Dota sends."
+  ],
+  "ban.honest": "Valve does not certify third-party tools, so no one but Valve can promise zero risk. What we can promise is transparency: the code is public and an automated test blocks anything Valve punishes from entering it.",
+  "safe.title": "How to check it is safe",
+  "safe.lead": "You do not have to trust me. Every check below can be done by anyone:",
+  "safe.steps": [
+    "**Download only from the [releases page]({releases}).** Every installer there is built by GitHub from the public code, not on my computer, and the automated tests run before it is published.",
+    "**Check the fingerprint (SHA-256).** In PowerShell: `Get-FileHash .\\Pocket-Circus-Setup-X.Y.Z.exe`. The result must match the one in `SHA256SUMS.txt` on the same release.",
+    "**Check the build attestation.** With the GitHub CLI: `gh attestation verify Pocket-Circus-Setup-X.Y.Z.exe --repo {repoSlug}`. It proves the file was built by this repository's workflow, from a specific commit of the public code.",
+    "**Scan it on [VirusTotal](https://www.virustotal.com).** Upload the file or search for its SHA-256: dozens of antivirus engines check it at once.",
+    "**Read the code.** It is small, has zero runtime dependencies, and the [safety test]({safetyTest}) fails the build if anyone adds memory reading, process access, native modules, internet access or code built from text.",
+    "**Watch it yourself.** While it runs, `Get-NetTCPConnection -OwningProcess (Get-Process 'Pocket Circus').Id` shows at most one listener on `127.0.0.1` and no connection to the outside.",
+    "**Build it yourself.** With Node 24: `npm ci` and `npm run dist`. The installer comes out in the `release` folder."
+  ],
+  "safe.page": "This page loads nothing from other sites and has no tracking or cookies.",
+  "faq.title": "Frequently asked questions",
+  "faq.items": [
+    [
+      "Is it really free?",
+      "Yes. Free and open source under the MIT license. Donations are optional and change nothing in the app."
+    ],
+    [
+      "Does it work in other modes or in ranked?",
+      "It only has content for Midway of Madness. Do not use it in tournaments or ticketed matches."
+    ],
+    [
+      "Mac or Linux?",
+      "Windows 10 and 11 only, for now."
+    ],
+    [
+      "Does it collect any data?",
+      "No. Your runs and settings stay on your PC, in `%APPDATA%\\Pocket Circus`. There is no telemetry and the app never goes online."
+    ],
+    [
+      "Does it update by itself?",
+      "No, because it never goes online. To be told about new versions, on GitHub click **Watch**, **Custom**, **Releases**."
+    ],
+    [
+      "The builds are outdated or a translation is wrong",
+      "Please [open an issue]({issues}). After each patch of the mode the data is checked against the game files."
+    ]
+  ],
+  "foot.valve": "Pocket Circus is a fan-made tool. It is not affiliated with or endorsed by Valve. Dota 2 is a registered trademark of Valve Corporation.",
+  "foot.sources": "Builds and tips are based on public statistics and guides from [dotacounterpick.com](https://dotacounterpick.com/midway-of-madness) and [midwaymadness.org](https://midwaymadness.org/heroes), checked against the game files.",
+  "foot.links": "[Source code]({repo}) · [Report a problem]({issues}) · [MIT license]({license})"
+}

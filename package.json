@@ -2,9 +2,17 @@
   "name": "circo-de-bolso",
   "productName": "Circo de Bolso",
   "version": "0.4.0",
-  "description": "Overlay de apoio para o modo Circo da Loucura (Midway of Madness) do Dota 2. Só uma janela por cima: não mexe no jogo nem lê a memória dele.",
+  "description": "Free pocket guide for Dota 2 Midway of Madness: a small window on top of the game with tips, build and what to buy now. Only a window: no memory reading, no game file changes.",
   "author": "Costa Neto",
-  "license": "UNLICENSED",
+  "license": "MIT",
+  "homepage": "https://costaneto222.github.io/pocket-circus/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/costaneto222/pocket-circus.git"
+  },
+  "bugs": {
+    "url": "https://github.com/costaneto222/pocket-circus/issues"
+  },
   "private": true,
   "main": "dist/main.js",
   "scripts": {
@@ -20,6 +28,7 @@
     "gsi": "node scripts/gsi-config.mjs",
     "mode": "node scripts/mode-data.mjs",
     "heroes": "node scripts/hero-data.mjs",
+    "site": "node scripts/site.mjs",
     "dist": "npm run test && npm run build && electron-builder --win nsis --x64 --publish never"
   },
   "devDependencies": {
@@ -30,6 +39,7 @@
     "electron-builder": "26.18.0",
     "esbuild": "0.28.2",
     "playwright-core": "1.66.0",
+    "qrcode": "1.5.4",
     "typescript": "7.0.2"
   }
 }

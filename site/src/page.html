@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="{{@htmlLang}}" data-lang="{{@lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>{{meta.title}}</title>
+<meta name="description" content="{{meta.description}}">
+<meta property="og:title" content="{{meta.title}}">
+<meta property="og:description" content="{{meta.description}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{@pageUrl}}">
+<meta property="og:image" content="{{@siteUrl}}assets/icon.png">
+<link rel="canonical" href="{{@pageUrl}}">
+{{@hreflang}}
+<link rel="icon" href="{{@base}}assets/icon.png">
+<link rel="stylesheet" href="{{@base}}assets/site.css">
+<script src="{{@base}}assets/lang.js"></script>
+<script src="{{@base}}assets/site.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top"><img src="{{@base}}assets/icon.png" alt="" width="32" height="32"><span>Pocket Circus</span></a>
+  <nav class="nav" aria-label="{{nav.label}}">
+    <a href="#how">{{nav.how}}</a>
+    <a href="#ban">{{nav.ban}}</a>
+    <a href="#safe">{{nav.safe}}</a>
+    <a href="#faq">{{nav.faq}}</a>
+    <a class="nav-donate" href="#donate">{{nav.donate}}</a>
+  </nav>
+  {{@langSwitch}}
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img class="hero-icon" src="{{@base}}assets/icon.png" alt="" width="112" height="112">
+    <h1>Pocket Circus</h1>
+    <p class="tagline">{{hero.tagline}}</p>
+    <p class="lead">{{hero.lead}}</p>
+    <p class="lead lead-why">{{hero.why}}</p>
+    <div class="cta">
+      <a class="btn btn-main" href="{{@releases}}">{{hero.download}}</a>
+      <a class="btn btn-donate" href="#donate">{{hero.donate}}</a>
+      <a class="btn btn-ghost" href="{{@repo}}">{{hero.source}}</a>
+    </div>
+    <p class="fine">{{hero.fine}}</p>
+  </section>
+
+  <section class="block" id="what">
+    <h2>{{what.title}}</h2>
+    {{list:what.items}}
+    <p class="note">{{what.appLanguage}}</p>
+  </section>
+
+  <section class="block donate" id="donate">
+    <h2>{{donate.title}}</h2>
+    <p class="lead">{{donate.lead}}</p>
+    {{@donateCards}}
+    <p class="note">{{donate.thanks}}</p>
+  </section>
+
+  <section class="block" id="how">
+    <h2>{{how.title}}</h2>
+    <ol class="steps">
+      <li><h3>{{how.s1.title}}</h3><p>{{how.s1.text}}</p><p class="note">{{how.s1.smartscreen}}</p></li>
+      <li><h3>{{how.s2.title}}</h3><p>{{how.s2.text}}</p></li>
+      <li><h3>{{how.s3.title}}</h3><p>{{how.s3.text}}</p>{{olist:how.s3.steps}}<p class="note">{{how.s3.note}}</p></li>
+    </ol>
+    <h3>{{how.keys.title}}</h3>
+    <table class="keys">
+      <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td><td>{{how.keys.o}}</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>{{how.keys.m}}</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></td><td>{{how.keys.c}}</td></tr>
+    </table>
+    <p class="note">{{how.keys.note}}</p>
+  </section>
+
+  <section class="block" id="ban">
+    <h2>{{ban.title}}</h2>
+    <p class="lead">{{ban.lead}}</p>
+    {{list:ban.items}}
+    <p class="note">{{ban.honest}}</p>
+  </section>
+
+  <section class="block" id="safe">
+    <h2>{{safe.title}}</h2>
+    <p class="lead">{{safe.lead}}</p>
+    {{olist:safe.steps}}
+    <p class="note">{{safe.page}}</p>
+  </section>
+
+  <section class="block" id="faq">
+    <h2>{{faq.title}}</h2>
+    {{faq:faq.items}}
+  </section>
+</main>
+
+<footer class="foot">
+  <p>{{foot.valve}}</p>
+  <p>{{foot.sources}}</p>
+  <p>{{foot.links}}</p>
+</footer>
+</body>
+</html>

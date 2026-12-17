@@ -1,0 +1,120 @@
+{
+  "meta.title": "Pocket Circus: guia de bolso grátis para o Circo da Loucura do Dota 2",
+  "meta.description": "Uma janelinha por cima do Dota 2 que diz o que fazer no Circo da Loucura: dicas por herói e ato, a sua build, o que dá para comprar agora e a próxima habilidade. Grátis, código aberto, não lê a memória do jogo.",
+  "lang.name": "Português (Brasil)",
+  "nav.label": "Seções",
+  "nav.how": "Como usar",
+  "nav.ban": "Dá ban?",
+  "nav.safe": "É seguro?",
+  "nav.faq": "Dúvidas",
+  "nav.donate": "Doar",
+  "hero.tagline": "Guia de bolso grátis para o Circo da Loucura do Dota 2",
+  "hero.lead": "Uma janelinha que fica por cima do jogo e diz o que fazer agora: dicas para o seu herói e o ato, o próximo item da build, o que o seu ouro compra neste momento e onde vai o próximo ponto de habilidade. Os 31 heróis do modo.",
+  "hero.why": "Feito para quem só tem tempo para uma ou duas partidas por semana e quer aprender rápido e se divertir.",
+  "hero.download": "Baixar para Windows",
+  "hero.donate": "Apoiar o projeto",
+  "hero.source": "Código-fonte",
+  "hero.fine": "Grátis e de código aberto (licença MIT) · Windows 10 e 11 · Sem vínculo com a Valve",
+  "what.title": "O que ele mostra",
+  "what.items": [
+    "**O que fazer agora:** dicas que mudam com o herói, o ato, as lembranças que você pegou e os itens da mochila. As urgentes em vermelho.",
+    "**A build, na ordem:** o próximo item, quanto ouro falta e o que dá para comprar agora com o ouro que você tem.",
+    "**Próximo ponto de habilidade**, seguindo a build do seu herói.",
+    "**Composição do time:** os melhores parceiros para o seu herói.",
+    "**Cola dos chefes** e onde gastar os pontos entre uma run e outra.",
+    "**Preenche sozinho:** com a integração oficial do Dota ligada, herói, ouro, itens e ato vêm direto do jogo."
+  ],
+  "what.appLanguage": "Por enquanto o app está em português do Brasil. As versões em inglês, espanhol e russo estão a caminho.",
+  "donate.title": "Apoie o projeto",
+  "donate.lead": "O Pocket Circus é grátis e vai continuar grátis. Se ele deixou o seu jogo mais divertido, uma doação de qualquer valor me ajuda a manter as builds e as dicas em dia depois de cada patch.",
+  "donate.copy": "Copiar",
+  "donate.copied": "Copiado!",
+  "donate.pix.title": "Pix",
+  "donate.pix.text": "Leia o QR code no app do seu banco ou use o Pix copia e cola. Você escolhe o valor.",
+  "donate.pix.label": "Copiar código Pix (copia e cola)",
+  "donate.pix.note": "Chave Pix aleatória: nenhum documento ou telefone fica exposto. O seu banco mostra o nome de quem recebe, como em qualquer Pix.",
+  "donate.btc.title": "Bitcoin (BTC)",
+  "donate.btc.text": "Envie só pela rede Bitcoin.",
+  "donate.btc.label": "Endereço Bitcoin",
+  "donate.evm.title": "Ethereum (ETH) · BNB Smart Chain (BSC)",
+  "donate.evm.text": "O mesmo endereço serve nas duas redes. Envie só pela **Ethereum** ou pela **BNB Smart Chain (BEP-20)**.",
+  "donate.evm.label": "Endereço ETH / BSC",
+  "donate.evm.note": "Não envie por outras redes (Tron, Solana e outras): o dinheiro se perde.",
+  "donate.card.title": "Cartão ou PayPal (internacional)",
+  "donate.card.text": "Uma vez ou todo mês, de qualquer país.",
+  "donate.card.sponsors": "GitHub Sponsors",
+  "donate.card.kofi": "Ko-fi",
+  "donate.qrAlt": "QR code",
+  "donate.thanks": "Obrigado! Toda doação, grande ou pequena, mantém o projeto vivo.",
+  "how.title": "Como usar",
+  "how.s1.title": "Baixe e instale",
+  "how.s1.text": "Baixe o instalador na [página de versões]({releases}) e abra. Ele instala só para o seu usuário, não pede senha de administrador e abre o painel quando termina.",
+  "how.s1.smartscreen": "O Windows pode mostrar **\"O Windows protegeu o computador\"**, porque o instalador ainda não tem assinatura digital paga. Clique em **Mais informações** e em **Executar assim mesmo**. Antes, se quiser, [confira que o arquivo é o original](#safe).",
+  "how.s2.title": "Deixe o Dota em janela sem borda",
+  "how.s2.text": "No Dota: **Configurações**, aba **Vídeo**, marque **Usar configurações avançadas** e, em **Modo de exibição**, escolha **Janela sem borda**. Em tela cheia exclusiva o jogo toma a tela inteira e nenhuma janela aparece por cima.",
+  "how.s3.title": "Opcional: deixe ele se preencher sozinho",
+  "how.s3.text": "O Dota tem um recurso oficial, o Game State Integration, que envia o estado do seu próprio herói para um programa no seu PC. Para ligar:",
+  "how.s3.steps": [
+    "Na Steam, clique com o botão direito em **Dota 2**, **Propriedades**, e acrescente `-gamestateintegration` em **Opções de inicialização**.",
+    "No Menu Iniciar, abra **Pocket Circus (Dota integration)** e confirme. Antes de fazer qualquer coisa, ele mostra o arquivo exato que vai criar na pasta do Dota.",
+    "Feche e abra o Dota. Na partida, o topo do painel avisa que os dados estão vindo do jogo."
+  ],
+  "how.s3.note": "Sem isso, tudo funciona à mão: escolha o herói, digite o ouro e marque os itens.",
+  "how.keys.title": "Atalhos (funcionam com o jogo aberto)",
+  "how.keys.o": "Mostra ou esconde o painel",
+  "how.keys.m": "Alterna entre o modo compacto e o completo",
+  "how.keys.c": "Clique atravessa: os cliques vão direto para o jogo",
+  "how.keys.note": "Clicar no painel não tira o foco do Dota: suas teclas continuam indo para o jogo. O ícone da tenda na bandeja do Windows também mostra, esconde e fecha o app.",
+  "ban.title": "Dá ban?",
+  "ban.lead": "O Pocket Circus foi feito para ficar longe de tudo o que a Valve pune. Veja exatamente o que ele faz e o que não faz:",
+  "ban.items": [
+    "**É só uma janela.** Não lê a memória do jogo, não injeta código, não abre nem inspeciona o processo do Dota, não captura a tela e não altera nenhum arquivo do jogo. Em fevereiro de 2023 a Valve baniu 40 mil contas que usavam programas para ler dados escondidos na memória do cliente do Dota. O Pocket Circus não faz nada parecido.",
+    "**O preenchimento automático usa um recurso oficial da Valve.** Com o Game State Integration, o próprio Dota envia os dados do seu herói (coisas que já estão na sua tela) para um programa no seu PC, e só se você ligar. Ferramentas de transmissão, teclados com luz RGB e apps de treino usam isso há anos.",
+    "**As dicas são um guia**, do mesmo tipo que a própria Valve mostra no jogo: build, ordem de habilidades e conselhos. Nada é automático: cada clique continua sendo seu.",
+    "**O Circo da Loucura é cooperativo contra o computador.** Ninguém ganha vantagem sobre outro jogador.",
+    "**Ele nunca usa a internet.** A única atividade de rede é escutar em `127.0.0.1`, um endereço que só existe dentro do seu PC, o que o Dota envia."
+  ],
+  "ban.honest": "A Valve não certifica ferramentas de terceiros, então ninguém além dela pode prometer risco zero. O que dá para prometer é transparência: o código é público e um teste automático impede que qualquer coisa que a Valve pune entre nele.",
+  "safe.title": "Como conferir que é seguro",
+  "safe.lead": "Você não precisa confiar em mim. Qualquer pessoa pode fazer cada uma destas conferências:",
+  "safe.steps": [
+    "**Baixe só da [página de versões]({releases}).** Cada instalador ali é montado pelo GitHub a partir do código público, não no meu computador, e os testes automáticos rodam antes de ele ser publicado.",
+    "**Confira a impressão digital (SHA-256).** No PowerShell: `Get-FileHash .\\Pocket-Circus-Setup-X.Y.Z.exe`. O resultado tem de ser igual ao do arquivo `SHA256SUMS.txt` da mesma versão.",
+    "**Confira o atestado de origem.** Com o GitHub CLI: `gh attestation verify Pocket-Circus-Setup-X.Y.Z.exe --repo {repoSlug}`. Ele prova que o arquivo foi montado pelo processo deste repositório, a partir de um commit específico do código público.",
+    "**Passe no [VirusTotal](https://www.virustotal.com).** Envie o arquivo ou procure o SHA-256 dele: dezenas de antivírus analisam de uma vez.",
+    "**Leia o código.** Ele é pequeno, não tem nenhuma dependência de execução, e o [teste de segurança]({safetyTest}) reprova a montagem se alguém acrescentar leitura de memória, acesso a outro processo, módulo nativo, internet ou código montado a partir de texto.",
+    "**Veja com os próprios olhos.** Com ele aberto, `Get-NetTCPConnection -OwningProcess (Get-Process 'Pocket Circus').Id` mostra no máximo uma escuta em `127.0.0.1` e nenhuma conexão para fora.",
+    "**Monte você mesmo.** Com o Node 24: `npm ci` e `npm run dist`. O instalador sai na pasta `release`."
+  ],
+  "safe.page": "Esta página não carrega nada de outros sites e não tem rastreador nem cookies.",
+  "faq.title": "Perguntas frequentes",
+  "faq.items": [
+    [
+      "É grátis mesmo?",
+      "Sim. Grátis e de código aberto, com licença MIT. Doar é opcional e não muda nada no app."
+    ],
+    [
+      "Funciona em outros modos ou no ranqueado?",
+      "Ele só tem conteúdo para o Circo da Loucura. Não use em torneios nem em partidas com ingresso."
+    ],
+    [
+      "Mac ou Linux?",
+      "Por enquanto, só Windows 10 e 11."
+    ],
+    [
+      "Ele coleta algum dado?",
+      "Não. Suas runs e configurações ficam no seu PC, em `%APPDATA%\\Pocket Circus`. Não há telemetria e o app nunca usa a internet."
+    ],
+    [
+      "Ele se atualiza sozinho?",
+      "Não, porque nunca usa a internet. Para ser avisado de versão nova, no GitHub clique em **Watch**, **Custom**, **Releases**."
+    ],
+    [
+      "As builds estão velhas ou uma tradução está errada",
+      "[Abra uma issue]({issues}). Depois de cada patch do modo, os dados são conferidos com os arquivos do jogo."
+    ]
+  ],
+  "foot.valve": "O Pocket Circus é uma ferramenta feita por fã. Não tem vínculo com a Valve nem é endossado por ela. Dota 2 é marca registrada da Valve Corporation.",
+  "foot.sources": "Builds e dicas se baseiam em estatísticas e guias públicos do [dotacounterpick.com](https://dotacounterpick.com/midway-of-madness) e do [midwaymadness.org](https://midwaymadness.org/heroes), conferidos com os arquivos do jogo.",
+  "foot.links": "[Código-fonte]({repo}) · [Avisar um problema]({issues}) · [Licença MIT]({license})"
+}

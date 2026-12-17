@@ -1,0 +1,18 @@
+{
+  "_note": "Fonte única dos meios de doação. Depois de mudar, rode: npm run site -- qr (gera os QR) e npm run site (confere e monta a página). Campo vazio = opção escondida.",
+  "pix": {
+    "payload": "00020126740014BR.GOV.BCB.PIX0136299fdbb0-5838-4e77-9d86-3dac95ca1a290212Thank you S25204000053039865802BR5925FRANCISCO DE CARVALHO COS6007COLOMBO62150511DoacaoCirco63045D49"
+  },
+  "btc": {
+    "address": "bc1qwqqyzcmj988su5jjmlwywtlf7n0sa782dflqzu"
+  },
+  "evm": {
+    "address": "0xC30d2640177a1C13b79cBF68BB9aE86491DB5232",
+    "networks": [
+      "Ethereum (ERC-20)",
+      "BNB Smart Chain (BEP-20)"
+    ]
+  },
+  "githubSponsors": "",
+  "kofi": ""
+}
