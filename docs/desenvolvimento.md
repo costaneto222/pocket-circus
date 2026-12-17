@@ -81,11 +81,35 @@ A página (GitHub Pages) sai de `site/src`: `page.html` é o modelo, `i18n/<lín
 ru, todas com as mesmas chaves) e `donate.json` a fonte única dos meios de doação.
 
 ```
-npm run site -- qr   # regrava os QR de doação depois de mudar donate.json
-npm run site         # confere traduções, somas de verificação e QR, e monta em site/dist
+npm run site -- qr       # regrava os QR de doação depois de mudar donate.json
+npm run build && npm run site -- social   # refaz os cartões de prévia do link (site/src/assets/social)
+npm run site             # confere traduções, somas de verificação, QR e cartões, e monta em site/dist
 ```
 
 A montagem recusa chave de tradução faltando, endereço com soma de verificação errada (Bitcoin bech32,
-Ethereum/BSC EIP-55, Pix CRC e chave aleatória) e QR que não bate com o endereço. Cada push que mexe em `site/`
-publica pelo `.github/workflows/pages.yml`. Para ligar GitHub Sponsors ou Ko-fi, preencha o nome de usuário em
-`donate.json` e em `.github/FUNDING.yml`.
+Ethereum/BSC EIP-55, Pix CRC e chave aleatória), QR que não bate com o endereço e cartão de prévia faltando. Cada
+push que mexe em `site/` publica pelo `.github/workflows/pages.yml`. Para ligar GitHub Sponsors ou Ko-fi, preencha
+o nome de usuário em `donate.json` e em `.github/FUNDING.yml`.
+
+### Prévia do link
+
+Cada língua tem a sua página (`/`, `/pt-br/`, `/es/`, `/ru/`) com título, descrição, `og:locale` e um cartão
+1200x630 próprios: é o que Reddit, Discord, Telegram, WhatsApp e VK mostram quando alguém cola o endereço. O
+cartão (`scripts/social-cards.mjs`) é o app de verdade na língua, recebendo um trecho da partida gravada, com o
+título e a linha de segurança da página. Refaça os cartões quando a tela do app ou esses textos mudarem. O Reddit
+lê a prévia uma vez só, na hora em que o post é criado: publique o site antes de postar.
+
+## Desempenho (medido em 17/12/2026, versão 0.7.0)
+
+PC de referência: Ryzen 5 4500 (12 núcleos lógicos), Windows 10. "1 núcleo" = 100% de um núcleo lógico.
+
+| Situação | Processador | Memória própria (4 processos) |
+|---|---|---|
+| Parado, sem partida | 0% | ~105 MB |
+| Partida real de 43 min, preenchendo sozinho | média 3,9% de 1 núcleo (~0,3% do processador todo); 95% do tempo abaixo de 11% | 117 a 124 MB, estável |
+| Simulação no ritmo do Dota (2 pacotes/s) | 2,8% de 1 núcleo | ~120 MB |
+| Estresse: 10x o ritmo do Dota por 2 min | 6,4% de 1 núcleo | ~125 MB, volta a ~121 MB |
+
+A janela aparece ~0,5 s depois de abrir. O app responde a cada pacote do jogo em ~1 ms (99% abaixo de 4 ms). Na
+partida real, a memória não cresceu do minuto 5 ao 45, sem sinal de vazamento. Os picos curtos (até 35% de 1
+núcleo por 10 s) vieram de cliques no modo completo, não do jogo.

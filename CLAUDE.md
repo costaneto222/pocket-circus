@@ -71,8 +71,10 @@ outro programa.
 - `electron-builder.yml`: instalador (um clique, por usuário, sem administrador, executável travado).
 - `site/`: a página do projeto em en, pt-BR, es e ru (`src/page.html` + `src/i18n/*.json`, mesmas chaves) e as
   doações (`src/donate.json`, fonte única; QR em `src/qr/`). `npm run site` confere traduções, somas de
-  verificação dos endereços e QR e monta em `site/dist`; `npm run site -- qr` refaz os QR. Cada push em `site/`
-  publica pelo `.github/workflows/pages.yml`. `.github/FUNDING.yml`: botão Sponsor do GitHub.
+  verificação dos endereços e QR e monta em `site/dist`; `npm run site -- qr` refaz os QR; `npm run site --
+  social` refaz os cartões de prévia do link por língua (`src/assets/social/`, com o app de verdade; antes
+  `npm run build`). Cada push em `site/` publica pelo `.github/workflows/pages.yml`. `.github/FUNDING.yml`: botão
+  Sponsor do GitHub. Desempenho medido: `docs/desenvolvimento.md`.
 
 ## Comandos
 - `npm start`: monta e abre o app.
