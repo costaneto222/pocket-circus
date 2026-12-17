@@ -129,6 +129,15 @@ export const ptBR = {
     goldFromGame: 'O ouro vem do jogo.',
     /** Marca do primeiro item da fila. */
     current: 'Da vez',
+    /** Marca do item que o jogador fixou no topo da fila. */
+    pinned: 'Fixado',
+    pin: (item: string) => `Fixar ${item} no topo da fila`,
+    unpin: (item: string) => `Desfixar ${item}`,
+    /** `place`: posição entre os fixados (1 = o primeiro da fila). */
+    pinDone: (item: string, place: number) =>
+      place === 1 ? `${item} agora está no topo da fila.` : `${item} agora está em ${place}º na fila.`,
+    pinOwned: (item: string) => `${item} já está na mochila.`,
+    pinLimit: (n: number) => `Dá para fixar até ${n} itens. Desfixe um antes.`,
     canClose: 'Dá para fechar agora.',
     goldShort: (gold: string) => `Com seu ouro faltam ${gold}.`,
     pieceTitle: 'Toque quando comprar ou achar esta peça',
@@ -155,8 +164,9 @@ export const ptBR = {
   /** Busca de item ou lembrança. */
   search: {
     placeholder: 'Buscar item ou lembrança',
-    placeholderSouvenir: 'Buscar lembrança',
-    aria: 'Buscar item ou lembrança para adicionar. Enter adiciona o primeiro resultado.',
+    pin: 'fixar',
+    pinned: 'fixado · tirar',
+    aria: 'Buscar item ou lembrança para adicionar ou fixar. Enter usa o primeiro resultado.',
     item: 'Item',
     /** Item com o nome em inglês ao lado. */
     itemEn: (en: string) => `Item · ${en}`,
@@ -196,7 +206,7 @@ export const ptBR = {
   /** Itens da build (árvore de componentes). */
   items: {
     title: 'Itens da build',
-    help: 'Abra um item para ver a árvore de componentes. Toque em cada peça que você já tem: o painel desconta do que falta. Quando marcar uma peça montada (como Sange), as partes dela saem da mochila sozinhas.',
+    help: 'Abra um item para ver a árvore de componentes. Toque em cada peça que você já tem: o painel desconta do que falta. Quando marcar uma peça montada (como Sange), as partes dela saem da mochila sozinhas. O alfinete fixa o item no topo da fila.',
     total: (gold: string) => `Total ${gold}.`,
     done: 'Pronto',
     have: 'tenho',

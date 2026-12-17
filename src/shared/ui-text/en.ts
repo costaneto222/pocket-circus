@@ -111,6 +111,13 @@ export const en: UiText = {
     gold: 'Gold now',
     goldFromGame: 'Gold comes from the game.',
     current: 'Next up',
+    pinned: 'Pinned',
+    pin: (item: string) => `Pin ${item} to the top of the queue`,
+    unpin: (item: string) => `Unpin ${item}`,
+    pinDone: (item: string, place: number) =>
+      place === 1 ? `${item} is now at the top of the queue.` : `${item} is now ${ordinal(place)} in the queue.`,
+    pinOwned: (item: string) => `${item} is already in your bag.`,
+    pinLimit: (n: number) => `You can pin up to ${n} items. Unpin one first.`,
     canClose: 'You can complete it now.',
     goldShort: (gold: string) => `With your gold you need ${gold} more.`,
     pieceTitle: 'Click when you buy or find this piece',
@@ -134,8 +141,9 @@ export const en: UiText = {
 
   search: {
     placeholder: 'Search item or souvenir',
-    placeholderSouvenir: 'Search souvenir',
-    aria: 'Search an item or souvenir to add. Enter adds the first result.',
+    pin: 'pin',
+    pinned: 'pinned · unpin',
+    aria: 'Search an item or souvenir to add or pin. Enter uses the first result.',
     item: 'Item',
     itemEn: (en: string) => `Item · ${en}`,
     souvenir: (tag: string) => `Souvenir · ${tag}`,
@@ -170,7 +178,7 @@ export const en: UiText = {
 
   items: {
     title: 'Build items',
-    help: 'Open an item to see its component tree. Click each piece you already have: the panel takes it off what you still need. When you mark a built piece (like Sange), its parts leave the bag on their own.',
+    help: 'Open an item to see its component tree. Click each piece you already have: the panel takes it off what you still need. When you mark a built piece (like Sange), its parts leave the bag on their own. The pin puts the item at the top of the queue.',
     total: (gold: string) => `Total ${gold}.`,
     done: 'Done',
     have: 'have',

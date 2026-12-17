@@ -9,14 +9,16 @@ import {
   evalTips,
   hasItem,
   heroTreeRows,
-  itemRows,
   maxPerkPoints,
   perkCost,
+  queueRows,
   removeItem,
   search,
+  settlePins,
   shopLabel,
   shoppingList,
   teamChecks,
+  togglePin,
   treePlan,
 } from '../shared/engine';
 import type { ItemRow, TipOut, TreeNode } from '../shared/engine';
@@ -39,7 +41,7 @@ import type {
   Stage,
   UiSettings,
 } from '../shared/types';
-import { $, digits, h, icon, iconMark, isTextInput, rich } from './dom';
+import { $, digits, h, icon, iconMark, isTextInput, pinIcon, rich } from './dom';
 import type { Child } from './dom';
 
 declare global {
@@ -138,6 +140,8 @@ const liveItems = (): boolean => liveRun() && game?.items !== undefined && game.
 const liveGold = (): boolean => liveRun() && game?.gold !== undefined;
 
 function commit(): void {
+  // Item fixado que ficou pronto sai da fixação.
+  settlePins(run());
   api.saveState(state);
   render();
 }
@@ -274,17 +278,42 @@ function renderTips(): void {
   more.setAttribute('aria-expanded', String(hidden === 0));
 }
 
+/** Alfinete que fixa o item no topo da fila (ou desfixa). */
+function pinButton(name: string, pinned: boolean, act = 'pin'): HTMLElement {
+  return h(
+    'button',
+    {
+      type: 'button',
+      class: pinned ? 'pin on' : 'pin',
+      'data-act': act,
+      'data-name': name,
+      'aria-pressed': String(pinned),
+      'aria-label': t.queue.pin(pt(name)),
+      title: pinned ? t.queue.unpin(pt(name)) : t.queue.pin(pt(name)),
+    },
+    pinIcon(),
+  );
+}
+
 function nearCard(row: ItemRow, gold: number, open: boolean, first: boolean): HTMLElement {
   const can = gold > 0 && gold >= row.missing;
   const fromGame = liveItems();
   const goldPct = row.total > 0 ? Math.min(100 - row.pct, Math.round((Math.min(gold, row.missing) / row.total) * 100)) : 0;
   const hint = can ? t.queue.canClose : gold > 0 ? t.queue.goldShort(fmt(row.missing - gold)) : '';
+  const pinned = row.pin !== undefined;
   const head = h(
     'button',
     { type: 'button', class: 'nr-h', 'data-act': 'near-toggle', 'data-name': row.name, 'aria-expanded': String(open) },
     itemIcon(row.name, 'ico big'),
-    h('b', null, `${row.index + 1}. ${pt(row.name)}`),
-    h('span', { class: 'num' }, `${first ? `${t.queue.current} · ` : ''}${row.pct}% · ${t.common.missing(fmt(row.missing))}`),
+    // Item de fora da build (só está na fila porque foi fixado) não tem número na build.
+    h('b', null, row.extra ? pt(row.name) : `${row.index + 1}. ${pt(row.name)}`),
+    h(
+      'span',
+      { class: 'num' },
+      [first ? t.queue.current : '', pinned ? t.queue.pinned : '', `${row.pct}%`, t.common.missing(fmt(row.missing))]
+        .filter(Boolean)
+        .join(' · '),
+    ),
     h(
       'span',
       { class: 'pb', 'aria-hidden': 'true' },
@@ -293,7 +322,12 @@ function nearCard(row: ItemRow, gold: number, open: boolean, first: boolean): HT
     ),
     hint ? h('span', { class: 'hint' }, hint) : null,
   );
-  const card = h('div', { class: `nr${can ? ' ok' : ''}${first ? ' cur' : ''}`, 'data-item': row.name }, head);
+  const card = h(
+    'div',
+    { class: `nr${can ? ' ok' : ''}${first ? ' cur' : ''}`, 'data-item': row.name },
+    head,
+    pinButton(row.name, pinned),
+  );
   if (open) {
     const buy = shoppingList(row.name, cloneInv(run().inv));
     card.append(
@@ -380,7 +414,7 @@ function renderNear(rows: ItemRow[]): void {
       h(
         'div',
         { class: 'qdone' },
-        h('span', { class: 'qd-h' }, t.queue.ready(ready.length, rows.length)),
+        h('span', { class: 'qd-h' }, t.queue.ready(ready.length, rows.filter((row) => !row.extra).length)),
         ...ready.map((row) => h('span', { class: 'qd' }, '✓ ', itemIcon(row.name, 'ico sm'), pt(row.name))),
       ),
     );
@@ -426,23 +460,25 @@ function renderBag(): void {
 
 function renderHits(): void {
   const r = run();
-  // Com os itens vindo do jogo, a busca serve só para as lembranças.
   const fromGame = liveItems();
-  const hits = search(query, state.hero, r, fromGame ? 12 : 6, t)
-    .filter((hit) => !fromGame || hit.kind === 'souvenir')
-    .slice(0, 6);
-  const rows = hits.map((hit, i) => {
-    const qty = hit.kind === 'item' ? (r.inv[hit.key] ?? 0) : 0;
-    const status =
-      hit.kind === 'item' ? (qty > 0 ? t.search.haveMore(qty) : t.search.add) : hit.owned ? t.search.unmark : t.search.mark;
-    return h(
-      'button',
-      { type: 'button', class: i === 0 ? 'hit first' : 'hit', 'data-act': 'hit', 'data-kind': hit.kind, 'data-key': hit.key },
-      hit.kind === 'item' ? itemIcon(hit.key, 'ico hit-ico') : souvenirIcon(state.hero, hit.key, 'ico hit-ico sq'),
-      h('b', null, hit.label),
-      h('small', null, hit.sub),
-      h('span', { class: 'hs' }, status),
-    );
+  const pins = r.pins ?? [];
+  const rows = search(query, state.hero, r, 6, t).map((hit, i) => {
+    const main = (status: string): HTMLElement =>
+      h(
+        'button',
+        { type: 'button', class: i === 0 ? 'hit first' : 'hit', 'data-act': 'hit', 'data-kind': hit.kind, 'data-key': hit.key },
+        hit.kind === 'item' ? itemIcon(hit.key, 'ico hit-ico') : souvenirIcon(state.hero, hit.key, 'ico hit-ico sq'),
+        h('b', null, hit.label),
+        h('small', null, hit.sub),
+        h('span', { class: 'hs' }, status),
+      );
+    if (hit.kind !== 'item') return main(hit.owned ? t.search.unmark : t.search.mark);
+    const qty = r.inv[hit.key] ?? 0;
+    const pinned = pins.includes(hit.key);
+    // Com os itens vindo do jogo, a mochila vem do jogo: tocar no item fixa ele no topo da fila.
+    if (fromGame) return main(qty > 0 ? t.items.have : pinned ? t.search.pinned : t.search.pin);
+    // À mão: tocar adiciona à mochila; o alfinete ao lado fixa.
+    return h('div', { class: 'hitw' }, main(qty > 0 ? t.search.haveMore(qty) : t.search.add), pinButton(hit.key, pinned, 'hit-pin'));
   });
   $('hits').replaceChildren(...(rows.length || !query.trim() ? rows : [h('p', { class: 'empty' }, t.search.nothing)]));
 }
@@ -546,6 +582,7 @@ function renderTree(rows: ItemRow[]): void {
           null,
           h('span', { class: 'tg-t' }, itemIcon(x.name, 'ico big'), h('b', null, `${x.index + 1}. ${pt(x.name)}`), h('small', null, `${x.note} ${t.items.total(fmt(x.total))}`)),
           h('span', { class: 'm' }, x.done ? t.items.done : t.common.missing(fmt(x.missing))),
+          x.done ? null : pinButton(x.name, x.pin !== undefined),
           h('span', { class: 'pb', 'aria-hidden': 'true' }, h('i', { style: { width: `${x.pct}%` } })),
         ),
         h('div', { class: 'tree' }, h('ul', null, treeNode(buildTree(x.name, cloneInv(inv)), liveItems()))),
@@ -574,15 +611,17 @@ function renderInfo(): void {
 
 function renderRun(): void {
   const r = run();
-  const rows = itemRows(state.hero, r.inv);
+  const rows = queueRows(state.hero, r);
+  // A árvore mostra só a build; os fixados de fora da build ficam na fila.
+  const build = rows.filter((x) => !x.extra);
   const items = liveItems();
   const skill = skillTip()?.text;
   part('tips', [state.hero, r.have, r.extra, r.inv, r.stage, tipsExpanded, ui.mode, skill], renderTips);
-  part('near', [state.hero, r.inv, r.gold, nearChoice, ui.mode, items], () => renderNear(rows));
+  part('near', [state.hero, r.inv, r.gold, r.pins, nearChoice, ui.mode, items], () => renderNear(rows));
   part('bag', [r.inv, items], renderBag);
-  part('hits', [query, state.hero, r.inv, r.have, items], renderHits);
+  part('hits', [query, state.hero, r.inv, r.have, r.pins, items], renderHits);
   part('souv', [state.hero, r.have, r.extra], renderSouvenirs);
-  part('tree', [state.hero, r.inv, items], () => renderTree(rows));
+  part('tree', [state.hero, r.inv, r.pins, items], () => renderTree(build));
   part('info', [state.hero], renderInfo);
   const gold = input('gold');
   const fromGame = liveGold();
@@ -591,7 +630,7 @@ function renderRun(): void {
   gold.title = fromGame ? t.queue.goldFromGame : '';
   $('gold-live').hidden = !fromGame;
   if (document.activeElement !== gold || fromGame) gold.value = r.gold ? String(r.gold) : '';
-  $('q').setAttribute('placeholder', items ? t.search.placeholderSouvenir : t.search.placeholder);
+  $('q').setAttribute('placeholder', t.search.placeholder);
 }
 
 function renderTeam(): void {
@@ -1003,6 +1042,7 @@ function applyGameToRun(info: GameInfo): boolean {
     }
     if (JSON.stringify(inv) !== JSON.stringify(r.inv)) {
       r.inv = inv;
+      settlePins(r);
       changed = true;
     }
   }
@@ -1067,7 +1107,11 @@ function applyHit(kind: string | undefined, key: string | undefined): void {
   if (!key) return;
   const r = run();
   if (kind === 'item') {
-    if (liveItems()) return;
+    if (liveItems()) {
+      pinItem(key, true);
+      return;
+    }
+    if (!DATA.recipes[key]) return;
     addItem(r.inv, key);
   }
   else if (kind === 'souvenir' && hero().souvenirs.some((s) => s.id === key)) {
@@ -1076,6 +1120,22 @@ function applyHit(kind: string | undefined, key: string | undefined): void {
   } else return;
   query = '';
   input('q').value = '';
+  commit();
+}
+
+/** Fixa o item no topo da fila (ou desfixa) e avisa quando não dá. Da busca, limpa o campo. */
+function pinItem(name: string, fromSearch: boolean): void {
+  const result = togglePin(run(), name, LIMITS.pins);
+  if (result === 'full') toast(t.queue.pinLimit(LIMITS.pins));
+  else if (result === 'owned') toast(t.queue.pinOwned(pt(name)));
+  if (result !== 'pinned' && result !== 'unpinned') return;
+  // O cartão aberto volta a ser o da vez (que agora pode ser o fixado).
+  nearChoice = undefined;
+  if (fromSearch) {
+    query = '';
+    input('q').value = '';
+    if (result === 'pinned') toast(t.queue.pinDone(pt(name), run().pins?.length ?? 1));
+  }
   commit();
 }
 
@@ -1146,9 +1206,15 @@ const actions: Record<string, (d: DOMStringMap) => void> = {
   },
   'near-toggle': (d) => {
     nearChoice = d.name && d.name !== nearOpenNow ? d.name : null;
-    renderNear(itemRows(state.hero, run().inv));
+    renderNear(queueRows(state.hero, run()));
   },
   hit: (d) => applyHit(d.kind, d.key),
+  pin: (d) => {
+    if (d.name) pinItem(d.name, false);
+  },
+  'hit-pin': (d) => {
+    if (d.name) pinItem(d.name, true);
+  },
   'add-custom': addCustom,
   'del-extra': (d) => {
     const i = Number(d.i);
@@ -1270,6 +1336,8 @@ function wireGesture(el: HTMLElement, start: () => void, move: () => void, end: 
 function wire(): void {
   $('app').addEventListener('click', (e) => {
     const el = (e.target as Element).closest<HTMLElement>('[data-act]');
+    // O alfinete fica no título de "Itens da build": tocar nele não abre nem fecha o item.
+    if (el?.dataset.act === 'pin' && el.closest('summary')) e.preventDefault();
     if (el && !(el instanceof HTMLButtonElement && el.disabled)) actions[el.dataset.act ?? '']?.(el.dataset);
     if (!isTextInput(e.target as Element)) releaseIfIdle();
   });

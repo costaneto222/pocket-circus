@@ -109,6 +109,13 @@ export const es: UiText = {
     gold: 'Oro ahora',
     goldFromGame: 'El oro viene del juego.',
     current: 'Ahora',
+    pinned: 'Fijado',
+    pin: (item: string) => `Fijar ${item} arriba de la cola`,
+    unpin: (item: string) => `Desfijar ${item}`,
+    pinDone: (item: string, place: number) =>
+      place === 1 ? `${item} ahora está arriba de la cola.` : `${item} ahora está en el ${place}.º lugar de la cola.`,
+    pinOwned: (item: string) => `${item} ya está en el inventario.`,
+    pinLimit: (n: number) => `Puedes fijar hasta ${n} objetos. Desfija uno antes.`,
     canClose: 'Puedes completarlo ahora.',
     goldShort: (gold: string) => `Con tu oro faltan ${gold}.`,
     pieceTitle: 'Toca cuando compres o encuentres esta pieza',
@@ -132,8 +139,9 @@ export const es: UiText = {
 
   search: {
     placeholder: 'Buscar objeto o Recuerdo',
-    placeholderSouvenir: 'Buscar Recuerdo',
-    aria: 'Busca un objeto o Recuerdo para agregar. Enter agrega el primer resultado.',
+    pin: 'fijar',
+    pinned: 'fijado · quitar',
+    aria: 'Busca un objeto o Recuerdo para agregar o fijar. Enter usa el primer resultado.',
     item: 'Objeto',
     itemEn: (en: string) => `Objeto · ${en}`,
     souvenir: (tag: string) => `Recuerdo · ${tag}`,
@@ -168,7 +176,7 @@ export const es: UiText = {
 
   items: {
     title: 'Objetos de la build',
-    help: 'Abre un objeto para ver su árbol de componentes. Toca cada pieza que ya tienes: el panel la descuenta de lo que falta. Al marcar una pieza armada (como Sange), sus partes salen solas del inventario.',
+    help: 'Abre un objeto para ver su árbol de componentes. Toca cada pieza que ya tienes: el panel la descuenta de lo que falta. Al marcar una pieza armada (como Sange), sus partes salen solas del inventario. El alfiler fija el objeto arriba de la cola.',
     total: (gold: string) => `Total ${gold}.`,
     done: 'Listo',
     have: 'tengo',

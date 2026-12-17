@@ -48,6 +48,19 @@ export function icon(file: string | null | undefined, cls = 'ico'): HTMLImageEle
   return h('img', { class: cls, src: `${ICON_DIR}${file}.png`, alt: '', draggable: 'false', decoding: 'async' });
 }
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+/** Alfinete (fixar no topo da fila), em traço como os ícones da barra; o CSS pinta por dentro quando fixado. */
+export function pinIcon(): SVGSVGElement {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS(SVG_NS, 'path');
+  path.setAttribute('d', 'M8 3h8M10 3v6l-3.5 4h11L14 9V3M12 13v8');
+  svg.append(path);
+  return svg;
+}
+
 /** Marca de ícone dentro de um texto montado pelas traduções: rich() troca pela imagem de número i. */
 export const iconMark = (i: number): string => `\uE000${i}\uE001`;
 const ICON_MARK = /\uE000(\d+)\uE001/;

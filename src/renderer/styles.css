@@ -246,6 +246,23 @@ span.chip,span.nd{cursor:default}
 .tg-t>.ico{float:left;margin:2px 10px 2px 0}
 .rc .ico{margin-right:6px;vertical-align:-4px}
 
+/* ---------- fixar no topo da fila (alfinete: deitado = solto; em pé e cheio = fixado) ---------- */
+.pin{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--mut)}
+.pin:hover{background:rgb(255 255 255/.1);color:var(--ink)}
+.pin svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform:rotate(35deg)}
+.pin.on{color:#ffd76a}
+.pin.on svg{fill:currentColor;transform:none}
+.nr{position:relative}
+.nr>.pin{position:absolute;top:0;right:0}
+.nr-h b,.nr-h .num{padding-right:22px}
+/* Na árvore, o alfinete fica embaixo do "falta", para o nome do item não perder largura. */
+.tg summary>.tg-t{grid-row:1/span 2}
+.tg summary>.m{grid-row:1;grid-column:2}
+.tg summary>.pin{grid-row:2;grid-column:2;justify-self:end;margin:-4px -10px -6px 0}
+.hitw{display:flex;gap:4px}
+.hitw>.hit{flex:1;min-width:0}
+.hitw>.pin{height:auto;min-height:44px;border:1.5px solid var(--line);background:var(--solid)}
+
 /* ---------- árvore de itens ---------- */
 .tg{border:1.5px solid var(--line);border-radius:12px;background:rgb(0 0 0/.2)}
 .tg[open]{border-color:rgb(255 255 255/.4)}

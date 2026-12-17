@@ -15,6 +15,7 @@ import { join } from 'node:path';
 import { after, before, describe, test } from 'node:test';
 import { _electron as electron, type ElectronApplication, type Page } from 'playwright-core';
 import { DATA, pt } from '../../src/shared/data';
+import { buyNow, shopLabel } from '../../src/shared/engine';
 import { pickLang } from '../../src/shared/i18n';
 
 const root = process.cwd();
@@ -346,6 +347,57 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     assert.equal(v.bag.length, 1);
   });
 
+  test('fixar: o item escolhido passa à frente da build, a busca fixa item de fora dela, e o pronto sai sozinho', async () => {
+    const page = run.page;
+    const queue = (): Promise<string[]> => page.$$eval('#near .nr', (els) => els.map((e) => (e as HTMLElement).dataset.item ?? ''));
+    const pinned = (): Promise<string[]> =>
+      page.$$eval('#near .nr .pin[aria-pressed=true]', (els) => els.map((e) => (e as HTMLElement).dataset.name ?? ''));
+    const [first, second, third] = LC_BUILD as [string, string, string];
+    assert.deepEqual(await queue(), [first, second, third]);
+    assert.deepEqual(await pinned(), []);
+
+    // O alfinete do terceiro cartão: ele vira o da vez, e "dá para comprar agora" passa a falar dele.
+    await page.click(`#near .nr[data-item="${third}"] .pin`);
+    assert.deepEqual(await queue(), [third, first, second]);
+    assert.match((await page.textContent('#near .nr.cur .num')) ?? '', /^Da vez · Fixado · /);
+    const next = buyNow(third, { [LC_PIECE]: 1 }, 0).next!;
+    assert.ok(((await page.textContent('#buynow')) ?? '').includes(shopLabel(next)), 'a próxima compra é do item fixado');
+
+    // Pelo título em "Itens da build": fixa sem abrir o item, e o segundo fixado vem depois do primeiro.
+    await page.click('#f-tree > summary');
+    const tg = page.locator(`#items details[data-t="${second}"]`);
+    await tg.locator('summary .pin').click();
+    assert.equal(await tg.evaluate((d) => (d as HTMLDetailsElement).open), false, 'tocar no alfinete não abre o item');
+    assert.deepEqual(await queue(), [third, second, first]);
+    assert.deepEqual(await pinned(), [third, second]);
+    assert.equal(await page.getAttribute(`#items details[data-t="${second}"] summary .pin`, 'aria-pressed'), 'true');
+
+    // Item de fora da build, pela busca: entra na fila sem número, atrás dos outros fixados.
+    const outside = Object.keys(DATA.recipes).find((n) => !LC_BUILD.includes(n) && n !== LC_PIECE && !DATA.recipes[n]!.components?.length)!;
+    await page.fill('#q', pt(outside));
+    await page.click(`#hits .hitw .pin[data-name="${outside}"]`);
+    assert.equal(await page.textContent('#toast span'), `${pt(outside)} agora está em 3º na fila.`);
+    assert.equal(await page.inputValue('#q'), '', 'o campo limpa');
+    assert.deepEqual(await queue(), [third, second, outside]);
+    assert.equal(await page.textContent(`#near .nr[data-item="${outside}"] b`), pt(outside), 'sem número: não é da build');
+    assert.equal(await page.$$eval(`#items details[data-t="${outside}"]`, (els) => els.length), 0, '"Itens da build" continua só com a build');
+
+    // Comprado (na mochila): sai da fixação e da fila sozinho; tirar da mochila não fixa de novo.
+    await page.fill('#q', pt(outside));
+    await page.click(`#hits .hit[data-key="${outside}"]`);
+    assert.ok((await view(page)).bag.some((b) => b.startsWith(pt(outside))));
+    assert.deepEqual(await queue(), [third, second, first]);
+    await page.click(`#bag .chip[data-name="${outside}"]`);
+    assert.equal((await view(page)).bag.length, 1, 'a mochila volta como estava');
+    assert.deepEqual(await queue(), [third, second, first]);
+
+    // Desfixar devolve o item ao lugar dele na build. O terceiro fica fixado (conferido ao reabrir).
+    await page.click(`#near .nr[data-item="${second}"] .pin`);
+    assert.deepEqual(await queue(), [third, first, second]);
+    assert.deepEqual(await pinned(), [third]);
+    await page.click('#f-tree > summary');
+  });
+
   test('"Nova run" zera só o herói atual e "Desfazer" devolve tudo', async () => {
     const page = run.page;
     await page.fill('#gold', '1234');
@@ -499,13 +551,14 @@ describe('uso normal, da primeira abertura até reabrir', () => {
 
     const saved = JSON.parse(readFileSync(join(dir, 'state.json'), 'utf8')) as {
       hero: string;
-      runs: Record<string, { gold: number; stage: number; inv: Record<string, number>; have: Record<string, boolean> }>;
+      runs: Record<string, { gold: number; stage: number; inv: Record<string, number>; have: Record<string, boolean>; pins?: string[] }>;
     };
     assert.equal(saved.hero, 'gyro');
     assert.deepEqual({ gold: saved.runs.gyro?.gold, stage: saved.runs.gyro?.stage }, { gold: 2750, stage: 3 });
     assert.equal(saved.runs.lc?.gold, 1234);
     assert.deepEqual(saved.runs.lc?.inv, { [LC_PIECE]: 1 });
     assert.deepEqual(saved.runs.lc?.have, { warhorn: true });
+    assert.deepEqual(saved.runs.lc?.pins, [LC_BUILD[2]], 'o item fixado fica gravado');
     const win = JSON.parse(readFileSync(join(dir, 'window.json'), 'utf8')) as { mode: string; opacity: number; tipSeen: boolean; bounds: Record<string, unknown> };
     assert.equal(win.mode, 'compact');
     assert.equal(win.opacity, 0.55);
@@ -522,6 +575,7 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     assert.deepEqual((await windowInfo(run.app)).bounds, boundsBefore);
     await pickHero(run.page, 'lc');
     assert.equal((await view(run.page)).bag.length, 1);
+    assert.equal(await run.page.getAttribute('#near .nr.cur', 'data-item'), LC_BUILD[2], 'o fixado continua o da vez');
     assert.deepEqual(run.errors, [], 'sem erros na página');
   });
 });
@@ -799,7 +853,17 @@ describe('o que o jogo envia: preencher sozinho (ligado) e gravar em arquivo (de
     assert.match((await page.textContent('#toast')) ?? '', /O herói vem do jogo/);
     // Com os itens vindo do jogo, as peças do item da vez não são botões.
     assert.equal(await page.$$eval('#near .nr-b button[data-act="add"]', (els) => els.length), 0);
-    assert.equal(await page.getAttribute('#q', 'placeholder'), 'Buscar lembrança');
+    // A busca acha item também com o jogo mandando: tocar fixa no topo da fila (a mochila vem do jogo).
+    assert.equal(await page.getAttribute('#q', 'placeholder'), 'Buscar item ou lembrança');
+    await page.fill('#q', 'dédalo');
+    const daedalus = page.locator('#hits .hit[data-key="Daedalus"]');
+    assert.match((await daedalus.textContent()) ?? '', /fixar$/);
+    assert.equal(await page.$$eval('#hits .hitw', (els) => els.length), 0, 'sem o botão de adicionar à mochila');
+    await daedalus.click();
+    assert.equal(await page.textContent('#toast span'), 'Dédalo agora está no topo da fila.');
+    assert.equal(await page.getAttribute('#near .nr.cur', 'data-item'), 'Daedalus', 'o fixado vira o da vez');
+    assert.match((await page.textContent('#near .nr.cur .num')) ?? '', /^Da vez · Fixado · /);
+    assert.deepEqual([...(await view(page)).bag].sort(), ['Botas de Velocidade', 'Cristális'].sort(), 'fixar não mexe na mochila');
 
     // Ato 2: o palpite muda sozinho e avisa que é palpite. O jogador corrige com um toque.
     await replay(port, 22, 48);
@@ -811,10 +875,13 @@ describe('o que o jogo envia: preencher sozinho (ligado) e gravar em arquivo (de
     await replay(port, 49, 51);
     assert.equal((await view(page)).stage, '1', 'a correção vale enquanto o herói está no mesmo lugar');
 
-    // Até o Cogliacci.
+    // Até o Cogliacci. No caminho o jogador monta o Dédalo: ele sai da fixação e da fila sozinho.
     await replay(port, 52, 112);
     await stageIs(page, '4');
     v = await view(page);
+    assert.ok(v.bag.includes('Dédalo'), v.bag.join(' | '));
+    assert.equal(await page.$$eval('#near .nr[data-item="Daedalus"]', (els) => els.length), 0);
+    assert.equal(await page.$$eval('#near .pin[aria-pressed=true]', (els) => els.length), 0);
     assert.equal(v.gold, '351');
     assert.equal(v.bag.length, 5);
     // A fila marca como prontos os itens da build que já estão na bolsa.
