@@ -24,7 +24,7 @@
     "**Upgrade tree for your hero:** say how many points you have and it lights up how the between-runs tree should look, with the next goal. Plus a bosses cheat sheet.",
     "**Fills in by itself:** with Dota's official integration turned on, hero, gold, items and act come straight from the game."
   ],
-  "what.appLanguage": "The app itself is in Brazilian Portuguese for now. English, Spanish and Russian versions are on the way.",
+  "what.appLanguage": "The app speaks English, Brazilian Portuguese, Spanish and Russian. It follows the Windows language, and you can change it in the gear menu. Item, ability and souvenir names appear as the game writes them.",
   "donate.title": "Support the project",
   "donate.lead": "Pocket Circus is free and will stay free. If it helped you have more fun, a donation of any amount helps me keep the builds and tips up to date after every patch.",
   "donate.copy": "Copy",

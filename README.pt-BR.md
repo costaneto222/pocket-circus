@@ -11,7 +11,8 @@ a próxima habilidade, a composição do time e a cola dos chefes. Vale para os 
 Feito para quem só tem tempo para uma ou duas partidas por semana e quer aprender rápido e se divertir.
 
 > É só uma janela: **não lê a memória do jogo, não altera arquivos do jogo e não usa a internet.** Ferramenta feita
-> por fã, sem vínculo com a Valve. Por enquanto o app está em português; inglês, espanhol e russo estão a caminho.
+> por fã, sem vínculo com a Valve. O app fala português, inglês, espanhol e russo (segue a língua do Windows; troque
+> no menu da engrenagem), com os nomes de itens, habilidades e lembranças como o jogo escreve.
 
 ## Apoie o projeto
 
@@ -72,7 +73,8 @@ esconde, troca o modo e fecha o app.
 (como a árvore de melhorias deve ficar para o seu herói e os pontos que você tem) e chefes.
 
 Arraste a janela pela barra vermelha do topo e redimensione pelas bordas. A engrenagem abre as opções:
-opacidade do fundo, clique atravessa, foco, preencher sozinho, gravação do que o jogo envia e ajuda.
+opacidade do fundo, clique atravessa, foco, preencher sozinho, gravação do que o jogo envia, idioma, ajuda e um link
+para apoiar o projeto.
 
 **Clicar no painel não tira o foco do Dota**: suas teclas continuam indo para o jogo. Ao clicar num campo de
 texto, o painel pega o teclado só para você digitar; `Enter`, `Esc` ou um clique no jogo devolvem o teclado.

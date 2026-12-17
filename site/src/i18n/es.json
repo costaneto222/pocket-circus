@@ -24,7 +24,7 @@
     "**Árbol de mejoras para tu héroe:** dile cuántos puntos tienes y te muestra cómo debería quedar el árbol entre partidas, con la siguiente meta. Y una guía rápida de los jefes.",
     "**Se completa solo:** con la integración oficial de Dota activada, el héroe, el oro, los objetos y el acto llegan directo del juego."
   ],
-  "what.appLanguage": "Por ahora, la app está en portugués de Brasil. Las versiones en inglés, español y ruso están en camino.",
+  "what.appLanguage": "La app habla español, inglés, portugués de Brasil y ruso. Sigue el idioma de Windows y puedes cambiarlo en el menú del engranaje. Los nombres de objetos, habilidades y Recuerdos aparecen como los escribe el juego.",
   "donate.title": "Apoya el proyecto",
   "donate.lead": "Pocket Circus es gratis y seguirá siendo gratis. Si gracias a él te divertiste más, una donación de cualquier monto me ayuda a mantener las builds y los consejos al día después de cada parche.",
   "donate.copy": "Copiar",

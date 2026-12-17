@@ -21,9 +21,12 @@ outro programa.
   integração está instalada (o app lê `gsi.json`, nunca cria; quem cria é o instalador, se o jogador aceitar) e com "Preencher sozinho" (ligado por padrão) ou
   "Gravar o que o jogo envia" (desligado por padrão) ligado. Nunca liga para fora. O texto do chat nunca é
   guardado. O teste de segurança descreve e trava essa exceção.
-- Estado (0.6.0): **preenchimento automático pronto** (herói, ouro, itens, ato por palpite, partida nova,
-  próxima habilidade, fila da build e "dá para comprar agora") e **os 31 heróis do modo** com build, dicas e
-  parceiros (pesquisa de 16/12/2026). Decisões em `docs/kickoff-fase-3.md` e `docs/kickoff-fase-4.md`.
+- Estado (0.7.0): **preenchimento automático pronto** (herói, ouro, itens, ato por palpite, partida nova,
+  próxima habilidade, fila da build e "dá para comprar agora"), **os 31 heróis do modo** com build, dicas e
+  parceiros (pesquisa de 16/12/2026) e o app **em 4 línguas** (pt-BR, en, es, ru; segue o Windows ou o menu
+  "Idioma"). Decisões em `docs/kickoff-fase-3.md` e `docs/kickoff-fase-4.md`.
+- Links que o app abre no navegador: as fontes dos dados (`meta.json`) e a página de doações (`DONATE_URL` em
+  `src/main/main.ts`, 4 endereços fixos). O teste de segurança trava os dois.
 - O instalador (`build/installer.nsh`) acha o Dota pelo Steam e **pergunta** se instala a integração (mostra o
   caminho exato). Atualização mantém a integração sem perguntar; desinstalar remove o `.cfg` e o `gsi.json`.
   Teste sem tocar no Steam de verdade: `CIRCO_TEST_STEAM`, `CIRCO_TEST_INTEGRATION=yes|no` e `CIRCO_USER_DATA`.
@@ -35,8 +38,10 @@ outro programa.
 - `data/*.json`: heróis, receitas, nomes em português, chefes, times, Troca Estranha, `tips.json` (regras das
   dicas), `skills.json` (ordem de habilidades; `same` = pares do Kez) e `meta.json` (fontes e data). Heróis,
   dicas, habilidades e times vêm da pesquisa juntada por `npm run heroes -- merge`; dá para corrigir à mão.
-  `game-names.json`, `tree.json` (a árvore da Troca Estranha: 8 linhas de 8 nós, custos e textos nas 5 línguas
-  do jogo) e `mode-source.json` são gerados por `npm run mode -- write`, que também acrescenta a
+  `game-names.json`, `game-names-i18n.json` (nomes oficiais nas 5 línguas do app: itens, habilidades, heróis,
+  lembranças, chefes, termos do modo e as habilidades de fora do modo que as dicas citam), `tree.json` (a árvore
+  da Troca Estranha: 8 linhas de 8 nós, custos e textos nas 5 línguas do jogo) e `mode-source.json` são gerados
+  por `npm run mode -- write`, que também acrescenta a
   `recipes.json` os itens que as builds usam (custo = peças + receita). `acts.json`: pontos do palpite de ato.
   `recipes.json` segue o jogo onde o modo difere do painel original (Broquel e Anel de Basílio sem receita).
 - Planejador da Troca Estranha (aba do modo completo): `treePlan` em `engine.ts` segue a ordem de compra de
@@ -44,6 +49,11 @@ outro programa.
   `exchange`). Mostra só a sugestão (o jogo não envia a árvore do jogador). Os pontos ficam em `state.json`.
 - `src/shared/`: regras puras (`engine.ts`: receitas, fila, "dá para comprar agora"; `game.ts`: leitura do
   pacote do jogo, palpite de ato, próxima habilidade), estado e limites (`state.ts`), dados, tipos e canais.
+- Línguas: `src/shared/i18n.ts` (escolha da língua), `src/shared/ui-text/` (textos da tela; `pt-BR.ts` é a fonte,
+  en/es/ru com as mesmas chaves), `data/i18n/<língua>.json` (textos dos dados, com o hash do português de cada
+  um), `src/shared/text-keys.ts` (quais campos dos dados são texto) e `src/shared/data-i18n.ts` (troca os textos
+  e os nomes do jogo na hora). Nomes do jogo nos textos traduzidos são marcas `[[tipo:chave|English]]`.
+  `npm run i18n -- check | export | import` (passo a passo na skill `dota-patch-update`, `translate.md`).
 - `src/main/`: janela, atalhos, bandeja, foco, gravação à prova de queda (`json-store.ts`), enquadramento na
   tela (`settings.ts`), o receptor (`gsi.ts`, sem Electron: lê `gsi.json`, entrega o pacote limpo e, se a
   gravação estiver ligada, grava em `sonda/`) e os trajetos por partida (`routes.ts`, em `trajetos/`).
@@ -81,7 +91,9 @@ outro programa.
   `npx --no-install install-electron`.
 
 ## Como trabalhar aqui
-- Tudo que o usuário lê é pt-BR simples. Nomes de itens, habilidades e chefes como no Dota em português.
+- Tudo que o usuário lê é pt-BR simples, com tradução em en, es e ru. Nomes de itens, habilidades e chefes
+  como o jogo escreve em cada língua. Texto novo de tela entra nas 4 línguas de `src/shared/ui-text/`; texto
+  novo ou mudado nos dados pede `npm run i18n -- export` e tradução (o teste falha se ficar velho).
 - Mudou a tela? Abra o app, tire a captura e **olhe**, nos dois modos e com opacidade baixa.
 - Mudou foco, clique atravessa, atalho, arrastar, redimensionar ou opção da janela? Rode `tests/real`. **Com o
   Playwright ligado ao app, defeito de foco e de janela não aparece** (provavelmente pela emulação de foco que

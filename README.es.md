@@ -12,8 +12,9 @@ los 31 héroes del modo.
 Hecho para quienes solo pueden jugar una o dos partidas por semana y aun así quieren aprender rápido y divertirse.
 
 > Es solo una ventana: **nunca lee la memoria del juego, nunca cambia archivos del juego y nunca se conecta a
-> internet.** Hecho por fans, no está afiliado a Valve. Por ahora, la app está en portugués de Brasil; el inglés, el
-> español y el ruso están en camino.
+> internet.** Hecho por fans, no está afiliado a Valve. La app habla español, inglés, portugués de Brasil y ruso
+> (sigue el idioma de Windows; cámbialo en el menú del engranaje), con los nombres de objetos, habilidades y
+> Recuerdos como los escribe el juego.
 
 ## Apoya el proyecto
 
@@ -75,7 +76,8 @@ muestra, oculta, cambia de modo y cierra la app.
 entre partidas (cómo debería quedar el árbol de mejoras para tu héroe y los puntos que tienes) y jefes.
 
 Arrastra la ventana por la barra roja de arriba y cambia su tamaño desde los bordes. El engranaje abre las opciones:
-opacidad del fondo, dejar pasar los clics, foco, autocompletado, grabar lo que envía el juego y ayuda.
+opacidad del fondo, dejar pasar los clics, foco, autocompletado, grabar lo que envía el juego, idioma, ayuda y un
+enlace para apoyar el proyecto.
 
 **Hacer clic en el panel no le quita el foco a Dota**: tus teclas siguen yendo al juego. Cuando haces clic en un
 campo de texto, el panel toma el teclado solo mientras escribes; `Enter`, `Esc` o un clic en el juego lo devuelven.

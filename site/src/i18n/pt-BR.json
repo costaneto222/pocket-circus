@@ -24,7 +24,7 @@
     "**Árvore de melhorias do seu herói:** diga quantos pontos você tem e ele acende como a Troca Estranha deve ficar, com a próxima meta. E a cola dos chefes.",
     "**Preenche sozinho:** com a integração oficial do Dota ligada, herói, ouro, itens e ato vêm direto do jogo."
   ],
-  "what.appLanguage": "Por enquanto o app está em português do Brasil. As versões em inglês, espanhol e russo estão a caminho.",
+  "what.appLanguage": "O app fala português, inglês, espanhol e russo. Ele segue a língua do Windows, e você troca no menu da engrenagem. Os nomes de itens, habilidades e lembranças aparecem como o jogo escreve.",
   "donate.title": "Apoie o projeto",
   "donate.lead": "O Pocket Circus é grátis e vai continuar grátis. Se ele deixou o seu jogo mais divertido, uma doação de qualquer valor me ajuda a manter as builds e as dicas em dia depois de cada patch.",
   "donate.copy": "Copiar",

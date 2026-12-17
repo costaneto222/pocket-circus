@@ -11,8 +11,8 @@ composition and a bosses cheat sheet. All 31 heroes of the mode.
 Made for people who only get to play one or two matches a week and still want to learn fast and have fun.
 
 > It is only a window: **it never reads the game's memory, never changes game files and never goes online.**
-> Fan-made, not affiliated with Valve. The app is in Brazilian Portuguese for now; English, Spanish and Russian
-> are on the way.
+> Fan-made, not affiliated with Valve. The app speaks English, Brazilian Portuguese, Spanish and Russian (it follows
+> the Windows language; change it in the gear menu), with item, ability and souvenir names as the game writes them.
 
 ## Support the project
 
@@ -72,7 +72,8 @@ switches mode and closes the app.
 (how the upgrade tree should look for your hero and the points you have) and bosses.
 
 Drag the window by the red bar at the top and resize it from the edges. The gear opens the options: background
-opacity, click-through, focus, auto-fill, recording what the game sends, and help.
+opacity, click-through, focus, auto-fill, recording what the game sends, language, help and a link to support the
+project.
 
 **Clicking the panel does not take focus away from Dota**: your keys keep going to the game. When you click a text
 field, the panel takes the keyboard only while you type; `Enter`, `Esc` or a click on the game gives it back.

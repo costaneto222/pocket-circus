@@ -85,7 +85,23 @@ herói). Endereços e regras: `hero-research.md`, nesta pasta.
    `npm run mode -- check` (deve sair com 0) e os testes do passo 5.
 6. Leia o que os ajudantes marcaram em `conflicts` e `unsure`: o que for decisão de conteúdo vai para o Costa.
 
-## 5. Fechar
+## 5. Traduções (en, es, ru)
+Os textos dos dados (dicas, notas dos heróis, chefes, composição, Troca Estranha) têm tradução em
+`data/i18n/<língua>.json`; os nomes do jogo nas 5 línguas vêm de `data/game-names-i18n.json` (o `write` regrava).
+Antes de exportar, rode `npm run mode -- write`: ele procura nos textos as habilidades de fora do modo que as
+dicas citam (nome de uma palavra só entra pela lista `MENTION_SINGLE_WORDS` em `scripts/mode-data.mjs`) e os
+termos do modo marcados (`MARKED_TERMS` em `scripts/i18n.mjs`: o NPC dos aprimoramentos, as dificuldades, o Bis).
+Nome que o português cita sem marca o tradutor chuta: confira o `export` (procure nomes próprios sem `[[`).
+A interface tem o próprio dicionário em `src/shared/ui-text/` (texto novo de tela: escreva nas 4 línguas).
+1. `npm run i18n -- check` diz o que falta ou ficou velho (o texto em português mudou depois da tradução).
+2. `npm run i18n -- export "<scratchpad>/i18n"` escreve `<língua>.todo.json` (só o que falta) e os glossários.
+3. Copie `translate.md` para a pasta, troque WORK, LANG e PART e dispare um ajudante por língua (ou por pedaço,
+   se passar de ~500 textos). Cada um grava `<língua>.done.<pedaço>.json`; junte os pedaços em
+   `<língua>.done.json` (um objeto só).
+4. `npm run i18n -- import "<scratchpad>/i18n"` confere marcas de nome, valores e negrito e grava; o que for
+   recusado volta para o ajudante. Feche com `npm test` (`tests/unit/data-i18n.test.ts` exige tudo em dia).
+
+## 6. Fechar
 1. `npm test` e `npm run test:migration`. Depois de mexer em `recipes.json` ou nas dicas por causa do patch, a
    comparação com o painel original (`circo-de-bolso.html`) deixa de valer para o que mudou: atualize o painel
    original junto, ou registre a diferença no teste com o motivo.
