@@ -1,0 +1,3923 @@
+{
+  "note": "Nomes oficiais do jogo nas 5 línguas do app. Gerado por \"npm run mode -- write\" a partir dos arquivos do modo instalados com o Dota. Não edite à mão.",
+  "langs": [
+    "en",
+    "pt-BR",
+    "es-ES",
+    "es-419",
+    "ru"
+  ],
+  "items": {
+    "Aether Lens": {
+      "en": "Aether Lens",
+      "pt-BR": "Lente do Éter",
+      "es-ES": "Lente Etérea",
+      "es-419": "Lente Etérea",
+      "ru": "Aether Lens"
+    },
+    "Aghanim's Scepter": {
+      "en": "Aghanim's Scepter",
+      "pt-BR": "Cetro de Aghanim",
+      "es-ES": "Cetro de Aghanim",
+      "es-419": "Cetro de Aghanim",
+      "ru": "Aghanim's Scepter"
+    },
+    "Apex": {
+      "en": "Apex",
+      "pt-BR": "Apogeu",
+      "es-ES": "Ápice",
+      "es-419": "Ápice",
+      "ru": "Apex"
+    },
+    "Arcane Blink": {
+      "en": "Arcane Blink",
+      "pt-BR": "Translocação Arcana",
+      "es-ES": "Traslación Arcana",
+      "es-419": "Traslación Arcana",
+      "ru": "Arcane Blink"
+    },
+    "Arcanist's Armor": {
+      "en": "Arcanist's Armor",
+      "pt-BR": "Proteção do Arcanista",
+      "es-ES": "Armadura del Arcanista",
+      "es-419": "Armadura del Arcanista",
+      "ru": "Arcanist's Armor"
+    },
+    "Armlet of Mordiggian": {
+      "en": "Armlet of Mordiggian",
+      "pt-BR": "Bracelete de Mordiggian",
+      "es-ES": "Brazalete de Mordiggian",
+      "es-419": "Brazalete de Mordiggian",
+      "ru": "Armlet of Mordiggian"
+    },
+    "Assault Cuirass": {
+      "en": "Assault Cuirass",
+      "pt-BR": "Couraça de Combate",
+      "es-ES": "Coraza de Asalto",
+      "es-419": "Coraza de Asalto",
+      "ru": "Assault Cuirass"
+    },
+    "Ballista": {
+      "en": "Ballista",
+      "pt-BR": "Balista",
+      "es-ES": "Balista",
+      "es-419": "Balista",
+      "ru": "Ballista"
+    },
+    "Band of Elvenskin": {
+      "en": "Band of Elvenskin",
+      "pt-BR": "Braçadeira Élfica",
+      "es-ES": "Banda de Piel Élfica",
+      "es-419": "Banda de Piel Élfica",
+      "ru": "Band of Elvenskin"
+    },
+    "Belt of Strength": {
+      "en": "Belt of Strength",
+      "pt-BR": "Cinturão da Força",
+      "es-ES": "Cinturón de Fuerza",
+      "es-419": "Cinturón de Fuerza",
+      "ru": "Belt of Strength"
+    },
+    "Black King Bar": {
+      "en": "Black King Bar",
+      "pt-BR": "Bastão Preto da Realeza",
+      "es-ES": "Vara del Rey Negro",
+      "es-419": "Vara del Rey Negro",
+      "ru": "Black King Bar"
+    },
+    "Blade of Alacrity": {
+      "en": "Blade of Alacrity",
+      "pt-BR": "Lâmina da Alacridade",
+      "es-ES": "Cuchilla de Presteza",
+      "es-419": "Cuchilla de Presteza",
+      "ru": "Blade of Alacrity"
+    },
+    "Blades of Attack": {
+      "en": "Blades of Attack",
+      "pt-BR": "Garras de Ataque",
+      "es-ES": "Cuchillas de Ataque",
+      "es-419": "Cuchillas de Ataque",
+      "ru": "Blades of Attack"
+    },
+    "Blink Dagger": {
+      "en": "Blink Dagger",
+      "pt-BR": "Adaga de Translocação",
+      "es-ES": "Daga de Traslación",
+      "es-419": "Daga de Traslación",
+      "ru": "Blink Dagger"
+    },
+    "Blitz Knuckles": {
+      "en": "Blitz Knuckles",
+      "pt-BR": "Soqueira",
+      "es-ES": "Puños de Ataque",
+      "es-419": "Puños de Ataque",
+      "ru": "Blitz Knuckles"
+    },
+    "Bloodstone": {
+      "en": "Bloodstone",
+      "pt-BR": "Pedra de Sangue",
+      "es-ES": "Piedra de Sangre",
+      "es-419": "Piedra de Sangre",
+      "ru": "Bloodstone"
+    },
+    "Bloodthorn": {
+      "en": "Bloodthorn",
+      "pt-BR": "Espinho Sangrento",
+      "es-ES": "Espina Sangrienta",
+      "es-419": "Espina Sangrienta",
+      "ru": "Bloodthorn"
+    },
+    "Boots of Bearing": {
+      "en": "Boots of Bearing",
+      "pt-BR": "Botas Vigorosas",
+      "es-ES": "Botas de Resistencia",
+      "es-419": "Botas de Porte",
+      "ru": "Boots of Bearing"
+    },
+    "Boots of Speed": {
+      "en": "Boots of Speed",
+      "pt-BR": "Botas de Velocidade",
+      "es-ES": "Botas de Velocidad",
+      "es-419": "Botas de Velocidad",
+      "ru": "Boots of Speed"
+    },
+    "Bracer": {
+      "en": "Bracer",
+      "pt-BR": "Braçadeira",
+      "es-ES": "Brazalete",
+      "es-419": "Brazalete",
+      "ru": "Bracer"
+    },
+    "Broadsword": {
+      "en": "Broadsword",
+      "pt-BR": "Espada Larga",
+      "es-ES": "Espada Ancha",
+      "es-419": "Espada Ancha",
+      "ru": "Broadsword"
+    },
+    "Broom Handle": {
+      "en": "Broom Handle",
+      "pt-BR": "Cabo de Vassoura",
+      "es-ES": "Palo de Escoba",
+      "es-419": "Palo de Escoba",
+      "ru": "Broom Handle"
+    },
+    "Buckler": {
+      "en": "Buckler",
+      "pt-BR": "Broquel",
+      "es-ES": "Broquel",
+      "es-419": "Broquel",
+      "ru": "Buckler"
+    },
+    "Butterfly": {
+      "en": "Butterfly",
+      "pt-BR": "Borboleta",
+      "es-ES": "Mariposa",
+      "es-419": "Mariposa",
+      "ru": "Butterfly"
+    },
+    "Chainmail": {
+      "en": "Chainmail",
+      "pt-BR": "Cota de Malha",
+      "es-ES": "Cota de Malla",
+      "es-419": "Cota de Malla",
+      "ru": "Chainmail"
+    },
+    "Chasm Stone": {
+      "en": "Chasm Stone",
+      "pt-BR": "Pedra do Abismo",
+      "es-ES": "Piedra del Abismo",
+      "es-419": "Piedra del Abismo",
+      "ru": "Chasm Stone"
+    },
+    "Circlet": {
+      "en": "Circlet",
+      "pt-BR": "Tiara",
+      "es-ES": "Tiara",
+      "es-419": "Tiara",
+      "ru": "Circlet"
+    },
+    "Claymore": {
+      "en": "Claymore",
+      "pt-BR": "Claymore",
+      "es-ES": "Claymore",
+      "es-419": "Claymore",
+      "ru": "Claymore"
+    },
+    "Cloak": {
+      "en": "Cloak",
+      "pt-BR": "Manto",
+      "es-ES": "Capa",
+      "es-419": "Capa",
+      "ru": "Cloak"
+    },
+    "Consecrated Wraps": {
+      "en": "Consecrated Wraps",
+      "pt-BR": "Faixas Consagradas",
+      "es-ES": "Envolturas Consagradas",
+      "es-419": "Envolturas Consagradas",
+      "ru": "Consecrated Wraps"
+    },
+    "Crimson Guard": {
+      "en": "Crimson Guard",
+      "pt-BR": "Proteção Carmesim",
+      "es-ES": "Protector Carmesí",
+      "es-419": "Protector Carmesí",
+      "ru": "Crimson Guard"
+    },
+    "Crown": {
+      "en": "Crown",
+      "pt-BR": "Coroa",
+      "es-ES": "Corona",
+      "es-419": "Corona",
+      "ru": "Crown"
+    },
+    "Crystalys": {
+      "en": "Crystalys",
+      "pt-BR": "Cristális",
+      "es-ES": "Crystalys",
+      "es-419": "Crystalys",
+      "ru": "Crystalys"
+    },
+    "Daedalus": {
+      "en": "Daedalus",
+      "pt-BR": "Dédalo",
+      "es-ES": "Dédalo",
+      "es-419": "Dédalo",
+      "ru": "Daedalus"
+    },
+    "Demon Edge": {
+      "en": "Demon Edge",
+      "pt-BR": "Lâmina Demoníaca",
+      "es-ES": "Filo Demoníaco",
+      "es-419": "Filo Demoníaco",
+      "ru": "Demon Edge"
+    },
+    "Desolator": {
+      "en": "Desolator",
+      "pt-BR": "Desoladora",
+      "es-ES": "Desoladora",
+      "es-419": "Desoladora",
+      "ru": "Desolator"
+    },
+    "Diadem": {
+      "en": "Diadem",
+      "pt-BR": "Diadema",
+      "es-ES": "Diadema",
+      "es-419": "Diadema",
+      "ru": "Diadem"
+    },
+    "Dragon Lance": {
+      "en": "Dragon Lance",
+      "pt-BR": "Lança Dracônica",
+      "es-ES": "Lanza Dragón",
+      "es-419": "Lanza Dragón",
+      "ru": "Dragon Lance"
+    },
+    "Drum of Endurance": {
+      "en": "Drum of Endurance",
+      "pt-BR": "Tambor de Resistência",
+      "es-ES": "Tambor de la Resistencia",
+      "es-419": "Tambor de la Resistencia",
+      "ru": "Drum of Endurance"
+    },
+    "Eaglesong": {
+      "en": "Eaglesong",
+      "pt-BR": "Canto da Águia",
+      "es-ES": "Canto del Águila",
+      "es-419": "Canto del Águila",
+      "ru": "Eaglesong"
+    },
+    "Elven Tunic": {
+      "en": "Elven Tunic",
+      "pt-BR": "Túnica Élfica",
+      "es-ES": "Túnica Élfica",
+      "es-419": "Túnica Élfica",
+      "ru": "Elven Tunic"
+    },
+    "Enchanted Quiver": {
+      "en": "Enchanted Quiver",
+      "pt-BR": "Aljava Encantada",
+      "es-ES": "Carcaj Encantado",
+      "es-419": "Carcaj Encantado",
+      "ru": "Enchanted Quiver"
+    },
+    "Energy Booster": {
+      "en": "Energy Booster",
+      "pt-BR": "Amplificador de Energia",
+      "es-ES": "Potenciador de Energía",
+      "es-419": "Potenciador de Energía",
+      "ru": "Energy Booster"
+    },
+    "Eul's Scepter of Divinity": {
+      "en": "Eul's Scepter of Divinity",
+      "pt-BR": "Cetro Divino de Eul",
+      "es-ES": "Cetro de la Divinidad de Eul",
+      "es-419": "Cetro de Divinidad de Eul",
+      "ru": "Eul's Scepter of Divinity"
+    },
+    "Eye of Skadi": {
+      "en": "Eye of Skadi",
+      "pt-BR": "Olho de Skadi",
+      "es-ES": "Ojo de Skadi",
+      "es-419": "Ojo de Skadi",
+      "ru": "Eye of Skadi"
+    },
+    "Fairy's Trinket": {
+      "en": "Fairy's Trinket",
+      "pt-BR": "Pingente de Fada",
+      "es-ES": "Baratija del Hada",
+      "es-419": "Baratija del Hada",
+      "ru": "Fairy's Trinket"
+    },
+    "Falcon Blade": {
+      "en": "Falcon Blade",
+      "pt-BR": "Lâmina do Falcão",
+      "es-ES": "Hoja del Halcón",
+      "es-419": "Hoja del Halcón",
+      "ru": "Falcon Blade"
+    },
+    "Fluffy Hat": {
+      "en": "Fluffy Hat",
+      "pt-BR": "Chapéu Fofinho",
+      "es-ES": "Gorro Mullido",
+      "es-419": "Gorro Mullido",
+      "ru": "Fluffy Hat"
+    },
+    "Force Boots": {
+      "en": "Force Boots",
+      "pt-BR": "Botas de Força",
+      "es-ES": "Botas de la Fuerza",
+      "es-419": "Botas de la Fuerza",
+      "ru": "Force Boots"
+    },
+    "Force Staff": {
+      "en": "Force Staff",
+      "pt-BR": "Cajado de Força",
+      "es-ES": "Bastón de la Fuerza",
+      "es-419": "Bastón de la Fuerza",
+      "ru": "Force Staff"
+    },
+    "Gauntlets of Strength": {
+      "en": "Gauntlets of Strength",
+      "pt-BR": "Manoplas da Força",
+      "es-ES": "Guantes de Fuerza",
+      "es-419": "Guantes de Fuerza",
+      "ru": "Gauntlets of Strength"
+    },
+    "Giant's Ring": {
+      "en": "Giant's Ring",
+      "pt-BR": "Anel do Gigante",
+      "es-ES": "Anillo del Gigante",
+      "es-419": "Anillo del Gigante",
+      "ru": "Giant's Ring"
+    },
+    "Glimmer Cape": {
+      "en": "Glimmer Cape",
+      "pt-BR": "Capa Cintilante",
+      "es-ES": "Capa Fulgurante",
+      "es-419": "Capa Fulgurante",
+      "ru": "Glimmer Cape"
+    },
+    "Gloves of Haste": {
+      "en": "Gloves of Haste",
+      "pt-BR": "Luvas de Ímpeto",
+      "es-ES": "Guantes de Rapidez",
+      "es-419": "Guantes de Rapidez",
+      "ru": "Gloves of Haste"
+    },
+    "Havoc Hammer": {
+      "en": "Havoc Hammer",
+      "pt-BR": "Martelo da Destruição",
+      "es-ES": "Martillo de la Devastación",
+      "es-419": "Martillo de la Devastación",
+      "ru": "Havoc Hammer"
+    },
+    "Headdress": {
+      "en": "Headdress",
+      "pt-BR": "Cocar",
+      "es-ES": "Tocado",
+      "es-419": "Tocado",
+      "ru": "Headdress"
+    },
+    "Helm of Iron Will": {
+      "en": "Helm of Iron Will",
+      "pt-BR": "Elmo da Vontade Férrea",
+      "es-ES": "Yelmo de la Voluntad Férrea",
+      "es-419": "Yelmo de la Voluntad Férrea",
+      "ru": "Helm of Iron Will"
+    },
+    "Hydra's Breath": {
+      "en": "Hydra's Breath",
+      "pt-BR": "Sopro da Hidra",
+      "es-ES": "Aliento de Hydra",
+      "es-419": "Aliento de Hydra",
+      "ru": "Hydra's Breath"
+    },
+    "Hyperstone": {
+      "en": "Hyperstone",
+      "pt-BR": "Pedra do Ímpeto",
+      "es-ES": "Hiperpiedra",
+      "es-419": "Hiperpiedra",
+      "ru": "Hyperstone"
+    },
+    "Kaya": {
+      "en": "Kaya",
+      "pt-BR": "Kaya",
+      "es-ES": "Kaya",
+      "es-419": "Kaya",
+      "ru": "Kaya"
+    },
+    "Keen Optic": {
+      "en": "Keen Optic",
+      "pt-BR": "Visor Keen",
+      "es-ES": "Óptica Ingeniosa",
+      "es-419": "Óptica Ingeniosa",
+      "ru": "Keen Optic"
+    },
+    "Khanda": {
+      "en": "Khanda",
+      "pt-BR": "Khanda",
+      "es-ES": "Khanda",
+      "es-419": "Khanda",
+      "ru": "Khanda"
+    },
+    "Mage Slayer": {
+      "en": "Mage Slayer",
+      "pt-BR": "Assassina de Magos",
+      "es-ES": "Matamagos",
+      "es-419": "Cazador de Magos",
+      "ru": "Mage Slayer"
+    },
+    "Mantle of Intelligence": {
+      "en": "Mantle of Intelligence",
+      "pt-BR": "Manto da Inteligência",
+      "es-ES": "Manto de Inteligencia",
+      "es-419": "Manto de Inteligencia",
+      "ru": "Mantle of Intelligence"
+    },
+    "Mask of Madness": {
+      "en": "Mask of Madness",
+      "pt-BR": "Máscara da Loucura",
+      "es-ES": "Máscara de la Locura",
+      "es-419": "Máscara de la Locura",
+      "ru": "Mask of Madness"
+    },
+    "Meteor Hammer": {
+      "en": "Meteor Hammer",
+      "pt-BR": "Martelo Meteorítico",
+      "es-ES": "Martillo de Meteorito",
+      "es-419": "Martillo de Meteorito",
+      "ru": "Meteor Hammer"
+    },
+    "Minotaur Horn": {
+      "en": "Minotaur Horn",
+      "pt-BR": "Chifre de Minotauro",
+      "es-ES": "Cuerno de Minotauro",
+      "es-419": "Cuerno de Minotauro",
+      "ru": "Minotaur Horn"
+    },
+    "Mithril Hammer": {
+      "en": "Mithril Hammer",
+      "pt-BR": "Martelo de Mítrio",
+      "es-ES": "Martillo de Mithril",
+      "es-419": "Martillo de Mithril",
+      "ru": "Mithril Hammer"
+    },
+    "Monkey King Bar": {
+      "en": "Monkey King Bar",
+      "pt-BR": "Bastão do Rei Macaco",
+      "es-ES": "Vara del Rey Mono",
+      "es-419": "Vara del Rey Mono",
+      "ru": "Monkey King Bar"
+    },
+    "Moon Shard": {
+      "en": "Moon Shard",
+      "pt-BR": "Fragmento Lunar",
+      "es-ES": "Esquirla Lunar",
+      "es-419": "Esquirla Lunar",
+      "ru": "Moon Shard"
+    },
+    "Morbid Mask": {
+      "en": "Morbid Mask",
+      "pt-BR": "Máscara Mórbida",
+      "es-ES": "Máscara Mórbida",
+      "es-419": "Máscara Mórbida",
+      "ru": "Morbid Mask"
+    },
+    "Mystic Staff": {
+      "en": "Mystic Staff",
+      "pt-BR": "Cajado Místico",
+      "es-ES": "Bastón Místico",
+      "es-419": "Bastón Místico",
+      "ru": "Mystic Staff"
+    },
+    "Oblivion Staff": {
+      "en": "Oblivion Staff",
+      "pt-BR": "Cajado do Oblívio",
+      "es-ES": "Bastón del Olvido",
+      "es-419": "Bastón del Olvido",
+      "ru": "Oblivion Staff"
+    },
+    "Octarine Core": {
+      "en": "Octarine Core",
+      "pt-BR": "Núcleo Octarina",
+      "es-ES": "Núcleo Octarino",
+      "es-419": "Núcleo Octarino",
+      "ru": "Octarine Core"
+    },
+    "Ogre Axe": {
+      "en": "Ogre Axe",
+      "pt-BR": "Machado do Ogro",
+      "es-ES": "Hacha de Ogro",
+      "es-419": "Hacha de Ogro",
+      "ru": "Ogre Axe"
+    },
+    "Orb of Blight": {
+      "en": "Orb of Blight",
+      "pt-BR": "Orbe Enferrujado",
+      "es-ES": "Orbe de la Plaga",
+      "es-419": "Orbe de Plaga",
+      "ru": "Orb of Blight"
+    },
+    "Orb of Frost": {
+      "en": "Orb of Frost",
+      "pt-BR": "Orbe Congelado",
+      "es-ES": "Orbe de Escarcha",
+      "es-419": "Orbe de Escarcha",
+      "ru": "Orb of Frost"
+    },
+    "Orb of Venom": {
+      "en": "Orb of Venom",
+      "pt-BR": "Orbe Venenoso",
+      "es-ES": "Orbe Venenoso",
+      "es-419": "Orbe Venenoso",
+      "ru": "Orb of Venom"
+    },
+    "Orchid Malevolence": {
+      "en": "Orchid Malevolence",
+      "pt-BR": "Orquídea Malevolente",
+      "es-ES": "Orquídea Malevolente",
+      "es-419": "Orquídea Malevolente",
+      "ru": "Orchid Malevolence"
+    },
+    "Paladin Sword": {
+      "en": "Paladin Sword",
+      "pt-BR": "Espada Paladina",
+      "es-ES": "Espada de Paladín",
+      "es-419": "Espada de Paladín",
+      "ru": "Paladin Sword"
+    },
+    "Parasma": {
+      "en": "Parasma",
+      "pt-BR": "Parasma",
+      "es-ES": "Parasma",
+      "es-419": "Parasma",
+      "ru": "Parasma"
+    },
+    "Pavise": {
+      "en": "Pavise",
+      "pt-BR": "Blindagem",
+      "es-ES": "Pavés",
+      "es-419": "Pavés",
+      "ru": "Pavise"
+    },
+    "Pelt of the Old Wolf": {
+      "en": "Pelt of the Old Wolf",
+      "pt-BR": "Pele do Velho Lobo",
+      "es-ES": "Piel del Viejo Lobo",
+      "es-419": "Piel del Viejo Lobo",
+      "ru": "Pelt of the Old Wolf"
+    },
+    "Penta-Edged Sword": {
+      "en": "Penta-Edged Sword",
+      "pt-BR": "Espada Pentalaminada",
+      "es-ES": "Espada Pentafilo",
+      "es-419": "Espada Pentafilo",
+      "ru": "Penta-Edged Sword"
+    },
+    "Perseverance": {
+      "en": "Perseverance",
+      "pt-BR": "Perseverança",
+      "es-ES": "Perseverancia",
+      "es-419": "Perseverancia",
+      "ru": "Perseverance"
+    },
+    "Phase Boots": {
+      "en": "Phase Boots",
+      "pt-BR": "Botas de Fase",
+      "es-ES": "Botas de Fase",
+      "es-419": "Botas de Fase",
+      "ru": "Phase Boots"
+    },
+    "Phylactery": {
+      "en": "Phylactery",
+      "pt-BR": "Filactério",
+      "es-ES": "Filacteria",
+      "es-419": "Filacteria",
+      "ru": "Phylactery"
+    },
+    "Pipe of Insight": {
+      "en": "Pipe of Insight",
+      "pt-BR": "Cachimbo de Introspecção",
+      "es-ES": "Pipa de la Perspicacia",
+      "es-419": "Pipa de la Perspicacia",
+      "ru": "Pipe of Insight"
+    },
+    "Platemail": {
+      "en": "Platemail",
+      "pt-BR": "Armadura de Placas",
+      "es-ES": "Malla de Placas",
+      "es-419": "Malla de Placas",
+      "ru": "Platemail"
+    },
+    "Point Booster": {
+      "en": "Point Booster",
+      "pt-BR": "Amplificador de Pontos",
+      "es-ES": "Potenciador de Puntos",
+      "es-419": "Potenciador de Puntos",
+      "ru": "Point Booster"
+    },
+    "Power Treads": {
+      "en": "Power Treads",
+      "pt-BR": "Coturnos do Poder",
+      "es-ES": "Botas de Poder",
+      "es-419": "Botas de Poder",
+      "ru": "Power Treads"
+    },
+    "Prince's Knife": {
+      "en": "Prince's Knife",
+      "pt-BR": "Faca do Príncipe",
+      "es-ES": "Cuchillo del Príncipe",
+      "es-419": "Cuchillo del Príncipe",
+      "ru": "Prince's Knife"
+    },
+    "Quarterstaff": {
+      "en": "Quarterstaff",
+      "pt-BR": "Bastão",
+      "es-ES": "Bastón",
+      "es-419": "Bastón",
+      "ru": "Quarterstaff"
+    },
+    "Quelling Blade": {
+      "en": "Quelling Blade",
+      "pt-BR": "Machado Supressor",
+      "es-ES": "Hoja Mitigante",
+      "es-419": "Hoja Mitigante",
+      "ru": "Quelling Blade"
+    },
+    "Quickening Charm": {
+      "en": "Quickening Charm",
+      "pt-BR": "Amuleto da Aceleração",
+      "es-ES": "Amuleto Acelerador",
+      "es-419": "Amuleto Acelerador",
+      "ru": "Quickening Charm"
+    },
+    "Radiance": {
+      "en": "Radiance",
+      "pt-BR": "Resplendor",
+      "es-ES": "Resplandor",
+      "es-419": "Resplandor",
+      "ru": "Radiance"
+    },
+    "Reaver": {
+      "en": "Reaver",
+      "pt-BR": "Devastador",
+      "es-ES": "Saqueador",
+      "es-419": "Saqueador",
+      "ru": "Reaver"
+    },
+    "Ring of Basilius": {
+      "en": "Ring of Basilius",
+      "pt-BR": "Anel de Basílio",
+      "es-ES": "Anillo de Basilius",
+      "es-419": "Anillo de Basilius",
+      "ru": "Ring of Basilius"
+    },
+    "Ring of Health": {
+      "en": "Ring of Health",
+      "pt-BR": "Anel de Vida",
+      "es-ES": "Anillo de Salud",
+      "es-419": "Anillo de Salud",
+      "ru": "Ring of Health"
+    },
+    "Ring of Protection": {
+      "en": "Ring of Protection",
+      "pt-BR": "Anel de Proteção",
+      "es-ES": "Anillo de Protección",
+      "es-419": "Anillo de Protección",
+      "ru": "Ring of Protection"
+    },
+    "Ring of Regen": {
+      "en": "Ring of Regen",
+      "pt-BR": "Anel de Regeneração",
+      "es-ES": "Anillo de Regeneración",
+      "es-419": "Anillo de Regeneración",
+      "ru": "Ring of Regen"
+    },
+    "Ring of Tarrasque": {
+      "en": "Ring of Tarrasque",
+      "pt-BR": "Anel do Tarrasque",
+      "es-ES": "Anillo de Tarasca",
+      "es-419": "Anillo de Tarasca",
+      "ru": "Ring of Tarrasque"
+    },
+    "Ristul's Devotion": {
+      "en": "Ristul's Devotion",
+      "pt-BR": "Devoção de Ristul",
+      "es-ES": "Devoción de Ristul",
+      "es-419": "Devoción de Ristul",
+      "ru": "Ristul's Devotion"
+    },
+    "Robe of the Magi": {
+      "en": "Robe of the Magi",
+      "pt-BR": "Túnica dos Magos",
+      "es-ES": "Toga de los Magos",
+      "es-419": "Toga de los Magos",
+      "ru": "Robe of the Magi"
+    },
+    "Sabatons of Mordiggian": {
+      "en": "Sabatons of Mordiggian",
+      "pt-BR": "Escarpes de Mordiggian",
+      "es-ES": "Escarpes de Mordiggian",
+      "es-419": "Escarpes de Mordiggian",
+      "ru": "Sabatons of Mordiggian"
+    },
+    "Sacred Relic": {
+      "en": "Sacred Relic",
+      "pt-BR": "Relíquia Sagrada",
+      "es-ES": "Reliquia Sagrada",
+      "es-419": "Reliquia Sagrada",
+      "ru": "Sacred Relic"
+    },
+    "Sage's Mask": {
+      "en": "Sage's Mask",
+      "pt-BR": "Máscara do Sábio",
+      "es-ES": "Máscara del Sabio",
+      "es-419": "Máscara del Sabio",
+      "ru": "Sage's Mask"
+    },
+    "Sange": {
+      "en": "Sange",
+      "pt-BR": "Sange",
+      "es-ES": "Sange",
+      "es-419": "Sange",
+      "ru": "Sange"
+    },
+    "Sange and Yasha": {
+      "en": "Sange and Yasha",
+      "pt-BR": "Sange e Yasha",
+      "es-ES": "Sange y Yasha",
+      "es-419": "Sange y Yasha",
+      "ru": "Sange and Yasha"
+    },
+    "Satanic": {
+      "en": "Satanic",
+      "pt-BR": "Satânico",
+      "es-ES": "Satánico",
+      "es-419": "Satánico",
+      "ru": "Satanic"
+    },
+    "Shadow Amulet": {
+      "en": "Shadow Amulet",
+      "pt-BR": "Amuleto das Sombras",
+      "es-ES": "Amuleto de las Sombras",
+      "es-419": "Amuleto de Sombra",
+      "ru": "Shadow Amulet"
+    },
+    "Shawl": {
+      "en": "Shawl",
+      "pt-BR": "Xale",
+      "es-ES": "Chal",
+      "es-419": "Chal",
+      "ru": "Shawl"
+    },
+    "Shiva's Guard": {
+      "en": "Shiva's Guard",
+      "pt-BR": "Proteção de Shiva",
+      "es-ES": "Protección de Shiva",
+      "es-419": "Protección de Shiva",
+      "ru": "Shiva's Guard"
+    },
+    "Slippers of the Abyss": {
+      "en": "Slippers of the Abyss",
+      "pt-BR": "Sandálias do Abismo",
+      "es-ES": "Babuchas del Abismo",
+      "es-419": "Babuchas del Abismo",
+      "ru": "Slippers of the Abyss"
+    },
+    "Solar Crest": {
+      "en": "Solar Crest",
+      "pt-BR": "Brasão Solar",
+      "es-ES": "Blasón Solar",
+      "es-419": "Blasón Solar",
+      "ru": "Solar Crest"
+    },
+    "Soul Booster": {
+      "en": "Soul Booster",
+      "pt-BR": "Amplificador Espiritual",
+      "es-ES": "Potenciador del Alma",
+      "es-419": "Potenciador del Alma",
+      "ru": "Soul Booster"
+    },
+    "Specialist's Array": {
+      "en": "Specialist's Array",
+      "pt-BR": "Kit do Especialista",
+      "es-ES": "Equipo del Especialista",
+      "es-419": "Equipo del Especialista",
+      "ru": "Specialist's Array"
+    },
+    "Spell Prism": {
+      "en": "Spell Prism",
+      "pt-BR": "Prisma Enfeitiçado",
+      "es-ES": "Prisma de Hechizo",
+      "es-419": "Prisma de Hechizo",
+      "ru": "Spell Prism"
+    },
+    "Splintmail": {
+      "en": "Splintmail",
+      "pt-BR": "Armadura de Talas",
+      "es-ES": "Malla de Tablillas",
+      "es-419": "Cota de Tablillas",
+      "ru": "Splintmail"
+    },
+    "Staff of Wizardry": {
+      "en": "Staff of Wizardry",
+      "pt-BR": "Cajado da Feitiçaria",
+      "es-ES": "Bastón de Brujería",
+      "es-419": "Bastón de Brujería",
+      "ru": "Staff of Wizardry"
+    },
+    "Starforge": {
+      "en": "Starforge",
+      "pt-BR": "Forja Estelar",
+      "es-ES": "Forja Estelar",
+      "es-419": "Forja Estelar",
+      "ru": "Starforge"
+    },
+    "Swift Blink": {
+      "en": "Swift Blink",
+      "pt-BR": "Translocação Veloz",
+      "es-ES": "Traslación Veloz",
+      "es-419": "Traslación Veloz",
+      "ru": "Swift Blink"
+    },
+    "Talisman of Evasion": {
+      "en": "Talisman of Evasion",
+      "pt-BR": "Talismã de Evasão",
+      "es-ES": "Talismán de Evasión",
+      "es-419": "Talismán de Evasión",
+      "ru": "Talisman of Evasion"
+    },
+    "Telescope": {
+      "en": "Telescope",
+      "pt-BR": "Telescópio",
+      "es-ES": "Telescopio",
+      "es-419": "Telescopio",
+      "ru": "Telescope"
+    },
+    "Tiara of Selemene": {
+      "en": "Tiara of Selemene",
+      "pt-BR": "Tiara de Selemene",
+      "es-ES": "Tiara de Selemene",
+      "es-419": "Tiara de Selemene",
+      "ru": "Tiara of Selemene"
+    },
+    "Timeless Relic": {
+      "en": "Timeless Relic",
+      "pt-BR": "Timeless Relic",
+      "es-ES": "Reliquia Intemporal",
+      "es-419": "Reliquia Atemporal",
+      "ru": "Timeless Relic"
+    },
+    "Tranquil Boots": {
+      "en": "Tranquil Boots",
+      "pt-BR": "Botas Serenas",
+      "es-ES": "Botas de Tranquilidad",
+      "es-419": "Botas de Tranquilidad",
+      "ru": "Tranquil Boots"
+    },
+    "Treads of Ermacor": {
+      "en": "Treads of Ermacor",
+      "pt-BR": "Coturnos de Ermacor",
+      "es-ES": "Botas de Ermacor",
+      "es-419": "Botas de Ermacor",
+      "ru": "Treads of Ermacor"
+    },
+    "Trickster Cloak": {
+      "en": "Trickster Cloak",
+      "pt-BR": "Capa do Trapaceiro",
+      "es-ES": "Capa del Embaucador",
+      "es-419": "Capa del Embaucador",
+      "ru": "Trickster Cloak"
+    },
+    "Trident": {
+      "en": "Trident",
+      "pt-BR": "Tridente",
+      "es-ES": "Tridente",
+      "es-419": "Tridente",
+      "ru": "Trident"
+    },
+    "Ultimate Orb": {
+      "en": "Ultimate Orb",
+      "pt-BR": "Orbe Supremo",
+      "es-ES": "Orbe Definitivo",
+      "es-419": "Orbe Definitivo",
+      "ru": "Ultimate Orb"
+    },
+    "Vambrace": {
+      "en": "Vambrace",
+      "pt-BR": "Avambraço",
+      "es-ES": "Avambrazo",
+      "es-419": "Avambrazo",
+      "ru": "Vambrace"
+    },
+    "Vampire Fangs": {
+      "en": "Vampire Fangs",
+      "pt-BR": "Presas Vampíricas",
+      "es-ES": "Colmillos de Vampiro",
+      "es-419": "Colmillos de Vampiro",
+      "ru": "Vampire Fangs"
+    },
+    "Vanguard": {
+      "en": "Vanguard",
+      "pt-BR": "Vanguarda",
+      "es-ES": "Vanguardia",
+      "es-419": "Vanguardia",
+      "ru": "Vanguard"
+    },
+    "Veil of Discord": {
+      "en": "Veil of Discord",
+      "pt-BR": "Véu da Discórdia",
+      "es-ES": "Velo de la Discordia",
+      "es-419": "Velo de la Discordia",
+      "ru": "Veil of Discord"
+    },
+    "Vermillion Robe": {
+      "en": "Vermillion Robe",
+      "pt-BR": "Vermillion Robe",
+      "es-ES": "Túnica Bermellón",
+      "es-419": "Túnica Bermellón",
+      "ru": "Vermillion Robe"
+    },
+    "Vindicator's Axe": {
+      "en": "Vindicator's Axe",
+      "pt-BR": "Machado do Defensor",
+      "es-ES": "Hacha del Vindicador",
+      "es-419": "Hacha del Vindicador",
+      "ru": "Vindicator's Axe"
+    },
+    "Vitality Booster": {
+      "en": "Vitality Booster",
+      "pt-BR": "Amplificador de Vitalidade",
+      "es-ES": "Potenciador de Vitalidad",
+      "es-419": "Potenciador de Vitalidad",
+      "ru": "Vitality Booster"
+    },
+    "Vladmir's Offering": {
+      "en": "Vladmir's Offering",
+      "pt-BR": "Oferenda de Vladmir",
+      "es-ES": "Ofrenda de Vladmir",
+      "es-419": "Ofrenda de Vladmir",
+      "ru": "Vladmir's Offering"
+    },
+    "Void Stone": {
+      "en": "Void Stone",
+      "pt-BR": "Pedra do Vazio",
+      "es-ES": "Piedra del Vacío",
+      "es-419": "Piedra del Vacío",
+      "ru": "Void Stone"
+    },
+    "Voodoo Mask": {
+      "en": "Voodoo Mask",
+      "pt-BR": "Máscara de Vudu",
+      "es-ES": "Máscara Vudú",
+      "es-419": "Máscara Vudú",
+      "ru": "Voodoo Mask"
+    },
+    "Wand of the Brine": {
+      "en": "Wand of the Brine",
+      "pt-BR": "Varinha de Salmoura",
+      "es-ES": "Varita del Piélago",
+      "es-419": "Vara del Piélago",
+      "ru": "Wand of the Brine"
+    },
+    "Watcher's Gaze": {
+      "en": "Watcher's Gaze",
+      "pt-BR": "Olhar do Observador",
+      "es-ES": "Mirada del Vigilante",
+      "es-419": "Mirada del Vigilante",
+      "ru": "Watcher's Gaze"
+    },
+    "Wind Lace": {
+      "en": "Wind Lace",
+      "pt-BR": "Fita Eólica",
+      "es-ES": "Lazo de Viento",
+      "es-419": "Lazo de Viento",
+      "ru": "Wind Lace"
+    },
+    "Wind Waker": {
+      "en": "Wind Waker",
+      "pt-BR": "Domador Eólico",
+      "es-ES": "Despiertavientos",
+      "es-419": "Despiertavientos",
+      "ru": "Wind Waker"
+    },
+    "Witch Blade": {
+      "en": "Witch Blade",
+      "pt-BR": "Lâmina do Bruxo",
+      "es-ES": "Hoja de Bruja",
+      "es-419": "Hoja de Bruja",
+      "ru": "Witch Blade"
+    },
+    "Wizard Hat": {
+      "en": "Wizard Hat",
+      "pt-BR": "Chapéu do Feiticeiro",
+      "es-ES": "Sombrero de Mago",
+      "es-419": "Sombrero de Mago",
+      "ru": "Wizard Hat"
+    },
+    "Yasha": {
+      "en": "Yasha",
+      "pt-BR": "Yasha",
+      "es-ES": "Yasha",
+      "es-419": "Yasha",
+      "ru": "Yasha"
+    }
+  },
+  "abilities": {
+    "arc_warden_flux_dc": {
+      "en": "Flux",
+      "pt-BR": "Fluxo",
+      "es-ES": "Flujo",
+      "es-419": "Flujo",
+      "ru": "Flux"
+    },
+    "arc_warden_magnetic_field_dc": {
+      "en": "Magnetic Field",
+      "pt-BR": "Campo Magnético",
+      "es-ES": "Campo Magnético",
+      "es-419": "Campo Magnético",
+      "ru": "Magnetic Field"
+    },
+    "arc_warden_spark_wraith_dc": {
+      "en": "Spark Wraith",
+      "pt-BR": "Espectro Elétrico",
+      "es-ES": "Espectro Centelleante",
+      "es-419": "Espectro Centelleante",
+      "ru": "Spark Wraith"
+    },
+    "arc_warden_tempest_double_dc": {
+      "en": "Tempest Double",
+      "pt-BR": "Duplicata Tempestuosa",
+      "es-ES": "Duplicado de la Tempestad",
+      "es-419": "Duplicado de la Tempestad",
+      "ru": "Tempest Double"
+    },
+    "axe_battle_hunger_dc": {
+      "en": "Battle Hunger",
+      "pt-BR": "Fome de Batalha",
+      "es-ES": "Sed de Batalla",
+      "es-419": "Sed de Batalla",
+      "ru": "Battle Hunger"
+    },
+    "axe_berserkers_call_dc": {
+      "en": "Berserker's Call",
+      "pt-BR": "Grito do Furioso",
+      "es-ES": "Llamada del Berserker",
+      "es-419": "Llamada del Berserker",
+      "ru": "Berserker's Call"
+    },
+    "axe_counter_helix_dc": {
+      "en": "Counter Helix",
+      "pt-BR": "Contraespiral",
+      "es-ES": "Contraataque Espiral",
+      "es-419": "Contraataque Espiral",
+      "ru": "Counter Helix"
+    },
+    "axe_culling_blade_dc": {
+      "en": "Culling Blade",
+      "pt-BR": "Lâmina de Abate",
+      "es-ES": "Hoja Selectiva",
+      "es-419": "Hoja Selectiva",
+      "ru": "Culling Blade"
+    },
+    "bex_cosmic_horrors": {
+      "en": "Cosmic Horrors",
+      "pt-BR": "Horrores Cósmicos",
+      "es-ES": "Horrores Cósmicos",
+      "es-419": "Horrores Cósmicos",
+      "ru": "Cosmic Horrors"
+    },
+    "bex_eldritch_grasp": {
+      "en": "Eldritch Grasp",
+      "pt-BR": "Aperto Ancestral",
+      "es-ES": "Agarre Sobrenatural",
+      "es-419": "Agarre Sobrenatural",
+      "ru": "Eldritch Grasp"
+    },
+    "bex_howling_mass": {
+      "en": "The Howling Mass",
+      "pt-BR": "Massa Uivante",
+      "es-ES": "La Masa Aullante",
+      "es-419": "La Masa Aullante",
+      "ru": "The Howling Mass"
+    },
+    "bex_shriek": {
+      "en": "Shriek of Shuggoth",
+      "pt-BR": "Berro de Shuggoth",
+      "es-ES": "Alarido de Shuggoth",
+      "es-419": "Aullido de Shuggoth",
+      "ru": "Shriek of Shuggoth"
+    },
+    "crystal_maiden_brilliance_aura_dc": {
+      "en": "Arcane Aura",
+      "pt-BR": "Aura Arcana",
+      "es-ES": "Aura Arcana",
+      "es-419": "Aura Arcana",
+      "ru": "Arcane Aura"
+    },
+    "crystal_maiden_crystal_nova": {
+      "en": "Crystal Nova",
+      "pt-BR": "Explosão Cristalina",
+      "es-ES": "Explosión Cristalina",
+      "es-419": "Explosión Cristalina",
+      "ru": "Crystal Nova"
+    },
+    "crystal_maiden_freezing_field_dc": {
+      "en": "Freezing Field",
+      "pt-BR": "Campo Congelante",
+      "es-ES": "Campo Congelante",
+      "es-419": "Campo Congelante",
+      "ru": "Freezing Field"
+    },
+    "crystal_maiden_frostbite_dc": {
+      "en": "Frostbite",
+      "pt-BR": "Congelamento",
+      "es-ES": "Congelación",
+      "es-419": "Congelación",
+      "ru": "Frostbite"
+    },
+    "dark_seer_ion_shell": {
+      "en": "Ion Shell",
+      "pt-BR": "Carapaça Iônica",
+      "es-ES": "Caparazón Iónico",
+      "es-419": "Caparazón Iónico",
+      "ru": "Ion Shell"
+    },
+    "dark_seer_surge_dc": {
+      "en": "Surge",
+      "pt-BR": "Surto",
+      "es-ES": "Subidón",
+      "es-419": "Sobrecarga",
+      "ru": "Surge"
+    },
+    "dark_seer_vacuum_dc": {
+      "en": "Vacuum",
+      "pt-BR": "Vácuo",
+      "es-ES": "Succión",
+      "es-419": "Succión",
+      "ru": "Vacuum"
+    },
+    "dark_seer_wall_of_replica_dc": {
+      "en": "Wall of Replica",
+      "pt-BR": "Parede de Réplicas",
+      "es-ES": "Muro de las Réplicas",
+      "es-419": "Muro de las Réplicas",
+      "ru": "Wall of Replica"
+    },
+    "dawnbreaker_celestial_hammer": {
+      "en": "Celestial Hammer",
+      "pt-BR": "Martelo Celestial",
+      "es-ES": "Martillo Celestial",
+      "es-419": "Martillo Celestial",
+      "ru": "Celestial Hammer"
+    },
+    "dawnbreaker_fire_wreath": {
+      "en": "Starbreaker",
+      "pt-BR": "Quebra-Estrelas",
+      "es-ES": "Quebranta­estrellas",
+      "es-419": "Quebrantaestrellas",
+      "ru": "Starbreaker"
+    },
+    "dawnbreaker_luminosity_dc": {
+      "en": "Luminosity",
+      "pt-BR": "Luminosidade",
+      "es-ES": "Luminosidad",
+      "es-419": "Luminosidad",
+      "ru": "Luminosity"
+    },
+    "dawnbreaker_solar_guardian": {
+      "en": "Solar Guardian",
+      "pt-BR": "Guardiã Solar",
+      "es-ES": "Guardiana Solar",
+      "es-419": "Guardiana Solar",
+      "ru": "Solar Guardian"
+    },
+    "dazzle_nothl_projection_dc": {
+      "en": "Nothl Projection",
+      "pt-BR": "Projeção de Nothl",
+      "es-ES": "Proyección de Nothl",
+      "es-419": "Proyección de Nothl",
+      "ru": "Nothl Projection"
+    },
+    "dazzle_poison_touch": {
+      "en": "Poison Touch",
+      "pt-BR": "Toque Venenoso",
+      "es-ES": "Toque Venenoso",
+      "es-419": "Toque Venenoso",
+      "ru": "Poison Touch"
+    },
+    "dazzle_shadow_wave_dc": {
+      "en": "Shadow Wave",
+      "pt-BR": "Onda Sombria",
+      "es-ES": "Onda Sombría",
+      "es-419": "Onda Sombría",
+      "ru": "Shadow Wave"
+    },
+    "dazzle_shallow_grave": {
+      "en": "Shallow Grave",
+      "pt-BR": "Cova Rasa",
+      "es-ES": "Tumba Vacía",
+      "es-419": "Tumba Vacía",
+      "ru": "Shallow Grave"
+    },
+    "gyrocopter_call_down": {
+      "en": "Call Down",
+      "pt-BR": "Lançamento Aéreo",
+      "es-ES": "Bombardeo",
+      "es-419": "Bombardeo",
+      "ru": "Call Down"
+    },
+    "gyrocopter_flak_cannon": {
+      "en": "Flak Cannon",
+      "pt-BR": "Canhão Antiaéreo",
+      "es-ES": "Cañón Antiaéreo",
+      "es-419": "Cañón Antiaéreo",
+      "ru": "Flak Cannon"
+    },
+    "gyrocopter_homing_missile_dc": {
+      "en": "Homing Missile",
+      "pt-BR": "Míssil Teleguiado",
+      "es-ES": "Misil Buscador",
+      "es-419": "Misil Buscador",
+      "ru": "Homing Missile"
+    },
+    "gyrocopter_rocket_barrage_dc": {
+      "en": "Rocket Barrage",
+      "pt-BR": "Artilharia de Foguetes",
+      "es-ES": "Andanada de Cohetes",
+      "es-419": "Andanada de Cohetes",
+      "ru": "Rocket Barrage"
+    },
+    "hoodwink_acorn_shot": {
+      "en": "Acorn Shot",
+      "pt-BR": "Disparo de Bolota",
+      "es-ES": "Bellotazo",
+      "es-419": "Bellotazo",
+      "ru": "Acorn Shot"
+    },
+    "hoodwink_bushwhack": {
+      "en": "Bushwhack",
+      "pt-BR": "Enredamento",
+      "es-ES": "Emboscada",
+      "es-419": "Emboscada",
+      "ru": "Bushwhack"
+    },
+    "hoodwink_scurry": {
+      "en": "Scurry",
+      "pt-BR": "Correria",
+      "es-ES": "Escabullida",
+      "es-419": "Escabullida",
+      "ru": "Scurry"
+    },
+    "hoodwink_sharpshooter": {
+      "en": "Sharpshooter",
+      "pt-BR": "Tiro de Elite",
+      "es-ES": "Tirador Certero",
+      "es-419": "Tirador Certero",
+      "ru": "Sharpshooter"
+    },
+    "invoker_exort": {
+      "en": "Exort",
+      "pt-BR": "Exort",
+      "es-ES": "Exort",
+      "es-419": "Exort",
+      "ru": "Exort"
+    },
+    "invoker_quas": {
+      "en": "Quas",
+      "pt-BR": "Quas",
+      "es-ES": "Quas",
+      "es-419": "Quas",
+      "ru": "Quas"
+    },
+    "invoker_wex": {
+      "en": "Wex",
+      "pt-BR": "Wex",
+      "es-ES": "Wex",
+      "es-419": "Wex",
+      "ru": "Wex"
+    },
+    "keeper_of_the_light_blinding_light": {
+      "en": "Blinding Light",
+      "pt-BR": "Luz Cegante",
+      "es-ES": "Luz Cegadora",
+      "es-419": "Luz Cegadora",
+      "ru": "Blinding Light"
+    },
+    "keeper_of_the_light_chakra_magic": {
+      "en": "Chakra Magic",
+      "pt-BR": "Magia do Chakra",
+      "es-ES": "Magia de los Chakra",
+      "es-419": "Magia de los Chakra",
+      "ru": "Chakra Magic"
+    },
+    "keeper_of_the_light_illuminate": {
+      "en": "Illuminate",
+      "pt-BR": "Iluminar",
+      "es-ES": "Iluminar",
+      "es-419": "Iluminar",
+      "ru": "Illuminate"
+    },
+    "keeper_of_the_light_spirit_form": {
+      "en": "Spirit Form",
+      "pt-BR": "Forma Espiritual",
+      "es-ES": "Forma Espiritual",
+      "es-419": "Forma Espiritual",
+      "ru": "Spirit Form"
+    },
+    "kez_echo_slash": {
+      "en": "Echo Slash",
+      "pt-BR": "Corte Ecoante",
+      "es-ES": "Corte Resonante",
+      "es-419": "Cuchillada Resonante",
+      "ru": "Echo Slash"
+    },
+    "kez_falcon_rush": {
+      "en": "Falcon Rush",
+      "pt-BR": "Avanço Falcoado",
+      "es-ES": "Embate de Halcón",
+      "es-419": "Carrera del Halcón",
+      "ru": "Falcon Rush"
+    },
+    "kez_grappling_claw": {
+      "en": "Grappling Claw",
+      "pt-BR": "Garra de Rapina",
+      "es-ES": "Garra Garfio",
+      "es-419": "Garra Arrojadiza",
+      "ru": "Grappling Claw"
+    },
+    "kez_kazurai_katana": {
+      "en": "Kazurai Katana",
+      "pt-BR": "Katana dos Kazurai",
+      "es-ES": "Katana de los Kazurai",
+      "es-419": "Katana Kazurai",
+      "ru": "Kazurai Katana"
+    },
+    "kez_raptor_dance": {
+      "en": "Raptor Dance",
+      "pt-BR": "Dança do Raptor",
+      "es-ES": "Danza del Ave Rapaz",
+      "es-419": "Danza del Raptor",
+      "ru": "Raptor Dance"
+    },
+    "kez_ravens_veil": {
+      "en": "Raven's Veil",
+      "pt-BR": "Véu do Corvo",
+      "es-ES": "Velo del Cuervo",
+      "es-419": "Velo del Cuervo",
+      "ru": "Raven's Veil"
+    },
+    "kez_shodo_sai": {
+      "en": "Shodo Sai",
+      "pt-BR": "Sai dos Shodo",
+      "es-ES": "Sai de los Shodo",
+      "es-419": "Sai de los Shodo",
+      "ru": "Shodo Sai"
+    },
+    "kez_talon_toss": {
+      "en": "Talon Toss",
+      "pt-BR": "Desgarrar",
+      "es-ES": "Lanzamiento de Garra",
+      "es-419": "Lanzamiento de Garra",
+      "ru": "Talon Toss"
+    },
+    "kunkka_ghostship": {
+      "en": "Ghostship",
+      "pt-BR": "Navio Fantasma",
+      "es-ES": "Barco Fantasma",
+      "es-419": "Barco Fantasma",
+      "ru": "Ghostship"
+    },
+    "kunkka_tidebringer": {
+      "en": "Tidebringer",
+      "pt-BR": "Emissária da Maré",
+      "es-ES": "Clamamareas",
+      "es-419": "Clamamareas",
+      "ru": "Tidebringer"
+    },
+    "kunkka_torrent": {
+      "en": "Torrent",
+      "pt-BR": "Torrente",
+      "es-ES": "Torrente",
+      "es-419": "Torrente",
+      "ru": "Torrent"
+    },
+    "kunkka_x_marks_the_spot_dc": {
+      "en": "X Marks the Spot",
+      "pt-BR": "X Marca o Local",
+      "es-ES": "La X Señala el Lugar",
+      "es-419": "La X Señala el Lugar",
+      "ru": "X Marks the Spot"
+    },
+    "largo_amphibian_rhapsody": {
+      "en": "Amphibian Rhapsody",
+      "pt-BR": "Rapsódia Anfíbia",
+      "es-ES": "Rapsodia Anfibia",
+      "es-419": "Rapsodia Anfibia",
+      "ru": "Amphibian Rhapsody"
+    },
+    "largo_croak_of_genius": {
+      "en": "Croak of Genius",
+      "pt-BR": "Coaxado Genial",
+      "es-ES": "Croar del Genio",
+      "es-419": "Croar del Sabio",
+      "ru": "Croak of Genius"
+    },
+    "largo_dc_catchy_lick": {
+      "en": "Catchy Lick",
+      "pt-BR": "Linguada",
+      "es-ES": "Lametón Pegajoso",
+      "es-419": "Lamida Pegajosa",
+      "ru": "Catchy Lick"
+    },
+    "largo_frogstomp": {
+      "en": "Frogstomp",
+      "pt-BR": "Batidão Sapoide",
+      "es-ES": "Pisotón de Rana",
+      "es-419": "Salto de Rana",
+      "ru": "Frogstomp"
+    },
+    "legion_commander_gladiators_unite": {
+      "en": "Gladiators, Unite!",
+      "pt-BR": "Gladiadores, Unidos!",
+      "es-ES": "Gladiators, Unite!",
+      "es-419": "¡Gladiadores, uníos!",
+      "ru": "Gladiators, Unite!"
+    },
+    "legion_commander_moment_of_courage_dc": {
+      "en": "Moment of Courage",
+      "pt-BR": "Momento de Coragem",
+      "es-ES": "Momento de Coraje",
+      "es-419": "Momento de Coraje",
+      "ru": "Moment of Courage"
+    },
+    "legion_commander_overwhelming_odds_dc": {
+      "en": "Overwhelming Odds",
+      "pt-BR": "Desigualdade Esmagadora",
+      "es-ES": "Probabilidades Adversas",
+      "es-419": "Probabilidades Adversas",
+      "ru": "Overwhelming Odds"
+    },
+    "legion_commander_press_the_attack": {
+      "en": "Press The Attack",
+      "pt-BR": "Forçar o Ataque",
+      "es-ES": "Intensificar el Ataque",
+      "es-419": "Intensificar el Ataque",
+      "ru": "Press The Attack"
+    },
+    "lina_dragon_slave_dc": {
+      "en": "Dragon Slave",
+      "pt-BR": "Dragão Escravo",
+      "es-ES": "Esclavo Dracónico",
+      "es-419": "Esclavo Dracónico",
+      "ru": "Dragon Slave"
+    },
+    "lina_fiery_soul": {
+      "en": "Fiery Soul",
+      "pt-BR": "Alma Ardente",
+      "es-ES": "Alma Ígnea",
+      "es-419": "Alma Ígnea",
+      "ru": "Fiery Soul"
+    },
+    "lina_laguna_blade": {
+      "en": "Laguna Blade",
+      "pt-BR": "Lâmina Laguna",
+      "es-ES": "Hoja de Laguna",
+      "es-419": "Hoja de Laguna",
+      "ru": "Laguna Blade"
+    },
+    "lina_light_strike_array": {
+      "en": "Light Strike Array",
+      "pt-BR": "Impacto de Luz Solar",
+      "es-ES": "Impacto de Luz Solar",
+      "es-419": "Impacto de Luz Solar",
+      "ru": "Light Strike Array"
+    },
+    "marci_bodyguard_dc": {
+      "en": "Bodyguard",
+      "pt-BR": "Guarda-Costas",
+      "es-ES": "Guardaespaldas",
+      "es-419": "Guardaespaldas",
+      "ru": "Bodyguard"
+    },
+    "marci_companion_run": {
+      "en": "Rebound",
+      "pt-BR": "Rebote",
+      "es-ES": "Rebotar",
+      "es-419": "Rebotar",
+      "ru": "Rebound"
+    },
+    "marci_grapple_dc": {
+      "en": "Dispose",
+      "pt-BR": "Dispor",
+      "es-ES": "Apartar",
+      "es-419": "Apartar",
+      "ru": "Dispose"
+    },
+    "marci_unleash": {
+      "en": "Unleash",
+      "pt-BR": "Libertar",
+      "es-ES": "Desatar",
+      "es-419": "Desatar",
+      "ru": "Unleash"
+    },
+    "mars_arena_of_blood_dc": {
+      "en": "Arena Of Blood",
+      "pt-BR": "Arena Sangrenta",
+      "es-ES": "Arena de Sangre",
+      "es-419": "Arena de Sangre",
+      "ru": "Arena of Blood"
+    },
+    "mars_bulwark_dc": {
+      "en": "Bulwark",
+      "pt-BR": "Baluarte",
+      "es-ES": "Baluarte",
+      "es-419": "Baluarte",
+      "ru": "Bulwark"
+    },
+    "mars_gods_rebuke_dc": {
+      "en": "God's Rebuke",
+      "pt-BR": "Repreensão Divina",
+      "es-ES": "Reprimenda Divina",
+      "es-419": "Reprimenda Divina",
+      "ru": "God's Rebuke"
+    },
+    "mars_spear_dc": {
+      "en": "Spear of Mars",
+      "pt-BR": "Lança de Marte",
+      "es-ES": "Lanza de Mars",
+      "es-419": "Lanza de Mars",
+      "ru": "Spear of Mars"
+    },
+    "mirana_arrow": {
+      "en": "Sacred Arrow",
+      "pt-BR": "Flecha Sagrada",
+      "es-ES": "Flecha Sagrada",
+      "es-419": "Flecha Sagrada",
+      "ru": "Sacred Arrow"
+    },
+    "mirana_leap": {
+      "en": "Leap",
+      "pt-BR": "Salto",
+      "es-ES": "Brinco",
+      "es-419": "Brinco",
+      "ru": "Leap"
+    },
+    "mirana_solar_flare": {
+      "en": "Solar Flare",
+      "pt-BR": "Explosão Solar",
+      "es-ES": "Erupción Solar",
+      "es-419": "Erupción solar",
+      "ru": "Solar Flare"
+    },
+    "mirana_starfall_dc": {
+      "en": "Starstorm",
+      "pt-BR": "Chuva Estelar",
+      "es-ES": "Tormenta Estelar",
+      "es-419": "Tormenta Estelar",
+      "ru": "Starstorm"
+    },
+    "muerta_dead_shot": {
+      "en": "Dead Shot",
+      "pt-BR": "Rebatiro",
+      "es-ES": "Disparo Mortal",
+      "es-419": "Disparo Mortal",
+      "ru": "Dead Shot"
+    },
+    "muerta_gunslinger": {
+      "en": "Gunslinger",
+      "pt-BR": "Pistoleira",
+      "es-ES": "Pistolera",
+      "es-419": "Pistolera",
+      "ru": "Gunslinger"
+    },
+    "muerta_pierce_the_veil": {
+      "en": "Pierce the Veil",
+      "pt-BR": "Além do Véu",
+      "es-ES": "Atravesar el Velo",
+      "es-419": "Perforar el Velo",
+      "ru": "Pierce the Veil"
+    },
+    "muerta_the_calling": {
+      "en": "The Calling",
+      "pt-BR": "O Chamado",
+      "es-ES": "La Invocación",
+      "es-419": "La Invocación",
+      "ru": "The Calling"
+    },
+    "oracle_false_promise_dc": {
+      "en": "False Promise",
+      "pt-BR": "Falsa Promessa",
+      "es-ES": "Falsa Promesa",
+      "es-419": "Falsa Promesa",
+      "ru": "False Promise"
+    },
+    "oracle_fates_edict_dc": {
+      "en": "Fate's Edict",
+      "pt-BR": "Decreto do Destino",
+      "es-ES": "Edicto del Destino",
+      "es-419": "Edicto del Destino",
+      "ru": "Fate's Edict"
+    },
+    "oracle_fortunes_end_dc": {
+      "en": "Fortune's End",
+      "pt-BR": "Fim da Fortuna",
+      "es-ES": "Fin de la Fortuna",
+      "es-419": "Fin de la Fortuna",
+      "ru": "Fortune's End"
+    },
+    "oracle_purifying_flames_dc": {
+      "en": "Purifying Flames",
+      "pt-BR": "Chamas Purificantes",
+      "es-ES": "Llamas Purificadoras",
+      "es-419": "Llamas Purificadoras",
+      "ru": "Purifying Flames"
+    },
+    "shredder_chakram": {
+      "en": "Chakram",
+      "pt-BR": "Chakram",
+      "es-ES": "Chakram",
+      "es-419": "Chakram",
+      "ru": "Chakram"
+    },
+    "shredder_reactive_armor_dc": {
+      "en": "Reactive Armor",
+      "pt-BR": "Armadura Reativa",
+      "es-ES": "Armadura Reactiva",
+      "es-419": "Armadura Reactiva",
+      "ru": "Reactive Armor"
+    },
+    "shredder_timber_chain_dc": {
+      "en": "Timber Chain",
+      "pt-BR": "Corrente Arbórea",
+      "es-ES": "Cadena Maderera",
+      "es-419": "Cadena Maderera",
+      "ru": "Timber Chain"
+    },
+    "shredder_whirling_death_dc": {
+      "en": "Whirling Death",
+      "pt-BR": "Vórtice Mortal",
+      "es-ES": "Muerte Radial",
+      "es-419": "Muerte Radial",
+      "ru": "Whirling Death"
+    },
+    "snapfire_firesnap_cookie": {
+      "en": "Firesnap Cookie",
+      "pt-BR": "Biscoito Energético",
+      "es-ES": "Galleta Fogosa",
+      "es-419": "Galleta de Fuego",
+      "ru": "Firesnap Cookie"
+    },
+    "snapfire_lil_shredder": {
+      "en": "Lil' Shredder",
+      "pt-BR": "Rajada Bélica",
+      "es-ES": "Ametralladora",
+      "es-419": "Ametralladora",
+      "ru": "Lil' Shredder"
+    },
+    "snapfire_mortimer_kisses": {
+      "en": "Mortimer Kisses",
+      "pt-BR": "Beijocas de Mortimer",
+      "es-ES": "Besos de Mortimer",
+      "es-419": "Besos de Mortimer",
+      "ru": "Mortimer Kisses"
+    },
+    "snapfire_scatterblast": {
+      "en": "Scatterblast",
+      "pt-BR": "Velharia Potente",
+      "es-ES": "Ráfaga de Dispersión",
+      "es-419": "Ráfaga de Dispersión",
+      "ru": "Scatterblast"
+    },
+    "sniper_assassinate_dc": {
+      "en": "Assassinate",
+      "pt-BR": "Assassinar",
+      "es-ES": "Asesinar",
+      "es-419": "Asesinar",
+      "ru": "Assassinate"
+    },
+    "sniper_headshot_dc": {
+      "en": "Headshot",
+      "pt-BR": "Atirar na Cabeça",
+      "es-ES": "Disparo a la Cabeza",
+      "es-419": "Disparo a la Cabeza",
+      "ru": "Headshot"
+    },
+    "sniper_shrapnel": {
+      "en": "Shrapnel",
+      "pt-BR": "Estilhaços",
+      "es-ES": "Metralla",
+      "es-419": "Metralla",
+      "ru": "Shrapnel"
+    },
+    "sniper_take_aim_dc": {
+      "en": "Take Aim",
+      "pt-BR": "Melhorar Mira",
+      "es-ES": "Apuntar",
+      "es-419": "Apuntar",
+      "ru": "Take Aim"
+    },
+    "spirit_breaker_bulldoze": {
+      "en": "Bulldoze",
+      "pt-BR": "Intimidar",
+      "es-ES": "Arrollar",
+      "es-419": "Arrollar",
+      "ru": "Bulldoze"
+    },
+    "spirit_breaker_charge_of_darkness_dc": {
+      "en": "Charge of Darkness",
+      "pt-BR": "Investida Sombria",
+      "es-ES": "Embestida de la Oscuridad",
+      "es-419": "Embestida de la Oscuridad",
+      "ru": "Charge of Darkness"
+    },
+    "spirit_breaker_greater_bash_dc": {
+      "en": "Greater Bash",
+      "pt-BR": "Grande Pancada",
+      "es-ES": "Gran Golpetazo",
+      "es-419": "Gran Golpetazo",
+      "ru": "Greater Bash"
+    },
+    "spirit_breaker_nether_strike_dc": {
+      "en": "Nether Strike",
+      "pt-BR": "Golpe das Profundezas",
+      "es-ES": "Ataque Abisal",
+      "es-419": "Ataque Abisal",
+      "ru": "Nether Strike"
+    },
+    "techies_land_mines": {
+      "en": "Proximity Mines",
+      "pt-BR": "Minas de Proximidade",
+      "es-ES": "Minas de Proximidad",
+      "es-419": "Minas de Proximidad",
+      "ru": "Proximity Mines"
+    },
+    "techies_reactive_tazer_dc": {
+      "en": "Reactive Tazer",
+      "pt-BR": "Taser Reativo",
+      "es-ES": "Táser Reactivo",
+      "es-419": "Táser Reactivo",
+      "ru": "Reactive Tazer"
+    },
+    "techies_sticky_bomb": {
+      "en": "Sticky Bomb",
+      "pt-BR": "Bomba Pegajosa",
+      "es-ES": "Bomba Lapa",
+      "es-419": "Bomba Lapa",
+      "ru": "Sticky Bomb"
+    },
+    "techies_suicide": {
+      "en": "Blast Off!",
+      "pt-BR": "Lançamento!",
+      "es-ES": "¡Despegue!",
+      "es-419": "¡Despegue!",
+      "ru": "Blast Off!"
+    },
+    "troll_warlord_battle_trance": {
+      "en": "Battle Trance",
+      "pt-BR": "Transe de Batalha",
+      "es-ES": "Trance de Batalla",
+      "es-419": "Trance de Batalla",
+      "ru": "Battle Trance"
+    },
+    "troll_warlord_berserkers_rage": {
+      "en": "Berserker's Rage",
+      "pt-BR": "Ira do Furioso",
+      "es-ES": "Furia del Berserker",
+      "es-419": "Furia de Berserker",
+      "ru": "Berserker's Rage"
+    },
+    "troll_warlord_fervor": {
+      "en": "Fervor",
+      "pt-BR": "Fervor",
+      "es-ES": "Fervor",
+      "es-419": "Fervor",
+      "ru": "Fervor"
+    },
+    "troll_warlord_whirling_axes_melee": {
+      "en": "Whirling Axes (Melee)",
+      "pt-BR": "Machados Giratórios (Corpo a Corpo)",
+      "es-ES": "Hachas Giratorias (Cuerpo a Cuerpo)",
+      "es-419": "Hachas Giratorias (Cuerpo a Cuerpo)",
+      "ru": "Whirling Axes (ближний бой)"
+    },
+    "troll_warlord_whirling_axes_ranged": {
+      "en": "Whirling Axes (Ranged)",
+      "pt-BR": "Machados Giratórios (Longo Alcance)",
+      "es-ES": "Hachas Giratorias (A Distancia)",
+      "es-419": "Hachas Giratorias (A Distancia)",
+      "ru": "Whirling Axes (дальний бой)"
+    },
+    "ursa_earthshock": {
+      "en": "Earthshock",
+      "pt-BR": "Choque Terrestre",
+      "es-ES": "Sacudida",
+      "es-419": "Sacudida",
+      "ru": "Earthshock"
+    },
+    "ursa_enrage": {
+      "en": "Enrage",
+      "pt-BR": "Enfurecer",
+      "es-ES": "Enfurecer",
+      "es-419": "Enfurecer",
+      "ru": "Enrage"
+    },
+    "ursa_fury_swipes_dc": {
+      "en": "Fury Swipes",
+      "pt-BR": "Garras Furiosas",
+      "es-ES": "Arañazos Furiosos",
+      "es-419": "Arañazos Furiosos",
+      "ru": "Fury Swipes"
+    },
+    "ursa_overpower": {
+      "en": "Overpower",
+      "pt-BR": "Sobrefortalecer",
+      "es-ES": "Abrumar",
+      "es-419": "Abrumar",
+      "ru": "Overpower"
+    },
+    "venomancer_noxious_plague": {
+      "en": "Noxious Plague",
+      "pt-BR": "Praga Nociva",
+      "es-ES": "Plaga Nociva",
+      "es-419": "Plaga Nociva",
+      "ru": "Noxious Plague"
+    },
+    "venomancer_plague_ward": {
+      "en": "Plague Ward",
+      "pt-BR": "Sentinela de Praga",
+      "es-ES": "Guardián de la Plaga",
+      "es-419": "Guardián de la Plaga",
+      "ru": "Plague Ward"
+    },
+    "venomancer_snakekiss": {
+      "en": "Snakekiss",
+      "pt-BR": "Picada de Cobra",
+      "es-ES": "Beso de Serpiente",
+      "es-419": "Beso de Serpiente",
+      "ru": "Snakekiss"
+    },
+    "venomancer_venomous_gale": {
+      "en": "Venomous Gale",
+      "pt-BR": "Bola de Veneno",
+      "es-ES": "Vendaval Venenoso",
+      "es-419": "Vendaval Venenoso",
+      "ru": "Venomous Gale"
+    },
+    "void_spirit_aether_remnant_dc": {
+      "en": "Aether Remnant",
+      "pt-BR": "Resquício Etéreo",
+      "es-ES": "Remanente Etéreo",
+      "es-419": "Remanente Etéreo",
+      "ru": "Aether Remnant"
+    },
+    "void_spirit_astral_step": {
+      "en": "Astral Step",
+      "pt-BR": "Projeção Astral",
+      "es-ES": "Paso Astral",
+      "es-419": "Paso Astral",
+      "ru": "Astral Step"
+    },
+    "void_spirit_dissimilate": {
+      "en": "Dissimilate",
+      "pt-BR": "Sumiço",
+      "es-ES": "Disimilar",
+      "es-419": "Disimilar",
+      "ru": "Dissimilate"
+    },
+    "void_spirit_resonant_pulse_dc": {
+      "en": "Resonant Pulse",
+      "pt-BR": "Pulso Ressonante",
+      "es-ES": "Pulso Resonante",
+      "es-419": "Pulso Resonante",
+      "ru": "Resonant Pulse"
+    },
+    "windrunner_focusfire_dc": {
+      "en": "Focus Fire",
+      "pt-BR": "Disparos Concentrados",
+      "es-ES": "Fuego Concentrado",
+      "es-419": "Fuego Concentrado",
+      "ru": "Focus Fire"
+    },
+    "windrunner_powershot_dc": {
+      "en": "Powershot",
+      "pt-BR": "Disparo Poderoso",
+      "es-ES": "Disparo Potenciado",
+      "es-419": "Disparo Potenciado",
+      "ru": "Powershot"
+    },
+    "windrunner_shackleshot_dc": {
+      "en": "Shackleshot",
+      "pt-BR": "Amarras",
+      "es-ES": "Disparo Encadenador",
+      "es-419": "Disparo Encadenador",
+      "ru": "Shackleshot"
+    },
+    "windrunner_windrun_dc": {
+      "en": "Windrun",
+      "pt-BR": "Correr nos Ventos",
+      "es-ES": "Correvientos",
+      "es-419": "Correvientos",
+      "ru": "Windrun"
+    }
+  },
+  "heroes": {
+    "npc_dota_hero_arc_warden": {
+      "en": "Arc Warden",
+      "pt-BR": "Arc Warden",
+      "es-ES": "Arc Warden",
+      "es-419": "Arc Warden",
+      "ru": "Arc Warden"
+    },
+    "npc_dota_hero_axe": {
+      "en": "Axe",
+      "pt-BR": "Axe",
+      "es-ES": "Axe",
+      "es-419": "Axe",
+      "ru": "Axe"
+    },
+    "npc_dota_hero_bex": {
+      "en": "Bex & Bogg",
+      "pt-BR": "Bex & Bogg",
+      "es-ES": "Bex y Bogg",
+      "es-419": "Bex & Bogg",
+      "ru": "Bex & Bogg"
+    },
+    "npc_dota_hero_crystal_maiden": {
+      "en": "Crystal Maiden",
+      "pt-BR": "Crystal Maiden",
+      "es-ES": "Crystal Maiden",
+      "es-419": "Crystal Maiden",
+      "ru": "Crystal Maiden"
+    },
+    "npc_dota_hero_dark_seer": {
+      "en": "Dark Seer",
+      "pt-BR": "Dark Seer",
+      "es-ES": "Dark Seer",
+      "es-419": "Dark Seer",
+      "ru": "Dark Seer"
+    },
+    "npc_dota_hero_dawnbreaker": {
+      "en": "Dawnbreaker",
+      "pt-BR": "Dawnbreaker",
+      "es-ES": "Dawnbreaker",
+      "es-419": "Dawnbreaker",
+      "ru": "Dawnbreaker"
+    },
+    "npc_dota_hero_dazzle": {
+      "en": "Dazzle",
+      "pt-BR": "Dazzle",
+      "es-ES": "Dazzle",
+      "es-419": "Dazzle",
+      "ru": "Dazzle"
+    },
+    "npc_dota_hero_gyrocopter": {
+      "en": "Gyrocopter",
+      "pt-BR": "Gyrocopter",
+      "es-ES": "Gyrocopter",
+      "es-419": "Gyrocopter",
+      "ru": "Gyrocopter"
+    },
+    "npc_dota_hero_hoodwink": {
+      "en": "Hoodwink",
+      "pt-BR": "Hoodwink",
+      "es-ES": "Hoodwink",
+      "es-419": "Hoodwink",
+      "ru": "Hoodwink"
+    },
+    "npc_dota_hero_invoker": {
+      "en": "Invoker",
+      "pt-BR": "Invoker",
+      "es-ES": "Invoker",
+      "es-419": "Invoker",
+      "ru": "Invoker"
+    },
+    "npc_dota_hero_keeper_of_the_light": {
+      "en": "Keeper of the Light",
+      "pt-BR": "Keeper of the Light",
+      "es-ES": "Keeper of the Light",
+      "es-419": "Keeper of the Light",
+      "ru": "Keeper of the Light"
+    },
+    "npc_dota_hero_kez": {
+      "en": "Kez",
+      "pt-BR": "Kez",
+      "es-ES": "Kez",
+      "es-419": "Kez",
+      "ru": "Kez"
+    },
+    "npc_dota_hero_kunkka": {
+      "en": "Kunkka",
+      "pt-BR": "Kunkka",
+      "es-ES": "Kunkka",
+      "es-419": "Kunkka",
+      "ru": "Kunkka"
+    },
+    "npc_dota_hero_largo": {
+      "en": "Largo",
+      "pt-BR": "Largo",
+      "es-ES": "Largo",
+      "es-419": "Largo",
+      "ru": "Largo"
+    },
+    "npc_dota_hero_legion_commander": {
+      "en": "Legion Commander",
+      "pt-BR": "Legion Commander",
+      "es-ES": "Legion Commander",
+      "es-419": "Legion Commander",
+      "ru": "Legion Commander"
+    },
+    "npc_dota_hero_lina": {
+      "en": "Lina",
+      "pt-BR": "Lina",
+      "es-ES": "Lina",
+      "es-419": "Lina",
+      "ru": "Lina"
+    },
+    "npc_dota_hero_marci": {
+      "en": "Marci",
+      "pt-BR": "Marci",
+      "es-ES": "Marci",
+      "es-419": "Marci",
+      "ru": "Marci"
+    },
+    "npc_dota_hero_mars": {
+      "en": "Mars",
+      "pt-BR": "Mars",
+      "es-ES": "Mars",
+      "es-419": "Mars",
+      "ru": "Mars"
+    },
+    "npc_dota_hero_mirana": {
+      "en": "Mirana",
+      "pt-BR": "Mirana",
+      "es-ES": "Mirana",
+      "es-419": "Mirana",
+      "ru": "Mirana"
+    },
+    "npc_dota_hero_muerta": {
+      "en": "Muerta",
+      "pt-BR": "Muerta",
+      "es-ES": "Muerta",
+      "es-419": "Muerta",
+      "ru": "Muerta"
+    },
+    "npc_dota_hero_oracle": {
+      "en": "Oracle",
+      "pt-BR": "Oracle",
+      "es-ES": "Oracle",
+      "es-419": "Oracle",
+      "ru": "Oracle"
+    },
+    "npc_dota_hero_shredder": {
+      "en": "Timbersaw",
+      "pt-BR": "Timbersaw",
+      "es-ES": "Timbersaw",
+      "es-419": "Timbersaw",
+      "ru": "Timbersaw"
+    },
+    "npc_dota_hero_slark": {
+      "en": "Slark",
+      "pt-BR": "Slark",
+      "es-ES": "Slark",
+      "es-419": "Slark",
+      "ru": "Slark"
+    },
+    "npc_dota_hero_snapfire": {
+      "en": "Snapfire",
+      "pt-BR": "Snapfire",
+      "es-ES": "Snapfire",
+      "es-419": "Snapfire",
+      "ru": "Snapfire"
+    },
+    "npc_dota_hero_sniper": {
+      "en": "Sniper",
+      "pt-BR": "Sniper",
+      "es-ES": "Sniper",
+      "es-419": "Sniper",
+      "ru": "Sniper"
+    },
+    "npc_dota_hero_spirit_breaker": {
+      "en": "Spirit Breaker",
+      "pt-BR": "Spirit Breaker",
+      "es-ES": "Spirit Breaker",
+      "es-419": "Spirit Breaker",
+      "ru": "Spirit Breaker"
+    },
+    "npc_dota_hero_techies": {
+      "en": "Techies",
+      "pt-BR": "Techies",
+      "es-ES": "Techies",
+      "es-419": "Techies",
+      "ru": "Techies"
+    },
+    "npc_dota_hero_troll_warlord": {
+      "en": "Troll Warlord",
+      "pt-BR": "Troll Warlord",
+      "es-ES": "Troll Warlord",
+      "es-419": "Troll Warlord",
+      "ru": "Troll Warlord"
+    },
+    "npc_dota_hero_ursa": {
+      "en": "Ursa",
+      "pt-BR": "Ursa",
+      "es-ES": "Ursa",
+      "es-419": "Ursa",
+      "ru": "Ursa"
+    },
+    "npc_dota_hero_venomancer": {
+      "en": "Venomancer",
+      "pt-BR": "Venomancer",
+      "es-ES": "Venomancer",
+      "es-419": "Venomancer",
+      "ru": "Venomancer"
+    },
+    "npc_dota_hero_void_spirit": {
+      "en": "Void Spirit",
+      "pt-BR": "Void Spirit",
+      "es-ES": "Void Spirit",
+      "es-419": "Void Spirit",
+      "ru": "Void Spirit"
+    },
+    "npc_dota_hero_windrunner": {
+      "en": "Windranger",
+      "pt-BR": "Windranger",
+      "es-ES": "Windranger",
+      "es-419": "Windranger",
+      "ru": "Windranger"
+    }
+  },
+  "souvenirs": {
+    "A Roda da Fortuna": {
+      "en": "Wheel of Fortune",
+      "pt-BR": "A Roda da Fortuna",
+      "es-ES": "Rueda de la Fortuna",
+      "es-419": "La Rueda de la Fortuna",
+      "ru": "Wheel of Fortune"
+    },
+    "Abrolhos Coníferos": {
+      "en": "Conifer Caltrops",
+      "pt-BR": "Abrolhos Coníferos",
+      "es-ES": "Abrojo Arbóreo",
+      "es-419": "Estrellas de Conífera",
+      "ru": "Conifer Caltrops"
+    },
+    "Aether Echoes": {
+      "en": "Aether Echoes",
+      "pt-BR": "Aether Echoes",
+      "es-ES": "Aether Echoes",
+      "es-419": "Ecos Etéreos",
+      "ru": "Aether Echoes"
+    },
+    "Alfanje Claddista": {
+      "en": "Claddish Cutlass",
+      "pt-BR": "Alfanje Claddista",
+      "es-ES": "Sable Claddiense",
+      "es-419": "Sable del Corsario",
+      "ru": "Claddish Cutlass"
+    },
+    "Alfanje do Almirante": {
+      "en": "Admiral's Cutlass",
+      "pt-BR": "Alfanje do Almirante",
+      "es-ES": "Alfanje del Almirante",
+      "es-419": "Alfanje del Almirante",
+      "ru": "Admiral's Cutlass"
+    },
+    "Alma Fumegante": {
+      "en": "Smoldering Soul",
+      "pt-BR": "Alma Fumegante",
+      "es-ES": "Alma Incandescente",
+      "es-419": "Alma Incandescente",
+      "ru": "Smoldering Soul"
+    },
+    "Amuleto da Marca Sombria": {
+      "en": "Shadowhawk's Charm",
+      "pt-BR": "Amuleto da Marca Sombria",
+      "es-ES": "Amuleto del Halcón Sombrío",
+      "es-419": "Amuleto del Halcón Sombrío",
+      "ru": "Shadowhawk's Charm"
+    },
+    "Amuleto do Regressor": {
+      "en": "Revenant Charm",
+      "pt-BR": "Amuleto do Regressor",
+      "es-ES": "Revenant Charm",
+      "es-419": "Amuleto de Renacido",
+      "ru": "Revenant Charm"
+    },
+    "Antigo Fiel de Kraw": {
+      "en": "Kraw's Old Faithful",
+      "pt-BR": "Antigo Fiel de Kraw",
+      "es-ES": "La Vieja Fiel de Kraw",
+      "es-419": "La Vieja Fiel de Kraw",
+      "ru": "Kraw's Old Faithful"
+    },
+    "Armadura do Tormentador": {
+      "en": "Stormcrafter's Armor",
+      "pt-BR": "Armadura do Tormentador",
+      "es-ES": "Armadura del Creatormentas",
+      "es-419": "Armadura del Creatormentas",
+      "ru": "Stormcrafter's Armor"
+    },
+    "Artilharia Bombástica": {
+      "en": "Bombastic Ordnance",
+      "pt-BR": "Artilharia Bombástica",
+      "es-ES": "Bombastic Ordnance",
+      "es-419": "Artillería Bombástica",
+      "ru": "Bombastic Ordnance"
+    },
+    "Artilharia Lateral": {
+      "en": "Side Gunner",
+      "pt-BR": "Artilharia Lateral",
+      "es-ES": "Artillero Lateral",
+      "es-419": "Artillero Lateral",
+      "ru": "Side Gunner"
+    },
+    "Asas Dracônicas": {
+      "en": "Dragon Wings",
+      "pt-BR": "Asas Dracônicas",
+      "es-ES": "Alas de Dragón",
+      "es-419": "Alas de Dragón",
+      "ru": "Dragon Wings"
+    },
+    "Assobio de Slom": {
+      "en": "Slom Whistle",
+      "pt-BR": "Assobio de Slom",
+      "es-ES": "Silbato de Slom",
+      "es-419": "Silbato de Slom",
+      "ru": "Slom Whistle"
+    },
+    "Attunement Core": {
+      "en": "Attunement Core",
+      "pt-BR": "Attunement Core",
+      "es-ES": "Núcleo de Sintonía",
+      "es-419": "Núcleo de Afinidad",
+      "ru": "Attunement Core"
+    },
+    "Azwraith's Spear": {
+      "en": "Azwraith's Spear",
+      "pt-BR": "Azwraith's Spear",
+      "es-ES": "Lanza de Azwraith",
+      "es-419": "Lanza de Azwraith",
+      "ru": "Azwraith's Spear"
+    },
+    "Balas Impulsoras": {
+      "en": "Drum Magazine",
+      "pt-BR": "Balas Impulsoras",
+      "es-ES": "Cargador de Tambor",
+      "es-419": "Cargador de Tambor",
+      "ru": "Drum Magazine"
+    },
+    "Ball of Light": {
+      "en": "Ball of Light",
+      "pt-BR": "Ball of Light",
+      "es-ES": "Bola de Luz",
+      "es-419": "Bola de Luz",
+      "ru": "Ball of Light"
+    },
+    "Barquinho": {
+      "en": "Tiny Boat",
+      "pt-BR": "Barquinho",
+      "es-ES": "Barquito",
+      "es-419": "Barquito",
+      "ru": "Tiny Boat"
+    },
+    "Barril de Escopeta": {
+      "en": "Sawed-off Barrel",
+      "pt-BR": "Barril de Escopeta",
+      "es-ES": "Sawed-off Barrel",
+      "es-419": "Cañón Recortado",
+      "ru": "Sawed-off Barrel"
+    },
+    "Barril de Malte do Oyo": {
+      "en": "Oyo Malt Draught",
+      "pt-BR": "Barril de Malte do Oyo",
+      "es-ES": "Trago de Malta de Oyo",
+      "es-419": "Trago de Malta de Oyo",
+      "ru": "Oyo Malt Draught"
+    },
+    "Bateria Solar": {
+      "en": "Solar Battery",
+      "pt-BR": "Bateria Solar",
+      "es-ES": "Solar Battery",
+      "es-419": "Batería Solar",
+      "ru": "Solar Battery"
+    },
+    "Batida do Metrônomo": {
+      "en": "Stomping Metronome",
+      "pt-BR": "Batida do Metrônomo",
+      "es-ES": "Stomping Metronome",
+      "es-419": "Metrónomo Atronador",
+      "ru": "Stomping Metronome"
+    },
+    "Bear Scout's Sash": {
+      "en": "Bear Scout's Sash",
+      "pt-BR": "Bear Scout's Sash",
+      "es-ES": "Banda de Oso Explorador",
+      "es-419": "Banda de Oso Explorador",
+      "ru": "Bear Scout's Sash"
+    },
+    "Bengala Arrepiante": {
+      "en": "Chilling Cane",
+      "pt-BR": "Bengala Arrepiante",
+      "es-ES": "Bastón Gélido",
+      "es-419": "Bastón Gélido",
+      "ru": "Chilling Cane"
+    },
+    "Berserker's Kit": {
+      "en": "Berserker's Kit",
+      "pt-BR": "Berserker's Kit",
+      "es-ES": "Kit del Berserker",
+      "es-419": "Kit del Berserker",
+      "ru": "Berserker's Kit"
+    },
+    "Blastfire Wraith": {
+      "en": "Blastfire Wraith",
+      "pt-BR": "Blastfire Wraith",
+      "es-ES": "Blastfire Wraith",
+      "es-419": "Espectro Explosivo",
+      "ru": "Blastfire Wraith"
+    },
+    "Bloated Bilesac": {
+      "en": "Bloated Bilesac",
+      "pt-BR": "Bloated Bilesac",
+      "es-ES": "Bloated Bilesac",
+      "es-419": "Vesícula Inflamada",
+      "ru": "Bloated Bilesac"
+    },
+    "Bloody Banner": {
+      "en": "Bloody Banner",
+      "pt-BR": "Bloody Banner",
+      "es-ES": "Bloody Banner",
+      "es-419": "Estandarte Sangriento",
+      "ru": "Bloody Banner"
+    },
+    "Bloody Stew": {
+      "en": "Bloody Stew",
+      "pt-BR": "Bloody Stew",
+      "es-ES": "Bloody Stew",
+      "es-419": "Guiso de Sangre",
+      "ru": "Bloody Stew"
+    },
+    "Bola de Neve de Cobalto": {
+      "en": "Snowball from Cobalt",
+      "pt-BR": "Bola de Neve de Cobalto",
+      "es-ES": "Bola de Nieve de Cobalto",
+      "es-419": "Bola de Nieve de Cobalto",
+      "ru": "Snowball from Cobalt"
+    },
+    "Botas Explosivas": {
+      "en": "Explosive Boots",
+      "pt-BR": "Botas Explosivas",
+      "es-ES": "Botas Explosivas",
+      "es-419": "Botas Explosivas",
+      "ru": "Explosive Boots"
+    },
+    "Bottomless Gullet": {
+      "en": "Bottomless Gullet",
+      "pt-BR": "Bottomless Gullet",
+      "es-ES": "Garganta Sin Fondo",
+      "es-419": "Vorágine Insaciable",
+      "ru": "Bottomless Gullet"
+    },
+    "Buluphont's Aureal Halo": {
+      "en": "Buluphont's Aureal Halo",
+      "pt-BR": "Buluphont's Aureal Halo",
+      "es-ES": "Halo Áureo de Buluphont",
+      "es-419": "Halo Áureo de Buluphont",
+      "ru": "Buluphont's Aureal Halo"
+    },
+    "Cajado do Descendente": {
+      "en": "Staff of the Scion",
+      "pt-BR": "Cajado do Descendente",
+      "es-ES": "Bastón del Vástago",
+      "es-419": "Bastón del Vástago",
+      "ru": "Staff of the Scion"
+    },
+    "Cajado do Grande Mago": {
+      "en": "Grand Magus Staff",
+      "pt-BR": "Cajado do Grande Mago",
+      "es-ES": "Bastón del Gran Magus",
+      "es-419": "Bastón del Gran Mago",
+      "ru": "Grand Magus Staff"
+    },
+    "Caleidoscópio de Ishkafel": {
+      "en": "Ishkafel's Kaleidoscope",
+      "pt-BR": "Caleidoscópio de Ishkafel",
+      "es-ES": "Caleidoscopio de Ishkafel",
+      "es-419": "Caleidoscopio de Ishkafel",
+      "ru": "Ishkafel's Kaleidoscope"
+    },
+    "Calming Mask": {
+      "en": "Calming Mask",
+      "pt-BR": "Calming Mask",
+      "es-ES": "Máscara Calmante",
+      "es-419": "Máscara Calmante",
+      "ru": "Calming Mask"
+    },
+    "Canhão Automático": {
+      "en": "Autocannon",
+      "pt-BR": "Canhão Automático",
+      "es-ES": "Autocannon",
+      "es-419": "Cañón Automático",
+      "ru": "Autocannon"
+    },
+    "Capa de Claszureme": {
+      "en": "Claszureme Cloak",
+      "pt-BR": "Capa de Claszureme",
+      "es-ES": "Capa de Claszureme",
+      "es-419": "Capa de Claszureme",
+      "ru": "Claszureme Cloak"
+    },
+    "Capa de Zaru'Kina": {
+      "en": "Zaru'Kina Cape",
+      "pt-BR": "Capa de Zaru'Kina",
+      "es-ES": "Capa de Zaru'Kina",
+      "es-419": "Capa de Zaru'Kina",
+      "ru": "Zaru'Kina Cape"
+    },
+    "Casaco Ártico": {
+      "en": "Arctic Coat",
+      "pt-BR": "Casaco Ártico",
+      "es-ES": "Abrigo Ártico",
+      "es-419": "Abrigo Ártico",
+      "ru": "Arctic Coat"
+    },
+    "Celestial Saddle": {
+      "en": "Celestial Saddle",
+      "pt-BR": "Celestial Saddle",
+      "es-ES": "Celestial Saddle",
+      "es-419": "Montura Celestial",
+      "ru": "Celestial Saddle"
+    },
+    "Chapéu Elétrico do General": {
+      "en": "Lightning General's Hat",
+      "pt-BR": "Chapéu Elétrico do General",
+      "es-ES": "Sombrero del General de los Rayos",
+      "es-419": "Sombrero del General de los Rayos",
+      "ru": "Lightning General's Hat"
+    },
+    "Chifre de Guerra da Comandante": {
+      "en": "Commander's Warhorn",
+      "pt-BR": "Chifre de Guerra da Comandante",
+      "es-ES": "Cuerno de Guerra de la Comandante",
+      "es-419": "Cuerno de Guerra de la Comandante",
+      "ru": "Commander's Warhorn"
+    },
+    "Cinturão de Damathryx": {
+      "en": "Damathryx' Belt",
+      "pt-BR": "Cinturão de Damathryx",
+      "es-ES": "Cinturón de Damathryx",
+      "es-419": "Cinturón de Damathryx",
+      "ru": "Damathryx' Belt"
+    },
+    "Cinzas de Fênix": {
+      "en": "Phoenix Ash",
+      "pt-BR": "Cinzas de Fênix",
+      "es-ES": "Ceniza de Fénix",
+      "es-419": "Ceniza de Fénix",
+      "ru": "Phoenix Ash"
+    },
+    "Cluster Charge": {
+      "en": "Cluster Charge",
+      "pt-BR": "Cluster Charge",
+      "es-ES": "Carga de Racimo",
+      "es-419": "Carga de Racimo",
+      "ru": "Cluster Charge"
+    },
+    "Coliseu": {
+      "en": "Colosseum",
+      "pt-BR": "Coliseu",
+      "es-ES": "Colosseum",
+      "es-419": "Coliseo",
+      "ru": "Colosseum"
+    },
+    "Coração de Slyrak": {
+      "en": "Slyrak's Heart",
+      "pt-BR": "Coração de Slyrak",
+      "es-ES": "Corazón de Slyrak",
+      "es-419": "Corazón de Slyrak",
+      "ru": "Slyrak's Heart"
+    },
+    "Cordas de Mirassol": {
+      "en": "Sunbreeze Twine",
+      "pt-BR": "Cordas de Mirassol",
+      "es-ES": "Cordel de Brisa Solar",
+      "es-419": "Cordel de Brisa Solar",
+      "ru": "Sunbreeze Twine"
+    },
+    "Corrente da Vida": {
+      "en": "Lifeline Chain",
+      "pt-BR": "Corrente da Vida",
+      "es-ES": "Cadena Salvavidas",
+      "es-419": "Cadena Salvavidas",
+      "ru": "Lifeline Chain"
+    },
+    "Coturnos Espectrais": {
+      "en": "Spectral Prowlers",
+      "pt-BR": "Coturnos Espectrais",
+      "es-ES": "Merodeadores Espectrales",
+      "es-419": "Merodeadores Espectrales",
+      "ru": "Spectral Prowlers"
+    },
+    "Couraça Farpada": {
+      "en": "Barbed Plate",
+      "pt-BR": "Couraça Farpada",
+      "es-ES": "Placa con Púas",
+      "es-419": "Placa con Púas",
+      "ru": "Barbed Plate"
+    },
+    "Cristal de Crevasse": {
+      "en": "Riftshadow Crystal",
+      "pt-BR": "Cristal de Crevasse",
+      "es-ES": "Cristal de la Grieta Sombría",
+      "es-419": "Cristal de la Grieta Sombría",
+      "ru": "Riftshadow Crystal"
+    },
+    "Crânio da Queimadura Gelada": {
+      "en": "Frostburn Skull",
+      "pt-BR": "Crânio da Queimadura Gelada",
+      "es-ES": "Calavera de Escarcha Tóxica",
+      "es-419": "Cráneo de Escarchafuego",
+      "ru": "Frostburn Skull"
+    },
+    "Curse Whistle": {
+      "en": "Curse Whistle",
+      "pt-BR": "Curse Whistle",
+      "es-ES": "Curse Whistle",
+      "es-419": "Silbato Maldito",
+      "ru": "Curse Whistle"
+    },
+    "Dente de Strygwyr": {
+      "en": "Strygwyr's Tooth",
+      "pt-BR": "Dente de Strygwyr",
+      "es-ES": "Diente de Strygwyr",
+      "es-419": "Diente de Strygwyr",
+      "ru": "Strygwyr's Tooth"
+    },
+    "Dezun Charm": {
+      "en": "Dezun Charm",
+      "pt-BR": "Dezun Charm",
+      "es-ES": "Amuleto de Dezún",
+      "es-419": "Amuleto de Dezún",
+      "ru": "Dezun Charm"
+    },
+    "Dimensional Blade": {
+      "en": "Dimensional Blade",
+      "pt-BR": "Dimensional Blade",
+      "es-ES": "Dimensional Blade",
+      "es-419": "Hoja Dimensional",
+      "ru": "Dimensional Blade"
+    },
+    "Dirty Claws": {
+      "en": "Dirty Claws",
+      "pt-BR": "Dirty Claws",
+      "es-ES": "Dirty Claws",
+      "es-419": "Garras Sucias",
+      "ru": "Dirty Claws"
+    },
+    "Dispersor de Sementes": {
+      "en": "Seed Repeater",
+      "pt-BR": "Dispersor de Sementes",
+      "es-ES": "Repetidor de Semillas",
+      "es-419": "Repetidor de Semillas",
+      "ru": "Seed Repeater"
+    },
+    "Double Bubble": {
+      "en": "Double Bubble",
+      "pt-BR": "Double Bubble",
+      "es-ES": "Double Bubble",
+      "es-419": "Doble Burbuja",
+      "ru": "Double Bubble"
+    },
+    "Dragon Shells": {
+      "en": "Dragon Shells",
+      "pt-BR": "Dragon Shells",
+      "es-ES": "Cartuchos de Dragón",
+      "es-419": "Cartuchos de Dragón",
+      "ru": "Dragon Shells"
+    },
+    "Emblema da Legião de Bronze": {
+      "en": "Bronze Legion Emblem",
+      "pt-BR": "Emblema da Legião de Bronze",
+      "es-ES": "Emblema de la Legión de Bronce",
+      "es-419": "Emblema de la Legión de Bronce",
+      "ru": "Bronze Legion Emblem"
+    },
+    "Engorger's Orb": {
+      "en": "Engorger's Orb",
+      "pt-BR": "Engorger's Orb",
+      "es-ES": "Engorger's Orb",
+      "es-419": "Orbe del Glotón",
+      "ru": "Engorger's Orb"
+    },
+    "Espelho de Bolso": {
+      "en": "Pocket Mirror",
+      "pt-BR": "Espelho de Bolso",
+      "es-ES": "Espejo de Bolsillo",
+      "es-419": "Espejo de Bolsillo",
+      "ru": "Pocket Mirror"
+    },
+    "Executioner's Whetstone": {
+      "en": "Executioner's Whetstone",
+      "pt-BR": "Executioner's Whetstone",
+      "es-ES": "Piedra de Afilar del Verdugo",
+      "es-419": "Piedra de Afilar del Verdugo",
+      "ru": "Executioner's Whetstone"
+    },
+    "False Prophet's Manuscripts": {
+      "en": "False Prophet's Manuscripts",
+      "pt-BR": "False Prophet's Manuscripts",
+      "es-ES": "Manuscritos del Falso Profeta",
+      "es-419": "Manuscritos del Falso Profeta",
+      "ru": "False Prophet's Manuscripts"
+    },
+    "Farol Keen": {
+      "en": "Keen Beacon",
+      "pt-BR": "Farol Keen",
+      "es-ES": "Baliza Ingeniosa",
+      "es-419": "Baliza Ingeniosa",
+      "ru": "Keen Beacon"
+    },
+    "Fatespinner's Threads": {
+      "en": "Fatespinner's Threads",
+      "pt-BR": "Fatespinner's Threads",
+      "es-ES": "Hilos del Tejedor del Destino",
+      "es-419": "Hilos del Tejedor del Destino",
+      "ru": "Fatespinner's Threads"
+    },
+    "Favor do Mercador": {
+      "en": "Shopkeeper's Favor",
+      "pt-BR": "Favor do Mercador",
+      "es-ES": "Favor del Tendero",
+      "es-419": "Favor del Vendedor",
+      "ru": "Shopkeeper's Favor"
+    },
+    "Fertile Wraps": {
+      "en": "Fertile Wraps",
+      "pt-BR": "Fertile Wraps",
+      "es-ES": "Fertile Wraps",
+      "es-419": "Envolturas Fértiles",
+      "ru": "Fertile Wraps"
+    },
+    "Fios Fundamentais": {
+      "en": "Fundamental Threads",
+      "pt-BR": "Fios Fundamentais",
+      "es-ES": "Hilos Fundamentales",
+      "es-419": "Hilos Fundamentales",
+      "ru": "Fundamental Threads"
+    },
+    "Flak Bombs": {
+      "en": "Flak Bombs",
+      "pt-BR": "Flak Bombs",
+      "es-ES": "Flak Bombs",
+      "es-419": "Bombas Antiaéreas",
+      "ru": "Flak Bombs"
+    },
+    "Flameweaver's Spark": {
+      "en": "Flameweaver's Spark",
+      "pt-BR": "Flameweaver's Spark",
+      "es-ES": "Chispa del Tejedor de Llamas",
+      "es-419": "Chispa del Tejedor de Llamas",
+      "ru": "Flameweaver's Spark"
+    },
+    "Flechada Enluarada": {
+      "en": "Moonlit Fletching",
+      "pt-BR": "Flechada Enluarada",
+      "es-ES": "Emplumado de Luz Lunar",
+      "es-419": "Plumas Lunares",
+      "ru": "Moonlit Fletching"
+    },
+    "Flechetes Afiados": {
+      "en": "Bladed Fletchettes",
+      "pt-BR": "Flechetes Afiados",
+      "es-ES": "Flechettes con Filo",
+      "es-419": "Flechettes Afilados",
+      "ru": "Bladed Fletchettes"
+    },
+    "Flux Capacitor": {
+      "en": "Flux Capacitor",
+      "pt-BR": "Flux Capacitor",
+      "es-ES": "Condensador de Flujo",
+      "es-419": "Condensador de Flujo",
+      "ru": "Flux Capacitor"
+    },
+    "Foice de Aziyog": {
+      "en": "Aziyog Scythe",
+      "pt-BR": "Foice de Aziyog",
+      "es-ES": "Guadaña de Aziyog",
+      "es-419": "Guadaña de Aziyog",
+      "ru": "Aziyog Scythe"
+    },
+    "Frenzied Whistle": {
+      "en": "Frenzied Whistle",
+      "pt-BR": "Frenzied Whistle",
+      "es-ES": "Frenzied Whistle",
+      "es-419": "Silbato Frenético",
+      "ru": "Frenzied Whistle"
+    },
+    "Frogling Bell": {
+      "en": "Frogling Bell",
+      "pt-BR": "Frogling Bell",
+      "es-ES": "Campana de Ranita",
+      "es-419": "Campana de Ranita",
+      "ru": "Frogling Bell"
+    },
+    "Frogling Flippers": {
+      "en": "Frogling Flippers",
+      "pt-BR": "Frogling Flippers",
+      "es-ES": "Aletas de Ranita",
+      "es-419": "Ancas de Ranita",
+      "ru": "Frogling Flippers"
+    },
+    "Garra do Adepto": {
+      "en": "Adept's Talon",
+      "pt-BR": "Garra do Adepto",
+      "es-ES": "Garra del Adepto",
+      "es-419": "Garra del Adepto",
+      "ru": "Adept's Talon"
+    },
+    "Garras do Pisoteio": {
+      "en": "Trample Claws",
+      "pt-BR": "Garras do Pisoteio",
+      "es-ES": "Garras de Pisoteo",
+      "es-419": "Garras de Pisotón",
+      "ru": "Trample Claws"
+    },
+    "Gaster's Focusing Lens": {
+      "en": "Gaster's Focusing Lens",
+      "pt-BR": "Gaster's Focusing Lens",
+      "es-ES": "Lente de Enfoque de Gaster",
+      "es-419": "Lente de Enfoque de Gaster",
+      "ru": "Gaster's Focusing Lens"
+    },
+    "Gema da Górgona": {
+      "en": "Gorgon's Gem",
+      "pt-BR": "Gema da Górgona",
+      "es-ES": "Gema de la Gorgona",
+      "es-419": "Gema de la Gorgona",
+      "ru": "Gorgon's Gem"
+    },
+    "Glaive de Noiteprata": {
+      "en": "Nightsilver Glaive",
+      "pt-BR": "Glaive de Noiteprata",
+      "es-ES": "Guja de Nightsilver",
+      "es-419": "Guja de Nightsilver",
+      "ru": "Nightsilver Glaive"
+    },
+    "Gravedigger's Cloak": {
+      "en": "Gravedigger's Cloak",
+      "pt-BR": "Gravedigger's Cloak",
+      "es-ES": "Capa del Sepulturero",
+      "es-419": "Capa del Sepulturero",
+      "ru": "Gravedigger's Cloak"
+    },
+    "Grimório Esquelético": {
+      "en": "Skeletal Grimoire",
+      "pt-BR": "Grimório Esquelético",
+      "es-ES": "Grimorio Esquelético",
+      "es-419": "Grimorio Esquelético",
+      "ru": "Skeletal Grimoire"
+    },
+    "Heavy Dice": {
+      "en": "Heavy Dice",
+      "pt-BR": "Heavy Dice",
+      "es-ES": "Heavy Dice",
+      "es-419": "Dados Pesados",
+      "ru": "Heavy Dice"
+    },
+    "Hexbloom Orchid": {
+      "en": "Hexbloom Orchid",
+      "pt-BR": "Hexbloom Orchid",
+      "es-ES": "Orquídea del Florecer Maldito",
+      "es-419": "Orquídea Embrujada",
+      "ru": "Hexbloom Orchid"
+    },
+    "Hypnotic Salts": {
+      "en": "Hypnotic Salts",
+      "pt-BR": "Hypnotic Salts",
+      "es-ES": "Hypnotic Salts",
+      "es-419": "Sales Hipnóticas",
+      "ru": "Hypnotic Salts"
+    },
+    "Imperator's Regalia": {
+      "en": "Imperator's Regalia",
+      "pt-BR": "Imperator's Regalia",
+      "es-ES": "Galas del Emperador",
+      "es-419": "Galas del Emperador",
+      "ru": "Imperator's Regalia"
+    },
+    "Insígnia do Piloto": {
+      "en": "Wingman's Badge",
+      "pt-BR": "Insígnia do Piloto",
+      "es-ES": "Insignia del Escolta",
+      "es-419": "Insignia del Escolta",
+      "ru": "Wingman's Badge"
+    },
+    "Katana de Yurnero": {
+      "en": "Yurnero's Katana",
+      "pt-BR": "Katana de Yurnero",
+      "es-ES": "Katana de Yurnero",
+      "es-419": "Katana de Yurnero",
+      "ru": "Yurnero's Katana"
+    },
+    "Lança de Nothl": {
+      "en": "Nothl Spear",
+      "pt-BR": "Lança de Nothl",
+      "es-ES": "Lanza de Nothl",
+      "es-419": "Lanza de Nothl",
+      "ru": "Nothl Spear"
+    },
+    "Legion Standard": {
+      "en": "Legion Standard",
+      "pt-BR": "Legion Standard",
+      "es-ES": "Legion Standard",
+      "es-419": "Estandarte de la Legión",
+      "ru": "Legion Standard"
+    },
+    "Leme do Capitão": {
+      "en": "Captain's Wheel",
+      "pt-BR": "Leme do Capitão",
+      "es-ES": "Timón del Capitán",
+      "es-419": "Timón del Capitán",
+      "ru": "Captain's Wheel"
+    },
+    "Loomkeeper's Chausses": {
+      "en": "Loomkeeper's Chausses",
+      "pt-BR": "Loomkeeper's Chausses",
+      "es-ES": "Calzas del Tejedor",
+      "es-419": "Grebas del Guardatelar",
+      "ru": "Loomkeeper's Chausses"
+    },
+    "Machado": {
+      "en": "Axe",
+      "pt-BR": "Machado",
+      "es-ES": "Hacha",
+      "es-419": "Hacha",
+      "ru": "Axe"
+    },
+    "Mandíbula Cruel": {
+      "en": "Jaw of the Vile",
+      "pt-BR": "Mandíbula Cruel",
+      "es-ES": "Mandíbula del Vil",
+      "es-419": "Mandíbula del Vil",
+      "ru": "Jaw of the Vile"
+    },
+    "Manopla do Corredor de Pedra": {
+      "en": "Stonehall Gauntlet",
+      "pt-BR": "Manopla do Corredor de Pedra",
+      "es-ES": "Guantelete de Stonehall",
+      "es-419": "Guantelete de Stonehall",
+      "ru": "Stonehall Gauntlet"
+    },
+    "Manoplas Olímpicas": {
+      "en": "Olympian Gauntlets",
+      "pt-BR": "Manoplas Olímpicas",
+      "es-ES": "Guanteletes Olímpicos",
+      "es-419": "Guanteletes Olímpicos",
+      "ru": "Olympian Gauntlets"
+    },
+    "Marca de Fogo": {
+      "en": "Pyrebrand",
+      "pt-BR": "Marca de Fogo",
+      "es-ES": "Marca de Fuego",
+      "es-419": "Marca Ígnea",
+      "ru": "Pyrebrand"
+    },
+    "Martelo Reluzente": {
+      "en": "Gleaming Hammer",
+      "pt-BR": "Martelo Reluzente",
+      "es-ES": "Gleaming Hammer",
+      "es-419": "Martillo Reluciente",
+      "ru": "Gleaming Hammer"
+    },
+    "Martelo do Paradigma": {
+      "en": "Paragon's Hammer",
+      "pt-BR": "Martelo do Paradigma",
+      "es-ES": "Martillo del Dechado",
+      "es-419": "Martillo de Paragon",
+      "ru": "Paragon's Hammer"
+    },
+    "Mecanismo Retorcido": {
+      "en": "Whirlwind Rig",
+      "pt-BR": "Mecanismo Retorcido",
+      "es-ES": "Mecanismo Torbellino",
+      "es-419": "Mecanismo Torbellino",
+      "ru": "Whirlwind Rig"
+    },
+    "Medic Spring": {
+      "en": "Medic Spring",
+      "pt-BR": "Medic Spring",
+      "es-ES": "Medic Spring",
+      "es-419": "Muelle Médico",
+      "ru": "Medic Spring"
+    },
+    "Miasma Fang": {
+      "en": "Miasma Fang",
+      "pt-BR": "Miasma Fang",
+      "es-ES": "Colmillo de Miasma",
+      "es-419": "Colmillo de Miasma",
+      "ru": "Miasma Fang"
+    },
+    "Mini Iglu": {
+      "en": "Miniature Igloo",
+      "pt-BR": "Mini Iglu",
+      "es-ES": "Iglú en Miniatura",
+      "es-419": "Iglú Miniatura",
+      "ru": "Miniature Igloo"
+    },
+    "Mira da Esquila": {
+      "en": "Squirrel Scope",
+      "pt-BR": "Mira da Esquila",
+      "es-ES": "Mira de la Ardilla",
+      "es-419": "Mira de Ardilla",
+      "ru": "Squirrel Scope"
+    },
+    "Mira de Treinamento": {
+      "en": "Training Scope",
+      "pt-BR": "Mira de Treinamento",
+      "es-ES": "Mira de Entrenamiento",
+      "es-419": "Mira de Entrenamiento",
+      "ru": "Training Scope"
+    },
+    "Mortalha da Caminhante do Véu": {
+      "en": "Veilwalker's Shroud",
+      "pt-BR": "Mortalha da Caminhante do Véu",
+      "es-ES": "Sudario de la Caminante del Velo",
+      "es-419": "Sudario de la Caminante del Velo",
+      "ru": "Veilwalker's Shroud"
+    },
+    "Mão do Macaco": {
+      "en": "Monkey's Paw",
+      "pt-BR": "Mão do Macaco",
+      "es-ES": "Mano de Mono",
+      "es-419": "Mano de Chango",
+      "ru": "Monkey's Paw"
+    },
+    "Nesting Urn": {
+      "en": "Nesting Urn",
+      "pt-BR": "Nesting Urn",
+      "es-ES": "Urna de Anidación",
+      "es-419": "Urna de Anidación",
+      "ru": "Nesting Urn"
+    },
+    "Nothl Sigil": {
+      "en": "Nothl Sigil",
+      "pt-BR": "Nothl Sigil",
+      "es-ES": "Sello de Nothl",
+      "es-419": "Sigilo de Nothl",
+      "ru": "Nothl Sigil"
+    },
+    "Núcleo do Brilho Intenso": {
+      "en": "Brightest Core",
+      "pt-BR": "Núcleo do Brilho Intenso",
+      "es-ES": "Núcleo Más Brillante",
+      "es-419": "Núcleo Más Brillante",
+      "ru": "Brightest Core"
+    },
+    "Núcleo do Canhão": {
+      "en": "Gatling Core",
+      "pt-BR": "Núcleo do Canhão",
+      "es-ES": "Núcleo Multicañón",
+      "es-419": "Núcleo Ametrallador",
+      "ru": "Gatling Core"
+    },
+    "Pedrinha Antiga": {
+      "en": "Old Pebble",
+      "pt-BR": "Pedrinha Antiga",
+      "es-ES": "Guijarro Viejo",
+      "es-419": "Piedra Vieja",
+      "ru": "Old Pebble"
+    },
+    "Pena Brilhante": {
+      "en": "Bright Feather",
+      "pt-BR": "Pena Brilhante",
+      "es-ES": "Pluma Brillante",
+      "es-419": "Pluma Brillante",
+      "ru": "Bright Feather"
+    },
+    "Pernas Marinhas": {
+      "en": "Sea Legs",
+      "pt-BR": "Pernas Marinhas",
+      "es-ES": "Piernas de Mar",
+      "es-419": "Cola de Sirena",
+      "ru": "Sea Legs"
+    },
+    "Pingente Gélido": {
+      "en": "Frosty Locket",
+      "pt-BR": "Pingente Gélido",
+      "es-ES": "Medallón Helado",
+      "es-419": "Relicario Gélido",
+      "ru": "Frosty Locket"
+    },
+    "Pingente de Aiushtha": {
+      "en": "Aiushtha's Pendant",
+      "pt-BR": "Pingente de Aiushtha",
+      "es-ES": "Colgante de Aiushtha",
+      "es-419": "Colgante de Aiushtha",
+      "ru": "Aiushtha's Pendant"
+    },
+    "Pinça do Rei": {
+      "en": "King's Pincer",
+      "pt-BR": "Pinça do Rei",
+      "es-ES": "Pinza del Rey",
+      "es-419": "Pinza Real",
+      "ru": "King's Pincer"
+    },
+    "Pistolas Certeiras": {
+      "en": "Deadeye Flintlocks",
+      "pt-BR": "Pistolas Certeiras",
+      "es-ES": "Pistolas de Chispa Certeras",
+      "es-419": "Pistolas de Chispa Certeras",
+      "ru": "Deadeye Flintlocks"
+    },
+    "Planeshifting Gauntlets": {
+      "en": "Planeshifting Gauntlets",
+      "pt-BR": "Planeshifting Gauntlets",
+      "es-ES": "Planeshifting Gauntlets",
+      "es-419": "Guanteletes de Cambio Planar",
+      "ru": "Planeshifting Gauntlets"
+    },
+    "Plataforma de Foguete": {
+      "en": "Rocket Rig",
+      "pt-BR": "Plataforma de Foguete",
+      "es-ES": "Plataforma de Cohetes",
+      "es-419": "Plataforma de Cohetes",
+      "ru": "Rocket Rig"
+    },
+    "Porter's Gauntlets": {
+      "en": "Porter's Gauntlets",
+      "pt-BR": "Porter's Gauntlets",
+      "es-ES": "Guanteletes de Porteador",
+      "es-419": "Guanteletes de Porteador",
+      "ru": "Porter's Gauntlets"
+    },
+    "Prayer Beads": {
+      "en": "Prayer Beads",
+      "pt-BR": "Prayer Beads",
+      "es-ES": "Cuentas de Oración",
+      "es-419": "Rosario",
+      "ru": "Prayer Beads"
+    },
+    "Prisma Dispersor": {
+      "en": "Scattering Prism",
+      "pt-BR": "Prisma Dispersor",
+      "es-ES": "Prisma de Dispersión",
+      "es-419": "Prisma de Dispersión",
+      "ru": "Scattering Prism"
+    },
+    "Proteção de Rigwarl": {
+      "en": "Rigwarl's Backplate",
+      "pt-BR": "Proteção de Rigwarl",
+      "es-ES": "Espaldar de Rigwarl",
+      "es-419": "Espaldar de Rigwarl",
+      "ru": "Rigwarl's Backplate"
+    },
+    "Pulsar Explosion": {
+      "en": "Pulsar Explosion",
+      "pt-BR": "Pulsar Explosion",
+      "es-ES": "Pulsar Explosion",
+      "es-419": "Explosión de Púlsar",
+      "ru": "Pulsar Explosion"
+    },
+    "Rage Band": {
+      "en": "Rage Band",
+      "pt-BR": "Rage Band",
+      "es-ES": "Banda de Furia",
+      "es-419": "Banda de Furia",
+      "ru": "Rage Band"
+    },
+    "Raging Rotor": {
+      "en": "Raging Rotor",
+      "pt-BR": "Raging Rotor",
+      "es-ES": "Raging Rotor",
+      "es-419": "Rotor Furioso",
+      "ru": "Raging Rotor"
+    },
+    "Raio Estilhaçado": {
+      "en": "Splintered Bolt",
+      "pt-BR": "Raio Estilhaçado",
+      "es-ES": "Rayo Fragmentado",
+      "es-419": "Rayo Fragmentado",
+      "ru": "Splintered Bolt"
+    },
+    "Rampage Paws": {
+      "en": "Rampage Paws",
+      "pt-BR": "Rampage Paws",
+      "es-ES": "Zarpas de Furia",
+      "es-419": "Garras de Furia",
+      "ru": "Rampage Paws"
+    },
+    "Rastro de Napalm": {
+      "en": "Napalm Array",
+      "pt-BR": "Rastro de Napalm",
+      "es-ES": "Batería de Napalm",
+      "es-419": "Batería de Napalm",
+      "ru": "Napalm Array"
+    },
+    "Rede da Bandida": {
+      "en": "Bandit's Net",
+      "pt-BR": "Rede da Bandida",
+      "es-ES": "Red de la Bandida",
+      "es-419": "Red del Bandido",
+      "ru": "Bandit's Net"
+    },
+    "Reserva de Runas": {
+      "en": "Rune Cache",
+      "pt-BR": "Reserva de Runas",
+      "es-ES": "Alijo de Runas",
+      "es-419": "Alijo de Runas",
+      "ru": "Rune Cache"
+    },
+    "Reverberating Gloves": {
+      "en": "Reverberating Gloves",
+      "pt-BR": "Reverberating Gloves",
+      "es-ES": "Reverberating Gloves",
+      "es-419": "Guantes Reverberantes",
+      "ru": "Reverberating Gloves"
+    },
+    "Rift Aid Kit": {
+      "en": "Rift Aid Kit",
+      "pt-BR": "Rift Aid Kit",
+      "es-ES": "Botiquín de la Grieta",
+      "es-419": "Botiquín de la Grieta",
+      "ru": "Rift Aid Kit"
+    },
+    "Rizzrak's Saw": {
+      "en": "Rizzrak's Saw",
+      "pt-BR": "Rizzrak's Saw",
+      "es-ES": "Sierra de Rizzrak",
+      "es-419": "Sierra de Rizzrak",
+      "ru": "Rizzrak's Saw"
+    },
+    "Ronda Inquieta": {
+      "en": "Restless Round",
+      "pt-BR": "Ronda Inquieta",
+      "es-ES": "Bala Inquieta",
+      "es-419": "Bala Inquieta",
+      "ru": "Restless Round"
+    },
+    "Royal Escort Sash": {
+      "en": "Royal Escort Sash",
+      "pt-BR": "Royal Escort Sash",
+      "es-ES": "Faja de Escolta Real",
+      "es-419": "Faja de Escolta Real",
+      "ru": "Royal Escort Sash"
+    },
+    "Rádio do Aviador": {
+      "en": "Aviator's Radio",
+      "pt-BR": "Rádio do Aviador",
+      "es-ES": "Radio del Aviador",
+      "es-419": "Radio del Aviador",
+      "ru": "Aviator's Radio"
+    },
+    "Sacrifício Caótico": {
+      "en": "Chaotic Sacrifice",
+      "pt-BR": "Sacrifício Caótico",
+      "es-ES": "Sacrificio Caótico",
+      "es-419": "Sacrificio Caótico",
+      "ru": "Chaotic Sacrifice"
+    },
+    "Sadron's Fourfold Splinter": {
+      "en": "Sadron's Fourfold Splinter",
+      "pt-BR": "Sadron's Fourfold Splinter",
+      "es-ES": "Astilla Cuádruple de Sadron",
+      "es-419": "Astilla Cuádruple de Sadron",
+      "ru": "Sadron's Fourfold Splinter"
+    },
+    "Sanctified Shroud": {
+      "en": "Sanctified Shroud",
+      "pt-BR": "Sanctified Shroud",
+      "es-ES": "Sanctified Shroud",
+      "es-419": "Sudario Santificado",
+      "ru": "Sanctified Shroud"
+    },
+    "Sela do Caminho Lunar": {
+      "en": "Moonstrider Saddle",
+      "pt-BR": "Sela do Caminho Lunar",
+      "es-ES": "Montura de la Zancadora Lunar",
+      "es-419": "Silla de Montar Lunar",
+      "ru": "Moonstrider Saddle"
+    },
+    "Serpent Locket": {
+      "en": "Serpent Locket",
+      "pt-BR": "Serpent Locket",
+      "es-ES": "Guardapelo de Serpiente",
+      "es-419": "Medallón de Serpiente",
+      "ru": "Serpent Locket"
+    },
+    "Serra Errática": {
+      "en": "Warped Saw",
+      "pt-BR": "Serra Errática",
+      "es-ES": "Warped Saw",
+      "es-419": "Sierra Torcida",
+      "ru": "Warped Saw"
+    },
+    "Shadow Priest's Chasuble": {
+      "en": "Shadow Priest's Chasuble",
+      "pt-BR": "Shadow Priest's Chasuble",
+      "es-ES": "Casulla del Sacerdote Sombrío",
+      "es-419": "Vestidura del Sacerdote de las Sombras",
+      "ru": "Shadow Priest's Chasuble"
+    },
+    "Sharp Shredders": {
+      "en": "Sharp Shredders",
+      "pt-BR": "Sharp Shredders",
+      "es-ES": "Sharp Shredders",
+      "es-419": "Desgarradoras Afiladas",
+      "ru": "Sharp Shredders"
+    },
+    "Sol Apex Mirror": {
+      "en": "Sol Apex Mirror",
+      "pt-BR": "Sol Apex Mirror",
+      "es-ES": "Espejo del Ápice Solar",
+      "es-419": "Espejo del Ápice Solar",
+      "ru": "Sol Apex Mirror"
+    },
+    "Soqueira Quântica": {
+      "en": "Quantum Knuckles",
+      "pt-BR": "Soqueira Quântica",
+      "es-ES": "Puños Cuánticos",
+      "es-419": "Puños Cuánticos",
+      "ru": "Quantum Knuckles"
+    },
+    "Spare Coil": {
+      "en": "Spare Coil",
+      "pt-BR": "Spare Coil",
+      "es-ES": "Bobina de Repuesto",
+      "es-419": "Bobina de Repuesto",
+      "ru": "Spare Coil"
+    },
+    "Spiteblood Gland": {
+      "en": "Spiteblood Gland",
+      "pt-BR": "Spiteblood Gland",
+      "es-ES": "Glándula de Sangre Rencorosa",
+      "es-419": "Glándula de Sangre Rencorosa",
+      "ru": "Spiteblood Gland"
+    },
+    "Spread Shooter": {
+      "en": "Spread Shooter",
+      "pt-BR": "Spread Shooter",
+      "es-ES": "Cañón de Dispersión",
+      "es-419": "Cañón de Dispersión",
+      "ru": "Spread Shooter"
+    },
+    "Springstep Boots": {
+      "en": "Springstep Boots",
+      "pt-BR": "Springstep Boots",
+      "es-ES": "Botas Resorte",
+      "es-419": "Botas Resorte",
+      "ru": "Springstep Boots"
+    },
+    "Sugarsnaps": {
+      "en": "Sugarsnaps",
+      "pt-BR": "Sugarsnaps",
+      "es-ES": "Sugarsnaps",
+      "es-419": "Azucaritas",
+      "ru": "Sugarsnaps"
+    },
+    "Sunburst Quiver": {
+      "en": "Sunburst Quiver",
+      "pt-BR": "Sunburst Quiver",
+      "es-ES": "Carcaj de Estallido Solar",
+      "es-419": "Carcaj de Estallido Solar",
+      "ru": "Sunburst Quiver"
+    },
+    "Sunward Armor": {
+      "en": "Sunward Armor",
+      "pt-BR": "Sunward Armor",
+      "es-ES": "Sunward Armor",
+      "es-419": "Armadura del Alba",
+      "ru": "Sunward Armor"
+    },
+    "Swan Song Score": {
+      "en": "Swan Song Score",
+      "pt-BR": "Swan Song Score",
+      "es-ES": "Partitura del Canto del Cisne",
+      "es-419": "Partitura del Canto del Cisne",
+      "ru": "Swan Song Score"
+    },
+    "Tachi Áptera": {
+      "en": "Flightless Tachi",
+      "pt-BR": "Tachi Áptera",
+      "es-ES": "Tachi de los No Voladores",
+      "es-419": "Tachi de los Desalados",
+      "ru": "Flightless Tachi"
+    },
+    "Tantō dos Shodo": {
+      "en": "Shodo Tanto",
+      "pt-BR": "Tantō dos Shodo",
+      "es-ES": "Tanto de los Shodo",
+      "es-419": "Tanto de los Shodo",
+      "ru": "Shodo Tanto"
+    },
+    "Tarak's Triune Orb": {
+      "en": "Tarak's Triune Orb",
+      "pt-BR": "Tarak's Triune Orb",
+      "es-ES": "Orbe Trino de Tarak",
+      "es-419": "Orbe Trino de Tarak",
+      "ru": "Tarak's Triune Orb"
+    },
+    "Tempest Wraps": {
+      "en": "Tempest Wraps",
+      "pt-BR": "Tempest Wraps",
+      "es-ES": "Envolturas de la Tempestad",
+      "es-419": "Envolturas de la Tempestad",
+      "ru": "Tempest Wraps"
+    },
+    "Tendão do Beemote": {
+      "en": "Behemoth's Sinew",
+      "pt-BR": "Tendão do Beemote",
+      "es-ES": "Tendón del Gigante",
+      "es-419": "Tendón de Behemoth",
+      "ru": "Behemoth's Sinew"
+    },
+    "Tiara da Onisciência": {
+      "en": "Circlet of the Omniscience",
+      "pt-BR": "Tiara da Onisciência",
+      "es-ES": "Tiara de la Omnisciencia",
+      "es-419": "Tiara de la Omnisciencia",
+      "ru": "Circlet of the Omniscience"
+    },
+    "Total Rebuke": {
+      "en": "Total Rebuke",
+      "pt-BR": "Total Rebuke",
+      "es-ES": "Total Rebuke",
+      "es-419": "Reprimenda Total",
+      "ru": "Total Rebuke"
+    },
+    "Totem de Nishai": {
+      "en": "Nishai Totem",
+      "pt-BR": "Totem de Nishai",
+      "es-ES": "Tótem de Nishai",
+      "es-419": "Tótem de Nishai",
+      "ru": "Nishai Totem"
+    },
+    "Trick Hatchets": {
+      "en": "Trick Hatchets",
+      "pt-BR": "Trick Hatchets",
+      "es-ES": "Hachuelas Trucadas",
+      "es-419": "Hachas de Truco",
+      "ru": "Trick Hatchets"
+    },
+    "Tíbia da Sorte de Aggron": {
+      "en": "Aggron's Lucky Tibia",
+      "pt-BR": "Tíbia da Sorte de Aggron",
+      "es-ES": "Tibia de la Suerte de Aggron",
+      "es-419": "Tibia de la Suerte de Aggron",
+      "ru": "Aggron's Lucky Tibia"
+    },
+    "Tônico de Midas de Razzil": {
+      "en": "Razzil's Midas Tonic",
+      "pt-BR": "Tônico de Midas de Razzil",
+      "es-ES": "Tónico de Midas de Razzil",
+      "es-419": "Tónico de Midas de Razzil",
+      "ru": "Razzil's Midas Tonic"
+    },
+    "Uchigatana Rossonante": {
+      "en": "Resonant Uchigatana",
+      "pt-BR": "Uchigatana Rossonante",
+      "es-ES": "Uchigatana Resonante",
+      "es-419": "Uchigatana Resonante",
+      "ru": "Resonant Uchigatana"
+    },
+    "Ultimyr Hellchains": {
+      "en": "Ultimyr Hellchains",
+      "pt-BR": "Ultimyr Hellchains",
+      "es-ES": "Cadenas Infernales de Ultimyr",
+      "es-419": "Cadenas Infernales de Ultimyr",
+      "ru": "Ultimyr Hellchains"
+    },
+    "Unicycle": {
+      "en": "Unicycle",
+      "pt-BR": "Unicycle",
+      "es-ES": "Monociclo",
+      "es-419": "Monociclo",
+      "ru": "Unicycle"
+    },
+    "Vara de Pesca": {
+      "en": "Fishing Pole",
+      "pt-BR": "Vara de Pesca",
+      "es-ES": "Caña de Pescar",
+      "es-419": "Caña de Pescar",
+      "ru": "Fishing Pole"
+    },
+    "Varinha Explosiva": {
+      "en": "Boomstick",
+      "pt-BR": "Varinha Explosiva",
+      "es-ES": "Boomstick",
+      "es-419": "Lanza Explosiva",
+      "ru": "Boomstick"
+    },
+    "Visão da Invoca-Estrelas": {
+      "en": "Starcaller's Sight",
+      "pt-BR": "Visão da Invoca-Estrelas",
+      "es-ES": "Vista del Invocador Estelar",
+      "es-419": "Vista del Invocador Estelar",
+      "ru": "Starcaller's Sight"
+    },
+    "Vitamina Gelatinosa": {
+      "en": "Gummy Vitamin",
+      "pt-BR": "Vitamina Gelatinosa",
+      "es-ES": "Vitamina de Gominola",
+      "es-419": "Gomitas de Vitaminas",
+      "ru": "Gummy Vitamin"
+    },
+    "Voodoo Staff": {
+      "en": "Voodoo Staff",
+      "pt-BR": "Voodoo Staff",
+      "es-ES": "Bastón Vudú",
+      "es-419": "Bastón Vudú",
+      "ru": "Voodoo Staff"
+    },
+    "Véu de Averno": {
+      "en": "Veil of Avernus",
+      "pt-BR": "Véu de Averno",
+      "es-ES": "Velo del Averno",
+      "es-419": "Velo del Averno",
+      "ru": "Veil of Avernus"
+    },
+    "Wizard's Staff": {
+      "en": "Wizard's Staff",
+      "pt-BR": "Wizard's Staff",
+      "es-ES": "Bastón del Mago",
+      "es-419": "Bastón del Mago",
+      "ru": "Wizard's Staff"
+    },
+    "Xin's Flame": {
+      "en": "Xin's Flame",
+      "pt-BR": "Xin's Flame",
+      "es-ES": "Llama de Xin",
+      "es-419": "Llama de Xin",
+      "ru": "Xin's Flame"
+    }
+  },
+  "bosses": {
+    "Aghanim, The Apex Mage": {
+      "en": "Aghanim, The Apex Mage",
+      "pt-BR": "Aghanim, The Apex Mage",
+      "es-ES": "Aghanim, el Mago Supremo",
+      "es-419": "Aghanim, el Mago Supremo",
+      "ru": "Аганим, Высший маг"
+    },
+    "Cogliacci, The Puppet King": {
+      "en": "Cogliacci, The Puppet King",
+      "pt-BR": "Cogliacci, The Puppet King",
+      "es-ES": "Cogliacci, el Rey Marioneta",
+      "es-419": "Cogliacci, el Rey de las Marionetas",
+      "ru": "Кольяччи, Король кукол"
+    },
+    "Construto de Ethreain": {
+      "en": "Construct of Ethreain",
+      "pt-BR": "Construto de Ethreain",
+      "es-ES": "Constructo de Ethreain",
+      "es-419": "Constructo de Ethreain",
+      "ru": "Колодезный конструкт"
+    },
+    "Dentinhos V1": {
+      "en": "Teethy Teethums Mk1",
+      "pt-BR": "Dentinhos V1",
+      "es-ES": "Dientes Dentudos 1.0",
+      "es-419": "Dientes Dentudos 1.0",
+      "ru": "Кусачий кусач 1.0"
+    },
+    "Dentinhos V2": {
+      "en": "Toothy Toothums Mk2",
+      "pt-BR": "Dentinhos V2",
+      "es-ES": "Dientes Dentudos 2.0",
+      "es-419": "Dientes Dentudos 2.0",
+      "ru": "Зубастый зубач 2.0"
+    },
+    "Fabricação de Maelrawn": {
+      "en": "Maelrawn's Fabrication",
+      "pt-BR": "Fabricação de Maelrawn",
+      "es-ES": "Fabricación de Maelrawn",
+      "es-419": "Fabricación de Maelrawn",
+      "ru": "Махинация Мэльрона"
+    },
+    "Mecanismo de Mogul": {
+      "en": "Mogul Mechanism",
+      "pt-BR": "Mecanismo de Mogul",
+      "es-ES": "Mecanismo de Mogul",
+      "es-419": "Mecanismo de Mogul",
+      "ru": "Меха-Могул"
+    },
+    "Messias Mecânico": {
+      "en": "Mechanical Messiah",
+      "pt-BR": "Messias Mecânico",
+      "es-ES": "Mesías Mecánico",
+      "es-419": "Mesías Mecánico",
+      "ru": "Механический мессия"
+    },
+    "Mimictron Elemental": {
+      "en": "Elemental Mimictron",
+      "pt-BR": "Mimictron Elemental",
+      "es-ES": "Mimetibot Elemental",
+      "es-419": "Mimetibot Elemental",
+      "ru": "Плавучий подражатель"
+    },
+    "R'shan, o Eterno": {
+      "en": "R'shan the Eternal",
+      "pt-BR": "R'shan, o Eterno",
+      "es-ES": "Roshan el Eterno",
+      "es-419": "R'shan el Eterno",
+      "ru": "Р'шан Вечный"
+    },
+    "Réplica Rebelde": {
+      "en": "Rogue Replica",
+      "pt-BR": "Réplica Rebelde",
+      "es-ES": "Réplica Renegada",
+      "es-419": "Réplica Renegada",
+      "ru": "Бот-бунтарь"
+    }
+  },
+  "terms": {
+    "antique": {
+      "en": "Antique",
+      "pt-BR": "Antiguidade",
+      "es-ES": "Antigüedad",
+      "es-419": "Antigüedad",
+      "ru": "Реликвия"
+    },
+    "augmentSmith": {
+      "en": "Shifty",
+      "pt-BR": "Sigilo",
+      "es-ES": "Shifty",
+      "es-419": "Tramposo",
+      "ru": "Проносчик"
+    },
+    "augments": {
+      "en": "Augments",
+      "pt-BR": "Aprimoramentos",
+      "es-ES": "Aumentos",
+      "es-419": "Aumentos",
+      "ru": "Примочки"
+    },
+    "bossStage": {
+      "en": "Boss Stage",
+      "pt-BR": "Fase de chefe",
+      "es-ES": "Fase de jefe",
+      "es-419": "Fase de jefe",
+      "ru": "Зал босса"
+    },
+    "cogs": {
+      "en": "Cogs",
+      "pt-BR": "Engrenagens",
+      "es-ES": "Engranajes",
+      "es-419": "Engranajes",
+      "ru": "Шестерни"
+    },
+    "difficulty": {
+      "en": "Difficulty",
+      "pt-BR": "Dificuldade",
+      "es-ES": "Dificultad",
+      "es-419": "Dificultad",
+      "ru": "Сложность"
+    },
+    "difficultyClown": {
+      "en": "Clown",
+      "pt-BR": "Palhaço",
+      "es-ES": "Payaso",
+      "es-419": "Payaso",
+      "ru": "Клоун"
+    },
+    "difficultyHarlequin": {
+      "en": "Harlequin",
+      "pt-BR": "Arlequim",
+      "es-ES": "Arlequín",
+      "es-419": "Arlequín",
+      "ru": "Арлекин"
+    },
+    "difficultyInsanity": {
+      "en": "Insanity",
+      "pt-BR": "Insanidade",
+      "es-ES": "Demencia",
+      "es-419": "Locura",
+      "ru": "Безумие"
+    },
+    "difficultyJester": {
+      "en": "Jester",
+      "pt-BR": "Bobo da Corte",
+      "es-ES": "Bufón",
+      "es-419": "Bufón",
+      "ru": "Шут"
+    },
+    "difficultyJoker": {
+      "en": "Joker",
+      "pt-BR": "Coringa",
+      "es-ES": "Bromista",
+      "es-419": "Guasón",
+      "ru": "Остряк"
+    },
+    "difficultyPuppetKing": {
+      "en": "Puppet King",
+      "pt-BR": "Rei Boneco",
+      "es-ES": "Rey Marioneta",
+      "es-419": "Rey de las Marionetas",
+      "ru": "Король кукол"
+    },
+    "encore": {
+      "en": "Encore",
+      "pt-BR": "Bis",
+      "es-ES": "Encore",
+      "es-419": "Encore",
+      "ru": "Выход на бис"
+    },
+    "exchange": {
+      "en": "Strange Exchange",
+      "pt-BR": "Troca Estranha",
+      "es-ES": "Intercambio extraño",
+      "es-419": "Intercambio extraño",
+      "ru": "Странный обмен"
+    },
+    "finalBoss": {
+      "en": "Final Boss",
+      "pt-BR": "Chefe final",
+      "es-ES": "Jefe final",
+      "es-419": "Jefe final",
+      "ru": "Финальный босс"
+    },
+    "grandFinale": {
+      "en": "Grand Finale",
+      "pt-BR": "Grande final",
+      "es-ES": "Gran final",
+      "es-419": "Gran Final",
+      "ru": "Финал шоу"
+    },
+    "lives": {
+      "en": "Lives",
+      "pt-BR": "Vidas",
+      "es-ES": "Vidas",
+      "es-419": "Vidas",
+      "ru": "Жизни"
+    },
+    "mode": {
+      "en": "Midway of Madness",
+      "pt-BR": "Circo da Loucura",
+      "es-ES": "Circo de la Locura",
+      "es-419": "Calle de la Locura",
+      "ru": "Балаган безумия"
+    },
+    "shop": {
+      "en": "Shop",
+      "pt-BR": "Loja",
+      "es-ES": "Tienda",
+      "es-419": "Tienda",
+      "ru": "Лавка"
+    },
+    "shrine": {
+      "en": "Shrine",
+      "pt-BR": "Santuário",
+      "es-ES": "Santuario",
+      "es-419": "Santuario",
+      "ru": "Святыня"
+    },
+    "souvenirs": {
+      "en": "Souvenirs",
+      "pt-BR": "Lembranças",
+      "es-ES": "Souvenirs",
+      "es-419": "Recuerdos",
+      "ru": "Сувениры"
+    },
+    "stage": {
+      "en": "Stage",
+      "pt-BR": "Fase",
+      "es-ES": "Fase",
+      "es-419": "Fase",
+      "ru": "Зал"
+    },
+    "upgrades": {
+      "en": "Upgrades",
+      "pt-BR": "Aprimoramentos",
+      "es-ES": "Mejoras",
+      "es-419": "Mejoras",
+      "ru": "Улучшения"
+    }
+  },
+  "mentioned": {
+    "bex_cosmic_horrors_unit": {
+      "en": "Cosmic Horror",
+      "pt-BR": "Horror Cósmico",
+      "es-ES": "Horror Cósmico",
+      "es-419": "Horror Cósmico",
+      "ru": "Вселенский ужас"
+    },
+    "dawnbreaker_break_of_dawn": {
+      "en": "Break of Dawn",
+      "pt-BR": "Alvorada",
+      "es-ES": "Amanecer",
+      "es-419": "Amanecer",
+      "ru": "Break of Dawn"
+    },
+    "dazzle_innate_weave": {
+      "en": "Weave",
+      "pt-BR": "Entrelaçar",
+      "es-ES": "Tejer",
+      "es-419": "Tejer",
+      "ru": "Weave"
+    },
+    "invoker_alacrity": {
+      "en": "Alacrity",
+      "pt-BR": "Alacridade",
+      "es-ES": "Presteza",
+      "es-419": "Presteza",
+      "ru": "Alacrity"
+    },
+    "invoker_chaos_meteor": {
+      "en": "Chaos Meteor",
+      "pt-BR": "Meteoro do Caos",
+      "es-ES": "Meteorito del Caos",
+      "es-419": "Meteorito del Caos",
+      "ru": "Chaos Meteor"
+    },
+    "invoker_cold_snap": {
+      "en": "Cold Snap",
+      "pt-BR": "Onda de Frio",
+      "es-ES": "Ola de Frío",
+      "es-419": "Ola de Frío",
+      "ru": "Cold Snap"
+    },
+    "invoker_invoke": {
+      "en": "Invoke",
+      "pt-BR": "Invocar",
+      "es-ES": "Invocar",
+      "es-419": "Invocar",
+      "ru": "Invoke"
+    },
+    "invoker_sun_strike": {
+      "en": "Sun Strike",
+      "pt-BR": "Raio Solar",
+      "es-ES": "Impacto Solar",
+      "es-419": "Impacto Solar",
+      "ru": "Sun Strike"
+    },
+    "item_guardian_greaves": {
+      "en": "Guardian Greaves",
+      "pt-BR": "Grevas Guardiãs",
+      "es-ES": "Grebas del Guardián",
+      "es-419": "Grebas del Guardián",
+      "ru": "Guardian Greaves"
+    },
+    "juggernaut_healing_ward": {
+      "en": "Healing Ward",
+      "pt-BR": "Sentinela de Cura",
+      "es-ES": "Guardián Sanador",
+      "es-419": "Guardián Sanador",
+      "ru": "Healing Ward"
+    },
+    "juggernaut_swift_slash": {
+      "en": "Swiftslash",
+      "pt-BR": "Retalho Rápido",
+      "es-ES": "Tajo Rápido",
+      "es-419": "Tajo Rápido",
+      "ru": "Swiftslash"
+    },
+    "keeper_of_the_light_radiant_bind": {
+      "en": "Solar Bind",
+      "pt-BR": "Vínculo Solar",
+      "es-ES": "Vínculo Solar",
+      "es-419": "Vínculo Solar",
+      "ru": "Solar Bind"
+    },
+    "largo_song_good_vibrations": {
+      "en": "Island Elixir",
+      "pt-BR": "Melodia Medicinal",
+      "es-ES": "Elixir Isleño",
+      "es-419": "Elixir Isleño",
+      "ru": "Island Elixir"
+    },
+    "lina_slow_burn": {
+      "en": "Slow Burn",
+      "pt-BR": "Queimadura Lenta",
+      "es-ES": "A Fuego Lento",
+      "es-419": "Fuego Lento",
+      "ru": "Slow Burn"
+    },
+    "mirana_celestial_quiver": {
+      "en": "Celestial Quiver",
+      "pt-BR": "Aljava Celestial",
+      "es-ES": "Carcaj Celestial",
+      "es-419": "Carcaj Celestial",
+      "ru": "Celestial Quiver"
+    },
+    "mirana_invis": {
+      "en": "Moonlight Shadow",
+      "pt-BR": "Sombra Lunar",
+      "es-ES": "Sombra a la Luz de la Luna",
+      "es-419": "Sombra a la Luz de la Luna",
+      "ru": "Moonlight Shadow"
+    },
+    "pudge_meat_hook": {
+      "en": "Meat Hook",
+      "pt-BR": "Gancho de Carne",
+      "es-ES": "Gancho de Carne",
+      "es-419": "Gancho de Carne",
+      "ru": "Meat Hook"
+    },
+    "pugna_life_drain": {
+      "en": "Life Drain",
+      "pt-BR": "Dreno de Vida",
+      "es-ES": "Succión Vital",
+      "es-419": "Succión Vital",
+      "ru": "Life Drain"
+    },
+    "ringmaster_the_box": {
+      "en": "Escape Act",
+      "pt-BR": "Escapismo",
+      "es-ES": "Escapismo",
+      "es-419": "Acto de Escape",
+      "ru": "Escape Act"
+    },
+    "ringmaster_wheel": {
+      "en": "Wheel of Wonder",
+      "pt-BR": "Roda a Roda",
+      "es-ES": "Rueda de la Ilusión",
+      "es-419": "Rueda de las Maravillas",
+      "ru": "Wheel of Wonder"
+    },
+    "rubick_curiosity": {
+      "en": "Curiosity",
+      "pt-BR": "Curiosidade",
+      "es-ES": "Curiosidad",
+      "es-419": "Curiosidad",
+      "ru": "Curiosity"
+    },
+    "skywrath_mage_arcane_bolt": {
+      "en": "Arcane Bolt",
+      "pt-BR": "Energia Arcana",
+      "es-ES": "Proyectil Arcano",
+      "es-419": "Proyectil Arcano",
+      "ru": "Arcane Bolt"
+    },
+    "sven_gods_strength": {
+      "en": "God's Strength",
+      "pt-BR": "Força Divina",
+      "es-ES": "Fuerza Divina",
+      "es-419": "Fuerza Divina",
+      "ru": "God's Strength"
+    },
+    "tidehunter_ravage": {
+      "en": "Ravage",
+      "pt-BR": "Devastar",
+      "es-ES": "Devastar",
+      "es-419": "Devastar",
+      "ru": "Ravage"
+    },
+    "tusk_snowball": {
+      "en": "Snowball",
+      "pt-BR": "Bola de Neve",
+      "es-ES": "Bola de Nieve",
+      "es-419": "Bola de Nieve",
+      "ru": "Snowball"
+    },
+    "tusk_tag_team": {
+      "en": "Tag Team",
+      "pt-BR": "Marcar Posição",
+      "es-ES": "Tag Team",
+      "es-419": "Tag Team",
+      "ru": "Tag Team"
+    },
+    "void_spirit_intrinsic_edge": {
+      "en": "Intrinsic Edge",
+      "pt-BR": "Vantagem Intrínseca",
+      "es-ES": "Ventaja Intrínseca",
+      "es-419": "Ventaja Intrínseca",
+      "ru": "Intrinsic Edge"
+    },
+    "witch_doctor_death_ward": {
+      "en": "Death Ward",
+      "pt-BR": "Sentinela da Morte",
+      "es-ES": "Guardián de la Muerte",
+      "es-419": "Guardián de la Muerte",
+      "ru": "Death Ward"
+    },
+    "zuus_arc_lightning": {
+      "en": "Arc Lightning",
+      "pt-BR": "Arco Elétrico",
+      "es-ES": "Arco Eléctrico",
+      "es-419": "Arco Eléctrico",
+      "ru": "Arc Lightning"
+    }
+  }
+}

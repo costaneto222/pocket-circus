@@ -3,10 +3,11 @@
 // Game State Integration, e o nome oficial em português de cada item do painel.
 //
 //   npm run mode -- check [--dota "<pasta do Dota 2>"]   mostra o que mudou e o que falta (não grava nada)
-//   npm run mode -- write [--dota "<pasta do Dota 2>"]   grava data/game-names.json, data/tree.json (a árvore
-//                                                         da Troca Estranha, com os textos nas línguas do app) e
-//                                                         data/mode-source.json (e acrescenta a data/recipes.json
-//                                                         o que as builds usam)
+//   npm run mode -- write [--dota "<pasta do Dota 2>"]   grava data/game-names.json, data/game-names-i18n.json
+//                                                         (os mesmos nomes e os termos do modo nas 5 línguas do
+//                                                         app), data/tree.json (a árvore da Troca Estranha, com
+//                                                         os textos nas línguas do app) e data/mode-source.json
+//                                                         (e acrescenta a data/recipes.json o que as builds usam)
 //   npm run mode -- dump  [--dota "<pasta do Dota 2>"]   imprime tudo o que foi lido (JSON grande)
 //   npm run mode -- acts [--write]   quanto o palpite de ato acertou nas partidas guardadas; com
 //                                    --write, junta os pontos delas em data/acts.json
@@ -36,6 +37,7 @@ const dataDir = join(root, 'data');
 const namesFile = join(dataDir, 'game-names.json');
 const sourceFile = join(dataDir, 'mode-source.json');
 const treeFile = join(dataDir, 'tree.json');
+const i18nFile = join(dataDir, 'game-names-i18n.json');
 const userDir = resolve(process.env.CIRCO_USER_DATA ?? appDataDir());
 
 const [command, ...rest] = process.argv.slice(2);
@@ -233,6 +235,70 @@ function buildNames(mode) {
   };
 }
 
+/** Línguas do app, na ordem em que cada nome aparece em data/game-names-i18n.json. */
+const LANGS = ['en', 'pt-BR', 'es-ES', 'es-419', 'ru'];
+
+/**
+ * Nomes oficiais do jogo nas 5 línguas do app (data/game-names-i18n.json), com as mesmas chaves de
+ * data/game-names.json. O pt-BR de cada nome é o que o app já mostra (a tabela em português), para as
+ * duas tabelas nunca discordarem. Nome que o jogo não traduz numa língua fica em inglês, como no jogo.
+ */
+function buildI18n(mode, names, chosen, byName) {
+  const fallbacks = Object.fromEntries(LANGS.map((l) => [l, 0]));
+  const row = (rec, ptBr, fallback) => {
+    const out = {};
+    for (const l of LANGS) out[l] = l === 'pt-BR' && ptBr ? ptBr : rec?.names?.[l] ?? rec?.en ?? fallback;
+    for (const l of rec?.namesFallback ?? []) fallbacks[l]++;
+    return out;
+  };
+
+  const items = {};
+  for (const [en, pt] of Object.entries(names.ptBr)) items[en] = row(byName.get(chosen[en]), pt, en);
+
+  const abilityRec = new Map(Object.values(mode.abilities).flatMap((e) => e.abilities.map((a) => [a.name, a])));
+  const abilities = {};
+  for (const [internal, a] of Object.entries(names.abilities)) abilities[internal] = row(abilityRec.get(internal), a.name, a.name);
+
+  const heroRec = new Map(mode.heroes.map((h) => [h.name, h]));
+  const heroes = {};
+  for (const [internal, h] of Object.entries(names.heroes)) heroes[internal] = row(heroRec.get(internal), h.name, h.name);
+
+  // Lembranças e chefes pelo nome que o jogo em português escreve (em inglês quando ele não traduz).
+  const byPtName = (list) => {
+    const out = {};
+    for (const r of list) {
+      const key = r.ptBr ?? r.en;
+      if (key && !out[key]) out[key] = row(r, key, key);
+    }
+    return out;
+  };
+
+  const terms = {};
+  for (const [id, t] of Object.entries(mode.terms ?? {})) terms[id] = row(t, null, id);
+
+  // Habilidades de fora do modo que as dicas citam (a que uma lembrança copia, o golpe de um chefe).
+  // Fica de fora o nome que já é de um item, habilidade ou lembrança das outras tabelas.
+  const souvenirs = byPtName(mode.souvenirs);
+  const known = new Set([...Object.values(names.ptBr), ...Object.values(names.abilities).map((a) => a.name), ...Object.keys(souvenirs)]);
+  const mentioned = {};
+  for (const [internal, m] of Object.entries(mode.mentioned ?? {})) if (!known.has(m.ptBr)) mentioned[internal] = row(m, m.ptBr, internal);
+
+  return {
+    i18n: {
+      note: 'Nomes oficiais do jogo nas 5 línguas do app. Gerado por "npm run mode -- write" a partir dos arquivos do modo instalados com o Dota. Não edite à mão.',
+      langs: LANGS,
+      items: sortKeys(items),
+      abilities: sortKeys(abilities),
+      heroes: sortKeys(heroes),
+      souvenirs: sortKeys(souvenirs),
+      bosses: sortKeys(byPtName(mode.bosses)),
+      terms: sortKeys(terms),
+      mentioned: sortKeys(mentioned),
+    },
+    fallbacks,
+  };
+}
+
 /* ------------------------------------------------------------------ relatório */
 
 const out = [];
@@ -258,6 +324,29 @@ function diffNames(oldNames, names) {
     for (const k of changed.slice(0, 12)) lines.push(`${label}: ${k}: ${JSON.stringify(a[k])} → ${JSON.stringify(b[k])}`);
     if (changed.length > 12) lines.push(`${label}: … e mais ${changed.length - 12} mudança(s)`);
   }
+  return lines;
+}
+
+/** O que "write" muda em data/game-names-i18n.json. Vazio quando o arquivo já está igual. */
+function diffI18n(old, i18n) {
+  if (!old) return ['data/game-names-i18n.json ainda não existe ("write" grava).'];
+  if (JSON.stringify(old) === JSON.stringify(i18n)) return [];
+  const lines = [];
+  for (const part of ['items', 'abilities', 'heroes', 'souvenirs', 'bosses', 'terms', 'mentioned']) {
+    const a = old[part] ?? {};
+    const b = i18n[part];
+    const added = Object.keys(b).filter((k) => !(k in a));
+    const removed = Object.keys(a).filter((k) => !(k in b));
+    const changed = Object.keys(b).filter((k) => k in a && JSON.stringify(a[k]) !== JSON.stringify(b[k]));
+    if (added.length) lines.push(`${part}: ${added.length} novo(s)${added.length <= 8 ? `: ${added.join(', ')}` : ''}`);
+    if (removed.length) lines.push(`${part}: ${removed.length} saiu(saíram)${removed.length <= 8 ? `: ${removed.join(', ')}` : ''}`);
+    for (const k of changed.slice(0, 8)) {
+      const langs = LANGS.filter((l) => a[k]?.[l] !== b[k][l]).map((l) => `${l} ${JSON.stringify(a[k]?.[l])} → ${JSON.stringify(b[k][l])}`);
+      lines.push(`${part}: ${k}: ${langs.join('; ')}`);
+    }
+    if (changed.length > 8) lines.push(`${part}: … e mais ${changed.length - 8} mudança(s)`);
+  }
+  if (!lines.length) lines.push('cabeçalho ou ordem das chaves mudou');
   return lines;
 }
 
@@ -463,7 +552,19 @@ if (!['check', 'write', 'dump'].includes(command)) {
 const dotaInput = option('--dota') ?? DEFAULT_DOTA;
 const folders = gameFolders(dotaInput);
 if (!folders) fail(`Não achei o modo Circo da Loucura em "${dotaInput}". Passe a pasta do Dota 2 com --dota "<pasta>".`);
-const mode = extractMode(folders.mode, existsSync(join(folders.base, 'pak01_dir.vpk')) ? folders.base : null);
+// Os textos do app (dicas, notas dos heróis, chefes, metas) para achar as habilidades de fora do modo
+// que eles citam. Nome de uma palavra só entra pela lista: palavra comum ("Força", "Escudo") não é nome.
+const MENTION_FILES = ['heroes', 'tips', 'bosses', 'perks', 'teams'];
+const MENTION_SINGLE_WORDS = [
+  'Alacridade', 'Alvorada', 'Baluarte', 'Curiosidade', 'Devastar', 'Entrelaçar', 'Escapismo', 'Fervor',
+  'Invocar', 'Lançamento!', 'Libertar', 'Luminosidade', 'Rebatiro', 'Rebote', 'Sobrefortalecer', 'Sumiço',
+  'Surto', 'Torrente', 'Vácuo',
+];
+const mentionText = MENTION_FILES.map((f) => (existsSync(join(dataDir, `${f}.json`)) ? readFileSync(join(dataDir, `${f}.json`), 'utf8') : '')).join('\n');
+const mode = extractMode(folders.mode, existsSync(join(folders.base, 'pak01_dir.vpk')) ? folders.base : null, {
+  mentionText,
+  mentionSingleWords: MENTION_SINGLE_WORDS,
+});
 
 if (command === 'dump') {
   process.stdout.write(`${JSON.stringify(mode, null, 1)}\n`);
@@ -539,6 +640,9 @@ const oldNames = readJson(namesFile, null);
 const saved = readJson(sourceFile, null);
 const nameChanges = diffNames(oldNames, names);
 const missing = Object.entries(chosen).filter(([, v]) => !v).map(([en]) => en);
+const { i18n, fallbacks: i18nFallbacks } = buildI18n(mode, names, chosen, byName);
+const i18nChanges = diffI18n(readJson(i18nFile, null), i18n);
+const stale = nameChanges.length || missing.length || Object.keys(newRecipes).length || treeStale || i18nChanges.length;
 
 say(`Modo lido de: ${folders.mode}`);
 say(`${mode.counts.items} itens, ${mode.counts.heroes} heróis, ${mode.counts.souvenirs} lembranças, ${mode.counts.bosses} chefes.`);
@@ -565,6 +669,14 @@ section('Habilidades e ordem (data/skills.json)', skillFindings(names));
 section('Lembranças das dicas (data/heroes.json)', souvenirFindings(mode));
 section('Chefes (data/bosses.json)', bossFindings(mode));
 section('Árvore da Troca Estranha (data/tree.json): o que "write" muda', treeChanges);
+section('Nomes nas 5 línguas do app (data/game-names-i18n.json): o que "write" muda', i18nChanges);
+{
+  const count = (o) => LANGS.filter((l) => l !== 'en').map((l) => `${l} ${o[l] ?? 0}`).join(', ');
+  section('Nomes que o jogo não traduz e ficam em inglês (só aviso)', [
+    `no arquivo do app: ${count(i18nFallbacks)}`,
+    `em tudo o que o leitor viu: ${count(mode.notes?.nameFallbacks ?? {})}`,
+  ]);
+}
 section('Liberar heróis: data/heroes.json × jogo (só aviso; heroes.json é escrito à mão)', unlockFindings(mode));
 const routes = routeFindings(names, mode);
 section(`O que o jogo mandou nas partidas guardadas (${routes.count} trajeto(s)) e a tabela não conhece`, routes.lines);
@@ -572,6 +684,7 @@ section('Itens próprios do modo que nenhuma build do painel usa', newShopItems(
 
 if (command === 'write') {
   writeFileSync(namesFile, `${JSON.stringify(names, null, 2)}\n`);
+  writeFileSync(i18nFile, `${JSON.stringify(i18n, null, 2)}\n`);
   if (tree) writeFileSync(treeFile, `${JSON.stringify(tree, null, 2)}\n`);
   if (Object.keys(newRecipes).length) writeFileSync(recipesFile, `${JSON.stringify(recipes, null, 2)}\n`);
   const source = {
@@ -580,11 +693,11 @@ if (command === 'write') {
     inputs: sortKeys(Object.fromEntries(mode.inputs.map((i) => [i.file, i.sha1]))),
   };
   writeFileSync(sourceFile, `${JSON.stringify(source, null, 2)}\n`);
-  say(`\nGravei ${namesFile}${tree ? `, ${treeFile}` : ''} e ${sourceFile}${Object.keys(newRecipes).length ? ` e acrescentei ${Object.keys(newRecipes).length} item(ns) a ${recipesFile}` : ''}.`);
+  say(`\nGravei ${namesFile}, ${i18nFile}${tree ? `, ${treeFile}` : ''} e ${sourceFile}${Object.keys(newRecipes).length ? ` e acrescentei ${Object.keys(newRecipes).length} item(ns) a ${recipesFile}` : ''}.`);
   say('Agora rode "npm test" e "npm run test:migration".');
-} else if (nameChanges.length || missing.length || Object.keys(newRecipes).length || treeStale) {
+} else if (stale) {
   say('\nA tabela está desatualizada: rode "npm run mode -- write".');
 }
 
 console.log(out.join('\n'));
-if (command === 'check' && (nameChanges.length || missing.length || Object.keys(newRecipes).length || treeStale)) process.exit(1);
+if (command === 'check' && stale) process.exit(1);

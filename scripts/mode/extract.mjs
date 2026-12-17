@@ -2,8 +2,11 @@
 // Só lê: abre cada arquivo para leitura e nunca grava nada. Sem dependências.
 //
 // Uso (por scripts/mode-data.mjs):
-//   extractMode(modeDir, baseDir) -> objeto com itens, heróis, habilidades, lembranças, chefes e
-//   a lista de arquivos lidos com o SHA-1 de cada um (para ver o que um patch mudou).
+//   extractMode(modeDir, baseDir, opts) -> objeto com itens, heróis, habilidades, lembranças, chefes,
+//   termos do modo e a lista de arquivos lidos com o SHA-1 de cada um (para ver o que um patch mudou).
+//   Cada nome vem em en/ptBr e também em `names`, nas 5 línguas do app (en, pt-BR, es-ES, es-419, ru).
+//   opts.mentionText (os textos do app) e opts.mentionSingleWords: acham as habilidades de fora do
+//   modo que as dicas citam (`mentioned`).
 //
 //   modeDir  .../dota 2 beta/game/dota_addons/dark_carnival
 //   baseDir  .../dota 2 beta/game/dota, ou null para usar só a pasta do modo. Itens básicos,
@@ -15,7 +18,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { extractTree } from './tree.mjs';
+import { extractTree, TREE_LANGS } from './tree.mjs';
 
 const warnings = [];
 const warn = (msg) => {
@@ -399,7 +402,7 @@ function loadLoc(reader, rel) {
 // ---------------------------------------------------------------------------------------------
 // Main
 // ---------------------------------------------------------------------------------------------
-export function extractMode(modeDirArg, baseDirArg) {
+export function extractMode(modeDirArg, baseDirArg, opts = {}) {
   warnings.length = 0;
   inputs.length = 0;
   const modeDir = path.resolve(modeDirArg);
@@ -431,20 +434,16 @@ export function extractMode(modeDirArg, baseDirArg) {
   };
 
   // --- localization (mode addon files first, then the mode's own file in the base VPK, then base)
-  const L = {
-    en: [
-      loadLoc(modeRoot, 'resource/addon_english.txt'),
-      loadLoc(baseReader, 'resource/localization/dark_carnival_game_mode_english.txt'),
-      loadLoc(baseReader, 'resource/localization/abilities_english.txt'),
-      loadLoc(baseReader, 'resource/localization/dota_english.txt'),
-    ],
-    pt: [
-      loadLoc(modeRoot, 'resource/addon_brazilian.txt'),
-      loadLoc(baseReader, 'resource/localization/dark_carnival_game_mode_brazilian.txt'),
-      loadLoc(baseReader, 'resource/localization/abilities_brazilian.txt'),
-      loadLoc(baseReader, 'resource/localization/dota_brazilian.txt'),
-    ],
-  };
+  // L.en e L.pt como sempre; as outras línguas do app pelo código delas (es-ES, es-419, ru).
+  const locChain = (game) => [
+    loadLoc(modeRoot, `resource/addon_${game}.txt`),
+    loadLoc(baseReader, `resource/localization/dark_carnival_game_mode_${game}.txt`),
+    loadLoc(baseReader, `resource/localization/abilities_${game}.txt`),
+    loadLoc(baseReader, `resource/localization/dota_${game}.txt`),
+  ];
+  const LOC_KEY = Object.fromEntries(Object.values(TREE_LANGS).map((lang) => [lang, lang === 'pt-BR' ? 'pt' : lang]));
+  const L = {};
+  for (const [game, lang] of Object.entries(TREE_LANGS)) L[LOC_KEY[lang]] = locChain(game);
   const cleanLoc = (s) => s.replace(/^#\|[^|]*\|#/, '').trim();
   function locFind(lang, keys) {
     for (const src of L[lang]) {
@@ -457,6 +456,29 @@ export function extractMode(modeDirArg, baseDirArg) {
   }
   const locText = (lang, keys) => locFind(lang, keys)?.text ?? null;
   const tip = (name) => [`DOTA_Tooltip_ability_${name}`];
+
+  // Nome nas 5 línguas do app ({en, 'pt-BR', 'es-ES', 'es-419', ru}). find(língua de L) devolve o
+  // texto ou null. Língua sem a chave fica com o texto em inglês (o jogo faz o mesmo), vai para
+  // namesFallback do registro e para a contagem em notes.
+  const NAME_LANGS = Object.values(TREE_LANGS);
+  const nameFallbacks = Object.fromEntries(NAME_LANGS.map((l) => [l, 0]));
+  const nameFallbacksByKind = {};
+  function namesOf(kind, find, en = find('en')) {
+    if (!en) return { names: null };
+    const names = {};
+    const fallback = [];
+    for (const lang of NAME_LANGS) {
+      const text = lang === 'en' ? en : find(LOC_KEY[lang]);
+      if (!text) {
+        fallback.push(lang);
+        nameFallbacks[lang]++;
+        const byKind = (nameFallbacksByKind[kind] ??= Object.fromEntries(NAME_LANGS.map((l) => [l, 0])));
+        byKind[lang]++;
+      }
+      names[lang] = text || en;
+    }
+    return fallback.length ? { names, namesFallback: fallback } : { names };
+  }
 
   // --- definition layers
   const baseAbilityDefs = new Map(); // ability name -> {value, file}
@@ -640,11 +662,19 @@ export function extractMode(modeDirArg, baseDirArg) {
         ptBrFrom = baseName;
       }
     }
+    // same rule for every language (pt gives exactly ptBr above)
+    const itemText = (lang) => {
+      const text = locText(lang, tip(name));
+      if (text || !en || !/^item_dc_/.test(name)) return text;
+      const baseName = name.replace(/^item_dc_/, 'item_');
+      return locText('en', tip(baseName)) === en ? locText(lang, tip(baseName)) : null;
+    };
     const rec = {
       name,
       en,
       ptBr,
       ...(ptBrFrom ? { ptBrFrom } : {}),
+      ...namesOf('items', itemText, en),
       cost: declared,
       totalCost: total,
       recipe: r
@@ -723,6 +753,7 @@ export function extractMode(modeDirArg, baseDirArg) {
       name,
       en: locText('en', tip(name)),
       ptBr: locText('pt', tip(name)),
+      ...namesOf('souvenirs', (lang) => locText(lang, tip(name))),
       aliases: souvenirAliases(name),
       cost: num(gv(d, 'ItemCost')),
       relicHero: gv(d, 'RelicHero') ?? null,
@@ -783,12 +814,20 @@ export function extractMode(modeDirArg, baseDirArg) {
   for (const [k, e] of T.heroList.children) if (k.startsWith('npc_dota_hero_')) heroNames.push([k, String(e.value)]);
   for (const base of heroOverrides.keys()) if (!heroNames.some(([h]) => h === base)) heroNames.push([base, null]);
 
+  // one lookup per hero (heroes and abilities[hero] share it, so fallbacks are counted once)
+  const heroNamesCache = new Map();
+  const heroNamesOf = (h) => {
+    if (!heroNamesCache.has(h)) heroNamesCache.set(h, namesOf('heroes', (lang) => locText(lang, heroLocKeys(h))));
+    return heroNamesCache.get(h);
+  };
+
   const heroes = heroNames.map(([name, listed]) => {
     const slots = heroSlots(name);
     return {
       name,
       en: locText('en', heroLocKeys(name)),
       ptBr: locText('pt', heroLocKeys(name)),
+      ...heroNamesOf(name),
       inHeroList: listed !== null,
       heroListValue: listed,
       modeOverride: heroOverrides.get(name)?.name ?? null,
@@ -856,6 +895,7 @@ export function extractMode(modeDirArg, baseDirArg) {
       slotChangedByMode: slot.overridden,
       en: en?.text ?? null,
       ptBr: pt?.text ?? null,
+      ...namesOf('abilities', (lang) => abilityName(lang, slot.name, d)?.text ?? null, en?.text ?? null),
       ...(en && en.key.toLowerCase() !== `dota_tooltip_ability_${slot.name}`.toLowerCase() ? { nameFromKey: en.key } : {}),
       abilityType: type,
       ultimate,
@@ -883,6 +923,7 @@ export function extractMode(modeDirArg, baseDirArg) {
     abilities[h] = {
       en: locText('en', heroLocKeys(h)),
       ptBr: locText('pt', heroLocKeys(h)),
+      ...heroNamesOf(h),
       modeOverride: heroOverrides.get(h)?.name ?? null,
       heroKeysChangedByMode: ov ? Object.keys(ov).filter((k) => !/^Ability\d+$/.test(k) && k !== 'override_hero') : [],
       abilityTalentStart: gv(ov, 'AbilityTalentStart') ?? gv(base, 'AbilityTalentStart') ?? null,
@@ -904,11 +945,83 @@ export function extractMode(modeDirArg, baseDirArg) {
       name: k,
       en: locText('en', [`${k}:n`, k]),
       ptBr: locText('pt', [`${k}:n`, k]),
+      ...namesOf('bosses', (lang) => locText(lang, [`${k}:n`, k])),
       isBossCreature: isBoss,
     });
   }
   for (const extra of ['DarkCarnival_BossName_TeethyTeethums']) {
-    bosses.push({ name: extra, en: locText('en', [extra]), ptBr: locText('pt', [extra]), isBossCreature: null, note: 'localization-only name' });
+    bosses.push({
+      name: extra,
+      en: locText('en', [extra]),
+      ptBr: locText('pt', [extra]),
+      ...namesOf('bosses', (lang) => locText(lang, [extra])),
+      isBossCreature: null,
+      note: 'localization-only name',
+    });
+  }
+
+  // Termos do modo que o app escreve (moeda, telas, dificuldades...), nas 5 línguas. Chaves achadas
+  // em dark_carnival_game_mode_english.txt. O jogo não tem "Ato": a run é contada em fases (Stage 1-1).
+  const TERM_KEYS = {
+    mode: 'DOTA_EventGameName_DarkCarnivalGameMode',
+    cogs: 'DarkCarnival_CarnivalTickets',
+    exchange: 'DOTA_Hero_Selection_BlessingsTab',
+    upgrades: 'DarkCarnival_HeroSelect_BlessingsButton',
+    souvenirs: 'DarkCarnival_Scoreboard_Header_Souvenirs',
+    augments: 'DarkCarnival_Shop_Augments',
+    lives: 'DarkCarnival_Scoreboard_Header_Lives',
+    shop: 'DarkCarnival_ShopButton',
+    shrine: 'npc_dota_dark_carnival_shrine',
+    stage: 'DarkCarnival_PostGame_RoundColumn',
+    bossStage: 'DarkCarnival_Scoreboard_RoundType_Boss',
+    finalBoss: 'DarkCarnival_Scoreboard_RoundType_FinalBoss',
+    grandFinale: 'DarkCarnival_RoundName_GrandFinale',
+    encore: 'DarkCarnival_RoundName_Encore',
+    difficulty: 'DOTA_DarkCarnivalBlessings_Ascension',
+    difficultyClown: 'DOTA_DarkCarnivalGameMode_AscensionName_0',
+    difficultyJoker: 'DOTA_DarkCarnivalGameMode_AscensionName_1',
+    difficultyJester: 'DOTA_DarkCarnivalGameMode_AscensionName_2',
+    difficultyHarlequin: 'DOTA_DarkCarnivalGameMode_AscensionName_3',
+    difficultyPuppetKing: 'DOTA_DarkCarnivalGameMode_AscensionName_4',
+    difficultyInsanity: 'DOTA_DarkCarnivalGameMode_AscensionName_Infinite_NoLevel',
+    augmentSmith: 'npc_dota_dark_carnival_funhouse_event_npc_augment_smith',
+    antique: 'DarkCarnival_Tooltip_Antique',
+  };
+  const terms = {};
+  for (const [id, key] of Object.entries(TERM_KEYS)) {
+    const r = namesOf('terms', (lang) => locText(lang, [key]));
+    if (r.names) terms[id] = { key, ...r };
+    else warn(`termo sem texto em inglês: ${id} (${key})`);
+  }
+
+  // Habilidades que os textos do app citam pelo nome em português sem serem do herói do modo: a
+  // habilidade que uma lembrança copia de outro herói, o golpe de um chefe. Nome composto entra
+  // sozinho; nome de uma palavra só entra se estiver em opts.mentionSingleWords (palavra comum como
+  // "Força" não é nome). Chave: o nome interno, preferindo o de um herói do modo quando o português
+  // repete o mesmo nome em dois heróis.
+  const mentioned = {};
+  if (opts.mentionText) {
+    const single = new Set(opts.mentionSingleWords ?? []);
+    const heroPrefixes = heroes.map((h) => `${h.name.replace(/^npc_dota_hero_/, '')}_`);
+    const ptAbilities = L.pt.find((s) => /abilities_brazilian\.txt$/i.test(s.file ?? ''));
+    const byPt = new Map();
+    for (const { k, v } of ptAbilities?.map.values() ?? []) {
+      const m = /^DOTA_Tooltip_ability_([a-z0-9_]+)$/i.exec(k);
+      if (!m || /_(description|lore|note\d*|scepter_description|shard_description|aghanim_description|facet_\w*)$/i.test(k)) continue;
+      const pt = cleanLoc(v);
+      if (pt.length < 4 || pt.length > 40 || !/^\p{Lu}/u.test(pt) || /[%{}<>\n]/.test(pt)) continue;
+      if (!pt.includes(' ') && !single.has(pt)) continue;
+      if (!byPt.has(pt)) byPt.set(pt, []);
+      byPt.get(pt).push(m[1].toLowerCase());
+    }
+    const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    for (const [pt, keys] of byPt) {
+      if (!new RegExp(`(?<![\\p{L}\\p{N}])${escRe(pt)}(?![\\p{L}\\p{N}])`, 'u').test(opts.mentionText)) continue;
+      keys.sort();
+      const internal = keys.find((k) => heroPrefixes.some((p) => k.startsWith(p))) ?? keys[0];
+      const r = namesOf('mentioned', (lang) => locText(lang, tip(internal)));
+      if (r.names) mentioned[internal] = { ptBr: pt, ...r };
+    }
   }
 
   const dcEn = L.en[1].map;
@@ -1003,9 +1116,17 @@ export function extractMode(modeDirArg, baseDirArg) {
     souvenirs,
     augments,
     bosses,
+    terms,
+    mentioned,
     run,
     tree,
     otherBaseItems,
+    notes: {
+      // registros cujo nome não existe numa língua e ficou em inglês (itens, habilidades, heróis,
+      // lembranças, chefes e termos)
+      nameFallbacks,
+      nameFallbacksByKind,
+    },
     inputs: [...new Map(inputs.map((x) => [x.file, x])).values()],
     warnings,
   };
