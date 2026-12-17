@@ -21,10 +21,10 @@ outro programa.
   integração está instalada (o app lê `gsi.json`, nunca cria; quem cria é o instalador, se o jogador aceitar) e com "Preencher sozinho" (ligado por padrão) ou
   "Gravar o que o jogo envia" (desligado por padrão) ligado. Nunca liga para fora. O texto do chat nunca é
   guardado. O teste de segurança descreve e trava essa exceção.
-- Estado (0.7.0): **preenchimento automático pronto** (herói, ouro, itens, ato por palpite, partida nova,
+- Estado (0.8.0): **preenchimento automático pronto** (herói, ouro, itens, ato por palpite, partida nova,
   próxima habilidade, fila da build e "dá para comprar agora"), **os 31 heróis do modo** com build, dicas e
-  parceiros (pesquisa de 16/12/2026) e o app **em 4 línguas** (pt-BR, en, es, ru; segue o Windows ou o menu
-  "Idioma"). Decisões em `docs/kickoff-fase-3.md` e `docs/kickoff-fase-4.md`.
+  parceiros (pesquisa de 16/12/2026), o app **em 4 línguas** (pt-BR, en, es, ru; segue o Windows ou o menu
+  "Idioma") e **o ícone do jogo ao lado de cada item e lembrança**. Decisões em `docs/kickoff-fase-3.md` e `docs/kickoff-fase-4.md`.
 - Links que o app abre no navegador: as fontes dos dados (`meta.json`) e a página de doações (`DONATE_URL` em
   `src/main/main.ts`, 4 endereços fixos). O teste de segurança trava os dois.
 - O instalador (`build/installer.nsh`) acha o Dota pelo Steam e **pergunta** se instala a integração (mostra o
@@ -40,7 +40,8 @@ outro programa.
   dicas, habilidades e times vêm da pesquisa juntada por `npm run heroes -- merge`; dá para corrigir à mão.
   `game-names.json`, `game-names-i18n.json` (nomes oficiais nas 5 línguas do app: itens, habilidades, heróis,
   lembranças, chefes, termos do modo e as habilidades de fora do modo que as dicas citam), `tree.json` (a árvore
-  da Troca Estranha: 8 linhas de 8 nós, custos e textos nas 5 línguas do jogo) e `mode-source.json` são gerados
+  da Troca Estranha: 8 linhas de 8 nós, custos e textos nas 5 línguas do jogo), `icons.json` (qual ícone de
+  `assets/items/` vai com cada item e lembrança) e `mode-source.json` são gerados
   por `npm run mode -- write`, que também acrescenta a
   `recipes.json` os itens que as builds usam (custo = peças + receita). `acts.json`: pontos do palpite de ato.
   `recipes.json` segue o jogo onde o modo difere do painel original (Broquel e Anel de Basílio sem receita).
@@ -60,7 +61,9 @@ outro programa.
 - `scripts/gsi-config.mjs`: instala, confere ou remove a integração com o Dota (fora do app, por comando).
 - `scripts/mode-data.mjs` + `scripts/mode/extract.mjs`: leem os arquivos do modo instalados com o Dota, só
   leitura (`npm run mode -- check | write | dump | acts`). A árvore sai de um arquivo binário do jogo
-  (`scripts/mode/kv3.mjs` + `tree.mjs`). Patch novo: skill `dota-patch-update`.
+  (`scripts/mode/kv3.mjs` + `tree.mjs`). Os ícones saem das texturas do jogo (`scripts/mode/vtex.mjs` +
+  `icons.mjs`) para `assets/items/*.png`: arte da Valve, fora da licença MIT (`assets/items/NOTICE.md`); o app
+  só mostra os PNGs embutidos. Patch novo: skill `dota-patch-update`.
 - `scripts/hero-data.mjs`: `npm run heroes -- ref | merge <pasta>`, o material e a junção da pesquisa das
   builds (roteiro e instruções dos ajudantes na skill `dota-patch-update`, `hero-research.md`).
 - `tests/fixtures/legacy-data/`: heróis, dicas e times como saíram do painel original, só para o teste de

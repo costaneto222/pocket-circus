@@ -64,7 +64,7 @@ switches mode and closes the app.
 - **What to do now**: tips change with the act, the souvenirs you marked and the items in your bag. Urgent ones
   in red. With game data, the first tip is your **next skill point**.
 - **Build queue**: items in order, starting with the current one, how much gold is missing and what you **can
-  buy right now**.
+  buy right now**. Every item and souvenir shows **its icon from the game**, so you spot it in the shop at a glance.
 - **Gold** and **item or souvenir search**.
 - **New run** resets only the current hero, with 10 seconds to **Undo**.
 
@@ -175,4 +175,6 @@ Builds and tips are based on public statistics and guides from
 Inter and Rye fonts under the SIL Open Font License.
 
 Code under the [MIT license](LICENSE). Pocket Circus is a fan-made tool, not affiliated with or endorsed by Valve.
-Dota 2 is a registered trademark of Valve Corporation.
+Dota 2 is a registered trademark of Valve Corporation. The item and souvenir icons in `assets/items` are © Valve
+Corporation, converted from the game files, and are not covered by the MIT license
+([`assets/items/NOTICE.md`](assets/items/NOTICE.md)).

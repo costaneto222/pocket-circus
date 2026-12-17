@@ -65,7 +65,7 @@ esconde, troca o modo e fecha o app.
 - **O que fazer agora**: as dicas mudam conforme o ato, as lembranças marcadas e os itens da mochila. Em
   vermelho, o que é urgente. A primeira dica, com os dados do jogo, é o **próximo ponto de habilidade**.
 - **Fila da build**: os itens na ordem, começando pelo da vez, com quanto ouro falta e o que **dá para comprar
-  agora**.
+  agora**. Cada item e cada lembrança aparece com **o ícone do jogo**, para você achar na loja de bate-pronto.
 - **Ouro agora** e **Buscar item ou lembrança** (aceita nome em português ou inglês, sem acento).
 - **Nova run** zera só o herói atual, com 10 segundos para **Desfazer**.
 
@@ -176,4 +176,6 @@ Builds e dicas se baseiam em estatísticas e guias públicos do
 2026. Fontes Inter e Rye sob a SIL Open Font License.
 
 Código sob a [licença MIT](LICENSE). O Pocket Circus é uma ferramenta feita por fã, sem vínculo com a Valve nem
-endossada por ela. Dota 2 é marca registrada da Valve Corporation.
+endossada por ela. Dota 2 é marca registrada da Valve Corporation. Os ícones de itens e lembranças em
+`assets/items` são da Valve Corporation, convertidos dos arquivos do jogo, e ficam fora da licença MIT
+([`assets/items/NOTICE.md`](assets/items/NOTICE.md)).

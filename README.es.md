@@ -68,7 +68,7 @@ muestra, oculta, cambia de modo y cierra la app.
 - **Qué hacer ahora**: los consejos cambian según el acto, los recuerdos que marcaste y los objetos de tu
   inventario. Los urgentes, en rojo. Con los datos del juego, el primer consejo es tu **próximo punto de habilidad**.
 - **Cola de la build**: los objetos en orden, empezando por el actual, cuánto oro falta y lo que **puedes comprar
-  ahora mismo**.
+  ahora mismo**. Cada objeto y cada recuerdo lleva **su icono del juego**, para encontrarlo en la tienda de un vistazo.
 - **Oro** y **búsqueda de objetos o recuerdos**.
 - **Nueva partida** reinicia solo el héroe actual, con 10 segundos para **Deshacer**.
 
@@ -185,4 +185,6 @@ Las builds y los consejos se basan en estadísticas y guías públicas de
 2026. Fuentes Inter y Rye bajo la SIL Open Font License.
 
 Código bajo la [licencia MIT](LICENSE). Pocket Circus es una herramienta hecha por fans, no está afiliada a Valve ni
-cuenta con su respaldo. Dota 2 es una marca registrada de Valve Corporation.
+cuenta con su respaldo. Dota 2 es una marca registrada de Valve Corporation. Los iconos de objetos y recuerdos en
+`assets/items` son de Valve Corporation, convertidos de los archivos del juego, y no están bajo la licencia MIT
+([`assets/items/NOTICE.md`](assets/items/NOTICE.md)).
