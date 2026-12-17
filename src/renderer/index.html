@@ -12,13 +12,13 @@
   <header class="bar" id="bar">
     <span class="brand">Pocket Circus</span>
     <span class="bar-btns">
-      <button class="ib" id="b-menu" type="button" aria-label="Opções" title="Opções" aria-expanded="false" aria-controls="menu">
+      <button class="ib" id="b-menu" type="button" data-t-aria="bar.options" data-t-title="bar.options" aria-expanded="false" aria-controls="menu">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/></svg>
       </button>
-      <button class="ib" id="b-mode" type="button" aria-label="Alternar entre modo compacto e completo" title="Modo compacto ou completo (Ctrl+Shift+M)">
+      <button class="ib" id="b-mode" type="button" data-t-aria="bar.modeAria">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></svg>
       </button>
-      <button class="ib" id="b-hide" type="button" aria-label="Esconder o painel" title="Esconder (Ctrl+Shift+O)">
+      <button class="ib" id="b-hide" type="button" data-t-aria="bar.hideAria" data-t-title="bar.hideTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18h14"/></svg>
       </button>
     </span>
@@ -26,65 +26,68 @@
 
   <div class="menu" id="menu" hidden>
     <div class="opa">
-      <label for="opacity">Opacidade do fundo</label>
+      <label for="opacity" data-t="menu.opacity"></label>
       <output id="opacity-out" for="opacity">90%</output>
       <input id="opacity" type="range" min="30" max="100" step="5" value="90">
     </div>
     <button class="mi" type="button" data-act="click-through">
-      <b>Clique atravessa</b>
-      <small>Clicar no jogo através do painel. Para voltar: Ctrl+Shift+C</small>
+      <b data-t="menu.clickThrough"></b>
+      <small data-t="menu.clickThroughHint"></small>
     </button>
     <button class="mi" type="button" data-act="keep-focus" id="mi-focus" role="switch" aria-checked="true">
-      <b>Não tirar o foco do jogo <span class="sw" aria-hidden="true"></span></b>
-      <small>O painel só pega o teclado quando você digita num campo</small>
+      <b><span data-t="menu.keepFocus"></span> <span class="sw" aria-hidden="true"></span></b>
+      <small data-t="menu.keepFocusHint"></small>
     </button>
     <button class="mi" type="button" data-act="live" id="mi-live" role="switch" aria-checked="true">
-      <b>Preencher sozinho <span class="sw" aria-hidden="true"></span></b>
+      <b><span data-t="menu.live"></span> <span class="sw" aria-hidden="true"></span></b>
       <small id="live-line"></small>
     </button>
     <button class="mi" type="button" data-act="probe" id="mi-probe" role="switch" aria-checked="false">
-      <b>Gravar o que o jogo envia <span class="sw" aria-hidden="true"></span></b>
+      <b><span data-t="menu.record"></span> <span class="sw" aria-hidden="true"></span></b>
       <small id="probe-line"></small>
     </button>
-    <button class="mi" type="button" data-act="help"><b>Ajuda e atalhos</b></button>
-    <button class="mi" type="button" data-act="quit"><b>Sair do app</b></button>
+    <button class="mi" type="button" data-act="lang-menu" id="mi-lang" aria-expanded="false" aria-controls="lang-opts">
+      <b><span data-t="menu.language"></span> <span class="lang-cur" id="lang-cur"></span></b>
+    </button>
+    <div class="lang-o" id="lang-opts" role="group" data-t-aria="menu.language" hidden></div>
+    <button class="mi" type="button" data-act="help"><b data-t="menu.help"></b></button>
+    <button class="mi" type="button" data-act="donate" id="mi-donate" data-t-title="menu.donateHint"><b data-t="menu.donate"></b></button>
+    <button class="mi" type="button" data-act="quit"><b data-t="menu.quit"></b></button>
   </div>
 
-  <div class="through" id="through" hidden>
-    Clique atravessa ligado. <b>Ctrl+Shift+C</b> volta a clicar no painel.
-  </div>
+  <div class="through" id="through" data-t="through" hidden></div>
 
   <div class="probe" id="probe" role="status" hidden></div>
 
   <div class="scroll" id="scroll">
 
     <section class="help" id="help" hidden>
-      <h2>Antes de jogar</h2>
-      <p>Para o painel aparecer por cima do jogo, deixe o Dota em <b>Janela sem borda</b>: Configurações, aba Vídeo, marque "Usar configurações avançadas" e escolha em "Modo de exibição". Em "Tela cheia exclusiva" nenhuma janela aparece por cima.</p>
+      <h2 data-t="help.title"></h2>
+      <p data-t="help.borderless"></p>
       <ul class="keys" id="keys"></ul>
-      <p class="mut">Este app é só uma janela por cima: não mexe no Dota nem lê a memória dele. O ícone na bandeja do Windows também mostra, esconde e fecha o painel.</p>
-      <button class="btn" type="button" data-act="dismiss-help">Entendi</button>
+      <p class="mut" data-t="help.safe"></p>
+      <button class="btn" type="button" data-act="dismiss-help" data-t="help.ok"></button>
     </section>
 
     <p class="notice" id="notice" hidden></p>
 
-    <section class="pick" aria-label="Herói e ato">
+    <section class="pick" data-t-aria="pick.aria">
       <div class="seg">
         <button class="segb hero-btn" type="button" id="hero-btn" data-act="hero-menu" aria-expanded="false" aria-controls="heroes"></button>
       </div>
-      <div class="seg" id="stages" role="group" aria-label="Momento da run"></div>
-      <div class="hero-grid" id="heroes" role="group" aria-label="Escolha o herói" hidden></div>
+      <div class="seg" id="stages" role="group" data-t-aria="pick.stagesAria"></div>
+      <div class="hero-grid" id="heroes" role="group" data-t-aria="pick.heroesAria" hidden></div>
       <p class="stage-note" id="stage-note" hidden></p>
     </section>
 
-    <nav class="tabs" id="tabs" aria-label="Seções"></nav>
+    <nav class="tabs" id="tabs" data-t-aria="tabs.aria"></nav>
 
     <div class="view" id="v-run">
       <div class="col-main">
         <section class="sec s-head">
           <div class="row">
-            <h2 id="run-title">Sua run</h2>
-            <button class="btn ghost" type="button" data-act="reset">Nova run</button>
+            <h2 id="run-title"></h2>
+            <button class="btn ghost" type="button" data-act="reset" data-t="run.reset"></button>
           </div>
           <p class="mut" id="rating"></p>
           <p class="mut" id="partners" hidden></p>
@@ -92,10 +95,10 @@
 
         <section class="sec s-near">
           <div class="row">
-            <h2>Fila da build</h2>
-            <label class="gold" for="gold">Ouro agora
+            <h2 data-t="queue.title"></h2>
+            <label class="gold" for="gold"><span data-t="queue.gold"></span>
               <input id="gold" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="0">
-              <span class="live-tag" id="gold-live" hidden>do jogo</span>
+              <span class="live-tag" id="gold-live" data-t="common.fromGame" hidden></span>
             </label>
           </div>
           <p class="buynow" id="buynow" role="status" hidden></p>
@@ -103,85 +106,85 @@
         </section>
 
         <section class="sec s-search">
-          <input id="q" class="field" type="text" autocomplete="off" maxlength="40" placeholder="Buscar item ou lembrança" aria-label="Buscar item ou lembrança para adicionar. Enter adiciona o primeiro resultado.">
+          <input id="q" class="field" type="text" autocomplete="off" maxlength="40" data-t-aria="search.aria">
           <div class="hits" id="hits"></div>
         </section>
 
         <section class="sec s-bag">
-          <h2>Mochila <span class="live-tag" id="bag-live" hidden>do jogo</span></h2>
+          <h2><span data-t="bag.title"></span> <span class="live-tag" id="bag-live" data-t="common.fromGame" hidden></span></h2>
           <div class="chips" id="bag"></div>
         </section>
 
         <details class="sec fold s-souv" id="f-souv">
-          <summary><h2>Lembranças</h2><span class="count" id="souv-count"></span></summary>
-          <p class="mut">Os nomes de itens, habilidades e chefes estão como no Dota em português. Algumas lembranças só têm nome em inglês nos arquivos do jogo, então ficaram em inglês.</p>
+          <summary><h2 data-t="souvenirs.title"></h2><span class="count" id="souv-count"></span></summary>
+          <p class="mut" data-t="souvenirs.namesNote"></p>
           <div class="list" id="souv"></div>
           <div class="add">
-            <input id="custom" class="field" type="text" autocomplete="off" maxlength="60" placeholder="Achou outra? Digite o nome" aria-label="Lembrança encontrada">
-            <button class="btn" type="button" data-act="add-custom">Anotar</button>
+            <input id="custom" class="field" type="text" autocomplete="off" maxlength="60" data-t-ph="souvenirs.customPlaceholder" data-t-aria="souvenirs.customAria">
+            <button class="btn" type="button" data-act="add-custom" data-t="souvenirs.add"></button>
           </div>
           <div class="list" id="extra"></div>
         </details>
 
         <details class="sec fold s-tree" id="f-tree">
-          <summary><h2>Itens da build</h2><span class="count" id="tree-count"></span></summary>
-          <p class="mut">Abra um item para ver a árvore de componentes. Toque em cada peça que você já tem: o painel desconta do que falta. Quando marcar uma peça montada (como Sange), as partes dela saem da mochila sozinhas.</p>
+          <summary><h2 data-t="items.title"></h2><span class="count" id="tree-count"></span></summary>
+          <p class="mut" data-t="items.help"></p>
           <div class="list" id="items"></div>
         </details>
       </div>
 
       <aside class="col-side">
         <section class="sec s-tips" aria-live="polite">
-          <h2>O que fazer agora</h2>
+          <h2 data-t="tips.title"></h2>
           <ol class="tips" id="tips"></ol>
-          <button class="more" id="tips-more" type="button" data-act="tips-more" hidden>Ver mais dicas</button>
+          <button class="more" id="tips-more" type="button" data-act="tips-more" hidden></button>
         </section>
         <details class="sec fold s-info" id="f-info">
-          <summary><h2>Skills e aprimoramentos</h2></summary>
-          <h3>Skills</h3>
+          <summary><h2 data-t="info.title"></h2></summary>
+          <h3 data-t="info.skills"></h3>
           <ol class="plain" id="skills"></ol>
           <p class="mut" id="skill-note"></p>
-          <h3>Troca Estranha</h3>
+          <h3 data-t="info.exchange"></h3>
           <div class="sk" id="exch"></div>
-          <h3>Aprimoramentos por fase</h3>
+          <h3 data-t="info.augments"></h3>
           <p class="mut" id="aug"></p>
         </details>
       </aside>
     </div>
 
     <div class="view" id="v-time">
-      <h2>Monte o time de quatro</h2>
+      <h2 data-t="team.title"></h2>
       <p class="mut" id="team-rule"></p>
       <div class="slots" id="slots"></div>
-      <div class="pool" id="pool" role="group" aria-label="Heróis disponíveis"></div>
-      <p class="mut" id="team-hint" hidden>Time completo. Para trocar, toque num herói do time para tirar.</p>
+      <div class="pool" id="pool" role="group" data-t-aria="team.poolAria"></div>
+      <p class="mut" id="team-hint" data-t="team.full" hidden></p>
       <div class="checks" id="checks"></div>
-      <h3>Composições testadas</h3>
+      <h3 data-t="team.presets"></h3>
       <div class="presets" id="presets"></div>
       <p class="mut" id="team-note"></p>
     </div>
 
     <div class="view" id="v-perks">
-      <h2>Troca Estranha: como deixar a árvore</h2>
+      <h2 data-t="perks.title"></h2>
       <div class="cog">
-        <label for="pts">Quantos pontos você tem?
+        <label for="pts"><span data-t="perks.pointsQuestion"></span>
           <input id="pts" class="field" type="text" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="0">
         </label>
-        <input id="pts-range" class="pts-range" type="range" min="0" max="80" step="1" value="0" aria-label="Pontos na Troca Estranha">
-        <div><div class="big" id="pts-cogs">0</div><div class="mut">Engrenagens para ter esses pontos</div></div>
+        <input id="pts-range" class="pts-range" type="range" min="0" max="80" step="1" value="0" data-t-aria="perks.rangeAria">
+        <div><div class="big" id="pts-cogs">0</div><div class="mut" data-t="perks.cogsFor"></div></div>
       </div>
       <p class="tree-hero" id="tree-hero"></p>
-      <div class="tree" id="tree" role="list" aria-label="Sugestão de árvore"></div>
+      <div class="tree" id="tree" role="list" data-t-aria="perks.treeAria"></div>
       <div class="tree-next" id="tree-next"></div>
       <p class="mut" id="tree-note"></p>
-      <h3>Metas para qualquer herói</h3>
+      <h3 data-t="perks.goals"></h3>
       <p class="mut" id="perk-note"></p>
       <div class="steps" id="steps"></div>
       <p class="mut src" id="tree-src"></p>
     </div>
 
     <div class="view" id="v-chefes">
-      <h2>Cola dos chefes</h2>
+      <h2 data-t="bosses.title"></h2>
       <p class="mut" id="boss-intro"></p>
       <div class="boss" id="boss"></div>
     </div>

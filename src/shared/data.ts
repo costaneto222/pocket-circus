@@ -20,6 +20,7 @@ import type {
   PtBrFile,
   Recipes,
   SkillsFile,
+  Stage,
   TeamsFile,
   TipsFile,
   TreeFile,
@@ -43,22 +44,26 @@ export const DATA = {
   tree: tree as TreeFile,
 };
 
-export const STAGES: { value: 1 | 2 | 3 | 4; label: string }[] = [
-  { value: 1, label: 'Ato 1' },
-  { value: 2, label: 'Ato 2' },
-  { value: 3, label: 'Ato 3' },
-  { value: 4, label: 'Cogliacci' },
-];
+/** Momentos da run (o texto de cada um está nos textos da tela, em `stages`). */
+export const STAGES: readonly Stage[] = [1, 2, 3, 4];
 
-/**
- * Nome do item em português: o oficial do jogo, se a tabela de nomes tiver; senão o do
- * painel original; senão o próprio nome.
- */
-export function pt(name: string): string {
-  return DATA.gameNames.ptBr[name] ?? DATA.ptBr.items[name] ?? name;
+let itemNamer: ((en: string, ptName: string) => string) | null = null;
+
+/** Liga o nome dos itens à língua do jogador (data-i18n.ts). Sem isso, o nome fica em português. */
+export function setItemNamer(namer: (en: string, ptName: string) => string): void {
+  itemNamer = namer;
 }
 
-/** Número no formato brasileiro: 1.250. */
-export function fmt(n: number): string {
-  return n.toLocaleString('pt-BR');
+/**
+ * Nome do item para mostrar: o oficial do jogo em português, se a tabela de nomes tiver; senão o do
+ * painel original; senão o próprio nome. Com outra língua escolhida, o nome oficial nela.
+ */
+export function pt(name: string): string {
+  const ptName = DATA.gameNames.ptBr[name] ?? DATA.ptBr.items[name] ?? name;
+  return itemNamer ? itemNamer(name, ptName) : ptName;
+}
+
+/** Número no formato da língua (no brasileiro: 1.250). */
+export function fmt(n: number, locale = 'pt-BR'): string {
+  return n.toLocaleString(locale);
 }

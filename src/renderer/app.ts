@@ -1,5 +1,5 @@
 /** Tela do overlay: modo compacto e modo completo sobre o mesmo estado. */
-import { DATA, STAGES, fmt, pt } from '../shared/data';
+import { DATA, STAGES, fmt as formatNumber, pt } from '../shared/data';
 import {
   addItem,
   buildQueue,
@@ -20,8 +20,11 @@ import {
   treePlan,
 } from '../shared/engine';
 import type { ItemRow, TipOut, TreeNode } from '../shared/engine';
+import { applyDataLang, gameName, gameText, ptText } from '../shared/data-i18n';
 import { ActTracker, inventoryOf, nextSkill } from '../shared/game';
+import { isLangChoice, LANG_NAMES, LANGS, pickLang, type Lang, type LangChoice } from '../shared/i18n';
 import { currentRun, emptyRun, LIMITS } from '../shared/state';
+import { uiText, type UiText } from '../shared/ui-text';
 import type {
   AppState,
   BootInfo,
@@ -46,12 +49,14 @@ declare global {
 }
 
 type Tab = 'run' | 'time' | 'perks' | 'chefes';
-const TABS: { id: Tab; label: string }[] = [
-  { id: 'run', label: 'Run atual' },
-  { id: 'time', label: 'Composição' },
-  { id: 'perks', label: 'Troca Estranha' },
-  { id: 'chefes', label: 'Chefes' },
+const TABS: { id: Tab; text: Exclude<keyof UiText['tabs'], 'aria'> }[] = [
+  { id: 'run', text: 'run' },
+  { id: 'time', text: 'team' },
+  { id: 'perks', text: 'perks' },
+  { id: 'chefes', text: 'bosses' },
 ];
+/** Valor do campo "unlock" dos dados para os heróis que já vêm liberados. */
+const FREE_UNLOCK = 'Grátis';
 const FOLDS = ['f-souv', 'f-tree', 'f-info'];
 const UNDO_MS = 10_000;
 /** No modo compacto aparecem só as dicas mais importantes; o resto abre com um toque. */
@@ -60,6 +65,19 @@ const TIP_LIMIT = 4;
 const QUEUE_LIMIT = 3;
 
 const api = window.circo;
+/** Textos da tela no idioma em uso. */
+let t: UiText = uiText('pt-BR');
+/** Idioma em uso e variante dos nomes do jogo ("" até a primeira configuração chegar). */
+let langKey = '';
+/** Língua da ordem alfabética (a variante dos nomes do jogo é uma etiqueta de língua válida). */
+let locale = 'pt-BR';
+/**
+ * Língua dos números. Em espanhol, a regra de Espanha (5400, 12.500): os textos usam vírgula decimal
+ * ("1,2s") e o "5,400" do espanhol do México pareceria 5,4.
+ */
+let numberLocale = 'pt-BR';
+const fmt = (n: number): string => formatNumber(n, numberLocale);
+const byText = (a: string, b: string): number => a.localeCompare(b, locale);
 let boot: BootInfo;
 let state: AppState;
 let ui: UiSettings;
@@ -74,6 +92,8 @@ let nearOpenNow: string | null = null;
 let tipsExpanded = false;
 /** A grade "Trocar herói" está aberta. */
 let heroMenu = false;
+/** As opções de idioma estão abertas no menu. */
+let langOpen = false;
 const openTrees = new Set<string>();
 const foldOpen: Record<string, boolean> = {};
 let toastTimer = 0;
@@ -123,14 +143,16 @@ function part(id: string, key: unknown, draw: () => void): void {
 
 /** Heróis em grupos pelo jeito de liberar ("Grátis" primeiro), cada grupo em ordem alfabética. */
 function heroGroups(): { label: string; ids: string[] }[] {
-  const groups = new Map<string, string[]>([['Grátis', []]]);
+  const groups = new Map<string, string[]>([[FREE_UNLOCK, []]]);
   for (const id of DATA.heroes.order) {
-    const label = DATA.heroes.heroes[id]?.unlock || 'Grátis';
+    // O grupo "Grátis" sai do texto em português: traduzido, ele vira "Free", "Gratis"...
+    const unlock = DATA.heroes.heroes[id]?.unlock ?? '';
+    const label = !unlock || ptText(`heroes.${id}.unlock`, unlock) === FREE_UNLOCK ? FREE_UNLOCK : unlock;
     if (!groups.has(label)) groups.set(label, []);
     groups.get(label)!.push(id);
   }
   const byName = (a: string, b: string): number =>
-    (DATA.heroes.heroes[a]?.name ?? a).localeCompare(DATA.heroes.heroes[b]?.name ?? b, 'pt-BR');
+    byText(DATA.heroes.heroes[a]?.name ?? a, DATA.heroes.heroes[b]?.name ?? b);
   return [...groups].filter(([, ids]) => ids.length).map(([label, ids]) => ({ label, ids: ids.sort(byName) }));
 }
 
@@ -144,17 +166,17 @@ function renderPick(): void {
   btn.replaceChildren(
     h('span', { class: 'hn' }, compact ? d.short : d.name),
     locked
-      ? h('span', { class: 'live-tag' }, 'do jogo')
-      : h('span', { class: 'chev' }, heroMenu ? 'Fechar' : 'Trocar'),
+      ? h('span', { class: 'live-tag' }, t.common.fromGame)
+      : h('span', { class: 'chev' }, heroMenu ? t.pick.close : t.pick.change),
   );
   btn.setAttribute('aria-expanded', String(heroMenu));
   btn.classList.toggle('open', heroMenu);
-  btn.title = locked ? `${d.name}. O herói vem do jogo.` : `${d.name}. Toque para trocar de herói.`;
+  btn.title = locked ? t.pick.heroFromGameTitle(d.name) : t.pick.heroTitle(d.name);
   const grid = $('heroes');
   grid.hidden = !heroMenu;
   grid.replaceChildren(
     ...heroGroups().flatMap((g) => [
-      h('p', { class: 'hg' }, g.label === 'Grátis' ? 'Grátis' : `Para liberar: ${g.label}`),
+      h('p', { class: 'hg' }, g.label === FREE_UNLOCK ? t.pick.free : t.pick.unlock(g.label)),
       ...g.ids.map((id) => {
         const hd = DATA.heroes.heroes[id] as HeroData;
         return h(
@@ -179,27 +201,27 @@ function renderPick(): void {
         'button',
         {
           type: 'button',
-          class: r.stage === s.value && r.stageAuto ? 'segb guess' : 'segb',
+          class: r.stage === s && r.stageAuto ? 'segb guess' : 'segb',
           'data-act': 'stage',
-          'data-id': String(s.value),
-          'aria-pressed': String(r.stage === s.value),
+          'data-id': String(s),
+          'aria-pressed': String(r.stage === s),
         },
-        s.label,
+        t.stages[s],
       ),
     ),
   );
   const note = $('stage-note');
   note.hidden = !r.stageAuto;
-  note.textContent = 'Ato pelo lugar do mapa (palpite). Errou? Toque no certo.';
+  note.textContent = t.pick.stageGuess;
 }
 
 function renderTabs(): void {
   $('tabs').replaceChildren(
-    ...TABS.map((t) =>
-      h('button', { type: 'button', class: 'tab', 'data-act': 'tab', 'data-id': t.id, 'aria-current': t.id === tab ? 'page' : null }, t.label),
+    ...TABS.map((x) =>
+      h('button', { type: 'button', class: 'tab', 'data-act': 'tab', 'data-id': x.id, 'aria-current': x.id === tab ? 'page' : null }, t.tabs[x.text]),
     ),
   );
-  for (const t of TABS) $(`v-${t.id}`).classList.toggle('on', t.id === tab);
+  for (const x of TABS) $(`v-${x.id}`).classList.toggle('on', x.id === tab);
 }
 
 /** Próxima habilidade a subir, pelo que o jogo envia (só com dados do jogo chegando). */
@@ -207,8 +229,7 @@ function skillTip(): TipOut | undefined {
   if (!liveRun() || !game) return undefined;
   const next = nextSkill(state.hero, game, DATA.skills, DATA.gameNames);
   if (!next) return undefined;
-  const ult = next.ult ? 'ult, ' : '';
-  return { text: `Próximo ponto de habilidade: **${next.name}** (${ult}${next.level}/${next.max}).`, warn: false };
+  return { text: t.tips.nextSkill(gameName.ability(next.key, next.name), next.ult, next.level, next.max), warn: false };
 }
 
 function renderTips(): void {
@@ -230,14 +251,14 @@ function renderTips(): void {
         'li',
         { class: tip === skill ? 'skill' : tip.warn ? 'warn' : null },
         ...rich(tip.text),
-        tip.mark ? h('button', { type: 'button', class: 'mini', 'data-act': 'mark', 'data-id': tip.mark }, 'Peguei') : null,
+        tip.mark ? h('button', { type: 'button', class: 'mini', 'data-act': 'mark', 'data-id': tip.mark }, t.tips.gotIt) : null,
       ),
     ),
   );
   const more = $('tips-more');
   const hidden = all.length - shown.length;
   more.hidden = ui.mode !== 'compact' || all.length <= TIP_LIMIT;
-  more.textContent = hidden > 0 ? `Ver mais ${hidden} dica${hidden > 1 ? 's' : ''}` : 'Ver menos dicas';
+  more.textContent = hidden > 0 ? t.tips.showMore(hidden) : t.tips.showLess;
   more.setAttribute('aria-expanded', String(hidden === 0));
 }
 
@@ -245,12 +266,12 @@ function nearCard(row: ItemRow, gold: number, open: boolean, first: boolean): HT
   const can = gold > 0 && gold >= row.missing;
   const fromGame = liveItems();
   const goldPct = row.total > 0 ? Math.min(100 - row.pct, Math.round((Math.min(gold, row.missing) / row.total) * 100)) : 0;
-  const hint = can ? 'Dá para fechar agora.' : gold > 0 ? `Com seu ouro faltam ${fmt(row.missing - gold)}.` : '';
+  const hint = can ? t.queue.canClose : gold > 0 ? t.queue.goldShort(fmt(row.missing - gold)) : '';
   const head = h(
     'button',
     { type: 'button', class: 'nr-h', 'data-act': 'near-toggle', 'data-name': row.name, 'aria-expanded': String(open) },
     h('b', null, `${row.index + 1}. ${pt(row.name)}`),
-    h('span', { class: 'num' }, `${first ? 'Da vez · ' : ''}${row.pct}% · falta ${fmt(row.missing)}`),
+    h('span', { class: 'num' }, `${first ? `${t.queue.current} · ` : ''}${row.pct}% · ${t.common.missing(fmt(row.missing))}`),
     h(
       'span',
       { class: 'pb', 'aria-hidden': 'true' },
@@ -272,19 +293,19 @@ function nearCard(row: ItemRow, gold: number, open: boolean, first: boolean): HT
           ...buy.map((entry) => {
             const cls = gold > 0 && gold >= entry.cost ? 'chip can' : 'chip';
             if (entry.kind === 'recipe') {
-              return h('span', { class: 'chip rec' }, `receita de ${pt(entry.name)}`, h('span', { class: 'c' }, fmt(entry.cost)));
+              return h('span', { class: 'chip rec' }, t.shop.recipeOf(pt(entry.name)), h('span', { class: 'c' }, fmt(entry.cost)));
             }
             // Com os itens vindo do jogo, a peça entra sozinha quando você compra.
             if (fromGame) return h('span', { class: cls }, pt(entry.name), h('span', { class: 'c' }, fmt(entry.cost)));
             return h(
               'button',
-              { type: 'button', class: cls, 'data-act': 'add', 'data-name': entry.name, title: 'Toque quando comprar ou achar esta peça' },
+              { type: 'button', class: cls, 'data-act': 'add', 'data-name': entry.name, title: t.queue.pieceTitle },
               pt(entry.name),
               h('span', { class: 'c' }, fmt(entry.cost)),
             );
           }),
         ),
-        fromGame ? null : h('button', { type: 'button', class: 'mini', 'data-act': 'add', 'data-name': row.name }, 'Já tenho este item'),
+        fromGame ? null : h('button', { type: 'button', class: 'mini', 'data-act': 'add', 'data-name': row.name }, t.queue.haveItem),
       ),
     );
   }
@@ -299,27 +320,22 @@ function renderBuyNow(current: ItemRow | undefined, inv: Inv, gold: number): voi
     return;
   }
   const plan = buyNow(current.name, inv, gold);
-  const names = (list: typeof plan.buy): (string | HTMLElement)[] =>
-    list.flatMap((e, i) => [i === 0 ? '' : i === list.length - 1 ? ' e ' : ', ', h('b', null, shopLabel(e))]);
-  let parts: (string | HTMLElement | null)[];
+  const label = (e: (typeof plan.buy)[number]): string => shopLabel(e, t);
+  const names = t.common.list(plan.buy.map((e) => `**${label(e)}**`));
+  let text: string;
   if (plan.closes) {
-    parts = ['Dá para fechar ', h('b', null, pt(current.name)), ` agora: `, ...names(plan.buy), ` (${fmt(plan.spend)}).`];
+    text = t.queue.closes(pt(current.name), names, fmt(plan.spend));
   } else if (plan.buy.length > 0) {
-    parts = [
-      'Dá para comprar agora: ',
-      ...names(plan.buy),
-      ` (${fmt(plan.spend)}).`,
-      plan.next ? ` Depois, ${shopLabel(plan.next)}: faltam ${fmt(plan.short)}.` : null,
-    ];
+    text = t.queue.canBuy(names, fmt(plan.spend)) + (plan.next ? t.queue.then(label(plan.next), fmt(plan.short)) : '');
   } else if (plan.next) {
-    parts = ['Próxima compra: ', h('b', null, shopLabel(plan.next)), ` (${fmt(plan.next.cost)}). Faltam ${fmt(plan.short)}.`];
+    text = t.queue.next(label(plan.next), fmt(plan.next.cost), fmt(plan.short));
   } else {
     box.hidden = true;
     return;
   }
   box.hidden = false;
   box.classList.toggle('ok', plan.buy.length > 0);
-  box.replaceChildren(...parts.filter((x): x is string | HTMLElement => x !== null && x !== ''));
+  box.replaceChildren(...rich(text));
 }
 
 /** Fila da build: os prontos numa linha, o item da vez aberto e os seguintes. */
@@ -333,8 +349,8 @@ function renderNear(rows: ItemRow[]): void {
         h(
           'div',
           { class: 'ready' },
-          h('span', null, h('b', null, pt(row.name)), fromGame ? ' está com todas as peças: monte na loja.' : ' está com todas as peças.'),
-          fromGame ? null : h('button', { type: 'button', class: 'mini', 'data-act': 'add', 'data-name': row.name }, 'Montei'),
+          h('span', null, ...rich(fromGame ? t.queue.allPiecesShop(pt(row.name)) : t.queue.allPieces(pt(row.name)))),
+          fromGame ? null : h('button', { type: 'button', class: 'mini', 'data-act': 'add', 'data-name': row.name }, t.queue.built),
         ),
       );
     }
@@ -346,7 +362,7 @@ function renderNear(rows: ItemRow[]): void {
       h(
         'div',
         { class: 'qdone' },
-        h('span', { class: 'qd-h' }, `Prontos ${ready.length}/${rows.length}:`),
+        h('span', { class: 'qd-h' }, t.queue.ready(ready.length, rows.length)),
         ...ready.map((row) => h('span', { class: 'qd' }, `✓ ${pt(row.name)}`)),
       ),
     );
@@ -355,10 +371,10 @@ function renderNear(rows: ItemRow[]): void {
   nearOpenNow = nearChoice === undefined ? (shown[0]?.name ?? null) : nearChoice;
   shown.forEach((row, i) => out.push(nearCard(row, r.gold, row.name === nearOpenNow, i === 0)));
   if (queue.length > shown.length) {
-    out.push(h('p', { class: 'empty' }, `E mais ${queue.length - shown.length} na fila (veja em Itens da build).`));
+    out.push(h('p', { class: 'empty' }, t.queue.more(queue.length - shown.length)));
   }
-  if (queue.length === 0 && out.length === 0) out.push(h('p', { class: 'empty' }, 'Todos os itens da lista estão prontos.'));
-  else if (queue.length === 0) out.push(h('p', { class: 'empty' }, 'Fila vazia: todos os itens da build estão prontos.'));
+  if (queue.length === 0 && out.length === 0) out.push(h('p', { class: 'empty' }, t.queue.allDone));
+  else if (queue.length === 0) out.push(h('p', { class: 'empty' }, t.queue.empty));
   renderBuyNow(queue[0], r.inv, r.gold);
   $('near').replaceChildren(...out);
 }
@@ -368,7 +384,7 @@ function renderBag(): void {
   const fromGame = liveItems();
   const names = Object.keys(inv)
     .filter((k) => (inv[k] ?? 0) > 0)
-    .sort((a, b) => pt(a).localeCompare(pt(b), 'pt-BR'));
+    .sort((a, b) => byText(pt(a), pt(b)));
   $('bag-live').hidden = !fromGame;
   $('bag').replaceChildren(
     ...(names.length
@@ -378,17 +394,13 @@ function renderBag(): void {
           if (fromGame) return h('span', { class: 'chip own' }, label);
           return h(
             'button',
-            { type: 'button', class: 'chip own', 'data-act': 'del', 'data-name': k, 'aria-label': `Tirar ${pt(k)} da mochila` },
+            { type: 'button', class: 'chip own', 'data-act': 'del', 'data-name': k, 'aria-label': t.bag.remove(pt(k)) },
             label,
             h('span', { class: 'c' }, '✕'),
           );
         })
       : [
-          h(
-            'p',
-            { class: 'empty' },
-            fromGame ? 'Nenhum item da build com o herói agora.' : 'Vazia. Busque pelo nome ou toque nas peças dos itens.',
-          ),
+          h('p', { class: 'empty' }, fromGame ? t.bag.emptyFromGame : t.bag.empty),
         ]),
   );
 }
@@ -397,13 +409,13 @@ function renderHits(): void {
   const r = run();
   // Com os itens vindo do jogo, a busca serve só para as lembranças.
   const fromGame = liveItems();
-  const hits = search(query, state.hero, r, fromGame ? 12 : 6)
+  const hits = search(query, state.hero, r, fromGame ? 12 : 6, t)
     .filter((hit) => !fromGame || hit.kind === 'souvenir')
     .slice(0, 6);
   const rows = hits.map((hit, i) => {
     const qty = hit.kind === 'item' ? (r.inv[hit.key] ?? 0) : 0;
     const status =
-      hit.kind === 'item' ? (qty > 0 ? `tenho ${qty} · mais um` : 'adicionar') : hit.owned ? 'marcada · tirar' : 'marcar';
+      hit.kind === 'item' ? (qty > 0 ? t.search.haveMore(qty) : t.search.add) : hit.owned ? t.search.unmark : t.search.mark;
     return h(
       'button',
       { type: 'button', class: i === 0 ? 'hit first' : 'hit', 'data-act': 'hit', 'data-kind': hit.kind, 'data-key': hit.key },
@@ -412,7 +424,7 @@ function renderHits(): void {
       h('span', { class: 'hs' }, status),
     );
   });
-  $('hits').replaceChildren(...(rows.length || !query.trim() ? rows : [h('p', { class: 'empty' }, 'Nada encontrado com esse nome.')]));
+  $('hits').replaceChildren(...(rows.length || !query.trim() ? rows : [h('p', { class: 'empty' }, t.search.nothing)]));
 }
 
 function renderSouvenirs(): void {
@@ -426,7 +438,7 @@ function renderSouvenirs(): void {
         { class: `it${on ? ' have' : ''}${s.tag === 'e' ? ' bad' : ''}` },
         h(
           'button',
-          { type: 'button', class: 'ck', 'data-act': 'souv', 'data-id': s.id, 'aria-pressed': String(on), 'aria-label': `Marcar ${s.name}` },
+          { type: 'button', class: 'ck', 'data-act': 'souv', 'data-id': s.id, 'aria-pressed': String(on), 'aria-label': t.souvenirs.mark(s.name) },
           on ? '✓' : '',
         ),
         h('div', null, h('b', null, s.name), h('small', null, s.note)),
@@ -439,14 +451,14 @@ function renderSouvenirs(): void {
       h(
         'div',
         { class: 'it have' },
-        h('button', { type: 'button', class: 'ck', 'data-act': 'del-extra', 'data-i': String(i), 'aria-label': `Remover ${name}` }, '✓'),
-        h('div', null, h('b', null, name), h('small', null, 'Anotado por você')),
-        h('span', { class: 'tag t-t' }, 'Extra'),
+        h('button', { type: 'button', class: 'ck', 'data-act': 'del-extra', 'data-i': String(i), 'aria-label': t.souvenirs.remove(name) }, '✓'),
+        h('div', null, h('b', null, name), h('small', null, t.souvenirs.byYou)),
+        h('span', { class: 'tag t-t' }, t.souvenirs.extraTag),
       ),
     ),
   );
   const marked = d.souvenirs.filter((s) => r.have[s.id]).length + r.extra.length;
-  $('souv-count').textContent = marked ? `${marked} marcada${marked > 1 ? 's' : ''}` : '';
+  $('souv-count').textContent = marked ? t.souvenirs.marked(marked) : '';
 }
 
 function treeNode(n: TreeNode, fromGame: boolean): HTMLElement {
@@ -456,14 +468,14 @@ function treeNode(n: TreeNode, fromGame: boolean): HTMLElement {
       { class: n.owned ? 'nd on' : 'nd' },
       h('span', { class: 'b' }, n.owned ? '✓' : ''),
       pt(n.name),
-      h('span', { class: 'c' }, n.owned ? 'tenho' : fmt(n.cost)),
+      h('span', { class: 'c' }, n.owned ? t.items.have : fmt(n.cost)),
     );
     if (n.owned || !n.children) return h('li', null, row);
     return h(
       'li',
       null,
       row,
-      h('ul', null, ...n.children.map((c) => treeNode(c, true)), n.recipe ? h('li', { class: 'rc' }, `+ receita ${fmt(n.recipe)}`) : null),
+      h('ul', null, ...n.children.map((c) => treeNode(c, true)), n.recipe ? h('li', { class: 'rc' }, t.items.recipe(fmt(n.recipe))) : null),
     );
   }
   if (n.owned) {
@@ -475,7 +487,7 @@ function treeNode(n: TreeNode, fromGame: boolean): HTMLElement {
         { type: 'button', class: 'nd on', 'data-act': 'del', 'data-name': n.name },
         h('span', { class: 'b' }, '✓'),
         pt(n.name),
-        h('span', { class: 'c' }, 'tenho'),
+        h('span', { class: 'c' }, t.items.have),
       ),
     );
   }
@@ -491,7 +503,7 @@ function treeNode(n: TreeNode, fromGame: boolean): HTMLElement {
     'li',
     null,
     button,
-    h('ul', null, ...n.children.map((c) => treeNode(c, false)), n.recipe ? h('li', { class: 'rc' }, `+ receita ${fmt(n.recipe)}`) : null),
+    h('ul', null, ...n.children.map((c) => treeNode(c, false)), n.recipe ? h('li', { class: 'rc' }, t.items.recipe(fmt(n.recipe))) : null),
   );
 }
 
@@ -505,8 +517,8 @@ function renderTree(rows: ItemRow[]): void {
         h(
           'summary',
           null,
-          h('span', null, h('b', null, `${x.index + 1}. ${pt(x.name)}`), h('small', null, `${x.note} Total ${fmt(x.total)}.`)),
-          h('span', { class: 'm' }, x.done ? 'Pronto' : `falta ${fmt(x.missing)}`),
+          h('span', null, h('b', null, `${x.index + 1}. ${pt(x.name)}`), h('small', null, `${x.note} ${t.items.total(fmt(x.total))}`)),
+          h('span', { class: 'm' }, x.done ? t.items.done : t.common.missing(fmt(x.missing))),
           h('span', { class: 'pb', 'aria-hidden': 'true' }, h('i', { style: { width: `${x.pct}%` } })),
         ),
         h('div', { class: 'tree' }, h('ul', null, treeNode(buildTree(x.name, cloneInv(inv)), liveItems()))),
@@ -521,17 +533,15 @@ function renderTree(rows: ItemRow[]): void {
 
 function renderInfo(): void {
   const d = hero();
-  $('run-title').textContent = `Sua run de ${d.name}`;
+  $('run-title').textContent = t.run.title(d.name);
   $('rating').textContent = d.rating;
   const partners = (DATA.teams.heroes[state.hero]?.partners ?? []).map((p) => DATA.teams.heroes[p.id]?.name ?? p.id);
   const with_ = $('partners');
   with_.hidden = partners.length === 0;
-  with_.textContent = partners.length
-    ? `Ganha mais com ${partners.length > 1 ? `${partners.slice(0, -1).join(', ')} e ${partners.at(-1)}` : partners[0]}.`
-    : '';
+  with_.textContent = partners.length ? t.run.partners(t.common.list(partners)) : '';
   $('skills').replaceChildren(...d.skills.map((s) => h('li', null, s)));
   $('skill-note').textContent = d.skillNote;
-  $('exch').replaceChildren(...d.exchange.map((x, i) => h('span', null, `${i + 1}º ${x}`)));
+  $('exch').replaceChildren(...d.exchange.map((x, i) => h('span', null, `${t.common.ordinal(i + 1)} ${exchangeRow(x)}`)));
   $('aug').textContent = d.augments;
 }
 
@@ -551,10 +561,10 @@ function renderRun(): void {
   const fromGame = liveGold();
   gold.readOnly = fromGame;
   gold.classList.toggle('live', fromGame);
-  gold.title = fromGame ? 'O ouro vem do jogo.' : '';
+  gold.title = fromGame ? t.queue.goldFromGame : '';
   $('gold-live').hidden = !fromGame;
   if (document.activeElement !== gold || fromGame) gold.value = r.gold ? String(r.gold) : '';
-  $('q').setAttribute('placeholder', items ? 'Buscar lembrança' : 'Buscar item ou lembrança');
+  $('q').setAttribute('placeholder', items ? t.search.placeholderSouvenir : t.search.placeholder);
 }
 
 function renderTeam(): void {
@@ -563,10 +573,10 @@ function renderTeam(): void {
   $('slots').replaceChildren(
     ...state.team.map((id, i) => {
       const d = heroes[id];
-      if (!d) return h('div', { class: 'slot empty' }, `Vaga ${i + 1}`);
+      if (!d) return h('div', { class: 'slot empty' }, t.team.slot(i + 1));
       return h(
         'button',
-        { type: 'button', class: 'slot', 'data-act': 'team-remove', 'data-i': String(i), 'aria-label': `Tirar ${d.name} do time` },
+        { type: 'button', class: 'slot', 'data-act': 'team-remove', 'data-i': String(i), 'aria-label': t.team.remove(d.name) },
         h('b', null, d.name),
         h('small', null, d.roles.map((role) => DATA.teams.roles[role] ?? role).join(' · ') || '—'),
         h('span', { class: 'x', 'aria-hidden': 'true' }, '✕'),
@@ -575,7 +585,7 @@ function renderTeam(): void {
   );
   $('pool').replaceChildren(
     ...Object.entries(heroes)
-      .sort(([, a], [, b]) => a.name.localeCompare(b.name, 'pt-BR'))
+      .sort(([, a], [, b]) => byText(a.name, b.name))
       .map(([id, d]) => {
         const on = state.team.includes(id);
         return h(
@@ -598,14 +608,20 @@ function renderTeam(): void {
         { class: 'pre' },
         h('div', null, h('b', null, p.name), h('div', { class: 'mut' }, p.note)),
         p.winRate ? h('div', { class: 'bar2', 'aria-hidden': 'true' }, h('i', { style: { width: `${p.winRate}%` } })) : null,
-        h('button', { type: 'button', class: 'btn ghost', 'data-act': 'preset', 'data-i': String(i) }, 'Usar'),
+        h('button', { type: 'button', class: 'btn ghost', 'data-act': 'preset', 'data-i': String(i) }, t.team.use),
       ),
     ),
   );
 }
 
-/** Texto do jogo em português (a árvore vem dos arquivos do jogo com as outras línguas também). */
-const gt = (t: GameText): string => t['pt-BR'] ?? t.en ?? '';
+/** Texto do jogo (a árvore vem dos arquivos do jogo) na língua dos nomes do jogo. */
+const gt = (t: GameText): string => gameText(t);
+
+/** Linha da árvore pelo nome em português (como em heroes.json, `exchange`), na língua dos nomes do jogo. */
+function exchangeRow(ptName: string): string {
+  const row = DATA.tree.rows.find((r) => r.names['pt-BR'] === ptName);
+  return row ? gt(row.names) : ptName;
+}
 
 function renderPerks(): void {
   const points = state.points;
@@ -621,9 +637,7 @@ function renderPerks(): void {
   const plan = treePlan(heroId, points);
   const rowName = (id: string): string => gt(DATA.tree.rows.find((r) => r.id === id)?.names ?? ({} as GameText));
   $('tree-hero').replaceChildren(
-    'Sugestão para ',
-    h('b', null, hero?.name ?? heroId),
-    mine.length ? `: ${mine.map((id, i) => `${i + 1}º ${rowName(id)}`).join(', ')}.` : '.',
+    ...rich(t.perks.suggestion(hero?.name ?? heroId, mine.map((id, i) => `${t.common.ordinal(i + 1)} ${rowName(id)}`).join(', '))),
   );
 
   $('tree').replaceChildren(
@@ -634,17 +648,17 @@ function renderPerks(): void {
       return h(
         'div',
         { class: taken ? 'tr' : 'tr off', role: 'listitem', 'data-row': row.id, 'data-count': String(taken) },
-        h('span', { class: 'tn' }, gt(row.names), rank >= 0 ? h('i', { class: 'rk' }, `${rank + 1}º`) : null),
+        h('span', { class: 'tn' }, gt(row.names), rank >= 0 ? h('i', { class: 'rk' }, t.common.ordinal(rank + 1)) : null),
         h(
           'span',
           { class: 'tc' },
           ...row.nodes.map((n, i) => {
             const goal = plan.next && plan.next.step.row === row.id && plan.next.step.index === i;
             const cls = ['nd', i < taken ? 'on' : '', n.cost >= 3 ? 'key' : '', goal ? 'goal' : ''].filter(Boolean).join(' ');
-            return h('i', { class: cls, title: `${gt(n.names)}: ${gt(n.desc)} (${n.cost} ${n.cost === 1 ? 'ponto' : 'pontos'})` }, String(n.cost));
+            return h('i', { class: cls, title: `${gt(n.names)}: ${gt(n.desc)} (${t.perks.points(n.cost)})` }, String(n.cost));
           }),
         ),
-        h('span', { class: 'ts' }, `${taken}/${row.nodes.length}`, h('small', null, ` · ${spent} pt`)),
+        h('span', { class: 'ts' }, `${taken}/${row.nodes.length}`, h('small', null, ` · ${t.perks.spent(spent)}`)),
       );
     }),
   );
@@ -656,18 +670,14 @@ function renderPerks(): void {
     const node = row.nodes[plan.next.step.index]!;
     const more = plan.next.points - points;
     lines.push(
-      h('b', null, 'Próxima meta: '),
+      h('b', null, t.perks.nextGoal),
       `${gt(node.names)} (${gt(row.names)} ${plan.next.step.index + 1}): ${gt(node.desc)} `,
-      h(
-        'span',
-        { class: 'qd' },
-        `Com ${plan.next.points} pontos: faltam ${more} (${fmt(perkCost(plan.next.points) - cogs)} Engrenagens).`,
-      ),
+      h('span', { class: 'qd' }, t.perks.goalAt(plan.next.points, more, fmt(perkCost(plan.next.points) - cogs))),
     );
   } else if (points >= maxPerkPoints()) {
-    lines.push(h('b', null, 'Você chegou ao limite de pontos.'), ' Agora é só redistribuir quando trocar de herói.');
-  } else lines.push('Daqui até o limite de pontos, a sugestão só completa nós pequenos.');
-  if (left > 0) lines.push(h('div', { class: 'mut' }, `Sobra ${left} ${left === 1 ? 'ponto' : 'pontos'}: o próximo nó da sugestão custa mais.`));
+    lines.push(...rich(t.perks.maxed));
+  } else lines.push(t.perks.onlySmall);
+  if (left > 0) lines.push(h('div', { class: 'mut' }, t.perks.left(left)));
   $('tree-next').replaceChildren(h('div', null, ...lines));
 
   $('steps').replaceChildren(
@@ -677,8 +687,8 @@ function renderPerks(): void {
       return h(
         'div',
         { class: points >= s.points ? 'st done' : 'st' },
-        h('div', null, h('b', null, s.title), ` · ${s.points} pontos`, h('div', { class: 'mut' }, s.note)),
-        h('b', null, `${fmt(cost)} Engrenagens`),
+        h('div', null, h('b', null, s.title), ` · ${t.perks.points(s.points)}`, h('div', { class: 'mut' }, s.note)),
+        h('b', null, t.perks.cogs(fmt(cost))),
         h('div', { class: 'bar2', 'aria-hidden': 'true' }, h('i', { style: { width: `${pct}%` } })),
       );
     }),
@@ -691,7 +701,7 @@ function renderStatic(): void {
   $('team-note').textContent = DATA.teams.note;
   $('perk-note').textContent = DATA.perks.note;
   $('tree-note').textContent = DATA.perks.plan.note;
-  $('tree-src').textContent = `Fontes: ${DATA.perks.plan.sources}`;
+  $('tree-src').textContent = t.perks.sources(DATA.perks.plan.sources);
   input('pts-range').max = String(maxPerkPoints());
   $('boss-intro').textContent = DATA.bosses.intro;
   const card = (b: { name: string; when: string; tips: string[] }, final: boolean): HTMLElement =>
@@ -706,34 +716,70 @@ function renderStatic(): void {
 
   const meta = DATA.meta;
   $('foot').replaceChildren(
-    'Fontes: ',
+    t.foot.sources,
     ...meta.sources.flatMap((s, i) => [
-      h('button', { type: 'button', class: 'link', 'data-act': 'source', 'data-i': String(i), title: `Abrir ${s.url} no navegador` }, s.name),
+      h('button', { type: 'button', class: 'link', 'data-act': 'source', 'data-i': String(i), title: t.foot.open(s.url) }, s.name),
       ' · ',
     ]),
-    `${meta.otherSources.join(' · ')}. Dados de ${meta.dataDate}; confira depois de cada patch. Versão ${boot.version}.`,
+    t.foot.tail(meta.otherSources.join(' · '), meta.dataDate, boot.version),
   );
 
   $('keys').replaceChildren(
-    ...boot.shortcuts.map((s) =>
-      h(
-        'li',
-        null,
-        h('kbd', null, s.accelerator),
-        h('span', { class: s.ok ? null : 'bad' }, s.ok ? s.label : `${s.label}. Atalho em uso por outro programa: use o ícone da bandeja.`),
-      ),
+    ...ui.shortcuts.map((s) =>
+      h('li', null, h('kbd', null, s.accelerator), h('span', { class: s.ok ? null : 'bad' }, s.ok ? s.label : t.help.keyBusy(s.label))),
     ),
   );
 
-  const notice = $('notice');
-  if (boot.stateRecovered === 'backup') {
-    notice.textContent = 'O arquivo de dados estava corrompido. Recuperei a última cópia boa.';
-    notice.hidden = false;
-  } else if (boot.stateRecovered === 'reset') {
-    notice.textContent =
-      'O arquivo de dados estava corrompido e não deu para recuperar: o painel voltou ao zero. O arquivo antigo ficou guardado como state.json.corrupt.';
-    notice.hidden = false;
-  }
+  // O aviso aparece uma vez, na abertura (init); aqui só o texto acompanha o idioma.
+  if (boot.stateRecovered !== 'ok') $('notice').textContent = t.notice[boot.stateRecovered];
+}
+
+/** Texto de uma chave do dicionário ("menu.opacity"). Chave que não existe fica vazia. */
+function textAt(key: string): string {
+  let v: unknown = t;
+  for (const k of key.split('.')) v = typeof v === 'object' && v !== null ? (v as Record<string, unknown>)[k] : undefined;
+  return typeof v === 'string' ? v : '';
+}
+
+/** Textos fixos da página (atributos data-t, data-t-aria, data-t-title e data-t-ph do index.html). */
+function fillPage(): void {
+  for (const el of document.querySelectorAll<HTMLElement>('[data-t]')) el.replaceChildren(...rich(textAt(el.dataset.t ?? '')));
+  for (const el of document.querySelectorAll<HTMLElement>('[data-t-aria]')) el.setAttribute('aria-label', textAt(el.dataset.tAria ?? ''));
+  for (const el of document.querySelectorAll<HTMLElement>('[data-t-title]')) el.title = textAt(el.dataset.tTitle ?? '');
+  for (const el of document.querySelectorAll<HTMLInputElement>('[data-t-ph]')) el.placeholder = textAt(el.dataset.tPh ?? '');
+}
+
+/** Usa o idioma que veio do processo principal. Devolve se mudou (aí a tela toda é refeita). */
+function applyLang(): boolean {
+  const key = `${ui.uiLang} ${ui.nameLang}`;
+  if (key === langKey) return false;
+  langKey = key;
+  t = uiText(ui.uiLang);
+  locale = ui.nameLang;
+  numberLocale = ui.uiLang === 'es' ? 'es-ES' : ui.nameLang;
+  applyDataLang(ui.uiLang, ui.nameLang);
+  document.documentElement.lang = ui.uiLang;
+  fillPage();
+  return true;
+}
+
+/** Idioma no menu: a linha mostra a escolha; aberta, o automático e cada língua escrita nela mesma. */
+function renderLangMenu(): void {
+  const cur = $('lang-cur');
+  cur.textContent = ui.lang === 'auto' ? t.menu.languageAuto : LANG_NAMES[ui.lang];
+  if (ui.lang === 'auto') cur.removeAttribute('lang');
+  else cur.setAttribute('lang', ui.lang);
+  $('mi-lang').setAttribute('aria-expanded', String(langOpen));
+  $('lang-opts').hidden = !langOpen;
+  const choices: { id: LangChoice; label: string; lang?: Lang }[] = [
+    { id: 'auto', label: t.menu.languageAuto },
+    ...LANGS.map((l) => ({ id: l, label: LANG_NAMES[l], lang: l })),
+  ];
+  $('lang-opts').replaceChildren(
+    ...choices.map((c) =>
+      h('button', { type: 'button', class: 'lo', 'data-act': 'lang', 'data-id': c.id, 'aria-pressed': String(ui.lang === c.id), lang: c.lang }, c.label),
+    ),
+  );
 }
 
 /** Refaz a tela inteira (depois de uma ação do jogador). */
@@ -781,45 +827,46 @@ function applyUi(): void {
 
   const full = ui.mode === 'full';
   for (const id of FOLDS) $<HTMLDetailsElement>(id).open = full || Boolean(foldOpen[id]);
-  $('b-mode').title = full ? 'Voltar ao modo compacto (Ctrl+Shift+M)' : 'Abrir o modo completo (Ctrl+Shift+M)';
+  $('b-mode').title = full ? t.bar.toCompact : t.bar.toFull;
+  renderLangMenu();
 }
 
 type Tone = '' | 'live' | 'bad';
 
 /** Problema na escuta (vale para as duas opções). */
 function receiverProblem(p: ProbeStatus): string | undefined {
-  if (p.state === 'missing') return 'A ligação com o Dota não está instalada neste PC.';
-  if (p.state === 'busy') return 'Outro programa está usando a mesma porta. Tento de novo sozinho.';
-  if (p.state === 'error') return 'Não consegui ligar a escuta do Dota.';
-  if (p.packets === 0 && p.refused > 0) return `Chegou pedido com a chave errada (${fmt(p.refused)}). Nada foi usado.`;
+  if (p.state === 'missing') return t.live.missing;
+  if (p.state === 'busy') return t.live.busy;
+  if (p.state === 'error') return t.live.error;
+  if (p.packets === 0 && p.refused > 0) return t.live.refused(fmt(p.refused));
   return undefined;
 }
 
 /** Linha do menu de "Preencher sozinho". */
 function liveLine(p: ProbeStatus): string {
-  if (!p.live) return 'Desligado: herói, ouro e itens só à mão.';
+  if (!p.live) return t.live.off;
   const problem = receiverProblem(p);
   if (problem) return problem;
-  if (p.state === 'receiving') return 'Ligado. Recebendo do Dota agora.';
-  return 'Ligado. Herói, ouro e itens vêm do Dota quando você joga.';
+  if (p.state === 'receiving') return t.live.receiving;
+  return t.live.on;
 }
 
 /** Linha do menu de "Gravar o que o jogo envia". */
 function recordLine(p: ProbeStatus): string {
-  if (!p.on) return 'Para quando sair patch novo: guarda neste PC tudo o que o Dota envia.';
+  if (!p.on) return t.live.recordOff;
   const problem = receiverProblem(p);
   if (problem) return problem;
-  const n = `${fmt(p.packets)} ${p.packets === 1 ? 'pacote' : 'pacotes'}`;
-  const saved = `${fmt(p.saved)} ${p.saved === 1 ? 'retrato guardado' : 'retratos guardados'}`;
-  const full = p.full ? ' Limite de espaço atingido: não guardo mais retratos.' : '';
-  if (p.state === 'receiving') return `Gravando: ${n}, ${saved}.${full}`;
-  return `Ligada. ${saved}.${full}`;
+  const n = t.live.packets(p.packets, fmt(p.packets));
+  const saved = t.live.saved(p.saved, fmt(p.saved));
+  const full = p.full ? t.live.full : '';
+  if (p.state === 'receiving') return t.live.recording(n, saved, full);
+  return t.live.recordOn(saved, full);
 }
 
 /** Faixa do topo do painel: o que está vindo do jogo agora. Vazia quando não há nada a dizer. */
 function stripText(p: ProbeStatus): { text: string; tone: Tone } {
   if (!p.live && !p.on) return { text: '', tone: '' };
-  const recording = p.on ? ' · gravando' : '';
+  const recording = p.on ? t.live.recordingTag : '';
   const problem = receiverProblem(p);
   if (problem) {
     // Sem a integração instalada, o preenchimento (ligado por padrão) fica quieto.
@@ -827,17 +874,15 @@ function stripText(p: ProbeStatus): { text: string; tone: Tone } {
     return { text: problem, tone: 'bad' };
   }
   if (p.state === 'receiving') {
-    if (!p.live) return { text: `Gravando o que o Dota envia: ${fmt(p.packets)} pacotes.`, tone: 'live' };
-    if (!game || game.phase === 'menu') return { text: `Dota aberto. Esperando uma partida do Circo.${recording}`, tone: '' };
-    if (!game.circo) return { text: `O Dota está enviando, mas a partida não é do Circo da Loucura.${recording}`, tone: '' };
-    if (game.heroName && !game.hero) {
-      return { text: `Você está de ${game.heroName}: o painel não tem dicas para esse herói.${recording}`, tone: 'bad' };
-    }
-    if (!game.heroName) return { text: `Partida do Circo: esperando a escolha de herói.${recording}`, tone: 'live' };
-    return { text: `Do jogo: ${hero().short}, ouro e itens.${recording}`, tone: 'live' };
+    if (!p.live) return { text: t.live.onlyRecording(fmt(p.packets)), tone: 'live' };
+    if (!game || game.phase === 'menu') return { text: `${t.live.menu}${recording}`, tone: '' };
+    if (!game.circo) return { text: `${t.live.notCirco}${recording}`, tone: '' };
+    if (game.heroName && !game.hero) return { text: `${t.live.unknownHero(game.heroName)}${recording}`, tone: 'bad' };
+    if (!game.heroName) return { text: `${t.live.waitingPick}${recording}`, tone: 'live' };
+    return { text: `${t.live.fromGame(hero().short)}${recording}`, tone: 'live' };
   }
-  if (p.packets > 0) return { text: `O Dota parou de enviar. Ouro e itens voltam a ser editáveis.${recording}`, tone: '' };
-  return p.on ? { text: 'Gravação ligada. Esperando o Dota.', tone: '' } : { text: '', tone: '' };
+  if (p.packets > 0) return { text: `${t.live.stopped}${recording}`, tone: '' };
+  return p.on ? { text: t.live.recordWaiting, tone: '' } : { text: '', tone: '' };
 }
 
 function renderLive(): void {
@@ -858,6 +903,10 @@ function renderLive(): void {
 function setMenu(open: boolean): void {
   $('menu').hidden = !open;
   $('b-menu').setAttribute('aria-expanded', String(open));
+  if (!open && langOpen) {
+    langOpen = false;
+    renderLangMenu();
+  }
 }
 
 function hideToast(): void {
@@ -887,9 +936,9 @@ function resetRun(message?: string): void {
   acts.reset();
   commit();
   toast(
-    message ?? `Run de ${hero().short} zerada.`,
+    message ?? t.toast.runReset(hero().short),
     {
-      label: 'Desfazer',
+      label: t.toast.undo,
       run: () => {
         state.runs[id] = backup;
         commit();
@@ -964,7 +1013,7 @@ function applyGame(info: GameInfo): void {
     pendingReset = false;
     if (info.hero) {
       api.saveState(state);
-      resetRun(`Partida nova: lembranças e ato de ${hero().short} zerados.`);
+      resetRun(t.toast.newMatch(hero().short));
       return;
     }
   }
@@ -979,7 +1028,7 @@ function addCustom(): void {
   if (!name) return;
   const r = run();
   if (r.extra.length >= LIMITS.extraCount) {
-    toast('Limite de lembranças anotadas atingido.');
+    toast(t.souvenirs.limit);
     return;
   }
   r.extra.push(name);
@@ -1006,7 +1055,7 @@ function applyHit(kind: string | undefined, key: string | undefined): void {
 const actions: Record<string, (d: DOMStringMap) => void> = {
   'hero-menu': () => {
     if (liveRun()) {
-      toast('O herói vem do jogo. Para escolher à mão, desligue "Preencher sozinho" no menu.');
+      toast(t.toast.heroFromGame);
       return;
     }
     heroMenu = !heroMenu;
@@ -1120,6 +1169,13 @@ const actions: Record<string, (d: DOMStringMap) => void> = {
   'keep-focus': () => api.setKeepGameFocus(!ui.keepGameFocus),
   probe: () => api.setProbe(!probe.on),
   live: () => api.setLive(!probe.live),
+  'lang-menu': () => {
+    langOpen = !langOpen;
+    renderLangMenu();
+  },
+  lang: (d) => {
+    if (isLangChoice(d.id) && d.id !== ui.lang) api.setLang(d.id);
+  },
   help: () => {
     helpOpen = true;
     setMenu(false);
@@ -1133,6 +1189,10 @@ const actions: Record<string, (d: DOMStringMap) => void> = {
       api.dismissTip();
     }
     applyUi();
+  },
+  donate: () => {
+    setMenu(false);
+    api.openDonate();
   },
   quit: () => api.quit(),
 };
@@ -1320,7 +1380,9 @@ async function init(): Promise<void> {
   state = boot.state;
   ui = boot.settings;
   probe = boot.probe;
+  applyLang();
   renderStatic();
+  $('notice').hidden = boot.stateRecovered === 'ok';
   wire();
   applyUi();
   render();
@@ -1334,6 +1396,7 @@ async function init(): Promise<void> {
   api.onGame(applyGame);
   api.onSettings((next) => {
     ui = next;
+    if (applyLang()) renderStatic();
     applyUi();
     render();
   });
@@ -1345,6 +1408,7 @@ async function init(): Promise<void> {
 }
 
 init().catch((err: unknown) => {
+  // Sem a configuração do processo principal, o idioma sai das línguas do navegador.
   const box = $('scroll');
-  box.replaceChildren(h('p', { class: 'notice' }, `Não consegui iniciar o painel: ${String(err)}`));
+  box.replaceChildren(h('p', { class: 'notice' }, uiText(pickLang(navigator.languages)).bootError(String(err))));
 });

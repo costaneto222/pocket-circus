@@ -1,4 +1,5 @@
 /** Configurações da janela (posição, tamanho, opacidade, modo) e contas de enquadramento na tela. */
+import { isLangChoice, type LangChoice } from '../shared/i18n';
 import type { Mode, ResizeEdge } from '../shared/types';
 
 export interface Rect {
@@ -25,6 +26,8 @@ export interface Settings {
   gsiLive: boolean;
   /** Grava em arquivo tudo o que o Dota envia, para estudar um patch novo (desligado por padrão). */
   gsiProbe: boolean;
+  /** Idioma da tela: 'auto' segue o Windows. */
+  lang: LangChoice;
 }
 
 export const OPACITY = { min: 0.3, max: 1 };
@@ -49,6 +52,7 @@ export function defaultSettings(): Settings {
     keepGameFocus: true,
     gsiLive: true,
     gsiProbe: false,
+    lang: 'auto',
   };
 }
 
@@ -87,6 +91,7 @@ export function sanitizeSettings(raw: unknown): Settings {
   // Na versão 1, "gsiProbe" era a sonda que precedeu o preenchimento. Ao atualizar, a gravação
   // em arquivo começa desligada: o preenchimento não precisa dela.
   if (raw.v === 2 && typeof raw.gsiProbe === 'boolean') s.gsiProbe = raw.gsiProbe;
+  if (isLangChoice(raw.lang)) s.lang = raw.lang;
   return s;
 }
 

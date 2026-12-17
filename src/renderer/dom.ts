@@ -37,7 +37,7 @@ export function h<K extends keyof HTMLElementTagNameMap>(
 }
 
 /** Texto com trechos em **negrito**. */
-export function rich(text: string): Child[] {
+export function rich(text: string): (string | HTMLElement)[] {
   return splitBold(text).map((part) => (part.bold ? h('b', null, part.text) : part.text));
 }
 

@@ -49,7 +49,7 @@ test('lista de compras mostra peças básicas e receitas com custo', () => {
     { kind: 'item', name: 'Belt of Strength', cost: 450 },
     { kind: 'recipe', name: 'Sange', cost: 550 },
   ]);
-  assert.deepEqual(list.map(shopLabel), ['Cinturão da Força', 'receita de Sange']);
+  assert.deepEqual(list.map((e) => shopLabel(e)), ['Cinturão da Força', 'receita de Sange']);
   assert.equal(
     list.reduce((s, e) => s + e.cost, 0),
     missingGold('Sange', { 'Ogre Axe': 1 }),

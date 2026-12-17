@@ -2,6 +2,7 @@
 // só enxerga as funções abaixo.
 import { contextBridge, ipcRenderer } from 'electron';
 import { IPC } from '../shared/ipc';
+import type { LangChoice } from '../shared/i18n';
 import type { AppState, BootInfo, CircoApi, GameInfo, Mode, ProbeStatus, ResizeEdge, UiSettings } from '../shared/types';
 
 const api: CircoApi = {
@@ -13,10 +14,12 @@ const api: CircoApi = {
   setKeepGameFocus: (on: boolean) => ipcRenderer.send(IPC.keepGameFocus, on),
   setProbe: (on: boolean) => ipcRenderer.send(IPC.probeSet, on),
   setLive: (on: boolean) => ipcRenderer.send(IPC.liveSet, on),
+  setLang: (lang: LangChoice) => ipcRenderer.send(IPC.lang, lang),
   dismissTip: () => ipcRenderer.send(IPC.dismissTip),
   hide: () => ipcRenderer.send(IPC.hide),
   quit: () => ipcRenderer.send(IPC.quit),
   openSource: (index: number) => ipcRenderer.send(IPC.openSource, index),
+  openDonate: () => ipcRenderer.send(IPC.openDonate),
   dragStart: () => ipcRenderer.send(IPC.dragStart),
   dragMove: () => ipcRenderer.send(IPC.dragMove),
   dragEnd: () => ipcRenderer.send(IPC.dragEnd),

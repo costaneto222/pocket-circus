@@ -1,0 +1,276 @@
+/**
+ * Textos da tela em espanhol (América Latina, "tú"): mesmas chaves de pt-BR.ts. Termos do modo como o
+ * jogo escreve em es-419 (Acto, Recuerdos, engranajes, Intercambio extraño, aumentos, jefes).
+ */
+import type { UiText } from './pt-BR';
+
+/** "y" vira "e" antes de palavra que começa com som de i ("Daga e Ilusión"). */
+const and = (next: string): string => (/^(\*\*)?h?[ií](?![aeiouáéíóú])/i.test(next) ? 'e' : 'y');
+
+/** Junta nomes: "a", "a y b", "a, b y c". */
+const list = (names: string[]): string => {
+  if (names.length < 2) return names[0] ?? '';
+  const last = names.at(-1) ?? '';
+  return `${names.slice(0, -1).join(', ')} ${and(last)} ${last}`;
+};
+
+const plural = (n: number, one: string, many: string): string => (n === 1 ? one : many);
+
+export const es: UiText = {
+  common: {
+    list,
+    ordinal: (n: number) => `${n}.º`,
+    fromGame: 'del juego',
+    missing: (gold: string) => `faltan ${gold}`,
+  },
+
+  bar: {
+    options: 'Opciones',
+    modeAria: 'Cambiar entre modo compacto y completo',
+    toCompact: 'Volver al modo compacto (Ctrl+Shift+M)',
+    toFull: 'Abrir el modo completo (Ctrl+Shift+M)',
+    hideAria: 'Ocultar el panel',
+    hideTitle: 'Ocultar (Ctrl+Shift+O)',
+  },
+
+  menu: {
+    opacity: 'Opacidad del fondo',
+    clickThrough: 'Clic a través',
+    clickThroughHint: 'Hacer clic en el juego a través del panel. Para volver: Ctrl+Shift+C',
+    keepFocus: 'No quitarle el foco al juego',
+    keepFocusHint: 'El panel solo toma el teclado cuando escribes en un campo',
+    live: 'Autocompletar',
+    record: 'Grabar lo que envía el juego',
+    language: 'Idioma',
+    languageAuto: 'Automático',
+    help: 'Ayuda y atajos',
+    donate: 'Apoyar el proyecto ❤',
+    donateHint: 'Abre la página de donaciones en el navegador',
+    quit: 'Salir de la app',
+  },
+
+  through: 'Clic a través activado. **Ctrl+Shift+C** para volver a hacer clic en el panel.',
+
+  help: {
+    title: 'Antes de jugar',
+    borderless:
+      'Para que el panel aparezca encima del juego, pon Dota en **Ventana sin bordes**: Opciones, pestaña Video, marca "Utilizar ajustes avanzados" y elígelo en "Modo de presentación". En "Pantalla completa exclusiva" ninguna ventana aparece encima.',
+    safe: 'Esta app es solo una ventana encima: no toca Dota ni lee su memoria. El ícono en la bandeja del sistema de Windows también muestra, oculta y cierra el panel.',
+    ok: 'Entendido',
+    keyBusy: (label: string) => `${label}. Atajo en uso por otro programa: usa el ícono de la bandeja.`,
+  },
+
+  notice: {
+    backup: 'El archivo de datos estaba dañado. Recuperé la última copia buena.',
+    reset:
+      'El archivo de datos estaba dañado y no se pudo recuperar: el panel volvió a cero. El archivo anterior quedó guardado como state.json.corrupt.',
+  },
+
+  pick: {
+    aria: 'Héroe y acto',
+    stagesAria: 'Momento de la partida',
+    heroesAria: 'Elige el héroe',
+    change: 'Cambiar',
+    close: 'Cerrar',
+    heroTitle: (name: string) => `${name}. Toca para cambiar de héroe.`,
+    heroFromGameTitle: (name: string) => `${name}. El héroe viene del juego.`,
+    free: 'Gratis',
+    unlock: (how: string) => `Para desbloquear: ${how}`,
+    stageGuess: 'Acto según el lugar del mapa (estimado). ¿Está mal? Toca el correcto.',
+  },
+
+  stages: { 1: 'Acto 1', 2: 'Acto 2', 3: 'Acto 3', 4: 'Cogliacci' },
+
+  tabs: {
+    aria: 'Secciones',
+    run: 'Partida actual',
+    team: 'Composición',
+    perks: 'Intercambio extraño',
+    bosses: 'Jefes',
+  },
+
+  run: {
+    title: (hero: string) => `Tu partida con ${hero}`,
+    reset: 'Nueva partida',
+    partners: (names: string) => `Rinde más con ${names}.`,
+  },
+
+  tips: {
+    title: 'Qué hacer ahora',
+    nextSkill: (name: string, ult: boolean, level: number, max: number) =>
+      `Próximo punto de habilidad: **${name}** (${ult ? 'ulti, ' : ''}${level}/${max}).`,
+    gotIt: 'Lo tengo',
+    showMore: (n: number) => `Ver ${n} ${plural(n, 'consejo', 'consejos')} más`,
+    showLess: 'Ver menos consejos',
+  },
+
+  queue: {
+    title: 'Cola de la build',
+    gold: 'Oro ahora',
+    goldFromGame: 'El oro viene del juego.',
+    current: 'Ahora',
+    canClose: 'Puedes completarlo ahora.',
+    goldShort: (gold: string) => `Con tu oro faltan ${gold}.`,
+    pieceTitle: 'Toca cuando compres o encuentres esta pieza',
+    haveItem: 'Ya tengo este objeto',
+    allPieces: (item: string) => `**${item}** tiene todas las piezas.`,
+    allPiecesShop: (item: string) => `**${item}** tiene todas las piezas: ármalo en la tienda.`,
+    built: 'Lo armé',
+    ready: (n: number, total: number) => `Listos ${n}/${total}:`,
+    more: (n: number) => `Y ${n} más en la cola (mira en Objetos de la build).`,
+    allDone: 'Todos los objetos de la lista están listos.',
+    empty: 'Cola vacía: todos los objetos de la build están listos.',
+    closes: (item: string, list: string, spend: string) => `Puedes completar **${item}** ahora: ${list} (${spend}).`,
+    canBuy: (list: string, spend: string) => `Puedes comprar ahora: ${list} (${spend}).`,
+    then: (label: string, short: string) => ` Después, ${label}: faltan ${short}.`,
+    next: (label: string, cost: string, short: string) => `Próxima compra: **${label}** (${cost}). Faltan ${short}.`,
+  },
+
+  shop: {
+    recipeOf: (item: string) => `receta de ${item}`,
+  },
+
+  search: {
+    placeholder: 'Buscar objeto o Recuerdo',
+    placeholderSouvenir: 'Buscar Recuerdo',
+    aria: 'Busca un objeto o Recuerdo para agregar. Enter agrega el primer resultado.',
+    item: 'Objeto',
+    itemEn: (en: string) => `Objeto · ${en}`,
+    souvenir: (tag: string) => `Recuerdo · ${tag}`,
+    add: 'agregar',
+    haveMore: (qty: number) => `tengo ${qty} · uno más`,
+    mark: 'marcar',
+    unmark: 'marcado · quitar',
+    nothing: 'No se encontró nada con ese nombre.',
+  },
+
+  bag: {
+    title: 'Inventario',
+    remove: (item: string) => `Quitar ${item} del inventario`,
+    empty: 'Vacío. Busca por nombre o toca las piezas de los objetos.',
+    emptyFromGame: 'El héroe no tiene ahora ningún objeto de la build.',
+  },
+
+  souvenirs: {
+    title: 'Recuerdos',
+    namesNote:
+      'Los nombres de objetos, habilidades y jefes están como en Dota en español. Algunos Recuerdos solo tienen nombre en inglés en los archivos del juego, así que quedaron en inglés.',
+    customPlaceholder: '¿Encontraste otro? Escribe el nombre',
+    customAria: 'Recuerdo encontrado',
+    add: 'Anotar',
+    mark: (name: string) => `Marcar ${name}`,
+    remove: (name: string) => `Quitar ${name}`,
+    byYou: 'Anotado por ti',
+    extraTag: 'Extra',
+    marked: (n: number) => `${n} ${plural(n, 'marcado', 'marcados')}`,
+    limit: 'Llegaste al límite de Recuerdos anotados.',
+  },
+
+  items: {
+    title: 'Objetos de la build',
+    help: 'Abre un objeto para ver su árbol de componentes. Toca cada pieza que ya tienes: el panel la descuenta de lo que falta. Al marcar una pieza armada (como Sange), sus partes salen solas del inventario.',
+    total: (gold: string) => `Total ${gold}.`,
+    done: 'Listo',
+    have: 'tengo',
+    recipe: (gold: string) => `+ receta ${gold}`,
+  },
+
+  info: {
+    title: 'Habilidades y aumentos',
+    skills: 'Habilidades',
+    exchange: 'Intercambio extraño',
+    augments: 'Aumentos por fase',
+  },
+
+  team: {
+    title: 'Arma el equipo de cuatro',
+    poolAria: 'Héroes disponibles',
+    full: 'Equipo completo. Para cambiar, toca un héroe del equipo para quitarlo.',
+    presets: 'Composiciones probadas',
+    slot: (n: number) => `Lugar ${n}`,
+    remove: (name: string) => `Quitar a ${name} del equipo`,
+    use: 'Usar',
+  },
+
+  perks: {
+    title: 'Intercambio extraño: cómo dejar el árbol',
+    pointsQuestion: '¿Cuántos puntos tienes?',
+    rangeAria: 'Puntos en el Intercambio extraño',
+    cogsFor: 'Engranajes para tener esos puntos',
+    treeAria: 'Árbol sugerido',
+    goals: 'Metas para cualquier héroe',
+    suggestion: (hero: string, rows: string) => `Sugerencia para **${hero}**${rows ? `: ${rows}` : ''}.`,
+    points: (n: number) => `${n} ${plural(n, 'punto', 'puntos')}`,
+    spent: (n: number) => `${n} pt`,
+    nextGoal: 'Próxima meta: ',
+    goalAt: (points: number, more: number, cogs: string) => `Con ${points} puntos: faltan ${more} (${cogs} engranajes).`,
+    maxed: '**Llegaste al límite de puntos.** Ahora solo queda redistribuir cuando cambies de héroe.',
+    onlySmall: 'De aquí al límite de puntos, la sugerencia solo completa nodos pequeños.',
+    left: (n: number) =>
+      `Te ${plural(n, 'sobra', 'sobran')} ${n} ${plural(n, 'punto', 'puntos')}: el próximo nodo de la sugerencia cuesta más.`,
+    cogs: (cogs: string) => `${cogs} engranajes`,
+    sources: (text: string) => `Fuentes: ${text}`,
+  },
+
+  bosses: {
+    title: 'Guía rápida de los jefes',
+  },
+
+  foot: {
+    sources: 'Fuentes: ',
+    open: (url: string) => `Abrir ${url} en el navegador`,
+    tail: (others: string, date: string, version: string) =>
+      `${others}. Datos del ${date}; revísalos después de cada parche. Versión ${version}.`,
+  },
+
+  live: {
+    missing: 'La conexión con Dota no está instalada en esta PC.',
+    busy: 'Otro programa está usando el mismo puerto. Lo vuelvo a intentar solo.',
+    error: 'No pude iniciar la escucha de Dota.',
+    refused: (n: string) => `Llegó una solicitud con la clave equivocada (${n}). No se usó nada.`,
+    off: 'Desactivado: héroe, oro y objetos solo a mano.',
+    receiving: 'Activado. Recibiendo de Dota ahora.',
+    on: 'Activado. El héroe, el oro y los objetos vienen de Dota cuando juegas.',
+    recordOff: 'Para cuando salga un parche nuevo: guarda en esta PC todo lo que envía Dota.',
+    packets: (n: number, shown: string) => `${shown} ${plural(n, 'paquete', 'paquetes')}`,
+    saved: (n: number, shown: string) => `${shown} ${plural(n, 'instantánea guardada', 'instantáneas guardadas')}`,
+    full: ' Límite de espacio alcanzado: ya no guardo más instantáneas.',
+    recording: (packets: string, saved: string, full: string) => `Grabando: ${packets}, ${saved}.${full}`,
+    recordOn: (saved: string, full: string) => `Activada. ${saved}.${full}`,
+    recordingTag: ' · grabando',
+    onlyRecording: (n: string) => `Grabando lo que envía Dota: ${n} paquetes.`,
+    menu: 'Dota abierto. Esperando una partida de la Calle de la Locura.',
+    notCirco: 'Dota está enviando datos, pero la partida no es de la Calle de la Locura.',
+    unknownHero: (name: string) => `Juegas con ${name}: el panel no tiene consejos para ese héroe.`,
+    waitingPick: 'Partida de la Calle de la Locura: esperando la elección de héroe.',
+    fromGame: (hero: string) => `Del juego: ${hero}, oro y objetos.`,
+    stopped: 'Dota dejó de enviar. El oro y los objetos se pueden editar otra vez.',
+    recordWaiting: 'Grabación activada. Esperando a Dota.',
+  },
+
+  toast: {
+    undo: 'Deshacer',
+    runReset: (hero: string) => `Partida con ${hero} reiniciada.`,
+    newMatch: (hero: string) => `Partida nueva: Recuerdos y acto de ${hero} reiniciados.`,
+    heroFromGame: 'El héroe viene del juego. Para elegirlo a mano, desactiva "Autocompletar" en el menú.',
+  },
+
+  bootError: (err: string) => `No pude iniciar el panel: ${err}`,
+
+  tray: {
+    show: 'Mostrar',
+    hide: 'Ocultar',
+    compact: 'Modo compacto',
+    clickThrough: 'Clic a través',
+    keepFocus: 'No quitarle el foco al juego',
+    recenter: 'Traer la ventana de vuelta a la pantalla',
+    help: 'Ayuda y atajos',
+    quit: 'Salir',
+  },
+
+  shortcuts: {
+    toggle: 'Mostrar u ocultar',
+    clickThrough: 'Clic a través (hacer clic en el juego a través del panel)',
+    mode: 'Modo compacto o completo',
+  },
+};

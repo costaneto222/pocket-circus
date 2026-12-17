@@ -137,7 +137,7 @@ test('motor: ouro que falta e lista de compras iguais ao painel (inventários al
     const inv = randomInv(rand, POOL, 8);
     assert.equal(missingGold(target, cloneInv(inv)), panel.miss(target, inv), `${target} com ${JSON.stringify(inv)}`);
     assert.deepEqual(
-      shoppingList(target, cloneInv(inv)).map(shopLabel),
+      shoppingList(target, cloneInv(inv)).map((e) => shopLabel(e)),
       panel.shop(target, inv).map(officialName),
       `compras de ${target} com ${JSON.stringify(inv)}`,
     );

@@ -15,6 +15,7 @@ import { join } from 'node:path';
 import { after, before, describe, test } from 'node:test';
 import { _electron as electron, type ElectronApplication, type Page } from 'playwright-core';
 import { DATA, pt } from '../../src/shared/data';
+import { pickLang } from '../../src/shared/i18n';
 
 const root = process.cwd();
 const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
@@ -176,8 +177,8 @@ describe('uso normal, da primeira abertura até reabrir', () => {
       module: 'undefined',
       api: [
         'boot', 'dismissTip', 'dragEnd', 'dragMove', 'dragStart', 'hide', 'keyboard', 'onGame', 'onProbe', 'onSettings', 'onShowHelp',
-        'openSource', 'quit', 'resizeEnd', 'resizeMove', 'resizeStart', 'saveState', 'setClickThrough', 'setKeepGameFocus', 'setLive',
-        'setMode', 'setOpacity', 'setProbe',
+        'openDonate', 'openSource', 'quit', 'resizeEnd', 'resizeMove', 'resizeStart', 'saveState', 'setClickThrough', 'setKeepGameFocus', 'setLang',
+        'setLive', 'setMode', 'setOpacity', 'setProbe',
       ],
     });
 
@@ -548,6 +549,85 @@ describe('a página não sai do app', () => {
       await close(run);
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+});
+
+describe('idioma: escolher no menu, guardar e voltar ao automático', () => {
+  const dir = newDataDir();
+  let run: Running | undefined;
+
+  after(async () => {
+    await close(run);
+    rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+  });
+
+  const htmlLang = (page: Page): Promise<string> => page.evaluate(() => document.documentElement.lang);
+  const chosen = (page: Page): Promise<(string | undefined)[]> =>
+    page.$$eval('#lang-opts [aria-pressed=true]', (els) => els.map((e) => (e as HTMLElement).dataset.id));
+
+  async function quitByMenu(running: Running): Promise<void> {
+    const proc = running.proc;
+    const exited = new Promise<void>((r) => proc.once('exit', () => r()));
+    if (await running.page.evaluate(() => document.getElementById('menu')!.hidden)) await running.page.click('#b-menu');
+    await running.page.click('[data-act="quit"]').catch(() => {});
+    await Promise.race([exited, sleep(10_000)]);
+    assert.notEqual(proc.exitCode, null, 'o app encerrou');
+  }
+
+  test('English no menu da engrenagem vale na hora, continua ao reabrir, e o automático volta à língua do Windows', async () => {
+    writeFileSync(join(dir, 'window.json'), JSON.stringify({ v: 2, tipSeen: true }));
+    run = await launch(dir);
+    let page = run.page;
+    // No automático, a língua do Windows (neste PC, português).
+    const system = pickLang(
+      await run.app.evaluate(({ app }) => {
+        const list = app.getPreferredSystemLanguages();
+        return list.length > 0 ? list : [app.getLocale()];
+      }),
+    );
+    assert.equal(await htmlLang(page), system);
+
+    await page.click('#b-menu');
+    assert.equal(await page.textContent('#lang-cur'), 'Automático');
+    assert.equal(await page.evaluate(() => document.getElementById('lang-opts')!.hidden), true, 'as opções começam fechadas');
+    await page.click('#mi-lang');
+    assert.deepEqual(
+      await page.$$eval('#lang-opts .lo', (els) => els.map((e) => e.textContent)),
+      ['Automático', 'Português (Brasil)', 'English', 'Español', 'Русский'],
+    );
+    assert.deepEqual(await chosen(page), ['auto']);
+    await page.click('#lang-opts [data-id="en"]');
+    await page.waitForFunction(() => document.documentElement.lang === 'en');
+    assert.deepEqual(await chosen(page), ['en']);
+    assert.equal(await page.textContent('#lang-cur'), 'English');
+    assert.equal(await page.evaluate(() => document.getElementById('menu')!.hidden), false, 'o menu continua aberto');
+    // A tela foi refeita e segue funcionando.
+    assert.ok((await page.$$eval('#tips li', (els) => els.length)) >= 1);
+    assert.equal(await page.$$eval('#stages .segb', (els) => els.length), 4);
+    // Os dados também mudam: a primeira dica da Legion em inglês, com a lembrança no nome que o jogo usa.
+    const tipEn = (await page.textContent('#tips li')) ?? '';
+    assert.match(tipEn, /Stonehall Gauntlet/);
+    assert.doesNotMatch(tipEn, /Manopla|Procure/);
+    assert.deepEqual(run.errors, []);
+
+    await quitByMenu(run);
+    run = undefined;
+    const saved = JSON.parse(readFileSync(join(dir, 'window.json'), 'utf8')) as { lang: string };
+    assert.equal(saved.lang, 'en');
+
+    run = await launch(dir);
+    page = run.page;
+    assert.equal(await htmlLang(page), 'en', 'a escolha continua depois de reabrir');
+    await page.click('#b-menu');
+    assert.deepEqual(await chosen(page), ['en']);
+    await page.click('#mi-lang');
+    await page.click('#lang-opts [data-id="auto"]');
+    await page.waitForFunction((lang) => document.documentElement.lang === lang, system);
+    assert.deepEqual(await chosen(page), ['auto']);
+    if (system === 'pt-BR') assert.match((await page.textContent('#tips li')) ?? '', /Manopla do Corredor de Pedra/, 'de volta ao português');
+    assert.deepEqual(run.errors, []);
+    await close(run);
+    run = undefined;
   });
 });
 

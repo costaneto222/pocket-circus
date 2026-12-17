@@ -2,6 +2,10 @@
 @font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:800;font-style:normal;font-display:swap;src:url(fonts/inter-latin-800-normal.woff2) format("woff2")}
 @font-face{font-family:Rye;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/rye-latin-400-normal.woff2) format("woff2")}
+/* Cirílico (russo): só entra para as letras desse alfabeto. */
+@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/inter-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(fonts/inter-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;font-weight:800;font-style:normal;font-display:swap;src:url(fonts/inter-cyrillic-800-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 
 :root{
   color-scheme:dark;
@@ -26,6 +30,8 @@ body{color:var(--ink);font:15px/1.5 Inter,"Segoe UI",system-ui,sans-serif;user-s
 [hidden]{display:none!important}
 h1,h2,h3,p{margin:0}
 h2{font:400 18px/1.15 Rye,Georgia,serif}
+/* A Rye não tem cirílico: em russo os títulos usam a Inter forte. */
+:lang(ru) h2,:lang(ru) .bc h3{font-family:Inter,"Segoe UI",system-ui,sans-serif;font-weight:800}
 h3{font-size:15px;font-weight:800;margin:14px 0 6px}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -48,8 +54,8 @@ button{cursor:pointer}
 .ib:hover,.ib[aria-expanded=true]{background:rgb(0 0 0/.25)}
 .ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-.menu{position:absolute;z-index:30;top:48px;right:6px;width:min(320px,calc(100% - 12px));padding:8px;display:grid;gap:4px;
-  background:var(--solid);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgb(0 0 0/.55);text-shadow:none}
+.menu{position:absolute;z-index:30;top:48px;right:6px;width:min(320px,calc(100% - 12px));max-height:calc(100% - 54px);overflow:hidden auto;overscroll-behavior:contain;padding:8px;display:grid;gap:2px;
+  background:var(--solid);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgb(0 0 0/.55);text-shadow:none;scrollbar-width:thin;scrollbar-color:rgb(255 255 255/.28) transparent}
 .opa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:6px 8px 10px}
 .opa label{font-weight:600}
 .opa output{font-weight:800;color:var(--teal)}
@@ -62,6 +68,13 @@ button{cursor:pointer}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
 .mi[aria-checked=true] .sw{background:var(--teal)}
 .mi[aria-checked=true] .sw::after{transform:translateX(16px)}
+.lang-cur{flex:none;color:var(--teal);font-size:14px}
+.lang-cur::after{content:"";display:inline-block;width:6px;height:6px;margin:0 3px 3px 9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.mi[aria-expanded=true] .lang-cur::after{margin-bottom:-1px;transform:rotate(-135deg)}
+.lang-o{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 8px}
+.lo{min-height:40px;padding:0 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--soft);font-size:14px;font-weight:600}
+.lo:hover{background:rgb(255 255 255/.14)}
+.lo[aria-pressed=true]{border-color:var(--teal);background:var(--teal-soft)}
 
 .through{flex:none;padding:8px 12px;background:var(--teal);color:#06302d;font-size:14px;font-weight:600;line-height:1.35}
 .app.through-on{border-style:dashed;border-color:var(--teal)}

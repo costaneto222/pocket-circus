@@ -1,4 +1,5 @@
 /** Formato dos arquivos em data/ e do estado salvo. */
+import type { Lang, LangChoice, NameLang } from './i18n';
 
 export type Tag = 'n' | 'b' | 't' | 'e';
 
@@ -239,6 +240,14 @@ export interface UiSettings {
   clickThrough: boolean;
   keepGameFocus: boolean;
   tipSeen: boolean;
+  /** Idioma escolhido no menu ('auto' segue o Windows). */
+  lang: LangChoice;
+  /** Idioma da tela em uso (a escolha, ou o do Windows no automático). */
+  uiLang: Lang;
+  /** Variante dos nomes do jogo que combina com o idioma da tela. */
+  nameLang: NameLang;
+  /** Atalhos globais, com o texto no idioma da tela. */
+  shortcuts: ShortcutStatus[];
 }
 
 /**
@@ -276,7 +285,6 @@ export interface BootInfo {
   state: AppState;
   settings: UiSettings;
   probe: ProbeStatus;
-  shortcuts: ShortcutStatus[];
   /** true se o estado salvo estava corrompido e foi recuperado da cópia de segurança ou zerado. */
   stateRecovered: 'ok' | 'backup' | 'reset';
 }
@@ -295,10 +303,14 @@ export interface CircoApi {
   setProbe(on: boolean): void;
   /** Liga ou desliga o preenchimento automático com o que o jogo envia. */
   setLive(on: boolean): void;
+  /** Troca o idioma da tela ('auto' segue o Windows). */
+  setLang(lang: LangChoice): void;
   dismissTip(): void;
   hide(): void;
   quit(): void;
   openSource(index: number): void;
+  /** Abre a página de doações do projeto no navegador, na língua da tela. */
+  openDonate(): void;
   dragStart(): void;
   dragMove(): void;
   dragEnd(): void;

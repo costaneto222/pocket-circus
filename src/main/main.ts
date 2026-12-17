@@ -28,8 +28,10 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DATA } from '../shared/data';
 import { guessAct, readGame } from '../shared/game';
+import { isLangChoice, nameLang, pickLang, type Lang, type LangChoice, type NameLang } from '../shared/i18n';
 import { IPC } from '../shared/ipc';
 import { sanitizeState } from '../shared/state';
+import { uiText, type UiText } from '../shared/ui-text';
 import type {
   AppState,
   BootInfo,
@@ -81,7 +83,8 @@ let state: AppState;
 let stateSource: LoadSource = 'ok';
 let stateFile: JsonFile<AppState>;
 let settingsFile: JsonFile<Settings>;
-let shortcuts: ShortcutStatus[] = [];
+let shortcuts: { id: keyof UiText['shortcuts']; accelerator: string; ok: boolean }[] = [];
+let systemLocales: string[] | undefined;
 let clickThrough = false;
 let keyboardHeld = false;
 let quitting = false;
@@ -129,13 +132,48 @@ function displayRects(kind: 'bounds' | 'workArea'): Rect[] {
   return [primary, ...others].map((d) => d[kind]);
 }
 
+/**
+ * Página de doações do projeto, na língua da tela. Endereços fixos: o app não abre nenhum outro além das
+ * fontes dos dados (tests/unit/safety.test.ts confere).
+ */
+const DONATE_URL: Record<Lang, string> = {
+  'pt-BR': 'https://costaneto222.github.io/pocket-circus/pt-br/#donate',
+  en: 'https://costaneto222.github.io/pocket-circus/#donate',
+  es: 'https://costaneto222.github.io/pocket-circus/es/#donate',
+  ru: 'https://costaneto222.github.io/pocket-circus/ru/#donate',
+};
+
+/** Idioma da tela e variante dos nomes do jogo: a escolha do menu ou, no automático, as línguas do Windows. */
+function language(): { ui: Lang; names: NameLang } {
+  if (!systemLocales) {
+    const list = app.getPreferredSystemLanguages();
+    systemLocales = list.length > 0 ? list : [app.getLocale()];
+  }
+  const ui = settings.lang === 'auto' ? pickLang(systemLocales) : settings.lang;
+  return { ui, names: nameLang(ui, systemLocales) };
+}
+
+function text(): UiText {
+  return uiText(language().ui);
+}
+
+function shortcutStatus(): ShortcutStatus[] {
+  const labels = text().shortcuts;
+  return shortcuts.map((s) => ({ accelerator: s.accelerator, label: labels[s.id], ok: s.ok }));
+}
+
 function uiSettings(): UiSettings {
+  const lang = language();
   return {
     mode: settings.mode,
     opacity: settings.opacity,
     clickThrough,
     keepGameFocus: settings.keepGameFocus,
     tipSeen: settings.tipSeen,
+    lang: settings.lang,
+    uiLang: lang.ui,
+    nameLang: lang.names,
+    shortcuts: shortcutStatus(),
   };
 }
 
@@ -271,6 +309,14 @@ function setKeepGameFocus(on: boolean): void {
   settings.keepGameFocus = on;
   keyboardHeld = false;
   setFocusableQuiet(!on);
+  saveSettings();
+  pushSettings();
+}
+
+/** Troca o idioma na hora: a tela se refaz e o menu da bandeja também (pushSettings). */
+function setLang(choice: LangChoice): void {
+  if (choice === settings.lang) return;
+  settings.lang = choice;
   saveSettings();
   pushSettings();
 }
@@ -451,33 +497,34 @@ function trayIcon(): Electron.NativeImage {
 
 function trayTemplate(): Electron.MenuItemConstructorOptions[] {
   const visible = Boolean(win && !win.isDestroyed() && win.isVisible());
+  const t = text().tray;
   return [
-    { label: visible ? 'Esconder' : 'Mostrar', sublabel: 'Ctrl+Shift+O', click: toggleVisible },
+    { label: visible ? t.hide : t.show, sublabel: 'Ctrl+Shift+O', click: toggleVisible },
     {
-      label: 'Modo compacto',
+      label: t.compact,
       sublabel: 'Ctrl+Shift+M',
       type: 'checkbox',
       checked: settings.mode === 'compact',
       click: toggleMode,
     },
     {
-      label: 'Clique atravessa',
+      label: t.clickThrough,
       sublabel: 'Ctrl+Shift+C',
       type: 'checkbox',
       checked: clickThrough,
       click: () => setClickThrough(!clickThrough),
     },
     {
-      label: 'Não tirar o foco do jogo',
+      label: t.keepFocus,
       type: 'checkbox',
       checked: settings.keepGameFocus,
       click: () => setKeepGameFocus(!settings.keepGameFocus),
     },
     { type: 'separator' },
-    { label: 'Trazer a janela de volta para a tela', click: recenter },
-    { label: 'Ajuda e atalhos', click: showHelp },
+    { label: t.recenter, click: recenter },
+    { label: t.help, click: showHelp },
     { type: 'separator' },
-    { label: 'Sair', click: quit },
+    { label: t.quit, click: quit },
   ];
 }
 
@@ -498,19 +545,20 @@ function createTray(): void {
 }
 
 function registerShortcuts(): void {
-  const list: { accelerator: string; label: string; run: () => void }[] = [
-    { accelerator: 'Control+Shift+O', label: 'Mostrar ou esconder', run: toggleVisible },
-    { accelerator: 'Control+Shift+C', label: 'Clique atravessa (clicar no jogo através do painel)', run: () => setClickThrough(!clickThrough) },
-    { accelerator: 'Control+Shift+M', label: 'Modo compacto ou completo', run: toggleMode },
+  // O texto de cada atalho sai do idioma da tela na hora de mostrar (shortcutStatus).
+  const list: { accelerator: string; id: keyof UiText['shortcuts']; run: () => void }[] = [
+    { accelerator: 'Control+Shift+O', id: 'toggle', run: toggleVisible },
+    { accelerator: 'Control+Shift+C', id: 'clickThrough', run: () => setClickThrough(!clickThrough) },
+    { accelerator: 'Control+Shift+M', id: 'mode', run: toggleMode },
   ];
-  shortcuts = list.map(({ accelerator, label, run }) => {
+  shortcuts = list.map(({ accelerator, id, run }) => {
     let ok = false;
     try {
       ok = globalShortcut.register(accelerator, run);
     } catch (err) {
       logError(`atalho ${accelerator}`, err);
     }
-    return { accelerator: accelerator.replace('Control', 'Ctrl'), label, ok };
+    return { accelerator: accelerator.replace('Control', 'Ctrl'), id, ok };
   });
 }
 
@@ -539,7 +587,6 @@ function registerIpc(): void {
       state,
       settings: uiSettings(),
       probe: probeStatus(),
-      shortcuts,
       stateRecovered: stateSource,
     };
   });
@@ -560,6 +607,9 @@ function registerIpc(): void {
   on(IPC.keepGameFocus, (value) => setKeepGameFocus(value === true));
   on(IPC.probeSet, (value) => setProbe(value === true));
   on(IPC.liveSet, (value) => setLive(value === true));
+  on(IPC.lang, (value) => {
+    if (isLangChoice(value)) setLang(value);
+  });
   on(IPC.dismissTip, () => {
     settings.tipSeen = true;
     saveSettings();
@@ -571,6 +621,7 @@ function registerIpc(): void {
     const source = typeof index === 'number' ? DATA.meta.sources[index] : undefined;
     if (source && source.url.startsWith('https://')) void shell.openExternal(source.url);
   });
+  on(IPC.openDonate, () => void shell.openExternal(DONATE_URL[language().ui]));
   on(IPC.keyboard, (value) => {
     if (value === true) acquireKeyboard();
     else releaseKeyboard();

@@ -36,6 +36,10 @@ const fonts = [
   ['@fontsource/inter', 'inter-latin-400-normal.woff2'],
   ['@fontsource/inter', 'inter-latin-600-normal.woff2'],
   ['@fontsource/inter', 'inter-latin-800-normal.woff2'],
+  // Cirílico (russo). A Rye não tem: em russo os títulos usam a Inter.
+  ['@fontsource/inter', 'inter-cyrillic-400-normal.woff2'],
+  ['@fontsource/inter', 'inter-cyrillic-600-normal.woff2'],
+  ['@fontsource/inter', 'inter-cyrillic-800-normal.woff2'],
 ];
 for (const [pkg, file] of fonts) {
   copyFileSync(join(root, 'node_modules', pkg, 'files', file), join(out, 'renderer', 'fonts', file));

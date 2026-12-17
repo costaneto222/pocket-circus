@@ -1,0 +1,282 @@
+import type { UiText } from './pt-BR';
+
+/**
+ * Textos da tela em russo: mesmas chaves de pt-BR.ts. Termos do modo como o jogo escreve em russo
+ * (Шестерни, Странный обмен, Сувениры, Примочки, Акт, Балаган безумия).
+ */
+
+/** Junta nomes: "a", "a и b", "a, b и c". */
+const list = (names: string[]): string =>
+  names.length < 2 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} и ${names.at(-1)}`;
+
+const rules = new Intl.PluralRules('ru');
+
+/** Plural russo: 1 очко, 2 очка, 5 очков (frações usam a forma de 2). */
+const plural = (n: number, one: string, few: string, many: string): string => {
+  const form = rules.select(n);
+  return form === 'one' ? one : form === 'many' ? many : few;
+};
+
+const pointsWord = (n: number): string => plural(n, 'очко', 'очка', 'очков');
+
+export const ru: UiText = {
+  common: {
+    list,
+    // "№" não tem gênero (as linhas da árvore são de gêneros diferentes: Мощь, Выживание).
+    ordinal: (n: number) => `№${n}`,
+    fromGame: 'из игры',
+    missing: (gold: string) => `не хватает ${gold}`,
+  },
+
+  bar: {
+    options: 'Настройки',
+    modeAria: 'Переключить компактный и полный режим',
+    toCompact: 'Вернуться в компактный режим (Ctrl+Shift+M)',
+    toFull: 'Открыть полный режим (Ctrl+Shift+M)',
+    hideAria: 'Скрыть панель',
+    hideTitle: 'Скрыть (Ctrl+Shift+O)',
+  },
+
+  menu: {
+    opacity: 'Непрозрачность фона',
+    clickThrough: 'Сквозные клики',
+    clickThroughHint: 'Клики идут в игру сквозь панель. Вернуть: Ctrl+Shift+C',
+    keepFocus: 'Не забирать фокус у игры',
+    keepFocusHint: 'Панель берёт клавиатуру, только когда вы печатаете в поле',
+    live: 'Автозаполнение',
+    record: 'Записывать данные из игры',
+    language: 'Язык',
+    languageAuto: 'Автоматически',
+    help: 'Справка и горячие клавиши',
+    donate: 'Поддержать проект ❤',
+    donateHint: 'Откроет страницу пожертвований в браузере',
+    quit: 'Выйти из приложения',
+  },
+
+  through: 'Сквозные клики включены. **Ctrl+Shift+C** — снова кликать по панели.',
+
+  help: {
+    title: 'Перед игрой',
+    borderless:
+      'Чтобы панель была видна поверх игры, включите в Dota **Окно без рамки**: Настройки, вкладка Видео, отметьте «Расширенные настройки» и выберите его в пункте «Режим отображения». В эксклюзивном полноэкранном режиме поверх игры не видно ни одного окна.',
+    safe: 'Это приложение — просто окно поверх игры: оно не трогает Dota и не читает её память. Значок в трее Windows тоже показывает, скрывает и закрывает панель.',
+    ok: 'Понятно',
+    keyBusy: (label: string) => `${label}. Сочетание занято другой программой: используйте значок в трее.`,
+  },
+
+  notice: {
+    backup: 'Файл данных был повреждён. Восстановлена последняя исправная копия.',
+    reset:
+      'Файл данных был повреждён, восстановить его не удалось: панель сброшена. Старый файл сохранён как state.json.corrupt.',
+  },
+
+  pick: {
+    aria: 'Герой и акт',
+    stagesAria: 'Этап забега',
+    heroesAria: 'Выберите героя',
+    change: 'Сменить',
+    close: 'Закрыть',
+    heroTitle: (name: string) => `${name}. Нажмите, чтобы сменить героя.`,
+    heroFromGameTitle: (name: string) => `${name}. Герой берётся из игры.`,
+    free: 'Бесплатные',
+    unlock: (how: string) => `Как открыть: ${how}`,
+    stageGuess: 'Акт угадан по месту на карте. Не тот? Нажмите нужный.',
+  },
+
+  stages: { 1: 'Акт 1', 2: 'Акт 2', 3: 'Акт 3', 4: 'Кольяччи' },
+
+  tabs: {
+    aria: 'Разделы',
+    run: 'Текущий забег',
+    team: 'Состав',
+    perks: 'Странный обмен',
+    bosses: 'Боссы',
+  },
+
+  run: {
+    title: (hero: string) => `Ваш забег за ${hero}`,
+    reset: 'Новый забег',
+    partners: (names: string) => `Чаще побеждает с ${names}.`,
+  },
+
+  tips: {
+    title: 'Что делать сейчас',
+    nextSkill: (name: string, ult: boolean, level: number, max: number) =>
+      `Следующее очко навыка: **${name}** (${ult ? 'ульт, ' : ''}${level}/${max}).`,
+    gotIt: 'Получено',
+    showMore: (n: number) => `Показать ещё ${n} ${plural(n, 'совет', 'совета', 'советов')}`,
+    showLess: 'Свернуть советы',
+  },
+
+  queue: {
+    title: 'Очередь билда',
+    gold: 'Золото сейчас',
+    goldFromGame: 'Золото берётся из игры.',
+    current: 'Сейчас',
+    canClose: 'Можно собрать сейчас.',
+    goldShort: (gold: string) => `С вашим золотом не хватает ${gold}.`,
+    pieceTitle: 'Нажмите, когда купите или найдёте этот компонент',
+    haveItem: 'Этот предмет уже есть',
+    allPieces: (item: string) => `**${item}**: все компоненты есть.`,
+    allPiecesShop: (item: string) => `**${item}**: все компоненты есть, соберите в лавке.`,
+    built: 'Собрано',
+    ready: (n: number, total: number) => `Готово ${n}/${total}:`,
+    more: (n: number) => `И ещё ${n} в очереди (см. «Предметы билда»).`,
+    allDone: 'Все предметы из списка готовы.',
+    empty: 'Очередь пуста: все предметы билда готовы.',
+    closes: (item: string, list: string, spend: string) => `Можно собрать **${item}** сейчас: ${list} (${spend}).`,
+    canBuy: (list: string, spend: string) => `Можно купить сейчас: ${list} (${spend}).`,
+    then: (label: string, short: string) => ` Затем ${label}: не хватает ${short}.`,
+    next: (label: string, cost: string, short: string) =>
+      `Следующая покупка: **${label}** (${cost}). Не хватает ${short}.`,
+  },
+
+  shop: {
+    recipeOf: (item: string) => `рецепт ${item}`,
+  },
+
+  search: {
+    placeholder: 'Найти предмет или сувенир',
+    placeholderSouvenir: 'Найти сувенир',
+    aria: 'Найдите предмет или сувенир, чтобы добавить. Enter добавляет первый результат.',
+    item: 'Предмет',
+    itemEn: (en: string) => `Предмет · ${en}`,
+    souvenir: (tag: string) => `Сувенир · ${tag}`,
+    add: 'добавить',
+    haveMore: (qty: number) => `есть ${qty} · ещё один`,
+    mark: 'отметить',
+    unmark: 'отмечен · снять',
+    nothing: 'С таким названием ничего не найдено.',
+  },
+
+  bag: {
+    title: 'Инвентарь',
+    remove: (item: string) => `Убрать ${item} из инвентаря`,
+    empty: 'Пусто. Ищите по названию или нажимайте на компоненты предметов.',
+    emptyFromGame: 'Сейчас у героя нет предметов из билда.',
+  },
+
+  souvenirs: {
+    title: 'Сувениры',
+    namesNote:
+      'Названия предметов, способностей и боссов — как в Dota на русском. У некоторых сувениров в файлах игры есть только английское название, поэтому они на английском.',
+    customPlaceholder: 'Нашли другой? Введите название',
+    customAria: 'Найденный сувенир',
+    add: 'Добавить',
+    mark: (name: string) => `Отметить ${name}`,
+    remove: (name: string) => `Удалить ${name}`,
+    byYou: 'Добавлен вами',
+    extraTag: 'Доп.',
+    marked: (n: number) => `${n} ${plural(n, 'отмечен', 'отмечены', 'отмечено')}`,
+    limit: 'Достигнут предел добавленных сувениров.',
+  },
+
+  items: {
+    title: 'Предметы билда',
+    help: 'Откройте предмет, чтобы увидеть дерево компонентов. Нажмите на каждый компонент, который у вас уже есть: панель вычтет его из недостающего. Если отметить собранный компонент (например, Sange), его части сами уйдут из инвентаря.',
+    total: (gold: string) => `Всего ${gold}.`,
+    done: 'Готово',
+    have: 'есть',
+    recipe: (gold: string) => `+ рецепт ${gold}`,
+  },
+
+  info: {
+    title: 'Навыки и примочки',
+    skills: 'Навыки',
+    exchange: 'Странный обмен',
+    augments: 'Примочки по этапам',
+  },
+
+  team: {
+    title: 'Соберите команду из четырёх',
+    poolAria: 'Доступные герои',
+    full: 'Команда собрана. Для замены нажмите на героя в команде, чтобы убрать его.',
+    presets: 'Проверенные составы',
+    slot: (n: number) => `Место ${n}`,
+    remove: (name: string) => `Убрать ${name} из команды`,
+    use: 'Выбрать',
+  },
+
+  perks: {
+    title: 'Странный обмен: каким сделать дерево',
+    pointsQuestion: 'Сколько у вас очков?',
+    rangeAria: 'Очки Странного обмена',
+    cogsFor: 'Шестерни на эти очки',
+    treeAria: 'Рекомендуемое дерево',
+    goals: 'Цели для любого героя',
+    suggestion: (hero: string, rows: string) => `Рекомендация для **${hero}**${rows ? `: ${rows}` : ''}.`,
+    points: (n: number) => `${n} ${pointsWord(n)}`,
+    spent: (n: number) => `${n} оч.`,
+    nextGoal: 'Следующая цель: ',
+    goalAt: (points: number, more: number, cogs: string) =>
+      `Нужно ${points} ${pointsWord(points)}: ещё ${more} (Шестерни: ${cogs}).`,
+    maxed: '**Вы достигли предела очков.** Теперь остаётся только перераспределять их при смене героя.',
+    onlySmall: 'Отсюда до предела очков рекомендация заполняет только мелкие узлы.',
+    left: (n: number) => `Остаётся ${n} ${pointsWord(n)}: следующий узел рекомендации стоит больше.`,
+    cogs: (cogs: string) => `Шестерни: ${cogs}`,
+    sources: (text: string) => `Источники: ${text}`,
+  },
+
+  bosses: {
+    title: 'Шпаргалка по боссам',
+  },
+
+  foot: {
+    sources: 'Источники: ',
+    open: (url: string) => `Открыть ${url} в браузере`,
+    tail: (others: string, date: string, version: string) =>
+      `${others}. Данные от ${date}; проверяйте после каждого патча. Версия ${version}.`,
+  },
+
+  live: {
+    missing: 'Интеграция с Dota не установлена на этом ПК.',
+    busy: 'Другая программа использует тот же порт. Пробую снова автоматически.',
+    error: 'Не удалось включить приём данных от Dota.',
+    refused: (n: string) => `Пришёл запрос с неверным ключом (${n}). Ничего не использовано.`,
+    off: 'Выключено: герой, золото и предметы — только вручную.',
+    receiving: 'Включено. Сейчас идут данные из Dota.',
+    on: 'Включено. Герой, золото и предметы берутся из Dota, когда вы играете.',
+    recordOff: 'На случай нового патча: сохраняет на этом ПК всё, что присылает Dota.',
+    packets: (n: number, shown: string) => `${shown} ${plural(n, 'пакет', 'пакета', 'пакетов')}`,
+    saved: (n: number, shown: string) =>
+      `${shown} ${plural(n, 'снимок сохранён', 'снимка сохранено', 'снимков сохранено')}`,
+    full: ' Достигнут предел места: снимки больше не сохраняются.',
+    recording: (packets: string, saved: string, full: string) => `Запись: ${packets}, ${saved}.${full}`,
+    recordOn: (saved: string, full: string) => `Включена. ${saved}.${full}`,
+    recordingTag: ' · запись',
+    onlyRecording: (n: string) => `Запись того, что присылает Dota. Пакетов: ${n}.`,
+    menu: 'Dota открыта. Ожидание матча Балагана безумия.',
+    notCirco: 'Dota присылает данные, но это не матч Балагана безумия.',
+    unknownHero: (name: string) => `Вы играете за ${name}: для этого героя в панели нет советов.`,
+    waitingPick: 'Матч Балагана безумия: ожидание выбора героя.',
+    fromGame: (hero: string) => `Из игры: ${hero}, золото и предметы.`,
+    stopped: 'Dota перестала присылать данные. Золото и предметы снова можно менять.',
+    recordWaiting: 'Запись включена. Ожидание Dota.',
+  },
+
+  toast: {
+    undo: 'Отменить',
+    runReset: (hero: string) => `Забег за ${hero} сброшен.`,
+    newMatch: (hero: string) => `Новый матч: сувениры и акт для ${hero} сброшены.`,
+    heroFromGame: 'Герой берётся из игры. Чтобы выбрать вручную, выключите «Автозаполнение» в меню.',
+  },
+
+  bootError: (err: string) => `Не удалось запустить панель: ${err}`,
+
+  tray: {
+    show: 'Показать',
+    hide: 'Скрыть',
+    compact: 'Компактный режим',
+    clickThrough: 'Сквозные клики',
+    keepFocus: 'Не забирать фокус у игры',
+    recenter: 'Вернуть окно на экран',
+    help: 'Справка и горячие клавиши',
+    quit: 'Выход',
+  },
+
+  shortcuts: {
+    toggle: 'Показать или скрыть',
+    clickThrough: 'Сквозные клики (клики идут в игру сквозь панель)',
+    mode: 'Компактный или полный режим',
+  },
+};

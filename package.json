@@ -28,6 +28,7 @@
     "gsi": "node scripts/gsi-config.mjs",
     "mode": "node scripts/mode-data.mjs",
     "heroes": "node scripts/hero-data.mjs",
+    "i18n": "node scripts/i18n.mjs",
     "site": "node scripts/site.mjs",
     "dist": "npm run test && npm run build && electron-builder --win nsis --x64 --publish never"
   },

@@ -1,0 +1,277 @@
+import type { UiText } from './pt-BR';
+
+/**
+ * Inglês: as mesmas chaves de pt-BR.ts. Termos do modo como o jogo escreve em inglês (Cogs, Strange
+ * Exchange, Souvenirs, Augments, Act).
+ */
+
+/** Junta nomes: "a", "a and b", "a, b and c". */
+const list = (names: string[]): string =>
+  names.length < 2 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+
+const plural = (n: number, one: string, many: string): string => (n === 1 ? one : many);
+
+/** Posição na ordem: 1st, 2nd, 3rd, 4th, 11th, 21st. */
+const ordinal = (n: number): string => {
+  const tens = n % 100;
+  const suffix = tens >= 11 && tens <= 13 ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] ?? 'th');
+  return `${n}${suffix}`;
+};
+
+export const en: UiText = {
+  common: {
+    list,
+    ordinal,
+    fromGame: 'from game',
+    missing: (gold: string) => `need ${gold}`,
+  },
+
+  bar: {
+    options: 'Options',
+    modeAria: 'Switch between compact and full mode',
+    toCompact: 'Back to compact mode (Ctrl+Shift+M)',
+    toFull: 'Open full mode (Ctrl+Shift+M)',
+    hideAria: 'Hide the panel',
+    hideTitle: 'Hide (Ctrl+Shift+O)',
+  },
+
+  menu: {
+    opacity: 'Background opacity',
+    clickThrough: 'Click-through',
+    clickThroughHint: 'Click the game through the panel. To switch back: Ctrl+Shift+C',
+    keepFocus: "Don't take focus from the game",
+    keepFocusHint: 'The panel only takes the keyboard when you type in a field',
+    live: 'Auto-fill',
+    record: 'Record what the game sends',
+    language: 'Language',
+    languageAuto: 'Automatic',
+    help: 'Help and shortcuts',
+    donate: 'Support the project ❤',
+    donateHint: 'Opens the donation page in your browser',
+    quit: 'Quit the app',
+  },
+
+  through: 'Click-through on. **Ctrl+Shift+C** to click the panel again.',
+
+  help: {
+    title: 'Before you play',
+    borderless:
+      'For the panel to show on top of the game, put Dota in **Borderless window**: Settings, Video tab, check "Use advanced settings" and pick it under "Display mode". In "Exclusive fullscreen" no window shows on top.',
+    safe: "This app is just a window on top: it doesn't touch Dota or read its memory. The icon in the Windows tray also shows, hides and closes the panel.",
+    ok: 'Got it',
+    keyBusy: (label: string) => `${label}. Shortcut taken by another program: use the tray icon.`,
+  },
+
+  notice: {
+    backup: 'The data file was corrupted. I restored the last good copy.',
+    reset:
+      "The data file was corrupted and couldn't be recovered: the panel started over. The old file was kept as state.json.corrupt.",
+  },
+
+  pick: {
+    aria: 'Hero and act',
+    stagesAria: 'Where you are in the run',
+    heroesAria: 'Choose your hero',
+    change: 'Change',
+    close: 'Close',
+    heroTitle: (name: string) => `${name}. Click to change hero.`,
+    heroFromGameTitle: (name: string) => `${name}. The hero comes from the game.`,
+    free: 'Free',
+    unlock: (how: string) => `To unlock: ${how}`,
+    stageGuess: 'Act guessed from your spot on the map. Wrong? Click the right one.',
+  },
+
+  stages: { 1: 'Act 1', 2: 'Act 2', 3: 'Act 3', 4: 'Cogliacci' },
+
+  tabs: {
+    aria: 'Sections',
+    run: 'Current run',
+    team: 'Team',
+    perks: 'Strange Exchange',
+    bosses: 'Bosses',
+  },
+
+  run: {
+    title: (hero: string) => `Your ${hero} run`,
+    reset: 'New run',
+    partners: (names: string) => `Does better with ${names}.`,
+  },
+
+  tips: {
+    title: 'What to do now',
+    nextSkill: (name: string, ult: boolean, level: number, max: number) =>
+      `Next skill point: **${name}** (${ult ? 'ult, ' : ''}${level}/${max}).`,
+    gotIt: 'Got it',
+    showMore: (n: number) => `Show ${n} more ${plural(n, 'tip', 'tips')}`,
+    showLess: 'Show fewer tips',
+  },
+
+  queue: {
+    title: 'Build queue',
+    gold: 'Gold now',
+    goldFromGame: 'Gold comes from the game.',
+    current: 'Next up',
+    canClose: 'You can complete it now.',
+    goldShort: (gold: string) => `With your gold you need ${gold} more.`,
+    pieceTitle: 'Click when you buy or find this piece',
+    haveItem: 'I have this item',
+    allPieces: (item: string) => `**${item}** has all its pieces.`,
+    allPiecesShop: (item: string) => `**${item}** has all its pieces: build it in the shop.`,
+    built: 'Built it',
+    ready: (n: number, total: number) => `Ready ${n}/${total}:`,
+    more: (n: number) => `And ${n} more in the queue (see Build items).`,
+    allDone: 'Every item on the list is ready.',
+    empty: 'Queue empty: every item in the build is ready.',
+    closes: (item: string, list: string, spend: string) => `You can complete **${item}** now: ${list} (${spend}).`,
+    canBuy: (list: string, spend: string) => `You can buy now: ${list} (${spend}).`,
+    then: (label: string, short: string) => ` Then ${label}: need ${short} more.`,
+    next: (label: string, cost: string, short: string) => `Next buy: **${label}** (${cost}). Need ${short} more.`,
+  },
+
+  shop: {
+    recipeOf: (item: string) => `${item} recipe`,
+  },
+
+  search: {
+    placeholder: 'Search item or souvenir',
+    placeholderSouvenir: 'Search souvenir',
+    aria: 'Search an item or souvenir to add. Enter adds the first result.',
+    item: 'Item',
+    itemEn: (en: string) => `Item · ${en}`,
+    souvenir: (tag: string) => `Souvenir · ${tag}`,
+    add: 'add',
+    haveMore: (qty: number) => `have ${qty} · one more`,
+    mark: 'mark',
+    unmark: 'marked · unmark',
+    nothing: 'Nothing found with that name.',
+  },
+
+  bag: {
+    title: 'Bag',
+    remove: (item: string) => `Remove ${item} from the bag`,
+    empty: "Empty. Search by name or click the items' pieces.",
+    emptyFromGame: 'No build items on the hero right now.',
+  },
+
+  souvenirs: {
+    title: 'Souvenirs',
+    namesNote:
+      'Item, ability and boss names are as in Dota in English. Some souvenirs only have an English name in the game files, so they stay in English.',
+    customPlaceholder: 'Found another? Type its name',
+    customAria: 'Souvenir found',
+    add: 'Add',
+    mark: (name: string) => `Mark ${name}`,
+    remove: (name: string) => `Remove ${name}`,
+    byYou: 'Added by you',
+    extraTag: 'Extra',
+    marked: (n: number) => `${n} marked`,
+    limit: 'Limit of added souvenirs reached.',
+  },
+
+  items: {
+    title: 'Build items',
+    help: 'Open an item to see its component tree. Click each piece you already have: the panel takes it off what you still need. When you mark a built piece (like Sange), its parts leave the bag on their own.',
+    total: (gold: string) => `Total ${gold}.`,
+    done: 'Done',
+    have: 'have',
+    recipe: (gold: string) => `+ recipe ${gold}`,
+  },
+
+  info: {
+    title: 'Skills and augments',
+    skills: 'Skills',
+    exchange: 'Strange Exchange',
+    augments: 'Augments by phase',
+  },
+
+  team: {
+    title: 'Build a team of four',
+    poolAria: 'Available heroes',
+    full: 'Team full. To swap, click a hero in the team to remove them.',
+    presets: 'Tested team comps',
+    slot: (n: number) => `Slot ${n}`,
+    remove: (name: string) => `Remove ${name} from the team`,
+    use: 'Use',
+  },
+
+  perks: {
+    title: 'Strange Exchange: how to set up the tree',
+    pointsQuestion: 'How many points do you have?',
+    rangeAria: 'Points in the Strange Exchange',
+    cogsFor: 'Cogs to get these points',
+    treeAria: 'Suggested tree',
+    goals: 'Goals for any hero',
+    suggestion: (hero: string, rows: string) => `Suggestion for **${hero}**${rows ? `: ${rows}` : ''}.`,
+    points: (n: number) => `${n} ${plural(n, 'point', 'points')}`,
+    spent: (n: number) => `${n} pt`,
+    nextGoal: 'Next goal: ',
+    goalAt: (points: number, more: number, cogs: string) => `At ${points} points: ${more} to go (${cogs} Cogs).`,
+    maxed: "**You've hit the points limit.** Now just redistribute them when you switch heroes.",
+    onlySmall: 'From here to the points limit, the suggestion only fills small nodes.',
+    left: (n: number) => `${n} ${plural(n, 'point', 'points')} left: the next node in the suggestion costs more.`,
+    cogs: (cogs: string) => `${cogs} Cogs`,
+    sources: (text: string) => `Sources: ${text}`,
+  },
+
+  bosses: {
+    title: 'Bosses cheat sheet',
+  },
+
+  foot: {
+    sources: 'Sources: ',
+    open: (url: string) => `Open ${url} in the browser`,
+    tail: (others: string, date: string, version: string) =>
+      `${others}. Data from ${date}; check again after each patch. Version ${version}.`,
+  },
+
+  live: {
+    missing: 'The Dota integration is not installed on this PC.',
+    busy: "Another program is using the same port. I'll keep trying on my own.",
+    error: "I couldn't start listening to Dota.",
+    refused: (n: string) => `A request came in with the wrong key (${n}). Nothing was used.`,
+    off: 'Off: hero, gold and items by hand only.',
+    receiving: 'On. Receiving from Dota now.',
+    on: 'On. Hero, gold and items come from Dota when you play.',
+    recordOff: 'For when a new patch comes out: saves on this PC everything Dota sends.',
+    packets: (n: number, shown: string) => `${shown} ${plural(n, 'packet', 'packets')}`,
+    saved: (n: number, shown: string) => `${shown} ${plural(n, 'snapshot saved', 'snapshots saved')}`,
+    full: " Space limit reached: I'm not saving any more snapshots.",
+    recording: (packets: string, saved: string, full: string) => `Recording: ${packets}, ${saved}.${full}`,
+    recordOn: (saved: string, full: string) => `On. ${saved}.${full}`,
+    recordingTag: ' · recording',
+    onlyRecording: (n: string) => `Recording what Dota sends: ${n} packets.`,
+    menu: 'Dota is open. Waiting for a Midway of Madness match.',
+    notCirco: "Dota is sending, but the match isn't Midway of Madness.",
+    unknownHero: (name: string) => `You're playing ${name}: the panel has no tips for this hero.`,
+    waitingPick: 'Midway of Madness match: waiting for the hero pick.',
+    fromGame: (hero: string) => `From the game: ${hero}, gold and items.`,
+    stopped: 'Dota stopped sending. Gold and items can be edited again.',
+    recordWaiting: 'Recording on. Waiting for Dota.',
+  },
+
+  toast: {
+    undo: 'Undo',
+    runReset: (hero: string) => `${hero} run reset.`,
+    newMatch: (hero: string) => `New match: ${hero}'s souvenirs and act reset.`,
+    heroFromGame: 'The hero comes from the game. To pick by hand, turn off "Auto-fill" in the menu.',
+  },
+
+  bootError: (err: string) => `Couldn't start the panel: ${err}`,
+
+  tray: {
+    show: 'Show',
+    hide: 'Hide',
+    compact: 'Compact mode',
+    clickThrough: 'Click-through',
+    keepFocus: "Don't take focus from the game",
+    recenter: 'Bring the window back on screen',
+    help: 'Help and shortcuts',
+    quit: 'Quit',
+  },
+
+  shortcuts: {
+    toggle: 'Show or hide',
+    clickThrough: 'Click-through (click the game through the panel)',
+    mode: 'Compact or full mode',
+  },
+};

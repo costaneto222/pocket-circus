@@ -4,6 +4,7 @@
  */
 import { DATA, pt } from './data';
 import type { HeroRun, Inv, Tip, TipCondition, TipEntry } from './types';
+import { ptBR, type UiText } from './ui-text/pt-BR';
 
 const R = DATA.recipes;
 
@@ -56,8 +57,8 @@ export function shoppingList(name: string, inv: Inv, out: ShopEntry[] = []): Sho
   return out;
 }
 
-export function shopLabel(entry: ShopEntry): string {
-  return entry.kind === 'recipe' ? `receita de ${pt(entry.name)}` : pt(entry.name);
+export function shopLabel(entry: ShopEntry, text: UiText = ptBR): string {
+  return entry.kind === 'recipe' ? text.shop.recipeOf(pt(entry.name)) : pt(entry.name);
 }
 
 /** Põe um item na mochila; se for montado, as partes dele saem da mochila. */
@@ -418,7 +419,7 @@ function rank(query: string, candidates: string[]): number {
 }
 
 /** Busca itens (nome em português ou inglês) e lembranças do herói. */
-export function search(query: string, heroId: string, run: HeroRun, limit = 6): SearchHit[] {
+export function search(query: string, heroId: string, run: HeroRun, limit = 6, text: UiText = ptBR): SearchHit[] {
   const q = normalize(query);
   if (!q) return [];
   const hits: { hit: SearchHit; score: number; order: number }[] = [];
@@ -433,7 +434,7 @@ export function search(query: string, heroId: string, run: HeroRun, limit = 6): 
           kind: 'souvenir',
           key: s.id,
           label: s.name,
-          sub: `Lembrança · ${DATA.heroes.tags[s.tag]}`,
+          sub: text.search.souvenir(DATA.heroes.tags[s.tag]),
           owned: Boolean(run.have[s.id]),
         },
         // Lembrança do herói vem antes de item com a mesma força de casamento.
@@ -453,7 +454,7 @@ export function search(query: string, heroId: string, run: HeroRun, limit = 6): 
           kind: 'item',
           key: name,
           label: ptName,
-          sub: ptName === name ? 'Item' : `Item · ${name}`,
+          sub: ptName === name ? text.search.item : text.search.itemEn(name),
           owned: qty > 0,
         },
         score,

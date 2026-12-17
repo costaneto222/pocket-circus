@@ -159,13 +159,25 @@ test('exceção aprovada: só escuta, só neste PC, só com a integração insta
   }
 });
 
-test('o único link que o app abre é uma fonte de dados em https, no navegador do usuário', () => {
+test('o app só abre, no navegador do usuário, uma fonte de dados em https ou a página de doações do projeto', () => {
   const all = codeFiles.map((f) => stripComments(read(f))).join('\n');
-  assert.equal(all.match(/openExternal/g)?.length, 1, 'openExternal aparece uma vez só');
+  assert.equal(all.match(/openExternal/g)?.length, 2, 'openExternal aparece duas vezes só');
   assert.match(all, /source\.url\.startsWith\(["']https:\/\/["']\)\)\s*void\s+shell\.openExternal\(source\.url\)/);
+  assert.match(all, /void\s+shell\.openExternal\(DONATE_URL\[language\(\)\.ui\]\)/);
   assert.doesNotMatch(all, /shell\.(openPath|showItemInFolder|trashItem|writeShortcutLink)/);
   const meta = JSON.parse(read(join(root, 'data', 'meta.json'))) as { sources: { url: string }[] };
   for (const s of meta.sources) assert.ok(s.url.startsWith('https://'), s.url);
+  // A página de doações: só os 4 endereços fixos da página do projeto, um por língua da tela.
+  // (sem stripComments: o "//" dos endereços pareceria comentário)
+  const donate = read(join(root, 'src', 'main', 'main.ts')).match(/const DONATE_URL: Record<Lang, string> = \{([^}]*)\};/)?.[1] ?? '';
+  const urls = donate.match(/['"][^'"]*:\/\/[^'"]*['"]/g)?.map((u) => u.slice(1, -1)) ?? [];
+  assert.deepEqual(urls.sort(), [
+    'https://costaneto222.github.io/pocket-circus/#donate',
+    'https://costaneto222.github.io/pocket-circus/es/#donate',
+    'https://costaneto222.github.io/pocket-circus/pt-br/#donate',
+    'https://costaneto222.github.io/pocket-circus/ru/#donate',
+  ]);
+  assert.doesNotMatch(donate.replace(/['"][^'"]*['"]/g, ''), /[^\s:,'"a-zA-Z-]/, 'só endereços fixos, sem conta nem variável');
 });
 
 test('a janela roda isolada: sem Node na página, com sandbox e sem rede', () => {
