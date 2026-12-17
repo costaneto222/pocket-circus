@@ -23,9 +23,9 @@
 <header class="top">
   <a class="brand" href="#top"><img src="{{@base}}assets/icon.png" alt="" width="32" height="32"><span>Pocket Circus</span></a>
   <nav class="nav" aria-label="{{nav.label}}">
-    <a href="#how">{{nav.how}}</a>
     <a href="#ban">{{nav.ban}}</a>
     <a href="#safe">{{nav.safe}}</a>
+    <a href="#how">{{nav.how}}</a>
     <a href="#faq">{{nav.faq}}</a>
     <a class="nav-donate" href="#donate">{{nav.donate}}</a>
   </nav>
@@ -45,6 +45,20 @@
       <a class="btn btn-ghost" href="{{@repo}}">{{hero.source}}</a>
     </div>
     <p class="fine">{{hero.fine}}</p>
+  </section>
+
+  <section class="block" id="ban">
+    <h2>{{ban.title}}</h2>
+    <p class="lead">{{ban.lead}}</p>
+    {{list:ban.items}}
+    <p class="note">{{ban.honest}}</p>
+  </section>
+
+  <section class="block" id="safe">
+    <h2>{{safe.title}}</h2>
+    <p class="lead">{{safe.lead}}</p>
+    {{olist:safe.steps}}
+    <p class="note">{{safe.page}}</p>
   </section>
 
   <section class="block" id="what">
@@ -74,20 +88,6 @@
       <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></td><td>{{how.keys.c}}</td></tr>
     </table>
     <p class="note">{{how.keys.note}}</p>
-  </section>
-
-  <section class="block" id="ban">
-    <h2>{{ban.title}}</h2>
-    <p class="lead">{{ban.lead}}</p>
-    {{list:ban.items}}
-    <p class="note">{{ban.honest}}</p>
-  </section>
-
-  <section class="block" id="safe">
-    <h2>{{safe.title}}</h2>
-    <p class="lead">{{safe.lead}}</p>
-    {{olist:safe.steps}}
-    <p class="note">{{safe.page}}</p>
   </section>
 
   <section class="block" id="faq">
