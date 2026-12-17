@@ -33,10 +33,15 @@ const k = require('./lib.cjs').setup(root, scratch);
     k.check('clique real em "Entendi" fecha a dica', s.help === false);
     k.check('…e o jogo continua com o foco', f.pid === arena.pid, JSON.stringify(f));
 
+    p = await ov.at('#hero-btn');
+    k.os('click', p.x, p.y); await k.sleep(300);
+    f = k.fg();
+    k.check('clique real em "Trocar" abre a grade de heróis', await ov.page.evaluate(() => !document.getElementById('heroes').hidden));
+    k.check('…e o jogo continua com o foco', f.pid === arena.pid, JSON.stringify(f));
     p = await ov.at('#heroes [data-id="largo"]');
     k.os('click', p.x, p.y); await k.sleep(300);
     s = await ov.state(); f = k.fg();
-    k.check('clique real troca o herói', s.hero === 'largo', s.hero);
+    k.check('clique real troca o herói e fecha a grade', s.hero === 'largo' && await ov.page.evaluate(() => document.getElementById('heroes').hidden), s.hero);
     k.check('…e o jogo continua com o foco', f.pid === arena.pid, JSON.stringify(f));
     k.check('clique no overlay não vaza para o jogo', (await arena.clicks()) === clicks0, `${await arena.clicks()} x ${clicks0}`);
 

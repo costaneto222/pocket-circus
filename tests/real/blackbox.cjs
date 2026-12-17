@@ -15,8 +15,11 @@ const measure = (page, sel) => page.evaluate((s) => { const b = document.querySe
     win = (await ref.info()).bounds;
     pos.dismiss = await measure(ref.page, '[data-act="dismiss-help"]');
     await ref.page.click('[data-act="dismiss-help"]');
+    pos.heroBtn = await measure(ref.page, '#hero-btn');
+    await ref.page.click('#hero-btn');
     pos.gyro = await measure(ref.page, '#heroes [data-id="gyro"]');
     pos.largo = await measure(ref.page, '#heroes [data-id="largo"]');
+    await ref.page.click('#hero-btn');
     pos.q = await measure(ref.page, '#q');
     pos.menu = await measure(ref.page, '#b-menu');
     await ref.page.click('#b-menu');
@@ -44,6 +47,7 @@ const measure = (page, sel) => page.evaluate((s) => { const b = document.querySe
 
     const c0 = await arena.clicks();
     k.os('click', ...S(pos.dismiss)); await k.sleep(500);
+    k.os('click', ...S(pos.heroBtn)); await k.sleep(600);
     k.os('click', ...S(pos.gyro)); await k.sleep(900);
     cap('p2-gyro');
     k.check('empacotado: cliques no painel não vazam para o jogo nem tiram o foco', (await arena.clicks()) === c0 && k.fg().pid === arena.pid);
@@ -78,9 +82,10 @@ const measure = (page, sel) => page.evaluate((s) => { const b = document.querySe
     const cA = await arena.clicks();
     k.os('keys', 'ctrl+shift+C'); await k.sleep(600);
     cap('p6b-through');
-    k.os('click', ...S(pos.largo)); await k.sleep(900);
+    k.os('click', ...S(pos.heroBtn)); await k.sleep(900);
     k.check('empacotado: com clique atravessa, o clique vai para o jogo e o painel não muda', (await arena.clicks()) === cA + 1 && readState().hero === 'gyro', `jogo ${(await arena.clicks()) - cA}, herói ${readState().hero}`);
     k.os('keys', 'ctrl+shift+C'); await k.sleep(600);
+    k.os('click', ...S(pos.heroBtn)); await k.sleep(600);
     k.os('click', ...S(pos.largo)); await k.sleep(900);
     k.check('empacotado: desligando o clique atravessa, o painel volta a receber o clique', readState().hero === 'largo' && (await arena.clicks()) === cA + 1, `jogo ${(await arena.clicks()) - cA}, herói ${readState().hero}`);
 

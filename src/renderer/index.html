@@ -69,8 +69,11 @@
     <p class="notice" id="notice" hidden></p>
 
     <section class="pick" aria-label="Herói e ato">
-      <div class="seg" id="heroes" role="group" aria-label="Herói"></div>
+      <div class="seg">
+        <button class="segb hero-btn" type="button" id="hero-btn" data-act="hero-menu" aria-expanded="false" aria-controls="heroes"></button>
+      </div>
       <div class="seg" id="stages" role="group" aria-label="Momento da run"></div>
+      <div class="hero-grid" id="heroes" role="group" aria-label="Escolha o herói" hidden></div>
       <p class="stage-note" id="stage-note" hidden></p>
     </section>
 
@@ -84,6 +87,7 @@
             <button class="btn ghost" type="button" data-act="reset">Nova run</button>
           </div>
           <p class="mut" id="rating"></p>
+          <p class="mut" id="partners" hidden></p>
         </section>
 
         <section class="sec s-near">

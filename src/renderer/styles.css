@@ -93,6 +93,18 @@ button{cursor:pointer}
 .segb:hover{background:rgb(255 255 255/.14)}
 .segb[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--red)}
 .pick{display:grid;gap:4px;flex:none}
+.hero-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;background:#fff;border-color:#fff;color:var(--red);text-shadow:none}
+.hero-btn:hover{background:#fff}
+.hero-btn .hn{overflow:hidden;text-overflow:ellipsis}
+.hero-btn .chev{flex:none;padding:2px 8px;border-radius:999px;background:rgb(200 40 60/.12);font-size:12px;font-weight:700}
+.hero-btn.open .chev{background:var(--red);color:#fff}
+.hero-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px;padding:8px;border-radius:12px;background:rgb(0 0 0/.35)}
+.hero-grid[hidden]{display:none}
+.hg{grid-column:1/-1;margin:4px 2px 0;color:var(--mut);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.hg:first-child{margin-top:0}
+.heroc{min-height:40px;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--soft);font-weight:700;font-size:14px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heroc:hover{background:rgb(255 255 255/.14)}
+.heroc[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--red);text-shadow:none}
 
 .sec{flex:none;padding:10px 12px;border-radius:12px;background:var(--soft)}
 .sec>h2,.sec>.row{margin-bottom:8px}
@@ -306,6 +318,7 @@ span.chip,span.nd{cursor:default}
 .app[data-mode=compact] .view:not(#v-run),
 .app[data-mode=compact] #run-title,
 .app[data-mode=compact] #rating,
+.app[data-mode=compact] #partners,
 .app[data-mode=compact] .fold>.mut{display:none}
 .app[data-mode=compact] #v-run{display:flex;flex-direction:column;gap:10px}
 .app[data-mode=compact] .col-main,
@@ -321,6 +334,8 @@ span.chip,span.nd{cursor:default}
 .app[data-mode=compact] .s-head .row{margin:0}
 .app[data-mode=compact] .s-head .btn{width:100%}
 .app[data-mode=compact] .it{grid-template-columns:44px minmax(0,1fr)}
+.app[data-mode=compact] .hero-grid{grid-template-columns:repeat(3,minmax(0,1fr));padding:6px}
+.app[data-mode=compact] .heroc{min-height:38px;padding:0 6px;font-size:13px;text-align:center}
 .app[data-mode=compact] .it .tag{grid-column:2;justify-self:start}
 
 /* ---------- modo completo: duas colunas e abas ---------- */

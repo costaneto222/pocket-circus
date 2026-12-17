@@ -47,13 +47,16 @@ const k = require('./lib.cjs').setup(root, scratch);
     k.os('keys', 'ctrl+shift+C'); await k.sleep(400);
     s = await ov.state();
     k.check('Ctrl+Shift+C liga o clique atravessa (aviso aparece)', s.through === true);
-    let p = await ov.at('#heroes [data-id="gyro"]');
+    let p = await ov.at('#hero-btn');
     k.os('click', p.x, p.y); await k.sleep(300);
     s = await ov.state();
-    k.check('com clique atravessa, o clique passa para o jogo', (await arena.clicks()) === c0 + 1 && s.hero === 'lc', `jogo ${await arena.clicks()} x ${c0 + 1}, herói ${s.hero}`);
+    const gridShut = () => ov.page.evaluate(() => document.getElementById('heroes').hidden);
+    k.check('com clique atravessa, o clique passa para o jogo', (await arena.clicks()) === c0 + 1 && s.hero === 'lc' && (await gridShut()), `jogo ${await arena.clicks()} x ${c0 + 1}, herói ${s.hero}`);
     await cap('r2-click-through');
     k.os('keys', 'ctrl+shift+C'); await k.sleep(400);
-    p = await ov.at('#heroes [data-id="gyro"]'); // o aviso some e o layout sobe: recalcula
+    p = await ov.at('#hero-btn'); // o aviso some e o layout sobe: recalcula
+    k.os('click', p.x, p.y); await k.sleep(300);
+    p = await ov.at('#heroes [data-id="gyro"]');
     k.os('click', p.x, p.y); await k.sleep(300);
     s = await ov.state();
     k.check('Ctrl+Shift+C de novo: o painel volta a receber cliques', s.through === false && s.hero === 'gyro' && (await arena.clicks()) === c0 + 1, JSON.stringify({ through: s.through, hero: s.hero }));

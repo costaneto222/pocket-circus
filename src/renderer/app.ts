@@ -68,6 +68,8 @@ let sliding = false;
 let nearChoice: string | null | undefined;
 let nearOpenNow: string | null = null;
 let tipsExpanded = false;
+/** A grade "Trocar herói" está aberta. */
+let heroMenu = false;
 const openTrees = new Set<string>();
 const foldOpen: Record<string, boolean> = {};
 let toastTimer = 0;
@@ -115,28 +117,56 @@ function part(id: string, key: unknown, draw: () => void): void {
 
 /* ------------------------------------------------------------------ telas */
 
+/** Heróis em grupos pelo jeito de liberar ("Grátis" primeiro), cada grupo em ordem alfabética. */
+function heroGroups(): { label: string; ids: string[] }[] {
+  const groups = new Map<string, string[]>([['Grátis', []]]);
+  for (const id of DATA.heroes.order) {
+    const label = DATA.heroes.heroes[id]?.unlock || 'Grátis';
+    if (!groups.has(label)) groups.set(label, []);
+    groups.get(label)!.push(id);
+  }
+  const byName = (a: string, b: string): number =>
+    (DATA.heroes.heroes[a]?.name ?? a).localeCompare(DATA.heroes.heroes[b]?.name ?? b, 'pt-BR');
+  return [...groups].filter(([, ids]) => ids.length).map(([label, ids]) => ({ label, ids: ids.sort(byName) }));
+}
+
 function renderPick(): void {
   const compact = ui.mode === 'compact';
   // Com o jogo mandando o herói, trocar à mão não vale: o próximo pacote trocaria de volta.
   const locked = liveRun();
-  $('heroes').replaceChildren(
-    ...DATA.heroes.order.map((id) => {
-      const d = DATA.heroes.heroes[id] as HeroData;
-      const other = locked && id !== state.hero;
-      return h(
-        'button',
-        {
-          type: 'button',
-          class: 'segb',
-          'data-act': 'hero',
-          'data-id': id,
-          'aria-pressed': String(id === state.hero),
-          disabled: other,
-          title: other ? `${d.name}. O herói vem do jogo.` : d.name,
-        },
-        compact ? d.short : d.name,
-      );
-    }),
+  if (locked) heroMenu = false;
+  const d = hero();
+  const btn = $('hero-btn');
+  btn.replaceChildren(
+    h('span', { class: 'hn' }, compact ? d.short : d.name),
+    locked
+      ? h('span', { class: 'live-tag' }, 'do jogo')
+      : h('span', { class: 'chev' }, heroMenu ? 'Fechar' : 'Trocar'),
+  );
+  btn.setAttribute('aria-expanded', String(heroMenu));
+  btn.classList.toggle('open', heroMenu);
+  btn.title = locked ? `${d.name}. O herói vem do jogo.` : `${d.name}. Toque para trocar de herói.`;
+  const grid = $('heroes');
+  grid.hidden = !heroMenu;
+  grid.replaceChildren(
+    ...heroGroups().flatMap((g) => [
+      h('p', { class: 'hg' }, g.label === 'Grátis' ? 'Grátis' : `Para liberar: ${g.label}`),
+      ...g.ids.map((id) => {
+        const hd = DATA.heroes.heroes[id] as HeroData;
+        return h(
+          'button',
+          {
+            type: 'button',
+            class: 'heroc',
+            'data-act': 'hero',
+            'data-id': id,
+            'aria-pressed': String(id === state.hero),
+            title: hd.name,
+          },
+          compact ? hd.short : hd.name,
+        );
+      }),
+    ]),
   );
   const r = run();
   $('stages').replaceChildren(
@@ -489,6 +519,12 @@ function renderInfo(): void {
   const d = hero();
   $('run-title').textContent = `Sua run de ${d.name}`;
   $('rating').textContent = d.rating;
+  const partners = (DATA.teams.heroes[state.hero]?.partners ?? []).map((p) => DATA.teams.heroes[p.id]?.name ?? p.id);
+  const with_ = $('partners');
+  with_.hidden = partners.length === 0;
+  with_.textContent = partners.length
+    ? `Ganha mais com ${partners.length > 1 ? `${partners.slice(0, -1).join(', ')} e ${partners.at(-1)}` : partners[0]}.`
+    : '';
   $('skills').replaceChildren(...d.skills.map((s) => h('li', null, s)));
   $('skill-note').textContent = d.skillNote;
   $('exch').replaceChildren(...d.exchange.map((x, i) => h('span', null, `${i + 1}º ${x}`)));
@@ -534,14 +570,16 @@ function renderTeam(): void {
     }),
   );
   $('pool').replaceChildren(
-    ...Object.entries(heroes).map(([id, d]) => {
-      const on = state.team.includes(id);
-      return h(
-        'button',
-        { type: 'button', class: 'poolb', 'data-act': 'team-toggle', 'data-id': id, 'aria-pressed': String(on), disabled: !on && full },
-        d.name,
-      );
-    }),
+    ...Object.entries(heroes)
+      .sort(([, a], [, b]) => a.name.localeCompare(b.name, 'pt-BR'))
+      .map(([id, d]) => {
+        const on = state.team.includes(id);
+        return h(
+          'button',
+          { type: 'button', class: 'poolb', 'data-act': 'team-toggle', 'data-id': id, 'aria-pressed': String(on), disabled: !on && full },
+          d.name,
+        );
+      }),
   );
   $('team-hint').hidden = !full;
   $('checks').replaceChildren(
@@ -652,7 +690,7 @@ function renderGame(): void {
     return;
   }
   const r = run();
-  part('pick', [state.hero, r.stage, r.stageAuto, liveRun(), ui.mode], renderPick);
+  part('pick', [state.hero, r.stage, r.stageAuto, liveRun(), ui.mode, heroMenu], renderPick);
   renderRun();
   renderLive();
 }
@@ -899,8 +937,21 @@ function applyHit(kind: string | undefined, key: string | undefined): void {
 }
 
 const actions: Record<string, (d: DOMStringMap) => void> = {
+  'hero-menu': () => {
+    if (liveRun()) {
+      toast('O herói vem do jogo. Para escolher à mão, desligue "Preencher sozinho" no menu.');
+      return;
+    }
+    heroMenu = !heroMenu;
+    renderPick();
+  },
   hero: (d) => {
-    if (!d.id || !DATA.heroes.heroes[d.id] || d.id === state.hero || liveRun()) return;
+    if (!d.id || !DATA.heroes.heroes[d.id] || liveRun()) return;
+    heroMenu = false;
+    if (d.id === state.hero) {
+      renderPick();
+      return;
+    }
     switchHero(d.id);
     commit();
   },
@@ -1115,6 +1166,10 @@ function wire(): void {
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !$('menu').hidden) setMenu(false);
+    else if (e.key === 'Escape' && heroMenu) {
+      heroMenu = false;
+      renderPick();
+    }
   });
 
   const opacity = input('opacity');

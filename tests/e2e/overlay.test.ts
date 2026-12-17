@@ -14,9 +14,19 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, describe, test } from 'node:test';
 import { _electron as electron, type ElectronApplication, type Page } from 'playwright-core';
+import { DATA, pt } from '../../src/shared/data';
 
 const root = process.cwd();
 const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
+
+/** Peça sem receita dentro de um item: os testes seguem a build dos dados, não os números de um patch. */
+function firstPiece(item: string): string {
+  const parts = DATA.recipes[item]?.components;
+  return parts?.length ? firstPiece(parts[0]!) : item;
+}
+const LC_BUILD = DATA.heroes.heroes.lc!.items.map((i) => i.name);
+/** Uma peça do primeiro item da build do Legion (o mais perto com a bolsa vazia). */
+const LC_PIECE = firstPiece(LC_BUILD[0]!);
 
 interface Running {
   app: ElectronApplication;
@@ -93,6 +103,12 @@ function view(page: Page) {
     tips: [...document.querySelectorAll('#tips li')].map((li) => li.textContent ?? ''),
     opacity: document.getElementById('app')!.style.getPropertyValue('--a'),
   }));
+}
+
+/** Troca de herói como o jogador: abre "Trocar" e toca no herói da grade. */
+async function pickHero(page: Page, id: string): Promise<void> {
+  await page.click('#hero-btn');
+  await page.click(`#heroes [data-id="${id}"]`);
 }
 
 function trayMenu(app: ElectronApplication, label: string): Promise<void> {
@@ -215,7 +231,7 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     const lc = await view(page);
     assert.equal(lc.hero, 'lc');
     assert.ok(lc.tips.length >= 1 && lc.tips.length <= 4, 'no compacto aparecem no máximo quatro dicas');
-    await page.click('#heroes [data-id="gyro"]');
+    await pickHero(page, 'gyro');
     const gyro = await view(page);
     assert.equal(gyro.hero, 'gyro');
     assert.notDeepEqual(gyro.tips, lc.tips);
@@ -224,7 +240,36 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     assert.equal(late.stage, '4');
     assert.notDeepEqual(late.tips, gyro.tips);
     await page.click('#stages [data-id="1"]');
-    await page.click('#heroes [data-id="lc"]');
+    await pickHero(page, 'lc');
+  });
+
+  test('"Trocar herói" abre a grade com os 31, grátis primeiro; escolher ou Esc fecha', async () => {
+    const page = run.page;
+    const grid = () =>
+      page.evaluate(() => ({
+        open: !document.getElementById('heroes')!.hidden,
+        groups: [...document.querySelectorAll('#heroes .hg')].map((g) => g.textContent),
+        heroes: document.querySelectorAll('#heroes [data-act="hero"]').length,
+        button: document.getElementById('hero-btn')!.textContent,
+        expanded: document.getElementById('hero-btn')!.getAttribute('aria-expanded'),
+      }));
+    assert.equal((await grid()).open, false, 'começa fechada');
+    await page.click('#hero-btn');
+    let g = await grid();
+    assert.deepEqual({ open: g.open, heroes: g.heroes, expanded: g.expanded }, { open: true, heroes: 31, expanded: 'true' });
+    assert.equal(g.groups[0], 'Grátis');
+    assert.match(g.groups[1] ?? '', /^Para liberar: /);
+    await page.click('#heroes [data-id="axe"]');
+    g = await grid();
+    assert.equal(g.open, false, 'escolher fecha a grade');
+    assert.match(g.button, /^Axe/);
+    assert.equal((await view(page)).hero, 'axe');
+    assert.match((await page.textContent('#tips li')) ?? '', /Raging Rotor|lembrança/);
+    await page.click('#hero-btn');
+    await page.keyboard.press('Escape');
+    assert.equal((await grid()).open, false, 'Esc fecha');
+    await pickHero(page, 'lc');
+    assert.equal((await view(page)).hero, 'lc');
   });
 
   test('"Fila da build" mostra o item da vez e os seguintes, e o ouro diz o que dá para comprar agora', async () => {
@@ -261,17 +306,22 @@ describe('uso normal, da primeira abertura até reabrir', () => {
 
     await page.fill('#q', 'botas de vel');
     assert.match((await page.textContent('#hits .hit.first')) ?? '', /Botas de Velocidade/);
-    await page.press('#q', 'Enter');
-    let v = await view(page);
-    assert.ok(v.bag.some((b) => b.startsWith('Botas de Velocidade')), v.bag.join(' | '));
-    assert.equal(await page.inputValue('#q'), '', 'o campo limpa para a próxima busca');
-    assert.equal(await missing(), before - 500);
-
     await page.fill('#q', 'boots of speed');
     assert.match((await page.textContent('#hits .hit.first')) ?? '', /Botas de Velocidade/);
-    await page.fill('#q', 'commanders warhorn');
+
+    // Uma peça do item mais perto: Enter adiciona e o que falta cai o preço dela.
+    const piece = pt(LC_PIECE);
+    await page.fill('#q', piece.toLowerCase());
+    assert.ok(((await page.textContent('#hits .hit.first')) ?? '').includes(piece), piece);
+    await page.press('#q', 'Enter');
+    let v = await view(page);
+    assert.ok(v.bag.some((b) => b.startsWith(piece)), v.bag.join(' | '));
+    assert.equal(await page.inputValue('#q'), '', 'o campo limpa para a próxima busca');
+    assert.equal(await missing(), before - DATA.recipes[LC_PIECE]!.cost);
+
+    await page.fill('#q', 'chifre de guerra');
     const hit = page.locator('#hits .hit[data-kind="souvenir"]').first();
-    assert.match((await hit.textContent()) ?? '', /Commander's Warhorn/);
+    assert.match((await hit.textContent()) ?? '', /Chifre de Guerra da Comandante/);
     await hit.click();
     assert.equal(await page.$$eval('#souv .ck[aria-pressed=true]', (els) => els.length), 1, 'a lembrança ficou marcada');
 
@@ -303,18 +353,18 @@ describe('uso normal, da primeira abertura até reabrir', () => {
 
   test('cada herói guarda a própria run', async () => {
     const page = run.page;
-    await page.click('#heroes [data-id="gyro"]');
+    await pickHero(page, 'gyro');
     let v = await view(page);
     assert.deepEqual(v.bag, []);
     assert.equal(v.gold, '');
     await page.fill('#gold', '2750');
     await page.click('#stages [data-id="3"]');
-    await page.click('#heroes [data-id="lc"]');
+    await pickHero(page, 'lc');
     v = await view(page);
     assert.equal(v.gold, '1234');
     assert.equal(v.stage, '1');
     assert.equal(v.bag.length, 1);
-    await page.click('#heroes [data-id="gyro"]');
+    await pickHero(page, 'gyro');
   });
 
   test('o modo completo abre maior e mostra as quatro abas com conteúdo', async () => {
@@ -403,7 +453,7 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     assert.equal(saved.hero, 'gyro');
     assert.deepEqual({ gold: saved.runs.gyro?.gold, stage: saved.runs.gyro?.stage }, { gold: 2750, stage: 3 });
     assert.equal(saved.runs.lc?.gold, 1234);
-    assert.deepEqual(saved.runs.lc?.inv, { 'Boots of Speed': 1 });
+    assert.deepEqual(saved.runs.lc?.inv, { [LC_PIECE]: 1 });
     assert.deepEqual(saved.runs.lc?.have, { warhorn: true });
     const win = JSON.parse(readFileSync(join(dir, 'window.json'), 'utf8')) as { mode: string; opacity: number; tipSeen: boolean; bounds: Record<string, unknown> };
     assert.equal(win.mode, 'compact');
@@ -419,7 +469,7 @@ describe('uso normal, da primeira abertura até reabrir', () => {
       { hero: 'gyro', stage: '3', gold: '2750', help: false, opacity: '0.55', mode: 'compact', through: false },
     );
     assert.deepEqual((await windowInfo(run.app)).bounds, boundsBefore);
-    await run.page.click('#heroes [data-id="lc"]');
+    await pickHero(run.page, 'lc');
     assert.equal((await view(run.page)).bag.length, 1);
     assert.deepEqual(run.errors, [], 'sem erros na página');
   });
@@ -534,7 +584,7 @@ describe('o que o jogo envia: preencher sozinho (ligado) e gravar em arquivo (de
         bagTag: !document.getElementById('bag-live')!.hidden,
         stageNote: !document.getElementById('stage-note')!.hidden,
         bagButtons: document.querySelectorAll('#bag button').length,
-        heroLocked: document.querySelectorAll('#heroes button:disabled').length,
+        heroLocked: document.querySelector('#hero-btn .live-tag')?.textContent ?? '',
       };
     });
   }
@@ -610,9 +660,13 @@ describe('o que o jogo envia: preencher sozinho (ligado) e gravar em arquivo (de
     const l = await live(page);
     assert.deepEqual(
       { readOnly: l.goldReadOnly, goldTag: l.goldTag, bagTag: l.bagTag, bagButtons: l.bagButtons, heroLocked: l.heroLocked, tone: l.tone },
-      { readOnly: true, goldTag: true, bagTag: true, bagButtons: 0, heroLocked: 3, tone: 'live' },
+      { readOnly: true, goldTag: true, bagTag: true, bagButtons: 0, heroLocked: 'do jogo', tone: 'live' },
     );
     assert.match((await page.textContent('#tips li.skill')) ?? '', /Próximo ponto de habilidade: /);
+    // Com o herói vindo do jogo, "Trocar" não abre a grade: avisa de onde vem o herói.
+    await page.click('#hero-btn');
+    assert.equal(await page.evaluate(() => document.getElementById('heroes')!.hidden), true);
+    assert.match((await page.textContent('#toast')) ?? '', /O herói vem do jogo/);
     // Com os itens vindo do jogo, as peças do item da vez não são botões.
     assert.equal(await page.$$eval('#near .nr-b button[data-act="add"]', (els) => els.length), 0);
     assert.equal(await page.getAttribute('#q', 'placeholder'), 'Buscar lembrança');
@@ -633,7 +687,12 @@ describe('o que o jogo envia: preencher sozinho (ligado) e gravar em arquivo (de
     v = await view(page);
     assert.equal(v.gold, '351');
     assert.equal(v.bag.length, 5);
-    assert.match((await page.textContent('#near .qdone')) ?? '', /Prontos 4\/10/);
+    // A fila marca como prontos os itens da build que já estão na bolsa.
+    const owned = LC_BUILD.map(pt).filter((n) => v.bag.some((b) => b === n || b.startsWith(`${n} `)));
+    const qdone = (await page.textContent('#near .qdone')) ?? '';
+    assert.ok(owned.length > 0, v.bag.join(' | '));
+    assert.ok(qdone.startsWith(`Prontos ${owned.length}/${LC_BUILD.length}`), qdone);
+    for (const n of owned) assert.ok(qdone.includes(n), `${n} em "${qdone}"`);
 
     assert.deepEqual(files(join(dir, 'sonda')), [], 'com a gravação desligada, nada vai para a sonda');
     const routes = readdirSync(join(dir, 'trajetos'));
@@ -650,6 +709,37 @@ describe('o que o jogo envia: preencher sozinho (ligado) e gravar em arquivo (de
     assert.doesNotMatch(all, /76561190000000001|777001|Jogador Secreto|chave-do-teste/, 'nada pessoal nem a chave em arquivo');
     assert.deepEqual(run.errors, []);
     assert.equal(existsSync(join(dir, 'error.log')), false);
+    await close(run);
+    run = undefined;
+  });
+
+  test('outro herói vindo do jogo: o painel troca para ele e sugere a habilidade dele', async () => {
+    const port = await freePort();
+    const dir = dirWith({ 'window.json': { v: 2, tipSeen: true }, 'gsi.json': { v: 1, port, token: TOKEN } });
+    run = await launch(dir);
+    const page = run.page;
+    // A mesma partida gravada, como se fosse com o Axe: outro herói, outras habilidades, mesmo ritmo.
+    const AXE: Record<string, string> = {
+      legion_commander_overwhelming_odds_dc: 'axe_counter_helix_dc',
+      legion_commander_press_the_attack: 'axe_berserkers_call_dc',
+      legion_commander_moment_of_courage_dc: 'axe_battle_hunger_dc',
+      legion_commander_gladiators_unite: 'axe_culling_blade_dc',
+    };
+    for (let i = 1; i <= 21; i++) {
+      const p = real(i) as { hero?: { name?: string }; abilities?: Record<string, { name: string }>; map?: { matchid?: string } };
+      if (p.hero?.name) p.hero.name = 'npc_dota_hero_axe';
+      for (const a of Object.values(p.abilities ?? {})) a.name = AXE[a.name] ?? a.name;
+      if (p.map) p.map.matchid = 'teste-axe';
+      assert.equal(await send(port, TOKEN, p as Record<string, unknown>), 200);
+      await sleep(300);
+    }
+    await stripSays(page, 'Do jogo: Axe');
+    const v = await view(page);
+    assert.equal(v.hero, 'axe');
+    assert.match((await page.textContent('#hero-btn')) ?? '', /Axe.*do jogo/);
+    assert.match((await page.textContent('#tips li.skill')) ?? '', /Próximo ponto de habilidade: (Contraespiral|Fome de Batalha|Grito do Furioso|Lâmina de Abate)/);
+    assert.match((await page.textContent('#near')) ?? '', /Chifre de Minotauro/, 'a fila é a build do Axe');
+    assert.deepEqual(run.errors, []);
     await close(run);
     run = undefined;
   });
