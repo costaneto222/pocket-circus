@@ -69,6 +69,9 @@ muestra, oculta, cambia de modo y cierra la app.
   inventario. Los urgentes, en rojo. Con los datos del juego, el primer consejo es tu **próximo punto de habilidad**.
 - **Cola de la build**: los objetos en orden, empezando por el actual, cuánto oro falta y lo que **puedes comprar
   ahora mismo**. Cada objeto y cada recuerdo lleva **su icono del juego**, para encontrarlo en la tienda de un vistazo.
+- **Fijar un objeto** arriba de la cola cuando quieres hacerlo antes; los fijados siguen el orden en que los fijaste.
+  La búsqueda encuentra cualquier objeto que la app conoce, aunque no esté en tu build, y también lo fija. El
+  objeto fijado sale solo de la cola cuando está listo.
 - **Oro** y **búsqueda de objetos o recuerdos**.
 - **Nueva partida** reinicia solo el héroe actual, con 10 segundos para **Deshacer**.
 

@@ -24,7 +24,8 @@ outro programa.
 - Estado (0.8.0): **preenchimento automático pronto** (herói, ouro, itens, ato por palpite, partida nova,
   próxima habilidade, fila da build e "dá para comprar agora"), **os 31 heróis do modo** com build, dicas e
   parceiros (pesquisa de 16/12/2026), o app **em 4 línguas** (pt-BR, en, es, ru; segue o Windows ou o menu
-  "Idioma") e **o ícone do jogo ao lado de cada item e lembrança**. Decisões em `docs/kickoff-fase-3.md` e `docs/kickoff-fase-4.md`.
+  "Idioma"), **o ícone do jogo ao lado de cada item e lembrança** e **itens fixados no topo da fila** (também
+  de fora da build, pela busca; saem sozinhos quando ficam prontos). Decisões em `docs/kickoff-fase-3.md` e `docs/kickoff-fase-4.md`.
 - Links que o app abre no navegador: as fontes dos dados (`meta.json`) e a página de doações (`DONATE_URL` em
   `src/main/main.ts`, 4 endereços fixos). O teste de segurança trava os dois.
 - O instalador (`build/installer.nsh`) acha o Dota pelo Steam e **pergunta** se instala a integração (mostra o
@@ -48,7 +49,7 @@ outro programa.
 - Planejador da Troca Estranha (aba do modo completo): `treePlan` em `engine.ts` segue a ordem de compra de
   `perks.json` (`plan`: ❤ Adicional, Poder, Sobrevivência e Loja, depois as 3 linhas do herói em `heroes.json`
   `exchange`). Mostra só a sugestão (o jogo não envia a árvore do jogador). Os pontos ficam em `state.json`.
-- `src/shared/`: regras puras (`engine.ts`: receitas, fila, "dá para comprar agora"; `game.ts`: leitura do
+- `src/shared/`: regras puras (`engine.ts`: receitas, fila e itens fixados, "dá para comprar agora"; `game.ts`: leitura do
   pacote do jogo, palpite de ato, próxima habilidade), estado e limites (`state.ts`), dados, tipos e canais.
 - Línguas: `src/shared/i18n.ts` (escolha da língua), `src/shared/ui-text/` (textos da tela; `pt-BR.ts` é a fonte,
   en/es/ru com as mesmas chaves), `data/i18n/<língua>.json` (textos dos dados, com o hash do português de cada

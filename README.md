@@ -65,6 +65,9 @@ switches mode and closes the app.
   in red. With game data, the first tip is your **next skill point**.
 - **Build queue**: items in order, starting with the current one, how much gold is missing and what you **can
   buy right now**. Every item and souvenir shows **its icon from the game**, so you spot it in the shop at a glance.
+- **Pin an item** to the top of the queue when you want to build it first; pinned items go in the order you pin
+  them. The search finds any item the app knows, even outside your build, and pins it too. A pinned item leaves
+  the queue on its own once it is built.
 - **Gold** and **item or souvenir search**.
 - **New run** resets only the current hero, with 10 seconds to **Undo**.
 

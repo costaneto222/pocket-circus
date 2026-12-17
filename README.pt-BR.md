@@ -66,6 +66,9 @@ esconde, troca o modo e fecha o app.
   vermelho, o que é urgente. A primeira dica, com os dados do jogo, é o **próximo ponto de habilidade**.
 - **Fila da build**: os itens na ordem, começando pelo da vez, com quanto ouro falta e o que **dá para comprar
   agora**. Cada item e cada lembrança aparece com **o ícone do jogo**, para você achar na loja de bate-pronto.
+- **Fixar um item** no topo da fila quando você quer fazer ele antes; os fixados seguem a ordem em que você fixou.
+  A busca acha qualquer item que o app conhece, mesmo fora da build, e fixa também. O item fixado sai da fila
+  sozinho quando fica pronto.
 - **Ouro agora** e **Buscar item ou lembrança** (aceita nome em português ou inglês, sem acento).
 - **Nova run** zera só o herói atual, com 10 segundos para **Desfazer**.
 
