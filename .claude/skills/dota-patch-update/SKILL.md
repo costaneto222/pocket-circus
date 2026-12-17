@@ -1,6 +1,6 @@
 ---
 name: dota-patch-update
-description: Atualiza o Circo de Bolso depois de um patch do Dota 2 ou do modo Circo da Loucura (Midway of Madness) — lê os arquivos do modo instalados (só leitura) com "npm run mode -- check", regrava a tabela de nomes do jogo, aponta receitas, custos, habilidades, lembranças e chefes que mudaram, confere o que o jogo mandou nas partidas guardadas (itens e habilidades desconhecidos, acerto do palpite de ato) e fecha com os testes. Use quando o Costa disser "saiu patch", "atualizou o Dota", "o modo mudou", "item novo não aparece", "o painel não reconhece meu herói", "o palpite de ato errou muito", ou pedir para atualizar dados, nomes ou propriedades novas do modo.
+description: Atualiza o Circo de Bolso depois de um patch do Dota 2 ou do modo Circo da Loucura (Midway of Madness) — lê os arquivos do modo instalados (só leitura) com "npm run mode -- check", regrava a tabela de nomes do jogo, aponta receitas, custos, habilidades, lembranças e chefes que mudaram, confere o que o jogo mandou nas partidas guardadas (itens e habilidades desconhecidos, acerto do palpite de ato), refaz as builds dos heróis com pesquisa em paralelo (npm run heroes) e fecha com os testes. Use quando o Costa disser "saiu patch", "atualizou o Dota", "o modo mudou", "item novo não aparece", "o painel não reconhece meu herói", "herói novo", "as builds estão velhas", "o meta mudou", "o palpite de ato errou muito", ou pedir para atualizar dados, nomes ou propriedades novas do modo.
 ---
 
 # Atualizar o Circo de Bolso depois de um patch
@@ -26,6 +26,8 @@ O check sai com código 1 quando a tabela de nomes está desatualizada. Leia cad
 |---|---|
 | Arquivos do jogo que mudaram | Se for "nada", o patch não mexeu no modo: pule para o passo 3. |
 | Tabela de nomes | `npm run mode -- write` regrava `data/game-names.json` (itens, heróis, habilidades, nomes oficiais em português) e `data/mode-source.json` (SHA-1 de cada arquivo lido). |
+| Itens que as builds e dicas usam e recipes.json ainda não tem | O `write` acrescenta a `data/recipes.json`, com peças e custo tirados do modo (custo = peças + receita). |
+| Heróis jogáveis sem dados no painel | O patch trouxe herói novo: faça o passo 4 só para ele. |
 | Itens do painel sem nome interno | O item saiu ou mudou de nome no modo. Atualize `data/recipes.json` e as builds em `data/heroes.json` (pergunte ao Costa o substituto). |
 | Receitas e custos | Só aviso. Corrija `data/recipes.json` quando o custo total ou as peças mudarem. Preço "declarado" diferente da soma: a loja do jogo decide; confira com o Costa numa partida. |
 | Nome em português | O app já mostra o nome do jogo. Nada a fazer. |
@@ -62,7 +64,25 @@ Aí: `npm run mode -- acts --write` junta os pontos das partidas guardadas em `d
 ponto é o que o painel mostrava, então só vale para partida em que o Costa corrigiu os erros). Partida com o
 mapa novo e sem correções: refaça os pontos pelo relógio, como na nota do `acts.json`.
 
-## 4. Fechar
+## 4. Builds dos heróis (herói novo, mudança de balanço, "as builds estão velhas")
+Os dados de cada herói (lembranças com etiqueta, fila da build, ordem de habilidades, Troca Estranha,
+aprimoramentos, dicas, papel e parceiros) vêm de duas fontes, lidas por ajudantes em paralelo:
+dotacounterpick (números de milhões de partidas, vale quando as fontes discordam) e midwaymadness.org (guia por
+herói). Endereços e regras: `hero-research.md`, nesta pasta.
+1. Pergunte ao Costa, na rodada única, quais heróis refazer (todos, os que mudaram no patch, só o novo).
+2. `npm run heroes -- ref "<scratchpad>/heroes"`: escreve o material de referência tirado dos arquivos do modo
+   (habilidades com nome interno, aprimoramentos, loja, lembranças, ids).
+3. Copie `hero-research.md` para a pasta de trabalho trocando `WORK` pelo caminho dela e dispare ajudantes em
+   paralelo (cerca de 4 heróis cada), cada um lendo esse arquivo. Um deles também escreve o `_meta.json`
+   (composições, time padrão, como cada herói é liberado e a força de cada um): veja o pedido usado na sessão de
+   16/12/2026 no fim do `hero-research.md`. Herói revisado mantém o id das lembranças (o progresso salvo usa o id).
+4. `npm run heroes -- merge "<scratchpad>/heroes" --dry` confere item fora da loja, lembrança desconhecida e falta
+   de dados; sem `--dry` grava `data/heroes.json`, `tips.json`, `skills.json` e `teams.json`.
+5. `npm run mode -- write` (acrescenta as receitas que faltam e liga os nomes do jogo aos heróis), depois
+   `npm run mode -- check` (deve sair com 0) e os testes do passo 5.
+6. Leia o que os ajudantes marcaram em `conflicts` e `unsure`: o que for decisão de conteúdo vai para o Costa.
+
+## 5. Fechar
 1. `npm test` e `npm run test:migration`. Depois de mexer em `recipes.json` ou nas dicas por causa do patch, a
    comparação com o painel original (`circo-de-bolso.html`) deixa de valer para o que mudou: atualize o painel
    original junto, ou registre a diferença no teste com o motivo.

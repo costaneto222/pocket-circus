@@ -2,7 +2,8 @@
 
 Um painel que fica **por cima do Dota 2** enquanto você joga o Circo da Loucura (Midway of Madness) e mostra o
 que fazer agora: dicas por herói e por ato, a fila de itens da build, o que dá para comprar com o seu ouro, a
-próxima habilidade, a composição do time, onde gastar as Engrenagens e a cola dos chefes. Com a integração
+próxima habilidade, a composição do time, onde gastar as Engrenagens e a cola dos chefes. Vale para os 31
+heróis do modo. Com a integração
 oficial do Dota instalada, herói, ouro, itens e ato se preenchem sozinhos.
 
 É só uma janela: ele **não mexe no jogo nem lê a memória dele**.
@@ -40,8 +41,10 @@ esconde, troca o modo e fecha o app.
 
 **Modo compacto** (coluna estreita, para deixar aberto durante a partida):
 
-- Escolha o **herói** e o **ato** (Ato 1, 2, 3 ou Cogliacci). Com "Preencher sozinho" funcionando, os dois
-  vêm do jogo (veja abaixo).
+- **Herói**: o botão de cima mostra o herói atual. **Trocar** abre a grade com os 31, separados em grátis e
+  "para liberar" (100 Engrenagens), cada grupo em ordem alfabética. Tocar num herói escolhe e fecha; Esc também
+  fecha. Com "Preencher sozinho" funcionando, o herói vem do jogo: o botão mostra "do jogo" e não abre a grade.
+- **Ato** (Ato 1, 2, 3 ou Cogliacci): com "Preencher sozinho" funcionando, vem do jogo (veja abaixo).
 - **O que fazer agora**: as dicas mudam conforme o ato, as lembranças marcadas e os itens na mochila. Em
   vermelho, o que é urgente. "Peguei" marca a lembrança citada. "Ver mais dicas" abre o resto. Com os dados
   do jogo, a primeira dica é o **próximo ponto de habilidade** (por exemplo "Momento de Coragem (2/4)").
@@ -79,7 +82,7 @@ programa no seu PC. Com ele, o painel se preenche sozinho.
 - Fica em **opções (engrenagem), "Preencher sozinho"**. Vem **ligado**, mas só funciona no PC onde a
   integração está instalada (abaixo). Sem ela, o painel fica igual ao de antes e não avisa nada.
 - Na partida, a faixa fina do topo diz **"Do jogo: Legion, ouro e itens."** A partir daí:
-  - o **herói** do painel é o do jogo (os outros ficam apagados);
+  - o **herói** do painel é o do jogo, qualquer um dos 31 (o botão do herói mostra "do jogo");
   - **ouro** e **mochila** vêm do jogo e não dá para editar (aparece a etiqueta "do jogo");
   - o **ato** muda sozinho pelo lugar do mapa onde o herói está. É um **palpite**, e o painel avisa. Errou?
     Toque no ato certo: o painel respeita a sua escolha até o herói ir para outro lugar;
@@ -167,8 +170,11 @@ O desinstalador não mexe na pasta do Dota. Se a integração foi instalada, apa
 
 ## Limites conhecidos
 
-- Quatro heróis: Legion Commander, Largo, Gyrocopter e Mirana, com os dados de dezembro de 2026. As fontes
-  estão no rodapé do modo completo. **Confira depois de cada patch do modo.**
+- Os 31 heróis do modo, com os dados de 16 de dezembro de 2026: números do dotacounterpick (milhões de
+  partidas) e guias do midwaymadness.org. Quando os dois discordam, valem os números. Para alguns heróis o guia
+  é curto, e a ordem de habilidades ou de compra foi deduzida dos números: a nota de cada herói ("Skills e
+  aprimoramentos") diz de onde veio. As fontes estão no rodapé do modo completo. **Confira depois de cada
+  patch do modo.**
 - Lembranças são marcadas à mão: o jogo não envia quais você pegou. Sem a integração, ato, ouro e mochila
   também.
 - O ato vem de um palpite pelo lugar do mapa, feito com uma partida gravada. Ele melhora com mais partidas.
@@ -192,6 +198,8 @@ npm run dist                        # gera o instalador em release/
 npm run gsi -- status               # confere a integração com o Dota (install e remove: só com o Costa)
 npm run mode -- check               # compara a tabela de nomes e as receitas com os arquivos do modo
 npm run mode -- acts                # quanto o palpite de ato acertou nas partidas guardadas
+npm run heroes -- ref <pasta>       # material de referência para refazer as builds (roteiro na skill)
+npm run heroes -- merge <pasta>     # junta a pesquisa das builds em data/
 ```
 
 O que cada teste garante:
@@ -200,9 +208,11 @@ O que cada teste garante:
   prova de queda; enquadramento da janela na tela; a trava de segurança; o receptor (chave errada, pedido de
   navegador, pacote grande, só `127.0.0.1`, dados pessoais e chat fora do disco); a leitura do que o jogo envia,
   o palpite de ato e a próxima habilidade, com uma partida real gravada (`tests/fixtures/circo-run.json`).
-- **Migração**: os JSON e as dicas dão exatamente o mesmo resultado do painel original
-  (`circo-de-bolso.html`) em milhares de estados sorteados.
-- **Ponta a ponta**: busca, ouro, abas, Nova run e Desfazer, gravação, arquivo corrompido, bloqueio de rede;
+- **Migração**: o motor do app dá exatamente o mesmo resultado do painel original (`circo-de-bolso.html`) em
+  milhares de estados sorteados. Como os heróis foram revisados depois, a prova usa a cópia congelada dos dados
+  do painel (`tests/fixtures/legacy-data/`).
+- **Ponta a ponta**: escolha de herói pela grade, busca, ouro, abas, Nova run e Desfazer, gravação, arquivo
+  corrompido, bloqueio de rede; a partida reenviada como se fosse de outro herói (Axe);
   a partida real reenviada como o Dota envia (herói, ouro, itens, ato, partida nova com Desfazer, correção do
   ato à mão); sem a integração nada escuta; desligar "Preencher sozinho"; gravar em arquivo; porta ocupada.
 - **Reais** (`tests/real`): foco, atalhos, clique atravessa, arrastar e o app instalado, com mouse e teclado
@@ -214,13 +224,13 @@ O que cada teste garante:
 Roteiro completo: `.claude/skills/dota-patch-update/SKILL.md` (no Claude Code, peça "saiu patch do Dota,
 atualize o Circo de Bolso"). Primeiro passo: `npm run mode -- check`, que lê os arquivos do modo instalados com
 o Dota (só leitura) e diz o que mudou; `npm run mode -- write` regrava `data/game-names.json` (nomes internos do
-jogo e nomes oficiais em português).
+jogo e nomes oficiais em português) e acrescenta a `data/recipes.json` os itens que as builds usam e ainda não
+estavam lá. Herói novo ou builds velhas: a skill tem o passo das builds (`npm run heroes`), com pesquisa em
+paralelo nas duas fontes.
 
-Os dados ficam em `data/*.json`. Dois caminhos:
-
-- Editar os JSON direto (`heroes.json`, `recipes.json`, `pt-br.json`, `bosses.json`, `teams.json`,
-  `perks.json`; as regras das dicas ficam em `tips.json`).
-- Ou atualizar o painel `circo-de-bolso.html` e rodar `npm run extract -- --force`.
+Os dados ficam em `data/*.json` (`heroes.json`, `recipes.json`, `bosses.json`, `teams.json`, `perks.json`,
+`skills.json`; as regras das dicas ficam em `tips.json`). O painel `circo-de-bolso.html` ficou só como
+referência histórica: `npm run extract` não passa por cima dos heróis revisados, nem com `--force`.
 
 Depois: `npm test` (acusa receita com custo errado, item sem tradução, dica citando item que não existe),
 atualize a data em `data/meta.json` e rode `npm run dist`.
