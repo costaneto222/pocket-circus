@@ -477,5 +477,462 @@
       "Tiara of Selemene"
     ],
     "recipe": 400
+  },
+  "Chasm Stone": {
+    "cost": 900
+  },
+  "Havoc Hammer": {
+    "cost": 5300,
+    "components": [
+      "Reaver",
+      "Chasm Stone",
+      "Mithril Hammer"
+    ],
+    "recipe": 0
+  },
+  "Quelling Blade": {
+    "cost": 100
+  },
+  "Broom Handle": {
+    "cost": 600,
+    "components": [
+      "Ring of Protection",
+      "Quelling Blade"
+    ],
+    "recipe": 325
+  },
+  "Sacred Relic": {
+    "cost": 3400
+  },
+  "Penta-Edged Sword": {
+    "cost": 6500,
+    "components": [
+      "Broom Handle",
+      "Broadsword",
+      "Sacred Relic"
+    ],
+    "recipe": 1500
+  },
+  "Quarterstaff": {
+    "cost": 900
+  },
+  "Mask of Madness": {
+    "cost": 1800,
+    "components": [
+      "Morbid Mask",
+      "Quarterstaff"
+    ],
+    "recipe": 0
+  },
+  "Band of Elvenskin": {
+    "cost": 450
+  },
+  "Yasha": {
+    "cost": 2000,
+    "components": [
+      "Blade of Alacrity",
+      "Band of Elvenskin"
+    ],
+    "recipe": 550
+  },
+  "Vindicator's Axe": {
+    "cost": 6250,
+    "components": [
+      "Mask of Madness",
+      "Demon Edge",
+      "Yasha"
+    ],
+    "recipe": 250
+  },
+  "Apex": {
+    "cost": 7800,
+    "components": [
+      "Vambrace",
+      "Reaver"
+    ],
+    "recipe": 3000
+  },
+  "Shawl": {
+    "cost": 450
+  },
+  "Crown": {
+    "cost": 450
+  },
+  "Consecrated Wraps": {
+    "cost": 2600,
+    "components": [
+      "Vitality Booster",
+      "Shawl",
+      "Crown"
+    ],
+    "recipe": 700
+  },
+  "Ring of Tarrasque": {
+    "cost": 1700
+  },
+  "Cloak": {
+    "cost": 900
+  },
+  "Pipe of Insight": {
+    "cost": 3725,
+    "components": [
+      "Ring of Tarrasque",
+      "Cloak",
+      "Shawl"
+    ],
+    "recipe": 675
+  },
+  "Arcanist's Armor": {
+    "cost": 8250,
+    "components": [
+      "Consecrated Wraps",
+      "Pipe of Insight",
+      "Buckler"
+    ],
+    "recipe": 1500
+  },
+  "Trident": {
+    "cost": 7000,
+    "components": [
+      "Kaya",
+      "Sange",
+      "Yasha"
+    ],
+    "recipe": 1000
+  },
+  "Orb of Frost": {
+    "cost": 300
+  },
+  "Eye of Skadi": {
+    "cost": 5900,
+    "components": [
+      "Ultimate Orb",
+      "Ultimate Orb",
+      "Orb of Frost"
+    ],
+    "recipe": 0
+  },
+  "Eul's Scepter of Divinity": {
+    "cost": 2600,
+    "components": [
+      "Staff of Wizardry",
+      "Void Stone",
+      "Wind Lace"
+    ],
+    "recipe": 675
+  },
+  "Wind Waker": {
+    "cost": 6800,
+    "components": [
+      "Eul's Scepter of Divinity",
+      "Mystic Staff"
+    ],
+    "recipe": 1400
+  },
+  "Radiance": {
+    "cost": 4700,
+    "components": [
+      "Sacred Relic",
+      "Talisman of Evasion"
+    ],
+    "recipe": 0
+  },
+  "Crimson Guard": {
+    "cost": 3725,
+    "components": [
+      "Vanguard",
+      "Buckler",
+      "Helm of Iron Will"
+    ],
+    "recipe": 625
+  },
+  "Vermillion Robe": {
+    "cost": 9425,
+    "components": [
+      "Radiance",
+      "Crimson Guard"
+    ],
+    "recipe": 1000
+  },
+  "Meteor Hammer": {
+    "cost": 2750,
+    "components": [
+      "Kaya",
+      "Crown"
+    ],
+    "recipe": 300
+  },
+  "Starforge": {
+    "cost": 6000,
+    "components": [
+      "Meteor Hammer",
+      "Ultimate Orb"
+    ],
+    "recipe": 450
+  },
+  "Blink Dagger": {
+    "cost": 2250
+  },
+  "Arcane Blink": {
+    "cost": 6800,
+    "components": [
+      "Blink Dagger",
+      "Mystic Staff"
+    ],
+    "recipe": 1750
+  },
+  "Wizard Hat": {
+    "cost": 250
+  },
+  "Pavise": {
+    "cost": 1250,
+    "components": [
+      "Wizard Hat",
+      "Fluffy Hat",
+      "Ring of Protection"
+    ],
+    "recipe": 575
+  },
+  "Solar Crest": {
+    "cost": 2575,
+    "components": [
+      "Pavise",
+      "Chainmail",
+      "Wind Lace"
+    ],
+    "recipe": 600
+  },
+  "Shadow Amulet": {
+    "cost": 900
+  },
+  "Glimmer Cape": {
+    "cost": 2150,
+    "components": [
+      "Shadow Amulet",
+      "Shawl"
+    ],
+    "recipe": 800
+  },
+  "Trickster Cloak": {
+    "cost": 5925,
+    "components": [
+      "Solar Crest",
+      "Glimmer Cape"
+    ],
+    "recipe": 1200
+  },
+  "Shiva's Guard": {
+    "cost": 4500,
+    "components": [
+      "Platemail",
+      "Splintmail",
+      "Chasm Stone"
+    ],
+    "recipe": 1250
+  },
+  "Blitz Knuckles": {
+    "cost": 1000
+  },
+  "Monkey King Bar": {
+    "cost": 5000,
+    "components": [
+      "Demon Edge",
+      "Blitz Knuckles",
+      "Quarterstaff"
+    ],
+    "recipe": 900
+  },
+  "Eaglesong": {
+    "cost": 2800
+  },
+  "Butterfly": {
+    "cost": 5000,
+    "components": [
+      "Eaglesong",
+      "Talisman of Evasion",
+      "Quarterstaff"
+    ],
+    "recipe": 0
+  },
+  "Falcon Blade": {
+    "cost": 1125,
+    "components": [
+      "Blades of Attack",
+      "Fluffy Hat",
+      "Sage's Mask"
+    ],
+    "recipe": 250
+  },
+  "Orb of Venom": {
+    "cost": 350
+  },
+  "Mage Slayer": {
+    "cost": 3100,
+    "components": [
+      "Perseverance",
+      "Cloak",
+      "Blades of Attack",
+      "Orb of Venom"
+    ],
+    "recipe": 0
+  },
+  "Prince's Knife": {
+    "cost": 4975,
+    "components": [
+      "Falcon Blade",
+      "Mage Slayer"
+    ],
+    "recipe": 750
+  },
+  "Swift Blink": {
+    "cost": 6800,
+    "components": [
+      "Blink Dagger",
+      "Eaglesong"
+    ],
+    "recipe": 1750
+  },
+  "Oblivion Staff": {
+    "cost": 1625,
+    "components": [
+      "Blitz Knuckles",
+      "Robe of the Magi",
+      "Sage's Mask"
+    ],
+    "recipe": 0
+  },
+  "Orchid Malevolence": {
+    "cost": 3275,
+    "components": [
+      "Oblivion Staff",
+      "Claymore"
+    ],
+    "recipe": 300
+  },
+  "Bloodthorn": {
+    "cost": 6250,
+    "components": [
+      "Orchid Malevolence",
+      "Oblivion Staff"
+    ],
+    "recipe": 1350
+  },
+  "Witch Blade": {
+    "cost": 2775,
+    "components": [
+      "Oblivion Staff",
+      "Chainmail"
+    ],
+    "recipe": 650
+  },
+  "Parasma": {
+    "cost": 5975,
+    "components": [
+      "Witch Blade",
+      "Mystic Staff"
+    ],
+    "recipe": 400
+  },
+  "Diadem": {
+    "cost": 1000
+  },
+  "Phylactery": {
+    "cost": 2600,
+    "components": [
+      "Perseverance",
+      "Diadem"
+    ],
+    "recipe": 200
+  },
+  "Khanda": {
+    "cost": 4600,
+    "components": [
+      "Phylactery",
+      "Crystalys"
+    ],
+    "recipe": 0
+  },
+  "Black King Bar": {
+    "cost": 4050,
+    "components": [
+      "Mithril Hammer",
+      "Ogre Axe"
+    ],
+    "recipe": 1450
+  },
+  "Specialist's Array": {
+    "cost": 2550,
+    "components": [
+      "Blade of Alacrity",
+      "Broadsword"
+    ],
+    "recipe": 550
+  },
+  "Hydra's Breath": {
+    "cost": 5900,
+    "components": [
+      "Specialist's Array",
+      "Dragon Lance",
+      "Orb of Venom"
+    ],
+    "recipe": 1000
+  },
+  "Moon Shard": {
+    "cost": 4000,
+    "components": [
+      "Hyperstone",
+      "Hyperstone"
+    ],
+    "recipe": 0
+  },
+  "Slippers of the Abyss": {
+    "cost": 5700,
+    "components": [
+      "Phase Boots",
+      "Mask of Madness",
+      "Talisman of Evasion"
+    ],
+    "recipe": 1150
+  },
+  "Sange and Yasha": {
+    "cost": 4000,
+    "components": [
+      "Sange",
+      "Yasha"
+    ],
+    "recipe": 0
+  },
+  "Ring of Regen": {
+    "cost": 175
+  },
+  "Tranquil Boots": {
+    "cost": 900,
+    "components": [
+      "Boots of Speed",
+      "Wind Lace",
+      "Ring of Regen"
+    ],
+    "recipe": 0
+  },
+  "Headdress": {
+    "cost": 425
+  },
+  "Drum of Endurance": {
+    "cost": 1625,
+    "components": [
+      "Headdress",
+      "Belt of Strength",
+      "Wind Lace"
+    ],
+    "recipe": 525
+  },
+  "Boots of Bearing": {
+    "cost": 4225,
+    "components": [
+      "Tranquil Boots",
+      "Drum of Endurance",
+      "Ring of Tarrasque"
+    ],
+    "recipe": 0
   }
 }

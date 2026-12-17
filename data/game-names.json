@@ -527,44 +527,56 @@
   },
   "heroes": {
     "npc_dota_hero_arc_warden": {
-      "name": "Arc Warden"
+      "name": "Arc Warden",
+      "id": "arc"
     },
     "npc_dota_hero_axe": {
-      "name": "Axe"
+      "name": "Axe",
+      "id": "axe"
     },
     "npc_dota_hero_bex": {
-      "name": "Bex & Bogg"
+      "name": "Bex & Bogg",
+      "id": "bex"
     },
     "npc_dota_hero_crystal_maiden": {
-      "name": "Crystal Maiden"
+      "name": "Crystal Maiden",
+      "id": "cm"
     },
     "npc_dota_hero_dark_seer": {
-      "name": "Dark Seer"
+      "name": "Dark Seer",
+      "id": "ds"
     },
     "npc_dota_hero_dawnbreaker": {
-      "name": "Dawnbreaker"
+      "name": "Dawnbreaker",
+      "id": "dawn"
     },
     "npc_dota_hero_dazzle": {
-      "name": "Dazzle"
+      "name": "Dazzle",
+      "id": "dazzle"
     },
     "npc_dota_hero_gyrocopter": {
       "name": "Gyrocopter",
       "id": "gyro"
     },
     "npc_dota_hero_hoodwink": {
-      "name": "Hoodwink"
+      "name": "Hoodwink",
+      "id": "hood"
     },
     "npc_dota_hero_invoker": {
-      "name": "Invoker"
+      "name": "Invoker",
+      "id": "invoker"
     },
     "npc_dota_hero_keeper_of_the_light": {
-      "name": "Keeper of the Light"
+      "name": "Keeper of the Light",
+      "id": "kotl"
     },
     "npc_dota_hero_kez": {
-      "name": "Kez"
+      "name": "Kez",
+      "id": "kez"
     },
     "npc_dota_hero_kunkka": {
-      "name": "Kunkka"
+      "name": "Kunkka",
+      "id": "kunkka"
     },
     "npc_dota_hero_largo": {
       "name": "Largo",
@@ -575,59 +587,193 @@
       "id": "lc"
     },
     "npc_dota_hero_lina": {
-      "name": "Lina"
+      "name": "Lina",
+      "id": "lina"
     },
     "npc_dota_hero_marci": {
-      "name": "Marci"
+      "name": "Marci",
+      "id": "marci"
     },
     "npc_dota_hero_mars": {
-      "name": "Mars"
+      "name": "Mars",
+      "id": "mars"
     },
     "npc_dota_hero_mirana": {
       "name": "Mirana",
       "id": "mirana"
     },
     "npc_dota_hero_muerta": {
-      "name": "Muerta"
+      "name": "Muerta",
+      "id": "muerta"
     },
     "npc_dota_hero_oracle": {
-      "name": "Oracle"
+      "name": "Oracle",
+      "id": "oracle"
     },
     "npc_dota_hero_shredder": {
-      "name": "Timbersaw"
+      "name": "Timbersaw",
+      "id": "timber"
     },
     "npc_dota_hero_slark": {
       "name": "Slark"
     },
     "npc_dota_hero_snapfire": {
-      "name": "Snapfire"
+      "name": "Snapfire",
+      "id": "snap"
     },
     "npc_dota_hero_sniper": {
-      "name": "Sniper"
+      "name": "Sniper",
+      "id": "sniper"
     },
     "npc_dota_hero_spirit_breaker": {
-      "name": "Spirit Breaker"
+      "name": "Spirit Breaker",
+      "id": "sb"
     },
     "npc_dota_hero_techies": {
-      "name": "Techies"
+      "name": "Techies",
+      "id": "techies"
     },
     "npc_dota_hero_troll_warlord": {
-      "name": "Troll Warlord"
+      "name": "Troll Warlord",
+      "id": "troll"
     },
     "npc_dota_hero_ursa": {
-      "name": "Ursa"
+      "name": "Ursa",
+      "id": "ursa"
     },
     "npc_dota_hero_venomancer": {
-      "name": "Venomancer"
+      "name": "Venomancer",
+      "id": "veno"
     },
     "npc_dota_hero_void_spirit": {
-      "name": "Void Spirit"
+      "name": "Void Spirit",
+      "id": "void"
     },
     "npc_dota_hero_windrunner": {
-      "name": "Windranger"
+      "name": "Windranger",
+      "id": "wr"
     }
   },
   "abilities": {
+    "arc_warden_flux_dc": {
+      "name": "Fluxo",
+      "max": 4
+    },
+    "arc_warden_magnetic_field_dc": {
+      "name": "Campo Magnético",
+      "max": 4
+    },
+    "arc_warden_spark_wraith_dc": {
+      "name": "Espectro Elétrico",
+      "max": 4
+    },
+    "arc_warden_tempest_double_dc": {
+      "name": "Duplicata Tempestuosa",
+      "max": 3,
+      "ultimate": true
+    },
+    "axe_battle_hunger_dc": {
+      "name": "Fome de Batalha",
+      "max": 4
+    },
+    "axe_berserkers_call_dc": {
+      "name": "Grito do Furioso",
+      "max": 4
+    },
+    "axe_counter_helix_dc": {
+      "name": "Contraespiral",
+      "max": 4
+    },
+    "axe_culling_blade_dc": {
+      "name": "Lâmina de Abate",
+      "max": 3,
+      "ultimate": true
+    },
+    "bex_cosmic_horrors": {
+      "name": "Horrores Cósmicos",
+      "max": 4
+    },
+    "bex_eldritch_grasp": {
+      "name": "Aperto Ancestral",
+      "max": 4
+    },
+    "bex_howling_mass": {
+      "name": "Massa Uivante",
+      "max": 3,
+      "ultimate": true
+    },
+    "bex_shriek": {
+      "name": "Berro de Shuggoth",
+      "max": 4
+    },
+    "crystal_maiden_brilliance_aura_dc": {
+      "name": "Aura Arcana",
+      "max": 4
+    },
+    "crystal_maiden_crystal_nova": {
+      "name": "Explosão Cristalina",
+      "max": 4
+    },
+    "crystal_maiden_freezing_field_dc": {
+      "name": "Campo Congelante",
+      "max": 3,
+      "ultimate": true
+    },
+    "crystal_maiden_frostbite_dc": {
+      "name": "Congelamento",
+      "max": 4
+    },
+    "dark_seer_ion_shell": {
+      "name": "Carapaça Iônica",
+      "max": 4
+    },
+    "dark_seer_surge_dc": {
+      "name": "Surto",
+      "max": 4
+    },
+    "dark_seer_vacuum_dc": {
+      "name": "Vácuo",
+      "max": 4
+    },
+    "dark_seer_wall_of_replica_dc": {
+      "name": "Parede de Réplicas",
+      "max": 3,
+      "ultimate": true
+    },
+    "dawnbreaker_celestial_hammer": {
+      "name": "Martelo Celestial",
+      "max": 4
+    },
+    "dawnbreaker_fire_wreath": {
+      "name": "Quebra-Estrelas",
+      "max": 4
+    },
+    "dawnbreaker_luminosity_dc": {
+      "name": "Luminosidade",
+      "max": 4
+    },
+    "dawnbreaker_solar_guardian": {
+      "name": "Guardiã Solar",
+      "max": 3,
+      "ultimate": true
+    },
+    "dazzle_nothl_projection_dc": {
+      "name": "Projeção de Nothl",
+      "max": 3,
+      "ultimate": true
+    },
+    "dazzle_poison_touch": {
+      "name": "Toque Venenoso",
+      "max": 4
+    },
+    "dazzle_shadow_wave_dc": {
+      "name": "Onda Sombria",
+      "max": 4
+    },
+    "dazzle_shallow_grave": {
+      "name": "Cova Rasa",
+      "max": 4
+    },
     "gyrocopter_call_down": {
       "name": "Lançamento Aéreo",
       "max": 3,
@@ -643,6 +789,103 @@
     },
     "gyrocopter_rocket_barrage_dc": {
       "name": "Artilharia de Foguetes",
+      "max": 4
+    },
+    "hoodwink_acorn_shot": {
+      "name": "Disparo de Bolota",
+      "max": 4
+    },
+    "hoodwink_bushwhack": {
+      "name": "Enredamento",
+      "max": 4
+    },
+    "hoodwink_scurry": {
+      "name": "Correria",
+      "max": 4
+    },
+    "hoodwink_sharpshooter": {
+      "name": "Tiro de Elite",
+      "max": 3,
+      "ultimate": true
+    },
+    "invoker_exort": {
+      "name": "Exort",
+      "max": 8
+    },
+    "invoker_quas": {
+      "name": "Quas",
+      "max": 8
+    },
+    "invoker_wex": {
+      "name": "Wex",
+      "max": 8
+    },
+    "keeper_of_the_light_blinding_light": {
+      "name": "Luz Cegante",
+      "max": 4
+    },
+    "keeper_of_the_light_chakra_magic": {
+      "name": "Magia do Chakra",
+      "max": 4
+    },
+    "keeper_of_the_light_illuminate": {
+      "name": "Iluminar",
+      "max": 4
+    },
+    "keeper_of_the_light_spirit_form": {
+      "name": "Forma Espiritual",
+      "max": 3,
+      "ultimate": true
+    },
+    "kez_echo_slash": {
+      "name": "Corte Ecoante",
+      "max": 4
+    },
+    "kez_falcon_rush": {
+      "name": "Avanço Falcoado",
+      "max": 4
+    },
+    "kez_grappling_claw": {
+      "name": "Garra de Rapina",
+      "max": 4
+    },
+    "kez_kazurai_katana": {
+      "name": "Katana dos Kazurai",
+      "max": 4
+    },
+    "kez_raptor_dance": {
+      "name": "Dança do Raptor",
+      "max": 3,
+      "ultimate": true
+    },
+    "kez_ravens_veil": {
+      "name": "Véu do Corvo",
+      "max": 3,
+      "ultimate": true
+    },
+    "kez_shodo_sai": {
+      "name": "Sai dos Shodo",
+      "max": 4
+    },
+    "kez_talon_toss": {
+      "name": "Desgarrar",
+      "max": 4
+    },
+    "kunkka_ghostship": {
+      "name": "Navio Fantasma",
+      "max": 3,
+      "ultimate": true
+    },
+    "kunkka_tidebringer": {
+      "name": "Emissária da Maré",
+      "max": 4
+    },
+    "kunkka_torrent": {
+      "name": "Torrente",
+      "max": 4
+    },
+    "kunkka_x_marks_the_spot_dc": {
+      "name": "X Marca o Local",
       "max": 4
     },
     "largo_amphibian_rhapsody": {
@@ -679,6 +922,57 @@
       "name": "Forçar o Ataque",
       "max": 4
     },
+    "lina_dragon_slave_dc": {
+      "name": "Dragão Escravo",
+      "max": 4
+    },
+    "lina_fiery_soul": {
+      "name": "Alma Ardente",
+      "max": 4
+    },
+    "lina_laguna_blade": {
+      "name": "Lâmina Laguna",
+      "max": 3,
+      "ultimate": true
+    },
+    "lina_light_strike_array": {
+      "name": "Impacto de Luz Solar",
+      "max": 4
+    },
+    "marci_bodyguard_dc": {
+      "name": "Guarda-Costas",
+      "max": 4
+    },
+    "marci_companion_run": {
+      "name": "Rebote",
+      "max": 4
+    },
+    "marci_grapple_dc": {
+      "name": "Dispor",
+      "max": 4
+    },
+    "marci_unleash": {
+      "name": "Libertar",
+      "max": 3,
+      "ultimate": true
+    },
+    "mars_arena_of_blood_dc": {
+      "name": "Arena Sangrenta",
+      "max": 3,
+      "ultimate": true
+    },
+    "mars_bulwark_dc": {
+      "name": "Baluarte",
+      "max": 4
+    },
+    "mars_gods_rebuke_dc": {
+      "name": "Repreensão Divina",
+      "max": 4
+    },
+    "mars_spear_dc": {
+      "name": "Lança de Marte",
+      "max": 4
+    },
     "mirana_arrow": {
       "name": "Flecha Sagrada",
       "max": 4
@@ -695,90 +989,364 @@
     "mirana_starfall_dc": {
       "name": "Chuva Estelar",
       "max": 4
+    },
+    "muerta_dead_shot": {
+      "name": "Rebatiro",
+      "max": 4
+    },
+    "muerta_gunslinger": {
+      "name": "Pistoleira",
+      "max": 4
+    },
+    "muerta_pierce_the_veil": {
+      "name": "Além do Véu",
+      "max": 3,
+      "ultimate": true
+    },
+    "muerta_the_calling": {
+      "name": "O Chamado",
+      "max": 4
+    },
+    "oracle_false_promise_dc": {
+      "name": "Falsa Promessa",
+      "max": 3,
+      "ultimate": true
+    },
+    "oracle_fates_edict_dc": {
+      "name": "Decreto do Destino",
+      "max": 4
+    },
+    "oracle_fortunes_end_dc": {
+      "name": "Fim da Fortuna",
+      "max": 4
+    },
+    "oracle_purifying_flames_dc": {
+      "name": "Chamas Purificantes",
+      "max": 4
+    },
+    "shredder_chakram": {
+      "name": "Chakram",
+      "max": 3,
+      "ultimate": true
+    },
+    "shredder_reactive_armor_dc": {
+      "name": "Armadura Reativa",
+      "max": 4
+    },
+    "shredder_timber_chain_dc": {
+      "name": "Corrente Arbórea",
+      "max": 4
+    },
+    "shredder_whirling_death_dc": {
+      "name": "Vórtice Mortal",
+      "max": 4
+    },
+    "snapfire_firesnap_cookie": {
+      "name": "Biscoito Energético",
+      "max": 4
+    },
+    "snapfire_lil_shredder": {
+      "name": "Rajada Bélica",
+      "max": 4
+    },
+    "snapfire_mortimer_kisses": {
+      "name": "Beijocas de Mortimer",
+      "max": 3,
+      "ultimate": true
+    },
+    "snapfire_scatterblast": {
+      "name": "Velharia Potente",
+      "max": 4
+    },
+    "sniper_assassinate_dc": {
+      "name": "Assassinar",
+      "max": 3,
+      "ultimate": true
+    },
+    "sniper_headshot_dc": {
+      "name": "Atirar na Cabeça",
+      "max": 4
+    },
+    "sniper_shrapnel": {
+      "name": "Estilhaços",
+      "max": 4
+    },
+    "sniper_take_aim_dc": {
+      "name": "Melhorar Mira",
+      "max": 4
+    },
+    "spirit_breaker_bulldoze": {
+      "name": "Intimidar",
+      "max": 4
+    },
+    "spirit_breaker_charge_of_darkness_dc": {
+      "name": "Investida Sombria",
+      "max": 4
+    },
+    "spirit_breaker_greater_bash_dc": {
+      "name": "Grande Pancada",
+      "max": 4
+    },
+    "spirit_breaker_nether_strike_dc": {
+      "name": "Golpe das Profundezas",
+      "max": 3,
+      "ultimate": true
+    },
+    "techies_land_mines": {
+      "name": "Minas de Proximidade",
+      "max": 3,
+      "ultimate": true
+    },
+    "techies_reactive_tazer_dc": {
+      "name": "Taser Reativo",
+      "max": 4
+    },
+    "techies_sticky_bomb": {
+      "name": "Bomba Pegajosa",
+      "max": 4
+    },
+    "techies_suicide": {
+      "name": "Lançamento!",
+      "max": 4
+    },
+    "troll_warlord_battle_trance": {
+      "name": "Transe de Batalha",
+      "max": 3,
+      "ultimate": true
+    },
+    "troll_warlord_berserkers_rage": {
+      "name": "Ira do Furioso",
+      "max": 4
+    },
+    "troll_warlord_fervor": {
+      "name": "Fervor",
+      "max": 4
+    },
+    "troll_warlord_whirling_axes_melee": {
+      "name": "Machados Giratórios (Corpo a Corpo)",
+      "max": 4
+    },
+    "troll_warlord_whirling_axes_ranged": {
+      "name": "Machados Giratórios (Longo Alcance)",
+      "max": 4
+    },
+    "ursa_earthshock": {
+      "name": "Choque Terrestre",
+      "max": 4
+    },
+    "ursa_enrage": {
+      "name": "Enfurecer",
+      "max": 3,
+      "ultimate": true
+    },
+    "ursa_fury_swipes_dc": {
+      "name": "Garras Furiosas",
+      "max": 4
+    },
+    "ursa_overpower": {
+      "name": "Sobrefortalecer",
+      "max": 4
+    },
+    "venomancer_noxious_plague": {
+      "name": "Praga Nociva",
+      "max": 3,
+      "ultimate": true
+    },
+    "venomancer_plague_ward": {
+      "name": "Sentinela de Praga",
+      "max": 4
+    },
+    "venomancer_snakekiss": {
+      "name": "Picada de Cobra",
+      "max": 4
+    },
+    "venomancer_venomous_gale": {
+      "name": "Bola de Veneno",
+      "max": 4
+    },
+    "void_spirit_aether_remnant_dc": {
+      "name": "Resquício Etéreo",
+      "max": 4
+    },
+    "void_spirit_astral_step": {
+      "name": "Projeção Astral",
+      "max": 3,
+      "ultimate": true
+    },
+    "void_spirit_dissimilate": {
+      "name": "Sumiço",
+      "max": 4
+    },
+    "void_spirit_resonant_pulse_dc": {
+      "name": "Pulso Ressonante",
+      "max": 4
+    },
+    "windrunner_focusfire_dc": {
+      "name": "Disparos Concentrados",
+      "max": 3,
+      "ultimate": true
+    },
+    "windrunner_powershot_dc": {
+      "name": "Disparo Poderoso",
+      "max": 4
+    },
+    "windrunner_shackleshot_dc": {
+      "name": "Amarras",
+      "max": 4
+    },
+    "windrunner_windrun_dc": {
+      "name": "Correr nos Ventos",
+      "max": 4
     }
   },
   "ptBr": {
     "Aether Lens": "Lente do Éter",
     "Aghanim's Scepter": "Cetro de Aghanim",
+    "Apex": "Apogeu",
+    "Arcane Blink": "Translocação Arcana",
+    "Arcanist's Armor": "Proteção do Arcanista",
     "Armlet of Mordiggian": "Bracelete de Mordiggian",
     "Assault Cuirass": "Couraça de Combate",
     "Ballista": "Balista",
+    "Band of Elvenskin": "Braçadeira Élfica",
     "Belt of Strength": "Cinturão da Força",
+    "Black King Bar": "Bastão Preto da Realeza",
     "Blade of Alacrity": "Lâmina da Alacridade",
     "Blades of Attack": "Garras de Ataque",
+    "Blink Dagger": "Adaga de Translocação",
+    "Blitz Knuckles": "Soqueira",
     "Bloodstone": "Pedra de Sangue",
+    "Bloodthorn": "Espinho Sangrento",
+    "Boots of Bearing": "Botas Vigorosas",
     "Boots of Speed": "Botas de Velocidade",
     "Bracer": "Braçadeira",
     "Broadsword": "Espada Larga",
+    "Broom Handle": "Cabo de Vassoura",
     "Buckler": "Broquel",
+    "Butterfly": "Borboleta",
     "Chainmail": "Cota de Malha",
+    "Chasm Stone": "Pedra do Abismo",
     "Circlet": "Tiara",
     "Claymore": "Claymore",
+    "Cloak": "Manto",
+    "Consecrated Wraps": "Faixas Consagradas",
+    "Crimson Guard": "Proteção Carmesim",
+    "Crown": "Coroa",
     "Crystalys": "Cristális",
     "Daedalus": "Dédalo",
     "Demon Edge": "Lâmina Demoníaca",
     "Desolator": "Desoladora",
+    "Diadem": "Diadema",
     "Dragon Lance": "Lança Dracônica",
+    "Drum of Endurance": "Tambor de Resistência",
+    "Eaglesong": "Canto da Águia",
     "Elven Tunic": "Túnica Élfica",
     "Enchanted Quiver": "Aljava Encantada",
     "Energy Booster": "Amplificador de Energia",
+    "Eul's Scepter of Divinity": "Cetro Divino de Eul",
+    "Eye of Skadi": "Olho de Skadi",
     "Fairy's Trinket": "Pingente de Fada",
+    "Falcon Blade": "Lâmina do Falcão",
     "Fluffy Hat": "Chapéu Fofinho",
     "Force Boots": "Botas de Força",
     "Force Staff": "Cajado de Força",
     "Gauntlets of Strength": "Manoplas da Força",
     "Giant's Ring": "Anel do Gigante",
+    "Glimmer Cape": "Capa Cintilante",
     "Gloves of Haste": "Luvas de Ímpeto",
+    "Havoc Hammer": "Martelo da Destruição",
+    "Headdress": "Cocar",
     "Helm of Iron Will": "Elmo da Vontade Férrea",
+    "Hydra's Breath": "Sopro da Hidra",
     "Hyperstone": "Pedra do Ímpeto",
     "Kaya": "Kaya",
     "Keen Optic": "Visor Keen",
+    "Khanda": "Khanda",
+    "Mage Slayer": "Assassina de Magos",
     "Mantle of Intelligence": "Manto da Inteligência",
+    "Mask of Madness": "Máscara da Loucura",
+    "Meteor Hammer": "Martelo Meteorítico",
     "Minotaur Horn": "Chifre de Minotauro",
     "Mithril Hammer": "Martelo de Mítrio",
+    "Monkey King Bar": "Bastão do Rei Macaco",
+    "Moon Shard": "Fragmento Lunar",
     "Morbid Mask": "Máscara Mórbida",
     "Mystic Staff": "Cajado Místico",
+    "Oblivion Staff": "Cajado do Oblívio",
     "Octarine Core": "Núcleo Octarina",
     "Ogre Axe": "Machado do Ogro",
     "Orb of Blight": "Orbe Enferrujado",
+    "Orb of Frost": "Orbe Congelado",
+    "Orb of Venom": "Orbe Venenoso",
+    "Orchid Malevolence": "Orquídea Malevolente",
     "Paladin Sword": "Espada Paladina",
+    "Parasma": "Parasma",
+    "Pavise": "Blindagem",
     "Pelt of the Old Wolf": "Pele do Velho Lobo",
+    "Penta-Edged Sword": "Espada Pentalaminada",
     "Perseverance": "Perseverança",
     "Phase Boots": "Botas de Fase",
+    "Phylactery": "Filactério",
+    "Pipe of Insight": "Cachimbo de Introspecção",
     "Platemail": "Armadura de Placas",
     "Point Booster": "Amplificador de Pontos",
     "Power Treads": "Coturnos do Poder",
+    "Prince's Knife": "Faca do Príncipe",
+    "Quarterstaff": "Bastão",
+    "Quelling Blade": "Machado Supressor",
     "Quickening Charm": "Amuleto da Aceleração",
+    "Radiance": "Resplendor",
     "Reaver": "Devastador",
     "Ring of Basilius": "Anel de Basílio",
     "Ring of Health": "Anel de Vida",
     "Ring of Protection": "Anel de Proteção",
+    "Ring of Regen": "Anel de Regeneração",
+    "Ring of Tarrasque": "Anel do Tarrasque",
     "Ristul's Devotion": "Devoção de Ristul",
     "Robe of the Magi": "Túnica dos Magos",
     "Sabatons of Mordiggian": "Escarpes de Mordiggian",
+    "Sacred Relic": "Relíquia Sagrada",
     "Sage's Mask": "Máscara do Sábio",
     "Sange": "Sange",
+    "Sange and Yasha": "Sange e Yasha",
     "Satanic": "Satânico",
+    "Shadow Amulet": "Amuleto das Sombras",
+    "Shawl": "Xale",
+    "Shiva's Guard": "Proteção de Shiva",
+    "Slippers of the Abyss": "Sandálias do Abismo",
+    "Solar Crest": "Brasão Solar",
     "Soul Booster": "Amplificador Espiritual",
+    "Specialist's Array": "Kit do Especialista",
     "Spell Prism": "Prisma Enfeitiçado",
     "Splintmail": "Armadura de Talas",
     "Staff of Wizardry": "Cajado da Feitiçaria",
+    "Starforge": "Forja Estelar",
+    "Swift Blink": "Translocação Veloz",
     "Talisman of Evasion": "Talismã de Evasão",
     "Telescope": "Telescópio",
     "Tiara of Selemene": "Tiara de Selemene",
     "Timeless Relic": "Timeless Relic",
+    "Tranquil Boots": "Botas Serenas",
     "Treads of Ermacor": "Coturnos de Ermacor",
+    "Trickster Cloak": "Capa do Trapaceiro",
+    "Trident": "Tridente",
     "Ultimate Orb": "Orbe Supremo",
     "Vambrace": "Avambraço",
     "Vampire Fangs": "Presas Vampíricas",
     "Vanguard": "Vanguarda",
     "Veil of Discord": "Véu da Discórdia",
+    "Vermillion Robe": "Vermillion Robe",
+    "Vindicator's Axe": "Machado do Defensor",
     "Vitality Booster": "Amplificador de Vitalidade",
     "Vladmir's Offering": "Oferenda de Vladmir",
     "Void Stone": "Pedra do Vazio",
     "Voodoo Mask": "Máscara de Vudu",
     "Wand of the Brine": "Varinha de Salmoura",
     "Watcher's Gaze": "Olhar do Observador",
-    "Wind Lace": "Fita Eólica"
+    "Wind Lace": "Fita Eólica",
+    "Wind Waker": "Domador Eólico",
+    "Witch Blade": "Lâmina do Bruxo",
+    "Wizard Hat": "Chapéu do Feiticeiro",
+    "Yasha": "Yasha"
   }
 }

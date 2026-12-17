@@ -1,0 +1,205 @@
+{
+  "rule": "A regra que mais ganha: dois heróis de dano em área, um tanque ou disabler e um matador de chefe. Um curandeiro ajuda muito nas dificuldades altas.",
+  "note": "Os papéis de cada herói são uma aproximação minha a partir dos guias. As taxas de vitória vêm dos sites citados no rodapé e mudam a cada patch.",
+  "roles": {
+    "tank": "Tanque/disable",
+    "aoe": "Dano em área",
+    "boss": "Matador de chefe",
+    "heal": "Cura"
+  },
+  "needs": [
+    {
+      "role": "aoe",
+      "min": 2,
+      "label": "Dano em área"
+    },
+    {
+      "role": "tank",
+      "min": 1,
+      "label": "Tanque ou disable"
+    },
+    {
+      "role": "boss",
+      "min": 1,
+      "label": "Matador de chefe"
+    },
+    {
+      "role": "heal",
+      "min": 1,
+      "label": "Cura (opcional)"
+    }
+  ],
+  "heroes": {
+    "lc": {
+      "name": "Legion Commander",
+      "roles": [
+        "tank",
+        "boss"
+      ]
+    },
+    "largo": {
+      "name": "Largo",
+      "roles": [
+        "heal"
+      ]
+    },
+    "timber": {
+      "name": "Timbersaw",
+      "roles": [
+        "tank",
+        "aoe"
+      ]
+    },
+    "gyro": {
+      "name": "Gyrocopter",
+      "roles": [
+        "aoe",
+        "boss"
+      ]
+    },
+    "lina": {
+      "name": "Lina",
+      "roles": [
+        "aoe"
+      ]
+    },
+    "sniper": {
+      "name": "Sniper",
+      "roles": [
+        "boss"
+      ]
+    },
+    "muerta": {
+      "name": "Muerta",
+      "roles": [
+        "aoe",
+        "boss"
+      ]
+    },
+    "kunkka": {
+      "name": "Kunkka",
+      "roles": [
+        "tank"
+      ]
+    },
+    "veno": {
+      "name": "Venomancer",
+      "roles": [
+        "aoe"
+      ]
+    },
+    "marci": {
+      "name": "Marci",
+      "roles": [
+        "boss"
+      ]
+    },
+    "mirana": {
+      "name": "Mirana",
+      "roles": [
+        "boss"
+      ]
+    },
+    "hood": {
+      "name": "Hoodwink",
+      "roles": [
+        "boss"
+      ]
+    },
+    "troll": {
+      "name": "Troll Warlord",
+      "roles": [
+        "boss"
+      ]
+    },
+    "ds": {
+      "name": "Dark Seer",
+      "roles": [
+        "aoe",
+        "tank"
+      ]
+    },
+    "wr": {
+      "name": "Windranger",
+      "roles": [
+        "boss"
+      ]
+    }
+  },
+  "defaultTeam": [
+    "lc",
+    "largo",
+    "timber",
+    "gyro"
+  ],
+  "presets": [
+    {
+      "heroes": [
+        "lc",
+        "largo",
+        "timber"
+      ],
+      "name": "Largo + Legion + Timbersaw",
+      "winRate": 70,
+      "note": "cerca de 70% no Bobo da Corte"
+    },
+    {
+      "heroes": [
+        "lc",
+        "largo"
+      ],
+      "name": "Legion + Largo",
+      "winRate": 67.5,
+      "note": "67,5%, a dupla com mais vitórias"
+    },
+    {
+      "heroes": [
+        "largo",
+        "lc",
+        "gyro",
+        "kunkka"
+      ],
+      "name": "Largo + Legion + Gyrocopter + Kunkka",
+      "winRate": null,
+      "note": "modelo recomendado para Arlequim e Rei Boneco"
+    },
+    {
+      "heroes": [
+        "lc",
+        "mirana"
+      ],
+      "name": "Legion + Mirana",
+      "winRate": 65.1,
+      "note": "65,1%"
+    },
+    {
+      "heroes": [
+        "lc",
+        "hood"
+      ],
+      "name": "Legion + Hoodwink",
+      "winRate": 64,
+      "note": "64%, melhor dupla sem gastar Engrenagens"
+    },
+    {
+      "heroes": [
+        "largo",
+        "lina"
+      ],
+      "name": "Largo + Lina",
+      "winRate": 64.2,
+      "note": "64,2%"
+    },
+    {
+      "heroes": [
+        "lc",
+        "timber",
+        "gyro",
+        "ds"
+      ],
+      "name": "Legion + Timbersaw + Gyrocopter + Dark Seer",
+      "winRate": null,
+      "note": "time inicial sem gastar Engrenagens"
+    }
+  ]
+}

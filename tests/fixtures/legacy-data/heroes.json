@@ -1,0 +1,453 @@
+{
+  "order": [
+    "lc",
+    "largo",
+    "gyro",
+    "mirana"
+  ],
+  "tags": {
+    "n": "Núcleo",
+    "b": "Bom",
+    "t": "Talvez",
+    "e": "Evite"
+  },
+  "heroes": {
+    "lc": {
+      "name": "Legion Commander",
+      "short": "Legion",
+      "rating": "Melhor herói do momento: +8,8 acima da média no dotacounterpick. Grátis.",
+      "souvenirs": [
+        {
+          "id": "warhorn",
+          "name": "Commander's Warhorn",
+          "tag": "n",
+          "note": "Gladiators, Unite! (o ult que substitui o Duelo) no nível 1 e +1 nível máximo. Invoca 3 soldados invulneráveis que lutam na arena."
+        },
+        {
+          "id": "gauntlet",
+          "name": "Stonehall Gauntlet",
+          "tag": "n",
+          "note": "25% de chance do seu ataque ativar Momento de Coragem. Aliados ganham metade da chance de contra-atacar."
+        },
+        {
+          "id": "emblem",
+          "name": "Bronze Legion Emblem",
+          "tag": "b",
+          "note": "A cada 3s, uma Desigualdade Esmagadora menor atinge um inimigo no raio."
+        },
+        {
+          "id": "snowball",
+          "name": "Snowball from Cobalt",
+          "tag": "b",
+          "note": "Boa escolha mais para o fim da run."
+        },
+        {
+          "id": "katana",
+          "name": "Yurnero's Katana",
+          "tag": "b",
+          "note": "Boa escolha mais para o fim da run."
+        },
+        {
+          "id": "helix",
+          "name": "Contraespiral",
+          "tag": "b",
+          "note": "Dano puro: ótimo contra a armadura de 65 do Cogliacci."
+        },
+        {
+          "id": "veil",
+          "name": "Veil of Avernus",
+          "tag": "b",
+          "note": "Aparece nas builds fortes da Legion."
+        },
+        {
+          "id": "tooth",
+          "name": "Strygwyr's Tooth",
+          "tag": "b",
+          "note": "Sustento para a build física."
+        },
+        {
+          "id": "pyre",
+          "name": "Pyrebrand",
+          "tag": "t",
+          "note": "Forçar o Ataque queima inimigos a 600 de alcance com dano mágico. A build física costuma render mais."
+        },
+        {
+          "id": "circlet",
+          "name": "Circlet of the Omniscience",
+          "tag": "t",
+          "note": "Cura vira dano mágico em volta (75% da cura, raio 450)."
+        },
+        {
+          "id": "cutlass",
+          "name": "Admiral's Cutlass",
+          "tag": "t",
+          "note": "Um site sugere, outro marca como \"geralmente não vale\". Só se faltar opção."
+        },
+        {
+          "id": "tagteam",
+          "name": "Marcar Posição",
+          "tag": "t",
+          "note": "Opção de reserva."
+        },
+        {
+          "id": "backplate",
+          "name": "Rigwarl's Backplate",
+          "tag": "e",
+          "note": "A Legion ganha menos partidas com ela."
+        },
+        {
+          "id": "skip",
+          "name": "Shopkeeper's Favor, Goblin's Greed, Monociclo, Old Pebble, Gummy Vitamin, Conexão, Persuasão Sagrada, Spectral Prowlers",
+          "tag": "e",
+          "note": "Pule todas essas."
+        }
+      ],
+      "items": [
+        {
+          "name": "Sabatons of Mordiggian",
+          "note": "Primeiro item da build física."
+        },
+        {
+          "name": "Assault Cuirass",
+          "note": "Velocidade de ataque e reduz armadura (essencial no Cogliacci)."
+        },
+        {
+          "name": "Minotaur Horn",
+          "note": "Antiguidade. Investida com imunidade a efeitos negativos; quebra as caixas do Cogliacci."
+        },
+        {
+          "name": "Paladin Sword",
+          "note": "Antiguidade. Roubo de vida de ataque e de magia."
+        },
+        {
+          "name": "Aghanim's Scepter",
+          "note": "Terceiro item da build física."
+        },
+        {
+          "name": "Watcher's Gaze",
+          "note": "Antiguidade. Petrifica em cone e +25% de dano físico recebido."
+        },
+        {
+          "name": "Giant's Ring",
+          "note": "Antiguidade de sustento para a linha de frente."
+        },
+        {
+          "name": "Daedalus",
+          "note": "Crítico para fechar a build."
+        },
+        {
+          "name": "Ristul's Devotion",
+          "note": "Aura de roubo de vida e armadura para o time."
+        },
+        {
+          "name": "Satanic",
+          "note": "Último item: sustento no fim."
+        }
+      ],
+      "skills": [
+        "Desigualdade Esmagadora no máximo primeiro",
+        "Depois Momento de Coragem",
+        "Por último Forçar o Ataque",
+        "Ult sempre que puder (nível 1 com o Warhorn)"
+      ],
+      "skillNote": "O guia da Steam põe Forçar o Ataque antes de Momento de Coragem. Eu sigo o dotacounterpick, que usa dados de milhões de runs.",
+      "exchange": [
+        "Sobrevivência",
+        "Poder",
+        "Ataque"
+      ],
+      "augments": "Início: roubo de vida no Momento de Coragem (ou níveis extras dele). Meio: raio do Forçar o Ataque e Amplificador de aprimoramento. Fim: Crescer (+25% de vida máxima)."
+    },
+    "largo": {
+      "name": "Largo",
+      "short": "Largo",
+      "rating": "Muito bom: +7,4 no dotacounterpick. Custa 100 Engrenagens.",
+      "souvenirs": [
+        {
+          "id": "threads",
+          "name": "Fundamental Threads",
+          "tag": "n",
+          "note": "Liga você ao aliado mais próximo (600): os dois ganham velocidade e dividem parte da cura e da mana."
+        },
+        {
+          "id": "gullet",
+          "name": "Bottomless Gullet",
+          "tag": "n",
+          "note": "Matar o alvo com Linguada dá Força permanente e um escudo de 5x a sua Força."
+        },
+        {
+          "id": "metro",
+          "name": "Stomping Metronome",
+          "tag": "b",
+          "note": "Rapsódia Anfíbia no nível 1. Músicas no ritmo soltam Batidões Sapoides extras (nerfado para 30% do dano)."
+        },
+        {
+          "id": "flippers",
+          "name": "Frogling Flippers",
+          "tag": "b",
+          "note": "Batidão Sapoide ganha 1% de dano a cada 2 de Força."
+        },
+        {
+          "id": "ball",
+          "name": "Ball of Light",
+          "tag": "b",
+          "note": "Boa escolha no começo da run."
+        },
+        {
+          "id": "totem",
+          "name": "Nishai Totem",
+          "tag": "b",
+          "note": "Boa escolha no começo da run."
+        },
+        {
+          "id": "staff",
+          "name": "Cajado do Descendente",
+          "tag": "b",
+          "note": "Boa escolha mais para o fim da run."
+        },
+        {
+          "id": "circlet",
+          "name": "Circlet of the Omniscience",
+          "tag": "b",
+          "note": "Sua cura vira dano mágico em volta. Muito bom num curandeiro."
+        },
+        {
+          "id": "swan",
+          "name": "Swan Song Score",
+          "tag": "t",
+          "note": "Inimigos que morrem com Coaxado Genial explodem. Bom com inimigos agrupados."
+        },
+        {
+          "id": "shop",
+          "name": "Shopkeeper's Favor",
+          "tag": "t",
+          "note": "2 trocas grátis da loja por fase. Um site recomenda para o Largo; para a Legion é pular."
+        },
+        {
+          "id": "skip",
+          "name": "Monociclo, Explosive Boots, Old Pebble, Aiushtha's Pendant, Admiral's Cutlass",
+          "tag": "e",
+          "note": "Geralmente não valem a pena."
+        }
+      ],
+      "items": [
+        {
+          "name": "Force Boots",
+          "note": "Antiguidade. Alcança aliados separados e dissipa efeitos."
+        },
+        {
+          "name": "Spell Prism",
+          "note": "Antiguidade. 20% de redução de recarga."
+        },
+        {
+          "name": "Wand of the Brine",
+          "note": "Antiguidade. Bolha invulnerável de 3s num aliado: salva de mecânicas letais."
+        },
+        {
+          "name": "Telescope",
+          "note": "Antiguidade. +150 de alcance para o time."
+        },
+        {
+          "name": "Bloodstone",
+          "note": "Fechamento comum da build."
+        },
+        {
+          "name": "Octarine Core",
+          "note": "Pode substituir a Pedra de Sangue como último item."
+        }
+      ],
+      "skills": [
+        "Batidão Sapoide é o centro do kit: aumente cedo",
+        "Linguada para finalizar alvos fracos (ativa o Gullet)",
+        "Rapsódia Anfíbia no nível 1 se tiver o Metronome"
+      ],
+      "skillNote": "Aprimoramentos de Batidão Sapoide com níveis extras, raio e dano são a prioridade no início.",
+      "exchange": [
+        "Habilidades",
+        "Recursos",
+        "Sobrevivência"
+      ],
+      "augments": "Início: Batidão Sapoide (níveis extras, raio, dano). Meio: Melodia Medicinal (cura) e Amplificador adjacente. Fim: resistência mágica se o dano mágico estiver te matando."
+    },
+    "gyro": {
+      "name": "Gyrocopter",
+      "short": "Gyro",
+      "rating": "Os sites discordam: S no dota2aid, mas B no dotacounterpick (+0,5) e no esport.vision (−0,1, caiu depois de um nerf).",
+      "souvenirs": [
+        {
+          "id": "rig",
+          "name": "Rocket Rig",
+          "tag": "n",
+          "note": "Artilharia de Foguetes dura 1s a mais e pode ir num aliado ou no chão: um aliado dispara por você, ou vira uma torre invulnerável."
+        },
+        {
+          "id": "napalm",
+          "name": "Napalm Array",
+          "tag": "n",
+          "note": "O primeiro ataque do Canhão Antiaéreo deixa um rastro de fogo de 4s com 50% do dano de ataque a cada 0,5s."
+        },
+        {
+          "id": "cape",
+          "name": "Zaru'Kina Cape",
+          "tag": "n",
+          "note": "Recomendada tanto no começo quanto no fim da run."
+        },
+        {
+          "id": "radio",
+          "name": "Aviator's Radio",
+          "tag": "b",
+          "note": "Ult no nível 1. Cada Míssil Teleguiado chama um Lançamento Aéreo menor (buffado para 60% em 14/12)."
+        },
+        {
+          "id": "jaw",
+          "name": "Jaw of the Vile",
+          "tag": "b",
+          "note": "Boa escolha no começo da run."
+        },
+        {
+          "id": "staff",
+          "name": "Cajado do Descendente",
+          "tag": "b",
+          "note": "Boa escolha no começo da run."
+        },
+        {
+          "id": "tachi",
+          "name": "Flightless Tachi",
+          "tag": "b",
+          "note": "Boa escolha mais para o fim da run."
+        },
+        {
+          "id": "gatling",
+          "name": "Gatling Core",
+          "tag": "b",
+          "note": "+20 de velocidade de ataque por ataque, até 10 acúmulos."
+        },
+        {
+          "id": "wingman",
+          "name": "Wingman's Badge",
+          "tag": "t",
+          "note": "Lançamento Aéreo no nível 1; cada impacto invoca um ala que solta Artilharia de Foguetes."
+        },
+        {
+          "id": "glaive",
+          "name": "Nightsilver Glaive",
+          "tag": "t",
+          "note": "Ataque quica 3 vezes, com 50% a menos de dano por quique."
+        }
+      ],
+      "items": [
+        {
+          "name": "Treads of Ermacor",
+          "note": "Antiguidade. Comece pelas botas."
+        },
+        {
+          "name": "Elven Tunic",
+          "note": "Antiguidade. Se a Pedra do Ímpeto aparecer antes da Lança Dracônica, ela fica pronta antes da Balista."
+        },
+        {
+          "name": "Ballista",
+          "note": "Antiguidade. +400 de alcance de ataque, empurrão e acerto garantido."
+        },
+        {
+          "name": "Watcher's Gaze",
+          "note": "Antiguidade. No Gyrocopter ela substitui a Desoladora na loja. Fura a armadura de 65 do Cogliacci."
+        },
+        {
+          "name": "Paladin Sword",
+          "note": "Antiguidade. Roubo de vida para aguentar as fases finais."
+        }
+      ],
+      "skills": [
+        "Canhão Antiaéreo é a prioridade: aprimoramentos de níveis extras e alvos adicionais",
+        "Artilharia de Foguetes com níveis extras e raio quando aparecer",
+        "Ult no nível 1 se tiver Aviator's Radio ou Wingman's Badge"
+      ],
+      "skillNote": "Nenhum dos guias dá uma ordem fixa de habilidades para o Gyrocopter no modo.",
+      "exchange": [
+        "Ataque",
+        "Habilidades",
+        "Poder"
+      ],
+      "augments": "Início: alvos adicionais do Canhão Antiaéreo. Meio: Artilharia Lateral e atributos base do item. Fim: Glass Cannon (+10% de dano causado e recebido)."
+    },
+    "mirana": {
+      "name": "Mirana",
+      "short": "Mirana",
+      "rating": "A no dotacounterpick (+3,1); B no dota2aid e no esport.vision. Legion + Mirana vence 65,1%. Custa 100 Engrenagens.",
+      "souvenirs": [
+        {
+          "id": "sunburst",
+          "name": "Sunburst Quiver",
+          "tag": "n",
+          "note": "Explosão Solar no nível 1 e +1 nível máximo. Ao usar, você e os aliados ganham metade do bônus mágico da Aljava Celestial."
+        },
+        {
+          "id": "sidegun",
+          "name": "Artilharia Lateral",
+          "tag": "n",
+          "note": "Ataca inimigos sozinha a cada 1,5s. Recomendada no começo e no fim da run."
+        },
+        {
+          "id": "cape",
+          "name": "Zaru'Kina Cape",
+          "tag": "b",
+          "note": "Boa escolha mais para o fim da run."
+        },
+        {
+          "id": "starcaller",
+          "name": "Starcaller's Sight",
+          "tag": "b",
+          "note": "Chuva Estelar vira canalização a até 800 de distância: um meteoro a cada 0,25s por até 4s."
+        },
+        {
+          "id": "saddle",
+          "name": "Moonstrider Saddle",
+          "tag": "b",
+          "note": "Imune a dano e efeitos negativos durante o Salto; aliados a 300 ganham o bônus, Sombra Lunar e 20% de resistência mágica."
+        },
+        {
+          "id": "fletching",
+          "name": "Moonlit Fletching",
+          "tag": "t",
+          "note": "Matar Capitão ou chefe com Flecha Sagrada dá +2% de dano permanente na flecha."
+        },
+        {
+          "id": "beacon",
+          "name": "Keen Beacon",
+          "tag": "t",
+          "note": "A cada 3 magias, solta 2 torres em volta."
+        }
+      ],
+      "items": [
+        {
+          "name": "Ballista",
+          "note": "Antiguidade. Alcance e acerto garantido para matar chefe de longe."
+        },
+        {
+          "name": "Spell Prism",
+          "note": "Antiguidade. 20% de redução de recarga para flecha, Chuva Estelar e Salto."
+        },
+        {
+          "name": "Timeless Relic",
+          "note": "Antiguidade. +15% de dano de magia."
+        },
+        {
+          "name": "Force Boots",
+          "note": "Antiguidade. Mobilidade extra e dissipa efeitos em aliado."
+        }
+      ],
+      "skills": [
+        "Explosão Solar no nível 1 se tiver Sunburst Quiver",
+        "Flecha Sagrada: aprimoramentos de dano bônus máximo ou níveis extras",
+        "Chuva Estelar: aprimoramento de recarga e custo de mana"
+      ],
+      "skillNote": "O site não dá ordem de habilidades; estas são as prioridades de aprimoramento indicadas.",
+      "exchange": [
+        "Habilidades",
+        "Ataque",
+        "Poder"
+      ],
+      "augments": "Flecha Sagrada: dano bônus máximo (90 a 225) ou níveis extras. Chuva Estelar: recarga e custo de mana."
+    }
+  }
+}

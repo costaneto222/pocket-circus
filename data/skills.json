@@ -1,21 +1,259 @@
 {
-  "note": "Ordem de habilidades por herói, tirada das dicas de heroes.json (campo skills). Escrito à mão. 'order' vale depois da ult: a ult sobe sempre que o nível do herói permite. Nomes internos: npm run mode -- check.",
+  "note": "Ordem de habilidades por herói (pesquisa de 16/12/2026; npm run heroes). 'order' vale depois da ult: a ult sobe sempre que o nível do herói permite. Sem 'ult': o herói não tem ult de pontos (Invoker). 'same': habilidade que o jogo manda com outro nome e sobe junto (os pares Sai do Kez), escrito à mão. Nomes internos: npm run mode -- check.",
   "heroes": {
     "lc": {
-      "order": ["legion_commander_overwhelming_odds_dc", "legion_commander_moment_of_courage_dc", "legion_commander_press_the_attack"],
+      "order": [
+        "legion_commander_overwhelming_odds_dc",
+        "legion_commander_moment_of_courage_dc",
+        "legion_commander_press_the_attack"
+      ],
       "ult": "legion_commander_gladiators_unite"
     },
-    "largo": {
-      "order": ["largo_frogstomp", "largo_dc_catchy_lick", "largo_croak_of_genius"],
-      "ult": "largo_amphibian_rhapsody"
+    "arc": {
+      "order": [
+        "arc_warden_magnetic_field_dc",
+        "arc_warden_spark_wraith_dc",
+        "arc_warden_flux_dc"
+      ],
+      "ult": "arc_warden_tempest_double_dc"
+    },
+    "axe": {
+      "order": [
+        "axe_counter_helix_dc",
+        "axe_battle_hunger_dc",
+        "axe_berserkers_call_dc"
+      ],
+      "ult": "axe_culling_blade_dc"
+    },
+    "bex": {
+      "order": [
+        "bex_cosmic_horrors",
+        "bex_shriek",
+        "bex_eldritch_grasp"
+      ],
+      "ult": "bex_howling_mass"
+    },
+    "cm": {
+      "order": [
+        "crystal_maiden_brilliance_aura_dc",
+        "crystal_maiden_crystal_nova",
+        "crystal_maiden_frostbite_dc"
+      ],
+      "ult": "crystal_maiden_freezing_field_dc"
+    },
+    "ds": {
+      "order": [
+        "dark_seer_ion_shell",
+        "dark_seer_surge_dc",
+        "dark_seer_vacuum_dc"
+      ],
+      "ult": "dark_seer_wall_of_replica_dc"
+    },
+    "dawn": {
+      "order": [
+        "dawnbreaker_fire_wreath",
+        "dawnbreaker_luminosity_dc",
+        "dawnbreaker_celestial_hammer"
+      ],
+      "ult": "dawnbreaker_solar_guardian"
+    },
+    "dazzle": {
+      "order": [
+        "dazzle_shadow_wave_dc",
+        "dazzle_poison_touch",
+        "dazzle_shallow_grave"
+      ],
+      "ult": "dazzle_nothl_projection_dc"
     },
     "gyro": {
-      "order": ["gyrocopter_flak_cannon", "gyrocopter_rocket_barrage_dc", "gyrocopter_homing_missile_dc"],
+      "order": [
+        "gyrocopter_flak_cannon",
+        "gyrocopter_rocket_barrage_dc",
+        "gyrocopter_homing_missile_dc"
+      ],
       "ult": "gyrocopter_call_down"
     },
+    "hood": {
+      "order": [
+        "hoodwink_scurry",
+        "hoodwink_acorn_shot",
+        "hoodwink_bushwhack"
+      ],
+      "ult": "hoodwink_sharpshooter"
+    },
+    "invoker": {
+      "order": [
+        "invoker_exort",
+        "invoker_wex",
+        "invoker_quas"
+      ]
+    },
+    "kotl": {
+      "order": [
+        "keeper_of_the_light_illuminate",
+        "keeper_of_the_light_chakra_magic",
+        "keeper_of_the_light_blinding_light"
+      ],
+      "ult": "keeper_of_the_light_spirit_form"
+    },
+    "kez": {
+      "order": [
+        "kez_echo_slash",
+        "kez_kazurai_katana",
+        "kez_grappling_claw"
+      ],
+      "ult": "kez_raptor_dance",
+      "same": {
+        "kez_falcon_rush": "kez_echo_slash",
+        "kez_talon_toss": "kez_grappling_claw",
+        "kez_shodo_sai": "kez_kazurai_katana",
+        "kez_ravens_veil": "kez_raptor_dance"
+      }
+    },
+    "kunkka": {
+      "order": [
+        "kunkka_torrent",
+        "kunkka_tidebringer",
+        "kunkka_x_marks_the_spot_dc"
+      ],
+      "ult": "kunkka_ghostship"
+    },
+    "largo": {
+      "order": [
+        "largo_frogstomp",
+        "largo_croak_of_genius",
+        "largo_dc_catchy_lick"
+      ],
+      "ult": "largo_amphibian_rhapsody"
+    },
+    "lina": {
+      "order": [
+        "lina_dragon_slave_dc",
+        "lina_light_strike_array",
+        "lina_fiery_soul"
+      ],
+      "ult": "lina_laguna_blade"
+    },
+    "marci": {
+      "order": [
+        "marci_bodyguard_dc",
+        "marci_companion_run",
+        "marci_grapple_dc"
+      ],
+      "ult": "marci_unleash"
+    },
+    "mars": {
+      "order": [
+        "mars_spear_dc",
+        "mars_gods_rebuke_dc",
+        "mars_bulwark_dc"
+      ],
+      "ult": "mars_arena_of_blood_dc"
+    },
     "mirana": {
-      "order": ["mirana_arrow", "mirana_starfall_dc", "mirana_leap"],
+      "order": [
+        "mirana_starfall_dc",
+        "mirana_arrow",
+        "mirana_leap"
+      ],
       "ult": "mirana_solar_flare"
+    },
+    "muerta": {
+      "order": [
+        "muerta_gunslinger",
+        "muerta_dead_shot",
+        "muerta_the_calling"
+      ],
+      "ult": "muerta_pierce_the_veil"
+    },
+    "oracle": {
+      "order": [
+        "oracle_purifying_flames_dc",
+        "oracle_fortunes_end_dc",
+        "oracle_fates_edict_dc"
+      ],
+      "ult": "oracle_false_promise_dc"
+    },
+    "snap": {
+      "order": [
+        "snapfire_lil_shredder",
+        "snapfire_scatterblast",
+        "snapfire_firesnap_cookie"
+      ],
+      "ult": "snapfire_mortimer_kisses"
+    },
+    "sniper": {
+      "order": [
+        "sniper_shrapnel",
+        "sniper_take_aim_dc",
+        "sniper_headshot_dc"
+      ],
+      "ult": "sniper_assassinate_dc"
+    },
+    "sb": {
+      "order": [
+        "spirit_breaker_charge_of_darkness_dc",
+        "spirit_breaker_greater_bash_dc",
+        "spirit_breaker_bulldoze"
+      ],
+      "ult": "spirit_breaker_nether_strike_dc"
+    },
+    "techies": {
+      "order": [
+        "techies_reactive_tazer_dc",
+        "techies_sticky_bomb",
+        "techies_suicide"
+      ],
+      "ult": "techies_land_mines"
+    },
+    "timber": {
+      "order": [
+        "shredder_timber_chain_dc",
+        "shredder_reactive_armor_dc",
+        "shredder_whirling_death_dc"
+      ],
+      "ult": "shredder_chakram"
+    },
+    "troll": {
+      "order": [
+        "troll_warlord_whirling_axes_ranged",
+        "troll_warlord_fervor",
+        "troll_warlord_berserkers_rage",
+        "troll_warlord_whirling_axes_melee"
+      ],
+      "ult": "troll_warlord_battle_trance"
+    },
+    "ursa": {
+      "order": [
+        "ursa_fury_swipes_dc",
+        "ursa_overpower",
+        "ursa_earthshock"
+      ],
+      "ult": "ursa_enrage"
+    },
+    "veno": {
+      "order": [
+        "venomancer_snakekiss",
+        "venomancer_plague_ward",
+        "venomancer_venomous_gale"
+      ],
+      "ult": "venomancer_noxious_plague"
+    },
+    "void": {
+      "order": [
+        "void_spirit_aether_remnant_dc",
+        "void_spirit_resonant_pulse_dc",
+        "void_spirit_dissimilate"
+      ],
+      "ult": "void_spirit_astral_step"
+    },
+    "wr": {
+      "order": [
+        "windrunner_windrun_dc",
+        "windrunner_powershot_dc",
+        "windrunner_shackleshot_dc"
+      ],
+      "ult": "windrunner_focusfire_dc"
     }
   }
 }

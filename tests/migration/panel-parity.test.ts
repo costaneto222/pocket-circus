@@ -1,11 +1,16 @@
 // Prova de que a extração e o motor novo dão o mesmo resultado do painel original
-// (circo-de-bolso.html). Vale enquanto os dados não forem atualizados: depois de
-// editar data/*.json por causa de um patch, este teste deixa de fazer sentido.
+// (circo-de-bolso.html). Heróis, dicas e composição foram revisados depois (31 heróis, em
+// 16/12/2026): a prova usa a cópia congelada desses dados como saíram do painel, em
+// tests/fixtures/legacy-data/, e o motor do app roda em cima dela. Receitas e nomes em português
+// continuam os do app: item novo pode entrar, mas os do painel só mudam pelo CHANGED_BY_MODE.
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { loadLegacyPanel } from '../../scripts/lib/legacy-panel.mjs';
 import { DATA } from '../../src/shared/data';
+import legacyHeroes from '../fixtures/legacy-data/heroes.json';
+import legacyTeams from '../fixtures/legacy-data/teams.json';
+import legacyTips from '../fixtures/legacy-data/tips.json';
 import {
   addItem,
   cloneInv,
@@ -19,7 +24,11 @@ import {
   shoppingList,
   teamChecks,
 } from '../../src/shared/engine';
-import type { HeroRun, Inv, Stage } from '../../src/shared/types';
+import type { HeroesFile, HeroRun, Inv, Stage, TeamsFile, TipsFile } from '../../src/shared/types';
+
+DATA.heroes = legacyHeroes as unknown as HeroesFile;
+DATA.tips = legacyTips as unknown as TipsFile;
+DATA.teams = legacyTeams as unknown as TeamsFile;
 
 const panel = loadLegacyPanel(join(process.cwd(), 'circo-de-bolso.html'));
 const { H, PT, R, TAG, TIER, HE, RN, PRE, STEPS, B, FIN } = panel.data;
@@ -93,7 +102,6 @@ test('dados: heróis, lembranças, itens, skills e avaliação iguais ao painel'
 });
 
 test('dados: receitas, nomes em português, chefes, composição e Troca Estranha iguais ao painel', () => {
-  assert.deepEqual(Object.keys(DATA.recipes), Object.keys(R));
   for (const [name, r] of Object.entries(R)) {
     const d = DATA.recipes[name];
     const expected = CHANGED_BY_MODE.has(name) ? [r[0], undefined, undefined] : [r[0], r[1], r[2]];

@@ -1,5 +1,5 @@
 {
-  "dataDate": "dezembro de 2026",
+  "dataDate": "16 de dezembro de 2026",
   "note": "Confira depois de cada patch.",
   "sources": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "name": "midwaymadness.org",
-      "url": "https://midwaymadness.org/heroes/legion-commander"
+      "url": "https://midwaymadness.org/heroes"
     },
     {
       "name": "dota2aid.com",
@@ -20,7 +20,6 @@
     }
   ],
   "otherSources": [
-    "guia da Steam de Legion e Marci",
-    "arquivos do modo instalados com o Dota (nomes e receitas)"
+    "arquivos do modo instalados com o Dota (nomes, receitas e habilidades)"
   ]
 }

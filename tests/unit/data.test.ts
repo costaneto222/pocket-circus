@@ -1,16 +1,19 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DATA } from '../../src/shared/data';
+import { DATA, pt } from '../../src/shared/data';
 import type { Tip, TipEntry } from '../../src/shared/types';
 
-const { heroes, recipes, ptBr, teams, perks, tips, bosses, meta } = DATA;
+const { heroes, recipes, ptBr, teams, perks, tips, bosses, meta, gameNames } = DATA;
 
-test('heróis: ordem, campos e itens-alvo existem nas receitas', () => {
-  assert.deepEqual(heroes.order, ['lc', 'largo', 'gyro', 'mirana']);
+test('heróis: os 31 do modo, Legion primeiro, campos e itens-alvo existem nas receitas', () => {
+  assert.equal(heroes.order[0], 'lc', 'a Legion é o herói padrão');
+  assert.equal(heroes.order.length, 31, 'todos os heróis jogáveis do modo');
+  assert.equal(new Set(heroes.order).size, heroes.order.length, 'herói repetido');
+  assert.deepEqual(Object.keys(heroes.heroes).sort(), [...heroes.order].sort());
   for (const id of heroes.order) {
     const h = heroes.heroes[id];
     assert.ok(h, `herói ${id} sem dados`);
-    assert.ok(h.name && h.short && h.rating && h.augments && h.skillNote, `${id}: campo de texto vazio`);
+    assert.ok(h.name && h.short && h.rating && h.augments && h.skillNote && h.unlock, `${id}: campo de texto vazio`);
     assert.ok(h.skills.length > 0 && h.exchange.length === 3, `${id}: skills ou Troca Estranha incompletas`);
     assert.ok(h.items.length > 0, `${id}: sem itens-alvo`);
     for (const item of h.items) assert.ok(recipes[item.name], `${id}: item-alvo sem receita "${item.name}"`);
@@ -25,7 +28,8 @@ test('heróis: ordem, campos e itens-alvo existem nas receitas', () => {
 });
 
 test('todo item tem nome em português e não sobra tradução órfã', () => {
-  for (const name of Object.keys(recipes)) assert.ok(ptBr.items[name], `sem nome em português: ${name}`);
+  // O nome oficial vem da tabela do jogo; o do painel original fica para os itens antigos.
+  for (const name of Object.keys(recipes)) assert.ok(gameNames.ptBr[name] ?? ptBr.items[name], `sem nome em português: ${name}`);
   for (const name of Object.keys(ptBr.items)) assert.ok(recipes[name], `tradução sem receita: ${name}`);
 });
 
@@ -56,11 +60,34 @@ test('dicas só citam lembranças e itens que existem', () => {
   }
 });
 
+test('dicas citam itens e lembranças pelo nome que o jogo mostra', () => {
+  const flat = (entries: TipEntry[]): Tip[] => entries.flatMap((e) => ('firstOf' in e ? e.firstOf : [e]));
+  const items = new Set(Object.keys(recipes).map(pt));
+  const abilities = new Set(Object.values(gameNames.abilities).map((a) => a.name));
+  for (const [id, entries] of Object.entries(tips.heroes)) {
+    const souvenirs = new Set(heroes.heroes[id]!.souvenirs.map((s) => s.name));
+    for (const tip of flat(entries)) {
+      // A dica de "próximo item" põe o nome em negrito, como na loja do jogo.
+      for (const n of tip.when?.noBag ?? []) assert.ok(tip.text.includes(`**${pt(n)}**`), `${id}: "${tip.text}" sem **${pt(n)}**`);
+      for (const [, bold] of tip.text.matchAll(/\*\*(.+?)\*\*/g)) {
+        const known = items.has(bold!) || souvenirs.has(bold!) || abilities.has(bold!) || /^aprimoramento/.test(bold!);
+        assert.ok(known, `${id}: negrito que não é nome do jogo: "${bold}"`);
+      }
+    }
+  }
+});
+
 test('composição: papéis, time padrão e composições testadas são válidos', () => {
   for (const [id, h] of Object.entries(teams.heroes)) {
     assert.ok(h.name, `${id}: sem nome`);
     for (const role of h.roles) assert.ok(teams.roles[role], `${id}: papel desconhecido "${role}"`);
+    assert.ok(h.roles.length > 0, `${id}: sem papel`);
+    for (const p of h.partners ?? []) {
+      assert.ok(teams.heroes[p.id] && p.id !== id, `${id}: parceiro inválido "${p.id}"`);
+      assert.ok(p.winRate > 0 && p.winRate <= 100, `${id}: vitória inválida com ${p.id}`);
+    }
   }
+  assert.deepEqual(Object.keys(teams.heroes).sort(), [...heroes.order].sort(), 'a composição tem os mesmos heróis do painel');
   for (const need of teams.needs) assert.ok(teams.roles[need.role], `regra com papel desconhecido "${need.role}"`);
   assert.equal(teams.defaultTeam.length, 4);
   for (const id of teams.defaultTeam) assert.ok(teams.heroes[id], `time padrão com herói desconhecido "${id}"`);

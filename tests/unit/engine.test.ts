@@ -20,7 +20,7 @@ import {
   splitBold,
   teamChecks,
 } from '../../src/shared/engine';
-import { DATA } from '../../src/shared/data';
+import { DATA, pt } from '../../src/shared/data';
 import { emptyRun } from '../../src/shared/state';
 
 const DATA_RECIPES = DATA.recipes;
@@ -71,25 +71,21 @@ test('adicionar item montado tira as partes da mochila', () => {
 });
 
 test('itens mais próximos: começados primeiro (menos ouro faltando), depois a ordem da build', () => {
-  const none = nearest(itemRows('lc', {}));
-  assert.deepEqual(
-    none.map((r) => r.name),
-    ['Sabatons of Mordiggian', 'Assault Cuirass', 'Minotaur Horn'],
-  );
-  const some = nearest(itemRows('lc', { Reaver: 1, Sange: 1 }));
-  // Chifre de Minotauro (falta 1.925) vem antes de Satânico (falta 2.250) e Espada Paladina (2.850).
-  assert.deepEqual(
-    some.map((r) => [r.name, r.missing]),
-    [
-      ['Minotaur Horn', 1925],
-      ['Satanic', 2250],
-      ['Paladin Sword', 2850],
-    ],
-  );
-  const rows = itemRows('lc', { 'Sabatons of Mordiggian': 1 });
-  assert.equal(rows[0]?.done, true);
-  assert.equal(rows[0]?.pct, 100);
-  assert.ok(!nearest(rows).some((r) => r.name === 'Sabatons of Mordiggian'));
+  const build = DATA.heroes.heroes.lc!.items.map((i) => i.name);
+  assert.deepEqual(nearest(itemRows('lc', {})).map((r) => r.name), build.slice(0, 3), 'sem nada, a ordem da build');
+  // Com um Sange na mochila, os itens da build que usam Sange já começaram: vêm antes, do que falta
+  // menos para o que falta mais; o resto segue a ordem da build.
+  const rows = itemRows('lc', { Sange: 1 });
+  const started = rows.filter((r) => !r.done && r.pct > 0).sort((a, b) => a.missing - b.missing);
+  const fresh = rows.filter((r) => !r.done && r.pct === 0).sort((a, b) => a.index - b.index);
+  assert.ok(started.length >= 2, 'a build da Legion usa Sange em mais de um item');
+  for (const r of started) assert.equal(r.missing, DATA.recipes[r.name]!.cost - DATA.recipes.Sange!.cost, r.name);
+  assert.deepEqual(nearest(rows).map((r) => r.name), [...started, ...fresh].slice(0, 3).map((r) => r.name));
+  const first = build[0]!;
+  const done = itemRows('lc', { [first]: 1 });
+  assert.equal(done[0]?.done, true);
+  assert.equal(done[0]?.pct, 100);
+  assert.ok(!nearest(done).some((r) => r.name === first));
 });
 
 test('árvore marca o que já está na mochila', () => {
@@ -106,23 +102,26 @@ test('árvore marca o que já está na mochila', () => {
   assert.equal(buildTree('Sange', { Sange: 1 }).owned, true);
 });
 
-test('dicas: Legion no começo pede o Warhorn e oferece o botão "Peguei"', () => {
-  const tips = evalTips('lc', run());
-  assert.match(tips[0]?.text ?? '', /Commander's Warhorn/);
-  assert.equal(tips[0]?.warn, true);
-  assert.equal(tips[0]?.mark, 'warhorn');
-  assert.ok(tips.some((t) => t.text.startsWith('Primeiro item: **Escarpes de Mordiggian**')));
-  assert.ok(tips.some((t) => t.text.startsWith('Ato 1:')));
+test('dicas: todo herói começa pedindo uma lembrança núcleo, com o botão "Peguei", e o primeiro item da build', () => {
+  for (const id of DATA.heroes.order) {
+    const hero = DATA.heroes.heroes[id]!;
+    const tips = evalTips(id, run());
+    const core = hero.souvenirs.find((s) => s.id === tips[0]?.mark);
+    assert.ok(core?.tag === 'n', `${id}: a primeira dica pede uma lembrança núcleo`);
+    assert.equal(tips[0]?.warn, true, `${id}: em destaque`);
+    assert.ok(tips[0]?.text.includes(`**${core.name}**`), `${id}: com o nome dela em negrito`);
+    assert.ok(tips.some((t) => t.text.includes(`**${pt(hero.items[0]!.name)}**`)), `${id}: pede o primeiro item da build`);
+    assert.ok(tips.some((t) => t.text.startsWith('Ato 1:')), `${id}: e a dica geral do ato`);
+  }
 });
 
 test('dicas: mudam com lembranças, mochila e ato', () => {
-  const tips = evalTips(
-    'lc',
-    run({ have: { warhorn: true, gauntlet: true }, inv: { 'Sabatons of Mordiggian': 1 }, stage: 2 }),
-  );
-  assert.match(tips[0]?.text ?? '', /^Com o Warhorn/);
-  assert.equal(tips[0]?.mark, undefined);
-  assert.ok(tips.some((t) => t.text === 'Próximo item: **Couraça de Combate**.'));
+  const lc = DATA.heroes.heroes.lc!;
+  const tips = evalTips('lc', run({ have: { warhorn: true, gauntlet: true }, inv: { [lc.items[0]!.name]: 1 }, stage: 2 }));
+  assert.match(tips[0]?.text ?? '', /^Com a Manopla/, 'com a lembrança, a dica vira como usar');
+  assert.ok(!tips.some((t) => t.mark), 'nada para marcar');
+  assert.ok(tips.some((t) => t.text.includes(`**${pt(lc.items[1]!.name)}**`)), 'pede o item seguinte da build');
+  assert.ok(!tips.some((t) => t.text.includes(`**${pt(lc.items[0]!.name)}**`)), 'o que já está na mochila sai');
   assert.ok(tips.some((t) => t.text.includes('aprimoramento raro')));
   assert.ok(!tips.some((t) => t.text.startsWith('Ato 1:')));
 
@@ -185,12 +184,13 @@ test('busca aceita português, inglês, sem acento e sem apóstrofo', () => {
   assert.equal(first('watchers gaze')?.key, "Watcher's Gaze");
   assert.equal(first("watcher's gaze")?.key, "Watcher's Gaze");
   assert.equal(first('olhar do')?.key, "Watcher's Gaze");
-  const horn = first('warhorn');
+  // Lembranças com o nome do jogo em português.
+  const horn = first('chifre de guerra');
   assert.equal(horn?.kind, 'souvenir');
   assert.equal(horn?.key, 'warhorn');
   // Lembrança de outro herói não aparece.
-  assert.ok(!search('rocket rig', 'lc', run()).some((h) => h.kind === 'souvenir'));
-  assert.equal(search('rocket rig', 'gyro', run())[0]?.key, 'rig');
+  assert.ok(!search('plataforma de foguete', 'lc', run()).some((h) => h.kind === 'souvenir'));
+  assert.equal(search('plataforma de foguete', 'gyro', run())[0]?.key, 'rig');
   assert.deepEqual(search('   ', 'lc', run()), []);
   assert.ok(search('a', 'lc', run()).length <= 6);
   assert.equal(search('sange', 'lc', run({ inv: { Sange: 1 } }))[0]?.owned, true);
@@ -205,10 +205,10 @@ test('achar item pelo nome exato', () => {
 });
 
 test('fila da build: na ordem do guia, prontos saem da fila', () => {
-  const inv = { 'Sabatons of Mordiggian': 1 };
-  const { done, queue } = buildQueue(itemRows('lc', inv));
-  assert.deepEqual(done.map((r) => r.name), ['Sabatons of Mordiggian']);
-  assert.equal(queue[0]?.name, 'Assault Cuirass', 'o da vez é o seguinte da lista');
+  const build = DATA.heroes.heroes.lc!.items.map((i) => i.name);
+  const { done, queue } = buildQueue(itemRows('lc', { [build[0]!]: 1 }));
+  assert.deepEqual(done.map((r) => r.name), [build[0]]);
+  assert.equal(queue[0]?.name, build[1], 'o da vez é o seguinte da lista');
   assert.deepEqual(
     queue.map((r) => r.index),
     [...queue.map((r) => r.index)].sort((a, b) => a - b),

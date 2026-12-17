@@ -1,7 +1,7 @@
 {
   "firstCost": 20,
   "costStep": 2,
-  "note": "O primeiro ponto custa 20 Engrenagens e cada um depois custa 2 a mais. Redistribuir é grátis, então troque quando mudar de herói. Desbloquear Largo ou Mirana custa 100 Engrenagens à parte.",
+  "note": "O primeiro ponto custa 20 Engrenagens e cada um depois custa 2 a mais. Redistribuir é grátis, então troque quando mudar de herói. Liberar um herói pago (23 dos 31; os outros 8 são grátis) custa 100 Engrenagens à parte.",
   "steps": [
     {
       "points": 6,
