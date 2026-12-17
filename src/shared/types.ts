@@ -24,6 +24,8 @@ export interface HeroData {
   skillNote: string;
   exchange: string[];
   augments: string;
+  /** Como o herói é liberado no modo ("Grátis" ou o caminho até ele). */
+  unlock: string;
 }
 
 export interface HeroesFile {
@@ -59,6 +61,8 @@ export interface BossesFile {
 export interface TeamHero {
   name: string;
   roles: string[];
+  /** Com quem o herói mais ganha (id e vitória do time, em %). */
+  partners?: { id: string; winRate: number }[];
 }
 
 export interface TeamsFile {
@@ -156,7 +160,16 @@ export interface GameNamesFile {
 
 /** Ordem de habilidades por herói (data/skills.json, escrito à mão a partir das dicas). */
 export interface SkillsFile {
-  heroes: Record<string, { order: string[]; ult: string }>;
+  heroes: Record<
+    string,
+    {
+      order: string[];
+      /** A ult a subir. Herói sem ult de pontos (como o Invoker) não tem. */
+      ult?: string;
+      /** Habilidade que o jogo manda com outro nome e sobe junto (o par Sai de cada Katana do Kez). */
+      same?: Record<string, string>;
+    }
+  >;
 }
 
 /** Mapa do palpite de ato (data/acts.json): pontos do caminho de partidas reais, com o ato de cada um. */

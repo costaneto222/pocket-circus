@@ -200,7 +200,9 @@ export function nextSkill(
   const plan = skills.heroes[heroId];
   if (!plan || !info.abilities || info.level === undefined) return undefined;
   const heroLevel = info.level;
-  const levelOf = (key: string): number | undefined => info.abilities?.find((a) => a.key === key)?.level;
+  const same = plan.same ?? {};
+  const levelOf = (key: string): number | undefined =>
+    info.abilities?.find((a) => a.key === key || same[a.key] === key)?.level;
   const advice = (key: string, ult: boolean): SkillAdvice | undefined => {
     const level = levelOf(key);
     const meta = names.abilities[key];
@@ -214,7 +216,7 @@ export function nextSkill(
     return { key, name: meta.name, level, max: meta.max, ult };
   };
 
-  const ult = advice(plan.ult, true);
+  const ult = plan.ult ? advice(plan.ult, true) : undefined;
   if (ult) return ult;
   for (const key of plan.order) {
     const next = advice(key, false);

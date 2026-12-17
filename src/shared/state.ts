@@ -22,7 +22,7 @@ export function defaultState(): AppState {
   for (const id of DATA.heroes.order) runs[id] = emptyRun();
   return {
     v: 1,
-    hero: DATA.heroes.order[0] ?? 'lc',
+    hero: DATA.heroes.order.includes('lc') ? 'lc' : (DATA.heroes.order[0] ?? 'lc'),
     runs,
     team: [...DATA.teams.defaultTeam],
     cogs: 0,

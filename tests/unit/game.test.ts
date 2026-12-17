@@ -171,6 +171,42 @@ test('próxima habilidade da Legion segue a ordem do guia e a ult quando o níve
   assert.ok(advised >= 10, `sugestões na partida: ${advised}`);
 });
 
+test('Invoker não tem ult de pontos: a próxima habilidade é sempre uma das três esferas', () => {
+  const plan = DATA.skills.heroes.invoker!;
+  assert.equal(plan.ult, undefined);
+  const at = (level: number, orbs: number[]) =>
+    nextSkill(
+      'invoker',
+      {
+        level,
+        abilities: [
+          ...['invoker_quas', 'invoker_wex', 'invoker_exort'].map((key, i) => ({ key, level: orbs[i]! })),
+          { key: 'invoker_invoke', level: 1 },
+        ],
+      },
+      DATA.skills,
+      DATA.gameNames,
+    );
+  assert.equal(at(1, [0, 0, 0])?.key, plan.order[0]);
+  assert.equal(at(6, [0, 0, 0])?.ult, false, 'no nível 6 não aparece ult');
+  assert.equal(at(30, [8, 8, 8]), undefined, 'esferas no máximo (8): nada a sugerir');
+});
+
+test('Kez na forma Sai: o jogo manda o nome do Sai e o painel conta o par da Katana', () => {
+  const plan = DATA.skills.heroes.kez!;
+  assert.ok(plan.ult && plan.same, 'o Kez tem ult e os pares Sai');
+  const saiOf = Object.fromEntries(Object.entries(plan.same).map(([sai, katana]) => [katana, sai]));
+  const keys = [...plan.order, plan.ult];
+  assert.deepEqual(keys.map((k) => Boolean(saiOf[k])), keys.map(() => true), 'cada Katana tem o seu Sai');
+  const stance = (sai: boolean, levels: number[], level: number) =>
+    nextSkill('kez', { level, abilities: keys.map((k, i) => ({ key: sai ? saiOf[k]! : k, level: levels[i]! })) }, DATA.skills, DATA.gameNames);
+  for (const sai of [false, true]) {
+    assert.equal(stance(sai, [0, 0, 0, 0], 1)?.key, plan.order[0], sai ? 'forma Sai' : 'forma Katana');
+    assert.equal(stance(sai, [2, 1, 1, 0], 6)?.key, plan.ult, 'no nível 6, a ult');
+    assert.doesNotMatch(stance(sai, [0, 0, 0, 0], 1)?.name ?? '', /_/, 'nome legível');
+  }
+});
+
 test('todo item das builds (e cada peça deles) tem nome interno na tabela do jogo', () => {
   const internal = new Set(Object.values(DATA.gameNames.items));
   const missing = new Set<string>();
@@ -187,7 +223,9 @@ test('todo herói do painel e toda habilidade da ordem têm nome na tabela do jo
   for (const id of DATA.heroes.order) assert.ok(ids.includes(id), id);
   for (const [id, plan] of Object.entries(DATA.skills.heroes)) {
     assert.ok(DATA.heroes.heroes[id], id);
-    for (const key of [...plan.order, plan.ult]) assert.ok(DATA.gameNames.abilities[key], `${id}: ${key}`);
+    for (const key of [...plan.order, ...(plan.ult ? [plan.ult] : []), ...Object.keys(plan.same ?? {})]) {
+      assert.ok(DATA.gameNames.abilities[key], `${id}: ${key}`);
+    }
   }
   for (const id of DATA.heroes.order) assert.ok(DATA.skills.heroes[id], `ordem de habilidades de ${id}`);
 });

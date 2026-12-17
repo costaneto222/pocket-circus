@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { DATA } from '../../src/shared/data';
 import { currentRun, defaultState, LIMITS, sanitizeState } from '../../src/shared/state';
 
 test('estado padrão: um run vazio por herói', () => {
   const s = defaultState();
   assert.equal(s.hero, 'lc');
-  assert.deepEqual(Object.keys(s.runs), ['lc', 'largo', 'gyro', 'mirana']);
+  assert.deepEqual(Object.keys(s.runs), DATA.heroes.order);
   assert.deepEqual(s.runs.lc, { have: {}, extra: [], inv: {}, gold: 0, stage: 1 });
-  assert.deepEqual(s.team, ['lc', 'largo', 'timber', 'gyro']);
+  assert.deepEqual(s.team, DATA.teams.defaultTeam);
 });
 
 test('lixo vira estado padrão', () => {
