@@ -278,6 +278,25 @@ span.chip,span.nd{cursor:default}
 .st .bar2{grid-column:1/-1;height:12px;border-radius:6px;background:rgb(255 255 255/.14);overflow:hidden}
 .st .bar2 i{display:block;height:100%;background:var(--teal)}
 .st.done{border-color:var(--teal)}
+/* Planejador da Troca Estranha: 8 linhas de 8 nós, a sugestão acesa. */
+.cog .field#pts{width:110px}
+.pts-range{flex:1 1 220px;height:48px;margin:0;accent-color:var(--teal);cursor:pointer}
+.tree-hero{margin:4px 0 10px}
+.tree{display:grid;gap:6px;margin-bottom:12px}
+.tr{display:grid;grid-template-columns:150px minmax(0,1fr) 86px;gap:10px;align-items:center;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--soft)}
+.tr.off{opacity:.62}
+.tn{display:flex;align-items:center;gap:6px;font-weight:700}
+.rk{padding:1px 7px;border-radius:999px;background:var(--teal-soft);color:var(--teal);font:800 12px/1.5 Inter,sans-serif;font-style:normal}
+.tc{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.nd{display:grid;place-items:center;height:30px;border-radius:7px;border:1.5px solid var(--line);color:var(--mut);font:700 13px/1 Inter,sans-serif;font-style:normal}
+.nd.key{border-width:2.5px}
+.nd.on{background:var(--teal);border-color:var(--teal);color:#06302d}
+.nd.goal{border-color:#f2b84b;box-shadow:0 0 0 2px rgb(242 184 75/.45);color:#f2b84b}
+.ts{text-align:right;font-weight:800}
+.ts small{font-weight:600;color:var(--mut)}
+.tree-next{padding:12px 14px;border:1.5px solid #f2b84b;border-radius:12px;background:rgb(242 184 75/.1);margin-bottom:10px}
+.tree-next:empty{display:none}
+.src{margin-top:12px;font-size:13px}
 
 .boss{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .bc{padding:16px;border-radius:14px;background:var(--soft)}

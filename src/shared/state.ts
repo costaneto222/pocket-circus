@@ -7,6 +7,9 @@ import type { AppState, HeroRun, Inv, Stage } from './types';
 
 export const LIMITS = {
   gold: 999_999,
+  /** Pontos da Troca Estranha: o jogo não deixa passar do limite da árvore. */
+  points: DATA.tree.pointCost.max ?? 80,
+  /** Engrenagens gastas, como a versão antiga guardava (só para converter em pontos). */
   cogs: 9_999_999,
   itemQty: 99,
   extraCount: 40,
@@ -25,8 +28,16 @@ export function defaultState(): AppState {
     hero: DATA.heroes.order.includes('lc') ? 'lc' : (DATA.heroes.order[0] ?? 'lc'),
     runs,
     team: [...DATA.teams.defaultTeam],
-    cogs: 0,
+    points: 0,
   };
+}
+
+function pointsFromCogs(cogs: number): number {
+  const { firstCost, costStep } = DATA.perks;
+  let n = 0;
+  let spent = 0;
+  while (n < LIMITS.points && spent + firstCost + costStep * n <= cogs) spent += firstCost + costStep * n++;
+  return n;
 }
 
 function isObject(v: unknown): v is Record<string, unknown> {
@@ -93,7 +104,8 @@ export function sanitizeState(raw: unknown): AppState {
     });
   }
 
-  state.cogs = int(raw.cogs, 0, LIMITS.cogs, 0);
+  // Até a 0.5 o app guardava as Engrenagens gastas; vira o número de pontos que elas compram.
+  state.points = int(raw.points, 0, LIMITS.points, pointsFromCogs(int(raw.cogs, 0, LIMITS.cogs, 0)));
   if (typeof raw.lastMatch === 'string' && /^[0-9A-Za-z_-]{1,40}$/.test(raw.lastMatch)) state.lastMatch = raw.lastMatch;
   return state;
 }

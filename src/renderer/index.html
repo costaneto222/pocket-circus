@@ -162,15 +162,22 @@
     </div>
 
     <div class="view" id="v-perks">
-      <h2>Troca Estranha: onde gastar as Engrenagens</h2>
+      <h2>Troca Estranha: como deixar a árvore</h2>
       <div class="cog">
-        <label for="cogs">Engrenagens gastas
-          <input id="cogs" class="field" type="text" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="0">
+        <label for="pts">Quantos pontos você tem?
+          <input id="pts" class="field" type="text" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="0">
         </label>
-        <div><div class="big" id="pts">0</div><div class="mut">pontos com esse valor</div></div>
+        <input id="pts-range" class="pts-range" type="range" min="0" max="80" step="1" value="0" aria-label="Pontos na Troca Estranha">
+        <div><div class="big" id="pts-cogs">0</div><div class="mut">Engrenagens para ter esses pontos</div></div>
       </div>
+      <p class="tree-hero" id="tree-hero"></p>
+      <div class="tree" id="tree" role="list" aria-label="Sugestão de árvore"></div>
+      <div class="tree-next" id="tree-next"></div>
+      <p class="mut" id="tree-note"></p>
+      <h3>Metas para qualquer herói</h3>
       <p class="mut" id="perk-note"></p>
       <div class="steps" id="steps"></div>
+      <p class="mut src" id="tree-src"></p>
     </div>
 
     <div class="view" id="v-chefes">

@@ -8,14 +8,16 @@ import {
   cloneInv,
   evalTips,
   hasItem,
+  heroTreeRows,
   itemRows,
+  maxPerkPoints,
   perkCost,
-  perkPoints,
   removeItem,
   search,
   shopLabel,
   shoppingList,
   teamChecks,
+  treePlan,
 } from '../shared/engine';
 import type { ItemRow, TipOut, TreeNode } from '../shared/engine';
 import { ActTracker, inventoryOf, nextSkill } from '../shared/game';
@@ -30,10 +32,12 @@ import type {
   Inv,
   ProbeStatus,
   ResizeEdge,
+  GameText,
   Stage,
   UiSettings,
 } from '../shared/types';
 import { $, digits, h, isTextInput, rich } from './dom';
+import type { Child } from './dom';
 
 declare global {
   interface Window {
@@ -600,10 +604,72 @@ function renderTeam(): void {
   );
 }
 
+/** Texto do jogo em português (a árvore vem dos arquivos do jogo com as outras línguas também). */
+const gt = (t: GameText): string => t['pt-BR'] ?? t.en ?? '';
+
 function renderPerks(): void {
-  const cogs = state.cogs;
-  const points = perkPoints(cogs);
-  $('pts').textContent = String(points);
+  const points = state.points;
+  const cogs = perkCost(points);
+  $('pts-cogs').textContent = fmt(cogs);
+  const field = input('pts');
+  if (document.activeElement !== field) field.value = points ? String(points) : '';
+  input('pts-range').value = String(points);
+
+  const heroId = state.hero;
+  const hero = DATA.heroes.heroes[heroId];
+  const mine = heroTreeRows(heroId);
+  const plan = treePlan(heroId, points);
+  const rowName = (id: string): string => gt(DATA.tree.rows.find((r) => r.id === id)?.names ?? ({} as GameText));
+  $('tree-hero').replaceChildren(
+    'Sugestão para ',
+    h('b', null, hero?.name ?? heroId),
+    mine.length ? `: ${mine.map((id, i) => `${i + 1}º ${rowName(id)}`).join(', ')}.` : '.',
+  );
+
+  $('tree').replaceChildren(
+    ...DATA.tree.rows.map((row) => {
+      const taken = plan.counts[row.id] ?? 0;
+      const spent = row.nodes.slice(0, taken).reduce((sum, n) => sum + n.cost, 0);
+      const rank = mine.indexOf(row.id);
+      return h(
+        'div',
+        { class: taken ? 'tr' : 'tr off', role: 'listitem', 'data-row': row.id, 'data-count': String(taken) },
+        h('span', { class: 'tn' }, gt(row.names), rank >= 0 ? h('i', { class: 'rk' }, `${rank + 1}º`) : null),
+        h(
+          'span',
+          { class: 'tc' },
+          ...row.nodes.map((n, i) => {
+            const goal = plan.next && plan.next.step.row === row.id && plan.next.step.index === i;
+            const cls = ['nd', i < taken ? 'on' : '', n.cost >= 3 ? 'key' : '', goal ? 'goal' : ''].filter(Boolean).join(' ');
+            return h('i', { class: cls, title: `${gt(n.names)}: ${gt(n.desc)} (${n.cost} ${n.cost === 1 ? 'ponto' : 'pontos'})` }, String(n.cost));
+          }),
+        ),
+        h('span', { class: 'ts' }, `${taken}/${row.nodes.length}`, h('small', null, ` · ${spent} pt`)),
+      );
+    }),
+  );
+
+  const left = points - plan.used;
+  const lines: Child[] = [];
+  if (plan.next) {
+    const row = DATA.tree.rows.find((r) => r.id === plan.next!.step.row)!;
+    const node = row.nodes[plan.next.step.index]!;
+    const more = plan.next.points - points;
+    lines.push(
+      h('b', null, 'Próxima meta: '),
+      `${gt(node.names)} (${gt(row.names)} ${plan.next.step.index + 1}): ${gt(node.desc)} `,
+      h(
+        'span',
+        { class: 'qd' },
+        `Com ${plan.next.points} pontos: faltam ${more} (${fmt(perkCost(plan.next.points) - cogs)} Engrenagens).`,
+      ),
+    );
+  } else if (points >= maxPerkPoints()) {
+    lines.push(h('b', null, 'Você chegou ao limite de pontos.'), ' Agora é só redistribuir quando trocar de herói.');
+  } else lines.push('Daqui até o limite de pontos, a sugestão só completa nós pequenos.');
+  if (left > 0) lines.push(h('div', { class: 'mut' }, `Sobra ${left} ${left === 1 ? 'ponto' : 'pontos'}: o próximo nó da sugestão custa mais.`));
+  $('tree-next').replaceChildren(h('div', null, ...lines));
+
   $('steps').replaceChildren(
     ...DATA.perks.steps.map((s) => {
       const cost = perkCost(s.points);
@@ -617,8 +683,6 @@ function renderPerks(): void {
       );
     }),
   );
-  const field = input('cogs');
-  if (document.activeElement !== field) field.value = cogs ? String(cogs) : '';
 }
 
 /** Partes que não mudam com o estado. */
@@ -626,6 +690,9 @@ function renderStatic(): void {
   $('team-rule').textContent = DATA.teams.rule;
   $('team-note').textContent = DATA.teams.note;
   $('perk-note').textContent = DATA.perks.note;
+  $('tree-note').textContent = DATA.perks.plan.note;
+  $('tree-src').textContent = `Fontes: ${DATA.perks.plan.sources}`;
+  input('pts-range').max = String(maxPerkPoints());
   $('boss-intro').textContent = DATA.bosses.intro;
   const card = (b: { name: string; when: string; tips: string[] }, final: boolean): HTMLElement =>
     h(
@@ -1187,12 +1254,20 @@ function wire(): void {
     run().gold = digits(gold, LIMITS.gold);
     commit();
   });
-  const cogs = input('cogs');
-  cogs.addEventListener('input', () => {
-    state.cogs = digits(cogs, LIMITS.cogs);
+  const pts = input('pts');
+  pts.addEventListener('input', () => {
+    const typed = digits(pts, 999);
+    state.points = Math.min(LIMITS.points, typed);
+    // O jogo não deixa passar do limite: o campo mostra o limite em vez do número digitado.
+    if (typed > LIMITS.points) pts.value = String(LIMITS.points);
     commit();
   });
-  for (const field of [gold, cogs]) {
+  const range = input('pts-range');
+  range.addEventListener('input', () => {
+    state.points = Math.min(LIMITS.points, Math.max(0, Math.trunc(Number(range.value)) || 0));
+    commit();
+  });
+  for (const field of [gold, pts]) {
     field.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === 'Escape') leaveField(field);
     });

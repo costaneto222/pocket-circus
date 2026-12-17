@@ -23,7 +23,7 @@ test('estado válido passa sem mudar e cada herói guarda a própria run', () =>
   s.runs.gyro = { have: { rig: true }, extra: ['Achado'], inv: { Hyperstone: 1 }, gold: 1250, stage: 3 };
   s.runs.lc = { have: { warhorn: true }, extra: [], inv: { Sange: 2 }, gold: 300, stage: 2 };
   s.team = ['lc', 'none', 'gyro', 'none'];
-  s.cogs = 480;
+  s.points = 24;
   const out = sanitizeState(JSON.parse(JSON.stringify(s)));
   assert.deepEqual(out, s);
   assert.equal(currentRun(out).gold, 1250);
@@ -43,7 +43,7 @@ test('valores fora do limite, itens e lembranças desconhecidos são descartados
       pudge: { gold: 1 },
     },
     team: ['lc', 'lc', 'pudge', 'gyro', 'largo'],
-    cogs: 'muitas',
+    points: 'muitos',
   });
   assert.equal(out.hero, 'lc');
   assert.deepEqual(out.runs.lc?.have, { warhorn: true });
@@ -53,12 +53,22 @@ test('valores fora do limite, itens e lembranças desconhecidos são descartados
   assert.equal(out.runs.lc?.stage, 4);
   assert.equal(out.runs.pudge, undefined);
   assert.deepEqual(out.team, ['lc', 'none', 'none', 'gyro']);
-  assert.equal(out.cogs, 0);
+  assert.equal(out.points, 0);
 });
 
-test('ouro e ato aceitam texto numérico (campo de formulário)', () => {
-  const out = sanitizeState({ runs: { lc: { gold: '1500', stage: '2' } }, cogs: '300' });
+test('ouro, ato e pontos aceitam texto numérico (campo de formulário)', () => {
+  const out = sanitizeState({ runs: { lc: { gold: '1500', stage: '2' } }, points: '30' });
   assert.equal(out.runs.lc?.gold, 1500);
   assert.equal(out.runs.lc?.stage, 2);
-  assert.equal(out.cogs, 300);
+  assert.equal(out.points, 30);
+  assert.equal(sanitizeState({ points: 500 }).points, LIMITS.points, 'o jogo não deixa passar do limite');
+});
+
+test('estado da versão antiga: as Engrenagens gastas viram os pontos que elas compram', () => {
+  assert.equal(sanitizeState({ cogs: 149 }).points, 5);
+  assert.equal(sanitizeState({ cogs: 150 }).points, 6);
+  assert.equal(sanitizeState({ cogs: 510 }).points, 15);
+  assert.equal(sanitizeState({ cogs: 9_999_999 }).points, LIMITS.points);
+  assert.equal(sanitizeState({ cogs: 150, points: 2 }).points, 2, 'os pontos guardados valem mais que as Engrenagens antigas');
+  assert.equal('cogs' in sanitizeState({ cogs: 150 }), false);
 });

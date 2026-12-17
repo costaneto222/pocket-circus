@@ -75,11 +75,31 @@ export interface TeamsFile {
   presets: { heroes: string[]; name: string; winRate: number | null; note: string }[];
 }
 
+/** Um passo da ordem de compra: linha da árvore (ou "#1".."#3", as linhas que o herói prioriza) e até que nó. */
+export type PlanStep = [row: string, upTo: number];
+
 export interface PerksFile {
   firstCost: number;
   costStep: number;
   note: string;
   steps: { points: number; title: string; note: string }[];
+  /** Ordem de compra que monta a sugestão da árvore para cada herói. */
+  plan: { note: string; sources: string; start: PlanStep[]; role: PlanStep[]; rest: PlanStep[] };
+}
+
+/** Línguas dos textos tirados do jogo. */
+export type GameLang = 'en' | 'pt-BR' | 'es-ES' | 'es-419' | 'ru';
+export type GameText = Record<GameLang, string | null>;
+
+/** Árvore da Troca Estranha (data/tree.json), gerada dos arquivos do jogo por `npm run mode -- write`. */
+export interface TreeFile {
+  note: string;
+  pointCost: { first: number; step: number; max: number | null };
+  rows: {
+    id: string;
+    names: GameText;
+    nodes: { cost: number; type: string; value: number; names: GameText; desc: GameText }[];
+  }[];
 }
 
 export interface MetaFile {
@@ -140,7 +160,8 @@ export interface AppState {
   runs: Record<string, HeroRun>;
   /** Quatro posições; 'none' = vazio. */
   team: string[];
-  cogs: number;
+  /** Pontos que o jogador tem na Troca Estranha (o planejador sugere onde pôr). */
+  points: number;
   /** Última partida vista pelo preenchimento automático (para perceber partida nova). */
   lastMatch?: string;
 }

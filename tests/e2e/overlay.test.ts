@@ -391,6 +391,45 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     assert.deepEqual((await windowInfo(run.app)).bounds, compact, 'volta para o mesmo lugar e tamanho');
   });
 
+  test('Troca Estranha: os pontos acendem a sugestão do herói e mostram a próxima meta', async () => {
+    const page = run.page;
+    await page.click('#b-mode');
+    await page.waitForFunction(() => document.getElementById('app')!.dataset.mode === 'full');
+    await page.click('#tabs [data-id="perks"]');
+    const counts = (): Promise<Record<string, number>> =>
+      page.$$eval('#tree .tr', (els) =>
+        Object.fromEntries(els.map((e) => [(e as HTMLElement).dataset.row, Number((e as HTMLElement).dataset.count)])),
+      );
+    assert.equal(await page.$$eval('#tree .tr', (els) => els.length), 8, 'as 8 linhas da árvore');
+    assert.equal(await page.$$eval('#tree .nd', (els) => els.length), 64, 'os 64 nós');
+
+    await page.fill('#pts', '6');
+    assert.equal((await counts()).resources, 4, '❤ Adicional com 6 pontos');
+    assert.equal(await page.$$eval('#tree .nd.on', (els) => els.length), 4);
+    assert.equal(await page.textContent('#pts-cogs'), '150');
+    assert.equal(await page.inputValue('#pts-range'), '6');
+    assert.match((await page.textContent('#tree-next')) ?? '', /Próxima meta: .+ Com 12 pontos/);
+    assert.equal(await page.$$eval('#tree .nd.goal', (els) => els.length), 1, 'a próxima meta aparece marcada na árvore');
+
+    await page.fill('#pts', '99');
+    assert.equal(await page.inputValue('#pts'), '80', 'o jogo não deixa passar de 80 pontos');
+    const full = await counts();
+    assert.equal(Object.values(full).reduce((a, b) => a + b, 0) > 30, true);
+    assert.match((await page.textContent('#tree-next')) ?? '', /limite de pontos/);
+
+    // O controle deslizante anda pelo teclado também.
+    await page.focus('#pts-range');
+    await page.keyboard.press('Home');
+    assert.equal(await page.inputValue('#pts'), '');
+    assert.equal(await page.$$eval('#tree .nd.on', (els) => els.length), 0);
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await page.inputValue('#pts'), '1');
+    assert.deepEqual(run.errors, []);
+
+    await page.click('#b-mode');
+    await page.waitForFunction(() => document.getElementById('app')!.dataset.mode === 'compact');
+  });
+
   test('a opacidade fica entre 30% e 100% e muda só o fundo', async () => {
     const page = run.page;
     await page.evaluate(() => window.circo.setOpacity(0.01));

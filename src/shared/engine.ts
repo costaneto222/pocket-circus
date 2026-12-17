@@ -291,6 +291,82 @@ export function perkPoints(cogs: number): number {
   return n;
 }
 
+/** Limite de pontos da Troca Estranha (o jogo não deixa comprar mais). */
+export function maxPerkPoints(): number {
+  return DATA.tree.pointCost.max ?? 80;
+}
+
+/** Um nó da árvore na ordem de compra: linha, posição (0 = primeiro) e custo em pontos. */
+export interface TreeStep {
+  row: string;
+  index: number;
+  cost: number;
+}
+
+/** As três linhas que o herói prioriza, como ids da árvore (data/heroes.json guarda o nome em português). */
+export function heroTreeRows(heroId: string): string[] {
+  const byName = new Map(DATA.tree.rows.map((r) => [r.names['pt-BR'], r.id]));
+  return (DATA.heroes.heroes[heroId]?.exchange ?? []).flatMap((name) => byName.get(name) ?? []);
+}
+
+/** Ordem em que o herói deve comprar os 64 nós (cada nó depois do anterior da mesma linha). */
+export function treeOrder(heroId: string): TreeStep[] {
+  const mine = heroTreeRows(heroId);
+  const rows = new Map(DATA.tree.rows.map((r) => [r.id, r]));
+  const done: Record<string, number> = {};
+  const out: TreeStep[] = [];
+  const add = (id: string | undefined, upTo: number): void => {
+    const row = id ? rows.get(id) : undefined;
+    if (!row) return;
+    const end = Math.min(upTo, row.nodes.length);
+    for (let i = done[row.id] ?? 0; i < end; i++) out.push({ row: row.id, index: i, cost: row.nodes[i]!.cost });
+    done[row.id] = Math.max(done[row.id] ?? 0, end);
+  };
+  const { start, role, rest } = DATA.perks.plan;
+  for (const [ref, upTo] of [...start, ...role, ...rest]) {
+    add(ref.startsWith('#') ? mine[Number(ref.slice(1)) - 1] : ref, upTo);
+  }
+  for (const row of DATA.tree.rows) add(row.id, row.nodes.length);
+  return out;
+}
+
+export interface TreePlan {
+  /** Quantos nós comprar em cada linha (sempre do primeiro em diante). */
+  counts: Record<string, number>;
+  /** Pontos usados (nunca passa dos que o jogador tem). */
+  used: number;
+  /** Próximo nó grande (de 3 pontos ou mais) da ordem e quantos pontos no total ele pede. */
+  next: { step: TreeStep; points: number } | null;
+}
+
+/**
+ * Como a árvore deve estar com `points` pontos: segue a ordem do herói; quando um nó não cabe, a linha
+ * para ali e os pontos que sobram vão para nós mais baratos das linhas seguintes.
+ */
+export function treePlan(heroId: string, points: number): TreePlan {
+  const order = treeOrder(heroId);
+  const counts: Record<string, number> = Object.fromEntries(DATA.tree.rows.map((r) => [r.id, 0]));
+  const stopped = new Set<string>();
+  let used = 0;
+  for (const s of order) {
+    if (stopped.has(s.row) || counts[s.row] !== s.index) continue;
+    if (used + s.cost <= points) {
+      counts[s.row] = s.index + 1;
+      used += s.cost;
+    } else stopped.add(s.row);
+  }
+  let total = 0;
+  let next: TreePlan['next'] = null;
+  for (const s of order) {
+    total += s.cost;
+    if (s.cost >= 3 && (counts[s.row] ?? 0) <= s.index) {
+      next = total <= maxPerkPoints() ? { step: s, points: total } : null;
+      break;
+    }
+  }
+  return { counts, used, next };
+}
+
 export interface TeamCheck {
   role: string;
   label: string;

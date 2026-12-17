@@ -18,5 +18,37 @@
       "title": "Linha da sua função",
       "note": "Sobrevivência e Ataque para a Legion; Habilidades para Largo e Mirana; Ataque para o Gyrocopter."
     }
-  ]
+  ],
+  "plan": {
+    "note": "A sugestão segue a ordem de compra mais usada pelos guias (primeiro ❤ Adicional, depois Poder, Sobrevivência e Loja, depois a linha da função do herói) com as três linhas que cada herói prioriza. Quando o próximo nó de uma linha não cabe nos seus pontos, a sugestão completa com nós baratos de outras linhas. Redistribuir é grátis: monte a árvore antes de cada run.",
+    "sources": "Ordem de compra: dotacounterpick.com (17/12/2026). Linhas por herói: midwaymadness.org (10/12/2026). Árvore, custos e nomes: arquivos do jogo.",
+    "start": [
+      ["resources", 4],
+      ["power", 4],
+      ["survival", 2],
+      ["shop", 1]
+    ],
+    "role": [
+      ["#1", 4],
+      ["#1", 8],
+      ["power", 7],
+      ["#2", 5],
+      ["#3", 5],
+      ["#2", 8],
+      ["#3", 8],
+      ["power", 8]
+    ],
+    "rest": [
+      ["fortune", 4],
+      ["discounts", 4],
+      ["shop", 4],
+      ["fortune", 8],
+      ["discounts", 8],
+      ["shop", 8],
+      ["resources", 8],
+      ["survival", 8],
+      ["attack", 8],
+      ["spells", 8]
+    ]
+  }
 }

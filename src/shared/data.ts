@@ -9,6 +9,7 @@ import meta from '../../data/meta.json';
 import gameNames from '../../data/game-names.json';
 import skills from '../../data/skills.json';
 import acts from '../../data/acts.json';
+import tree from '../../data/tree.json';
 import type {
   ActsFile,
   BossesFile,
@@ -21,6 +22,7 @@ import type {
   SkillsFile,
   TeamsFile,
   TipsFile,
+  TreeFile,
 } from './types';
 
 /** Dados do modo, embutidos no app na hora do build. */
@@ -30,13 +32,15 @@ export const DATA = {
   ptBr: ptBr as PtBrFile,
   bosses: bosses as BossesFile,
   teams: teams as TeamsFile,
-  perks: perks as PerksFile,
+  perks: perks as unknown as PerksFile,
   tips: tips as unknown as TipsFile,
   meta: meta as MetaFile,
   /** Nomes que o jogo usa (gerado dos arquivos do modo por `npm run mode -- write`). */
   gameNames: gameNames as GameNamesFile,
   skills: skills as SkillsFile,
   acts: acts as unknown as ActsFile,
+  /** Árvore da Troca Estranha (gerada dos arquivos do jogo por `npm run mode -- write`). */
+  tree: tree as TreeFile,
 };
 
 export const STAGES: { value: 1 | 2 | 3 | 4; label: string }[] = [
