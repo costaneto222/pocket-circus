@@ -289,6 +289,17 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     assert.equal(await page.$$eval('#near .nr.ok', (els) => els.length), 0);
     assert.match((await page.textContent('#buynow')) ?? '', /^Dá para comprar agora: /);
 
+    // Cada peça e cada nome em "dá para comprar agora" leva o ícone do jogo, e a imagem carrega de verdade.
+    await page.waitForFunction(() => [...document.querySelectorAll<HTMLImageElement>('#near img.ico, #buynow img.ico')].every((i) => i.complete));
+    const icons = await page.$$eval('#near img.ico, #buynow img.ico', (els) =>
+      (els as HTMLImageElement[]).map((i) => ({ ok: i.naturalWidth > 0, src: i.getAttribute('src') ?? '', alt: i.alt })),
+    );
+    assert.ok(icons.length >= 4, `ícones na fila: ${icons.length}`);
+    assert.deepEqual(icons.filter((i) => !i.ok).map((i) => i.src), [], 'ícone que não carregou');
+    assert.ok(icons.every((i) => i.alt === '' && i.src.startsWith('../assets/items/')), 'enfeite local: sem texto alternativo, da pasta do app');
+    assert.equal(await page.$$eval('#near .chip', (els) => els.filter((e) => !e.querySelector('img.ico')).length), 0, 'toda peça com ícone');
+    assert.doesNotMatch((await page.textContent('#buynow')) ?? '', /[]/, 'a marca do ícone nunca aparece como texto');
+
     await page.fill('#gold', '99999');
     assert.match((await page.textContent('#buynow')) ?? '', /^Dá para fechar /);
     assert.ok((await page.$$eval('#near .nr.ok', (els) => els.length)) >= 1, 'com muito ouro dá para fechar um item');
@@ -1012,7 +1023,10 @@ describe('arquivos de dados com problema', () => {
     assert.ok(!v.bag.some((b) => b.includes('Item Falso')));
     // O que o usuário anotou aparece como texto puro, nunca como HTML.
     assert.deepEqual(await run.page.$$eval('#extra .it b', (els) => els.map((e) => e.textContent)), ['<b>oi</b>']);
-    assert.equal(await run.page.$$eval('#extra b b, #extra img, #extra script, #souv img, #souv script', (els) => els.length), 0);
+    assert.equal(await run.page.$$eval('#extra b b, #extra img, #extra script, #souv img:not(.ico), #souv script', (els) => els.length), 0);
+    // As únicas imagens da lista são os ícones das lembranças, da pasta do próprio app.
+    const souvImgs = await run.page.$$eval('#souv img', (els) => els.map((e) => e.getAttribute('src') ?? ''));
+    assert.ok(souvImgs.length > 0 && souvImgs.every((src) => /^\.\.\/assets\/items\/[a-z0-9_]+\.png$/.test(src)), souvImgs.join(', '));
     assert.deepEqual(run.errors, []);
     await close(run);
     run = undefined;

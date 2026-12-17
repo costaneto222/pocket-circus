@@ -191,11 +191,11 @@ span.chip,span.nd{cursor:default}
 /* ---------- mochila e busca ---------- */
 .hits{display:grid;gap:4px;margin-top:6px}
 .hits:empty{display:none}
-.hit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;width:100%;min-height:44px;padding:6px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--solid);text-align:left;text-shadow:none}
+.hit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 10px;align-items:center;width:100%;min-height:44px;padding:6px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--solid);text-align:left;text-shadow:none}
 .hit:hover,.hit.first{border-color:var(--teal)}
-.hit b{font-weight:700}
-.hit small{grid-column:1;color:var(--mut);font-size:13px}
-.hit .hs{grid-column:2;grid-row:1/3;font-size:13px;font-weight:700;color:var(--teal);white-space:nowrap}
+.hit b{grid-column:2;font-weight:700}
+.hit small{grid-column:2;color:var(--mut);font-size:13px}
+.hit .hs{grid-column:3;grid-row:1/3;font-size:13px;font-weight:700;color:var(--teal);white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips:empty{display:none}
 
@@ -225,6 +225,25 @@ span.chip,span.nd{cursor:default}
 .t-e{border:1.5px solid var(--warn);color:var(--warn)}
 .add{display:flex;gap:8px;margin-top:8px}
 .add .field{flex:1}
+
+/* ---------- ícones dos itens e das lembranças (como na loja do jogo) ---------- */
+.ico{flex:none;display:inline-block;height:24px;width:auto;border-radius:4px;box-shadow:0 0 0 1px rgb(0 0 0/.55);pointer-events:none;-webkit-user-drag:none}
+.ico.big{height:36px}
+.ico.sm{height:18px;border-radius:3px}
+.ico.inl{height:20px;margin:0 4px 0 1px;border-radius:3px;vertical-align:-5px}
+.ico.sq{width:26px;height:26px}
+.nr-h{grid-template-columns:auto minmax(0,1fr);column-gap:10px}
+.nr-h>.ico{grid-row:1/span 2;align-self:center}
+.nr-h>:not(.ico){grid-column:2}
+.qd{display:inline-flex;align-items:center;gap:5px}
+.tip-ico{width:24px;height:24px;margin-right:6px;vertical-align:-6px}
+.hit-ico{grid-row:1/3}
+.hit-ico.sq{width:30px;height:30px}
+.souv-ico{float:left;width:40px;height:40px;margin:2px 10px 4px 0;border-radius:6px}
+.souv-row{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}
+.tg-t{display:block;min-width:0}
+.tg-t>.ico{float:left;margin:2px 10px 2px 0}
+.rc .ico{margin-right:6px;vertical-align:-4px}
 
 /* ---------- árvore de itens ---------- */
 .tg{border:1.5px solid var(--line);border-radius:12px;background:rgb(0 0 0/.2)}

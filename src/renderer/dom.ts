@@ -36,9 +36,31 @@ export function h<K extends keyof HTMLElementTagNameMap>(
   return el;
 }
 
-/** Texto com trechos em **negrito**. */
-export function rich(text: string): (string | HTMLElement)[] {
-  return splitBold(text).map((part) => (part.bold ? h('b', null, part.text) : part.text));
+/** Pasta dos ícones dos itens e das lembranças, a partir da página (dist/renderer -> dist/assets/items). */
+const ICON_DIR = '../assets/items/';
+
+/**
+ * Ícone de item ou lembrança (arquivo de data/icons.json, sem ".png"). Enfeite: o nome vem ao lado
+ * em texto, então a imagem não tem texto alternativo. Sem arquivo, não mostra nada.
+ */
+export function icon(file: string | null | undefined, cls = 'ico'): HTMLImageElement | null {
+  if (!file) return null;
+  return h('img', { class: cls, src: `${ICON_DIR}${file}.png`, alt: '', draggable: 'false', decoding: 'async' });
+}
+
+/** Marca de ícone dentro de um texto montado pelas traduções: rich() troca pela imagem de número i. */
+export const iconMark = (i: number): string => `${i}`;
+const ICON_MARK = /(\d+)/;
+
+/** Texto com trechos em **negrito** e, se houver, marcas de ícone (iconMark) trocadas pelas imagens. */
+export function rich(text: string, icons: (HTMLElement | null)[] = []): (string | HTMLElement)[] {
+  const pieces = (s: string): (string | HTMLElement)[] =>
+    s.split(ICON_MARK).flatMap((p, i): (string | HTMLElement)[] => {
+      if (i % 2 === 0) return p ? [p] : [];
+      const img = icons[Number(p)];
+      return img ? [img.cloneNode(true) as HTMLElement] : [];
+    });
+  return splitBold(text).flatMap((part) => (part.bold ? [h('b', null, ...pieces(part.text))] : pieces(part.text)));
 }
 
 export function isTextInput(el: Element | null): el is HTMLInputElement {

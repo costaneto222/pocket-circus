@@ -10,11 +10,13 @@ import gameNames from '../../data/game-names.json';
 import skills from '../../data/skills.json';
 import acts from '../../data/acts.json';
 import tree from '../../data/tree.json';
+import icons from '../../data/icons.json';
 import type {
   ActsFile,
   BossesFile,
   GameNamesFile,
   HeroesFile,
+  IconsFile,
   MetaFile,
   PerksFile,
   PtBrFile,
@@ -42,6 +44,8 @@ export const DATA = {
   acts: acts as unknown as ActsFile,
   /** Árvore da Troca Estranha (gerada dos arquivos do jogo por `npm run mode -- write`). */
   tree: tree as TreeFile,
+  /** Ícones dos itens e das lembranças (gerados dos arquivos do jogo por `npm run mode -- write`). */
+  icons: icons as IconsFile,
 };
 
 /** Momentos da run (o texto de cada um está nos textos da tela, em `stages`). */

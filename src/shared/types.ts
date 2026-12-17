@@ -180,6 +180,20 @@ export interface GameNamesFile {
   ptBr: Record<string, string>;
 }
 
+/**
+ * Ícones dos itens e das lembranças (data/icons.json), tirados dos arquivos do jogo por `npm run mode`.
+ * Cada valor é o nome de um arquivo em assets/items, sem o ".png".
+ */
+export interface IconsFile {
+  note: string;
+  /** Pergaminho da receita. */
+  recipe: string | null;
+  /** Nome do item no painel (inglês, como em recipes.json) -> ícone. */
+  items: Record<string, string>;
+  /** Herói -> id da lembrança -> ícones (a linha "pule estas" tem vários). */
+  souvenirs: Record<string, Record<string, string[]>>;
+}
+
 /** Ordem de habilidades por herói (data/skills.json, escrito à mão a partir das dicas). */
 export interface SkillsFile {
   heroes: Record<

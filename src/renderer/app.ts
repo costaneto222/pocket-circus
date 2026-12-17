@@ -39,7 +39,7 @@ import type {
   Stage,
   UiSettings,
 } from '../shared/types';
-import { $, digits, h, isTextInput, rich } from './dom';
+import { $, digits, h, icon, iconMark, isTextInput, rich } from './dom';
 import type { Child } from './dom';
 
 declare global {
@@ -112,6 +112,17 @@ const drawn: Record<string, string> = {};
 const run = (): HeroRun => currentRun(state);
 const hero = (): HeroData => DATA.heroes.heroes[state.hero] as HeroData;
 const input = (id: string): HTMLInputElement => $<HTMLInputElement>(id);
+
+/** Ícone do item (nome em inglês do painel), para reconhecer pelo desenho, como na loja do jogo. */
+const itemIcon = (name: string, cls = 'ico'): HTMLImageElement | null => icon(DATA.icons.items[name], cls);
+const recipeIcon = (cls = 'ico'): HTMLImageElement | null => icon(DATA.icons.recipe, cls);
+/** Ícones de uma lembrança do herói (a linha "pule estas" tem vários). */
+const souvenirIcons = (heroId: string, id: string): string[] => DATA.icons.souvenirs[heroId]?.[id] ?? [];
+/** O ícone de uma lembrança só; a linha "pule estas" (várias) fica sem, para não parecer uma delas. */
+const souvenirIcon = (heroId: string, id: string, cls: string): HTMLImageElement | null => {
+  const files = souvenirIcons(heroId, id);
+  return files.length === 1 ? icon(files[0], cls) : null;
+};
 
 /** O Dota está mandando dados de uma partida do Circo agora (e o preenchimento está ligado). */
 function liveNow(): boolean {
@@ -250,6 +261,7 @@ function renderTips(): void {
       h(
         'li',
         { class: tip === skill ? 'skill' : tip.warn ? 'warn' : null },
+        tip.mark ? souvenirIcon(state.hero, tip.mark, 'ico tip-ico') : null,
         ...rich(tip.text),
         tip.mark ? h('button', { type: 'button', class: 'mini', 'data-act': 'mark', 'data-id': tip.mark }, t.tips.gotIt) : null,
       ),
@@ -270,6 +282,7 @@ function nearCard(row: ItemRow, gold: number, open: boolean, first: boolean): HT
   const head = h(
     'button',
     { type: 'button', class: 'nr-h', 'data-act': 'near-toggle', 'data-name': row.name, 'aria-expanded': String(open) },
+    itemIcon(row.name, 'ico big'),
     h('b', null, `${row.index + 1}. ${pt(row.name)}`),
     h('span', { class: 'num' }, `${first ? `${t.queue.current} · ` : ''}${row.pct}% · ${t.common.missing(fmt(row.missing))}`),
     h(
@@ -293,13 +306,14 @@ function nearCard(row: ItemRow, gold: number, open: boolean, first: boolean): HT
           ...buy.map((entry) => {
             const cls = gold > 0 && gold >= entry.cost ? 'chip can' : 'chip';
             if (entry.kind === 'recipe') {
-              return h('span', { class: 'chip rec' }, t.shop.recipeOf(pt(entry.name)), h('span', { class: 'c' }, fmt(entry.cost)));
+              return h('span', { class: 'chip rec' }, recipeIcon(), t.shop.recipeOf(pt(entry.name)), h('span', { class: 'c' }, fmt(entry.cost)));
             }
             // Com os itens vindo do jogo, a peça entra sozinha quando você compra.
-            if (fromGame) return h('span', { class: cls }, pt(entry.name), h('span', { class: 'c' }, fmt(entry.cost)));
+            if (fromGame) return h('span', { class: cls }, itemIcon(entry.name), pt(entry.name), h('span', { class: 'c' }, fmt(entry.cost)));
             return h(
               'button',
               { type: 'button', class: cls, 'data-act': 'add', 'data-name': entry.name, title: t.queue.pieceTitle },
+              itemIcon(entry.name),
               pt(entry.name),
               h('span', { class: 'c' }, fmt(entry.cost)),
             );
@@ -320,11 +334,15 @@ function renderBuyNow(current: ItemRow | undefined, inv: Inv, gold: number): voi
     return;
   }
   const plan = buyNow(current.name, inv, gold);
-  const label = (e: (typeof plan.buy)[number]): string => shopLabel(e, t);
+  // Cada nome leva o ícone dele (marca no texto que rich() troca pela imagem).
+  const icons: (HTMLElement | null)[] = [];
+  const mark = (img: HTMLElement | null): string => (img ? iconMark(icons.push(img) - 1) : '');
+  const label = (e: (typeof plan.buy)[number]): string =>
+    mark(e.kind === 'recipe' ? recipeIcon('ico inl') : itemIcon(e.name, 'ico inl')) + shopLabel(e, t);
   const names = t.common.list(plan.buy.map((e) => `**${label(e)}**`));
   let text: string;
   if (plan.closes) {
-    text = t.queue.closes(pt(current.name), names, fmt(plan.spend));
+    text = t.queue.closes(mark(itemIcon(current.name, 'ico inl')) + pt(current.name), names, fmt(plan.spend));
   } else if (plan.buy.length > 0) {
     text = t.queue.canBuy(names, fmt(plan.spend)) + (plan.next ? t.queue.then(label(plan.next), fmt(plan.short)) : '');
   } else if (plan.next) {
@@ -335,7 +353,7 @@ function renderBuyNow(current: ItemRow | undefined, inv: Inv, gold: number): voi
   }
   box.hidden = false;
   box.classList.toggle('ok', plan.buy.length > 0);
-  box.replaceChildren(...rich(text));
+  box.replaceChildren(...rich(text, icons));
 }
 
 /** Fila da build: os prontos numa linha, o item da vez aberto e os seguintes. */
@@ -349,7 +367,7 @@ function renderNear(rows: ItemRow[]): void {
         h(
           'div',
           { class: 'ready' },
-          h('span', null, ...rich(fromGame ? t.queue.allPiecesShop(pt(row.name)) : t.queue.allPieces(pt(row.name)))),
+          h('span', null, itemIcon(row.name, 'ico inl'), ...rich(fromGame ? t.queue.allPiecesShop(pt(row.name)) : t.queue.allPieces(pt(row.name)))),
           fromGame ? null : h('button', { type: 'button', class: 'mini', 'data-act': 'add', 'data-name': row.name }, t.queue.built),
         ),
       );
@@ -363,7 +381,7 @@ function renderNear(rows: ItemRow[]): void {
         'div',
         { class: 'qdone' },
         h('span', { class: 'qd-h' }, t.queue.ready(ready.length, rows.length)),
-        ...ready.map((row) => h('span', { class: 'qd' }, `✓ ${pt(row.name)}`)),
+        ...ready.map((row) => h('span', { class: 'qd' }, '✓ ', itemIcon(row.name, 'ico sm'), pt(row.name))),
       ),
     );
   }
@@ -391,10 +409,11 @@ function renderBag(): void {
       ? names.map((k) => {
           const qty = inv[k] ?? 0;
           const label = pt(k) + (qty > 1 ? ` ×${qty}` : '');
-          if (fromGame) return h('span', { class: 'chip own' }, label);
+          if (fromGame) return h('span', { class: 'chip own' }, itemIcon(k), label);
           return h(
             'button',
             { type: 'button', class: 'chip own', 'data-act': 'del', 'data-name': k, 'aria-label': t.bag.remove(pt(k)) },
+            itemIcon(k),
             label,
             h('span', { class: 'c' }, '✕'),
           );
@@ -419,6 +438,7 @@ function renderHits(): void {
     return h(
       'button',
       { type: 'button', class: i === 0 ? 'hit first' : 'hit', 'data-act': 'hit', 'data-kind': hit.kind, 'data-key': hit.key },
+      hit.kind === 'item' ? itemIcon(hit.key, 'ico hit-ico') : souvenirIcon(state.hero, hit.key, 'ico hit-ico sq'),
       h('b', null, hit.label),
       h('small', null, hit.sub),
       h('span', { class: 'hs' }, status),
@@ -433,6 +453,10 @@ function renderSouvenirs(): void {
   $('souv').replaceChildren(
     ...d.souvenirs.map((s) => {
       const on = Boolean(r.have[s.id]);
+      const files = souvenirIcons(state.hero, s.id);
+      // Uma lembrança: ícone ao lado do nome (o texto contorna). A linha "pule estas": os ícones de todas embaixo do nome.
+      const one = files.length === 1 ? icon(files[0], 'ico souv-ico') : null;
+      const many = files.length > 1 ? h('span', { class: 'souv-row' }, ...files.map((f) => icon(f, 'ico sq'))) : null;
       return h(
         'div',
         { class: `it${on ? ' have' : ''}${s.tag === 'e' ? ' bad' : ''}` },
@@ -441,7 +465,7 @@ function renderSouvenirs(): void {
           { type: 'button', class: 'ck', 'data-act': 'souv', 'data-id': s.id, 'aria-pressed': String(on), 'aria-label': t.souvenirs.mark(s.name) },
           on ? '✓' : '',
         ),
-        h('div', null, h('b', null, s.name), h('small', null, s.note)),
+        h('div', null, one, h('b', null, s.name), many, h('small', null, s.note)),
         h('span', { class: `tag t-${s.tag}` }, DATA.heroes.tags[s.tag]),
       );
     }),
@@ -467,6 +491,7 @@ function treeNode(n: TreeNode, fromGame: boolean): HTMLElement {
       'span',
       { class: n.owned ? 'nd on' : 'nd' },
       h('span', { class: 'b' }, n.owned ? '✓' : ''),
+      itemIcon(n.name),
       pt(n.name),
       h('span', { class: 'c' }, n.owned ? t.items.have : fmt(n.cost)),
     );
@@ -475,7 +500,7 @@ function treeNode(n: TreeNode, fromGame: boolean): HTMLElement {
       'li',
       null,
       row,
-      h('ul', null, ...n.children.map((c) => treeNode(c, true)), n.recipe ? h('li', { class: 'rc' }, t.items.recipe(fmt(n.recipe))) : null),
+      h('ul', null, ...n.children.map((c) => treeNode(c, true)), n.recipe ? h('li', { class: 'rc' }, recipeIcon('ico sm'), t.items.recipe(fmt(n.recipe))) : null),
     );
   }
   if (n.owned) {
@@ -486,6 +511,7 @@ function treeNode(n: TreeNode, fromGame: boolean): HTMLElement {
         'button',
         { type: 'button', class: 'nd on', 'data-act': 'del', 'data-name': n.name },
         h('span', { class: 'b' }, '✓'),
+        itemIcon(n.name),
         pt(n.name),
         h('span', { class: 'c' }, t.items.have),
       ),
@@ -495,6 +521,7 @@ function treeNode(n: TreeNode, fromGame: boolean): HTMLElement {
     'button',
     { type: 'button', class: 'nd', 'data-act': 'add', 'data-name': n.name },
     h('span', { class: 'b' }),
+    itemIcon(n.name),
     pt(n.name),
     h('span', { class: 'c' }, fmt(n.cost)),
   );
@@ -503,7 +530,7 @@ function treeNode(n: TreeNode, fromGame: boolean): HTMLElement {
     'li',
     null,
     button,
-    h('ul', null, ...n.children.map((c) => treeNode(c, false)), n.recipe ? h('li', { class: 'rc' }, t.items.recipe(fmt(n.recipe))) : null),
+    h('ul', null, ...n.children.map((c) => treeNode(c, false)), n.recipe ? h('li', { class: 'rc' }, recipeIcon('ico sm'), t.items.recipe(fmt(n.recipe))) : null),
   );
 }
 
@@ -517,7 +544,7 @@ function renderTree(rows: ItemRow[]): void {
         h(
           'summary',
           null,
-          h('span', null, h('b', null, `${x.index + 1}. ${pt(x.name)}`), h('small', null, `${x.note} ${t.items.total(fmt(x.total))}`)),
+          h('span', { class: 'tg-t' }, itemIcon(x.name, 'ico big'), h('b', null, `${x.index + 1}. ${pt(x.name)}`), h('small', null, `${x.note} ${t.items.total(fmt(x.total))}`)),
           h('span', { class: 'm' }, x.done ? t.items.done : t.common.missing(fmt(x.missing))),
           h('span', { class: 'pb', 'aria-hidden': 'true' }, h('i', { style: { width: `${x.pct}%` } })),
         ),
