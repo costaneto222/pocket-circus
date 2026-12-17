@@ -3,14 +3,17 @@
 //
 //   node scripts/site.mjs          confere tudo e monta em site/dist
 //   node scripts/site.mjs qr       regrava os QR de doação (site/src/qr) a partir de site/src/donate.json
+//   node scripts/site.mjs social   refaz os cartões de prévia do link (site/src/assets/social), com o app
+//                                  de verdade em cada língua (antes: npm run build). Ver social-cards.mjs.
 //
 // O que a montagem recusa (e o CI também): chave de tradução faltando ou sobrando em alguma língua,
-// endereço de doação com soma de verificação errada, QR que não bate com o endereço.
+// endereço de doação com soma de verificação errada, QR que não bate com o endereço, cartão de prévia faltando.
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkDonate } from './lib/donate-check.mjs';
+import { writeSocialCards } from './social-cards.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const src = join(root, 'site', 'src');
@@ -21,12 +24,13 @@ const REPO = 'pocket-circus';
 const REPO_URL = `https://github.com/${OWNER}/${REPO}`;
 const SITE_URL = `https://${OWNER}.github.io/${REPO}/`;
 
-// en fica na raiz; as outras em subpastas. A ordem é a do seletor de língua.
+// en fica na raiz; as outras em subpastas. A ordem é a do seletor de língua. `og` é a língua da prévia do
+// link (o espanhol do site usa os nomes da América Latina); `social` é o cartão em site/src/assets/social.
 const LANGS = [
-  { code: 'en', dir: '', html: 'en' },
-  { code: 'pt-BR', dir: 'pt-br/', html: 'pt-BR' },
-  { code: 'es', dir: 'es/', html: 'es' },
-  { code: 'ru', dir: 'ru/', html: 'ru' },
+  { code: 'en', dir: '', html: 'en', og: 'en_US', social: 'en' },
+  { code: 'pt-BR', dir: 'pt-br/', html: 'pt-BR', og: 'pt_BR', social: 'pt-br' },
+  { code: 'es', dir: 'es/', html: 'es', og: 'es_LA', social: 'es' },
+  { code: 'ru', dir: 'ru/', html: 'ru', og: 'ru_RU', social: 'ru' },
 ];
 const SHORT = { en: 'EN', 'pt-BR': 'PT', es: 'ES', ru: 'RU' };
 
@@ -142,6 +146,11 @@ function render(template, lang, t, donate) {
     base,
     siteUrl: SITE_URL,
     pageUrl: SITE_URL + lang.dir,
+    ogLocale: lang.og,
+    ogLocaleAlternates: LANGS.filter((l) => l !== lang)
+      .map((l) => `<meta property="og:locale:alternate" content="${l.og}">`)
+      .join('\n'),
+    ogImage: `${SITE_URL}assets/social/${lang.social}.png`,
     repo: LINKS.repo,
     releases: LINKS.releases,
     hreflang: [
@@ -180,8 +189,8 @@ function render(template, lang, t, donate) {
     if (typeof value !== 'string') fail(`${lang.code}: "${key}" devia ser texto`);
     return key.startsWith('meta.') ? escapeHtml(value) : inline(value);
   });
-  // Chaves usadas fora do modelo (cartões de doação, nome da língua).
-  for (const key of Object.keys(t)) if (key.startsWith('donate.') || key === 'lang.name') used.add(key);
+  // Chaves usadas fora do modelo (cartões de doação, cartão de prévia, nome da língua).
+  for (const key of Object.keys(t)) if (key.startsWith('donate.') || key.startsWith('social.') || key === 'lang.name') used.add(key);
   const unused = Object.keys(t).filter((k) => !used.has(k));
   if (unused.length) fail(`${lang.code}: chaves sem uso: ${unused.join(', ')}`);
   return html;
@@ -214,8 +223,13 @@ function build() {
     }
   }
 
+  for (const l of LANGS) {
+    if (!existsSync(join(src, 'assets', 'social', `${l.social}.png`))) fail(`falta o cartão de prévia ${l.social}.png: rode "node scripts/site.mjs social"`);
+  }
+
   rmSync(out, { recursive: true, force: true });
   mkdirSync(join(out, 'assets', 'qr'), { recursive: true });
+  mkdirSync(join(out, 'assets', 'social'), { recursive: true });
   mkdirSync(join(out, 'assets', 'fonts'), { recursive: true });
   for (const l of LANGS) {
     mkdirSync(join(out, l.dir), { recursive: true });
@@ -224,10 +238,12 @@ function build() {
   for (const f of ['site.css', 'site.js', 'lang.js', 'icon.png']) copyFileSync(join(src, 'assets', f), join(out, 'assets', f));
   for (const f of readdirSync(join(src, 'assets', 'fonts'))) copyFileSync(join(src, 'assets', 'fonts', f), join(out, 'assets', 'fonts', f));
   for (const { name } of QR_TARGETS(donate)) copyFileSync(join(src, 'qr', `${name}.svg`), join(out, 'assets', 'qr', `${name}.svg`));
+  for (const l of LANGS) copyFileSync(join(src, 'assets', 'social', `${l.social}.png`), join(out, 'assets', 'social', `${l.social}.png`));
   writeFileSync(join(out, '.nojekyll'), '');
   console.log(`site: ${LANGS.length} línguas em site/dist`);
 }
 
 if (process.argv[2] === 'qr') await writeQr();
+else if (process.argv[2] === 'social') await writeSocialCards();
 else if (!process.argv[2]) build();
 else fail(`comando desconhecido: ${process.argv[2]}`);

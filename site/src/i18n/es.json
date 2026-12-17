@@ -1,6 +1,8 @@
 {
   "meta.title": "Pocket Circus: una guía de bolsillo gratis para la Calle de la Locura (Midway of Madness) de Dota 2",
   "meta.description": "Una ventana pequeña encima de Dota 2 que te dice qué hacer en la Calle de la Locura (Midway of Madness): consejos para tu héroe y el acto, tu build, lo que puedes comprar ahora y tu próxima habilidad. Gratis, de código abierto y sin leer la memoria del juego.",
+  "meta.imageAlt": "Pocket Circus: el panel pequeño encima de Dota 2 con consejos, tu build y lo que puedes comprar ahora",
+  "social.safe": "Solo la integración oficial de Valve (Game State Integration) · Nunca lee la memoria del juego",
   "lang.name": "Español",
   "nav.label": "Secciones",
   "nav.how": "Cómo usarlo",

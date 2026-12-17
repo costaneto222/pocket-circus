@@ -1,6 +1,8 @@
 {
   "meta.title": "Pocket Circus: guia de bolso grátis para o Circo da Loucura do Dota 2",
   "meta.description": "Uma janelinha por cima do Dota 2 que diz o que fazer no Circo da Loucura: dicas por herói e ato, a sua build, o que dá para comprar agora e a próxima habilidade. Grátis, código aberto, não lê a memória do jogo.",
+  "meta.imageAlt": "Pocket Circus: o painel pequeno por cima do Dota 2 com dicas, a sua build e o que dá para comprar agora",
+  "social.safe": "Só a integração oficial da Valve (Game State Integration) · Nunca lê a memória do jogo",
   "lang.name": "Português (Brasil)",
   "nav.label": "Seções",
   "nav.how": "Como usar",

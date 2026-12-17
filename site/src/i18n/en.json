@@ -1,6 +1,8 @@
 {
   "meta.title": "Pocket Circus: a free pocket guide for Dota 2's Midway of Madness",
   "meta.description": "A small window on top of Dota 2 that tells you what to do in Midway of Madness: tips for your hero and act, your build, what you can buy now and your next skill. Free, open source, no memory reading.",
+  "meta.imageAlt": "Pocket Circus: the small panel on top of Dota 2 with tips, your build and what to buy now",
+  "social.safe": "Only Valve's official Game State Integration · Never reads game memory",
   "lang.name": "English",
   "nav.label": "Sections",
   "nav.how": "How to use",

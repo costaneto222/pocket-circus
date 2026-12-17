@@ -9,6 +9,7 @@ on:
     paths:
       - 'site/src/**'
       - 'scripts/site.mjs'
+      - 'scripts/social-cards.mjs'
       - 'scripts/lib/donate-check.mjs'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
