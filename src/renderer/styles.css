@@ -231,6 +231,7 @@ span.chip,span.nd{cursor:default}
 .ico.big{height:36px}
 .ico.sm{height:18px;border-radius:3px}
 .ico.inl{height:20px;margin:0 4px 0 1px;border-radius:3px;vertical-align:-5px}
+.nw{white-space:nowrap}
 .ico.sq{width:26px;height:26px}
 .nr-h{grid-template-columns:auto minmax(0,1fr);column-gap:10px}
 .nr-h>.ico{grid-row:1/span 2;align-self:center}

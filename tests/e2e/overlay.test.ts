@@ -298,7 +298,7 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     assert.deepEqual(icons.filter((i) => !i.ok).map((i) => i.src), [], 'ícone que não carregou');
     assert.ok(icons.every((i) => i.alt === '' && i.src.startsWith('../assets/items/')), 'enfeite local: sem texto alternativo, da pasta do app');
     assert.equal(await page.$$eval('#near .chip', (els) => els.filter((e) => !e.querySelector('img.ico')).length), 0, 'toda peça com ícone');
-    assert.doesNotMatch((await page.textContent('#buynow')) ?? '', /[]/, 'a marca do ícone nunca aparece como texto');
+    assert.doesNotMatch((await page.textContent('#buynow')) ?? '', /[\uE000\uE001]/, 'a marca do ícone nunca aparece como texto');
 
     await page.fill('#gold', '99999');
     assert.match((await page.textContent('#buynow')) ?? '', /^Dá para fechar /);

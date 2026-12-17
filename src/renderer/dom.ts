@@ -49,17 +49,32 @@ export function icon(file: string | null | undefined, cls = 'ico'): HTMLImageEle
 }
 
 /** Marca de ícone dentro de um texto montado pelas traduções: rich() troca pela imagem de número i. */
-export const iconMark = (i: number): string => `${i}`;
-const ICON_MARK = /(\d+)/;
+export const iconMark = (i: number): string => `\uE000${i}\uE001`;
+const ICON_MARK = /\uE000(\d+)\uE001/;
 
-/** Texto com trechos em **negrito** e, se houver, marcas de ícone (iconMark) trocadas pelas imagens. */
+/**
+ * Texto com trechos em **negrito** e, se houver, marcas de ícone (iconMark) trocadas pelas imagens. O ícone
+ * fica grudado na primeira palavra do nome: a linha nunca quebra entre os dois.
+ */
 export function rich(text: string, icons: (HTMLElement | null)[] = []): (string | HTMLElement)[] {
-  const pieces = (s: string): (string | HTMLElement)[] =>
-    s.split(ICON_MARK).flatMap((p, i): (string | HTMLElement)[] => {
-      if (i % 2 === 0) return p ? [p] : [];
+  const pieces = (s: string): (string | HTMLElement)[] => {
+    const parts = s.split(ICON_MARK);
+    const out: (string | HTMLElement)[] = [];
+    for (let i = 0; i < parts.length; i++) {
+      const p = parts[i]!;
+      if (i % 2 === 0) {
+        if (p) out.push(p);
+        continue;
+      }
       const img = icons[Number(p)];
-      return img ? [img.cloneNode(true) as HTMLElement] : [];
-    });
+      if (!img) continue;
+      const after = parts[i + 1] ?? '';
+      const word = after.match(/^\S+/)?.[0] ?? '';
+      out.push(h('span', { class: 'nw' }, img.cloneNode(true) as HTMLElement, word));
+      parts[i + 1] = after.slice(word.length);
+    }
+    return out;
+  };
   return splitBold(text).flatMap((part) => (part.bold ? [h('b', null, ...pieces(part.text))] : pieces(part.text)));
 }
 
