@@ -83,14 +83,14 @@ Dota has an official feature, Game State Integration: the game itself sends your
 your PC. With it, hero, gold, items and act fill in by themselves. To turn it on:
 
 1. In Steam, right-click **Dota 2**, **Properties**, and add `-gamestateintegration` to **Launch options**.
-2. In the Start menu, open **Pocket Circus (Dota integration)** and confirm. Before doing anything, it shows the
-   exact path of the only file it creates in the Dota folder:
+2. When installing Pocket Circus, answer **Yes** to the auto-fill question (already installed? run the installer
+   again). Before doing anything, it shows the exact path of the only file it creates in the Dota folder:
    `...\steamapps\common\dota 2 beta\game\dota\cfg\gamestate_integration\gamestate_integration_circo.cfg`
 3. Close and reopen Dota (it only reads that file when it starts).
 
 In a match, the thin bar at the top says the data comes from the game. Souvenirs are still marked by hand (the
-game does not send which ones you picked). To turn it off, uncheck auto-fill under the gear; to undo it
-completely, run the same Start menu shortcut and choose remove.
+game does not send which ones you picked). To turn it off, uncheck auto-fill under the gear; uninstalling Pocket
+Circus also removes that file from the Dota folder.
 
 ## Can I get banned?
 
@@ -150,8 +150,8 @@ Nothing leaves your PC. Uninstalling does not delete this folder.
 
 ## Uninstall
 
-Windows Settings, **Apps**, **Pocket Circus**, **Uninstall**. Your runs stay saved. If you turned auto-fill on,
-first run **Pocket Circus (Dota integration)** and choose remove.
+Windows Settings, **Apps**, **Pocket Circus**, **Uninstall**. It also removes the auto-fill file from the Dota
+folder (installing a new version over the old one keeps it). Your runs stay saved.
 
 ## Build from source
 

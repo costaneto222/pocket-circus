@@ -1,9 +1,9 @@
 ---
 name: dota-patch-update
-description: Atualiza o Circo de Bolso depois de um patch do Dota 2 ou do modo Circo da Loucura (Midway of Madness) — lê os arquivos do modo instalados (só leitura) com "npm run mode -- check", regrava a tabela de nomes do jogo, aponta receitas, custos, habilidades, lembranças e chefes que mudaram, confere o que o jogo mandou nas partidas guardadas (itens e habilidades desconhecidos, acerto do palpite de ato), refaz as builds dos heróis com pesquisa em paralelo (npm run heroes) e fecha com os testes. Use quando o Costa disser "saiu patch", "atualizou o Dota", "o modo mudou", "item novo não aparece", "o painel não reconhece meu herói", "herói novo", "as builds estão velhas", "o meta mudou", "o palpite de ato errou muito", ou pedir para atualizar dados, nomes ou propriedades novas do modo.
+description: Atualiza o Pocket Circus (antigo Circo de Bolso) depois de um patch do Dota 2 ou do modo Circo da Loucura (Midway of Madness) — lê os arquivos do modo instalados (só leitura) com "npm run mode -- check", regrava a tabela de nomes do jogo, aponta receitas, custos, habilidades, lembranças e chefes que mudaram, confere o que o jogo mandou nas partidas guardadas (itens e habilidades desconhecidos, acerto do palpite de ato), refaz as builds dos heróis com pesquisa em paralelo (npm run heroes) e fecha com os testes. Use quando o Costa disser "saiu patch", "atualizou o Dota", "o modo mudou", "item novo não aparece", "o painel não reconhece meu herói", "herói novo", "as builds estão velhas", "o meta mudou", "o palpite de ato errou muito", ou pedir para atualizar dados, nomes ou propriedades novas do modo.
 ---
 
-# Atualizar o Circo de Bolso depois de um patch
+# Atualizar o Pocket Circus depois de um patch
 
 Tudo que o Costa lê é pt-BR simples, sem nome de arquivo nem jargão nas perguntas. Decisão de conteúdo
 (item novo numa build, dica nova, herói novo com dicas) é dele: pergunte numa rodada só, em múltipla escolha,
@@ -48,7 +48,8 @@ Se o check acusar "Aviso do leitor" novo, o formato de algum arquivo mudou: conf
 ## 2. O que o jogo envia agora (quando o patch mexe no modo)
 1. Peça ao Costa uma partida com "Gravar o que o jogo envia" ligado (menu da engrenagem). Antes, confirme com
    `npm run gsi -- status` que a integração está instalada.
-2. Depois: `npm run gsi -- status` e leia a sessão nova em `%APPDATA%\Circo de Bolso\sonda`. Compare o
+2. Depois: `npm run gsi -- status` e leia a sessão nova em `%APPDATA%\Pocket Circus\sonda` (ou
+   `%APPDATA%\Circo de Bolso\sonda`, se só essa pasta existir). Compare o
    `campos.json` com o da sessão anterior: campo novo, campo que sumiu, nome interno novo em `items`,
    `abilities` ou `hero`. Os campos que o app usa estão em `src/shared/game.ts` (`readGame`).
 3. Se o pacote mudou de forma, atualize `readGame` e regrave a partida de teste (`tests/fixtures/circo-run.json`,

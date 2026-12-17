@@ -87,14 +87,15 @@ tu PC. Con ella, el héroe, el oro, los objetos y el acto se completan solos. Pa
 
 1. En Steam, haz clic derecho en **Dota 2**, **Propiedades**, y agrega `-gamestateintegration` en
    **Opciones de lanzamiento**.
-2. En el menú Inicio, abre **Pocket Circus (Dota integration)** y confirma. Antes de hacer cualquier cosa, te
-   muestra la ruta exacta del único archivo que crea en la carpeta de Dota:
+2. Al instalar Pocket Circus, responde **Sí** (Yes) a la pregunta del autocompletado (¿ya lo tienes instalado?
+   ejecuta el instalador otra vez). Antes de hacer cualquier cosa, te muestra la ruta exacta del único archivo que
+   crea en la carpeta de Dota:
    `...\steamapps\common\dota 2 beta\game\dota\cfg\gamestate_integration\gamestate_integration_circo.cfg`
 3. Cierra y vuelve a abrir Dota (solo lee ese archivo al iniciar).
 
 En una partida, la barra delgada de arriba indica que los datos vienen del juego. Los recuerdos se siguen marcando a
-mano (el juego no envía cuáles elegiste). Para desactivarlo, desmarca el autocompletado en el engranaje; para
-deshacerlo por completo, abre el mismo acceso directo del menú Inicio y elige quitar.
+mano (el juego no envía cuáles elegiste). Para desactivarlo, desmarca el autocompletado en el engranaje; desinstalar
+Pocket Circus también quita ese archivo de la carpeta de Dota.
 
 ## ¿Me pueden banear?
 
@@ -157,8 +158,9 @@ no borra esta carpeta.
 
 ## Desinstalar
 
-Configuración de Windows, **Aplicaciones**, **Pocket Circus**, **Desinstalar**. Tus partidas quedan guardadas. Si
-activaste el autocompletado, primero abre **Pocket Circus (Dota integration)** y elige quitar.
+Configuración de Windows, **Aplicaciones**, **Pocket Circus**, **Desinstalar**. También quita el archivo del
+autocompletado de la carpeta de Dota (instalar una versión nueva encima de la anterior lo conserva). Tus partidas
+quedan guardadas.
 
 ## Compilar desde el código fuente
 

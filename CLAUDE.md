@@ -1,4 +1,4 @@
-# circo-overlay — Circo de Bolso
+# circo-overlay — Pocket Circus (antigo Circo de Bolso)
 
 App de Windows (Electron + TypeScript) que fica **por cima** do Dota 2 no modo Circo da Loucura (Midway of
 Madness) e diz o que fazer: dicas por herói e ato, itens mais perto de fechar, lista de compras, composição,
@@ -18,12 +18,15 @@ outro programa.
 - Zero dependência de execução (`dependencies` fica vazio). Tudo é `devDependencies` com versão exata.
 - **Única exceção de rede** (aprovada pelo Costa em 16/12/2026): `src/main/gsi.ts` **escuta** em `127.0.0.1` o
   que o próprio Dota envia pelo Game State Integration (recurso oficial da Valve). Só escuta no PC onde a
-  integração está instalada (o app lê `gsi.json`, nunca cria) e com "Preencher sozinho" (ligado por padrão) ou
+  integração está instalada (o app lê `gsi.json`, nunca cria; quem cria é o instalador, se o jogador aceitar) e com "Preencher sozinho" (ligado por padrão) ou
   "Gravar o que o jogo envia" (desligado por padrão) ligado. Nunca liga para fora. O texto do chat nunca é
   guardado. O teste de segurança descreve e trava essa exceção.
-- Estado (0.4.0): **preenchimento automático pronto** (herói, ouro, itens, ato por palpite, partida nova,
+- Estado (0.5.0): **preenchimento automático pronto** (herói, ouro, itens, ato por palpite, partida nova,
   próxima habilidade, fila da build e "dá para comprar agora") e **os 31 heróis do modo** com build, dicas e
   parceiros (pesquisa de 16/12/2026). Decisões em `docs/kickoff-fase-3.md` e `docs/kickoff-fase-4.md`.
+- O instalador (`build/installer.nsh`) acha o Dota pelo Steam e **pergunta** se instala a integração (mostra o
+  caminho exato). Atualização mantém a integração sem perguntar; desinstalar remove o `.cfg` e o `gsi.json`.
+  Teste sem tocar no Steam de verdade: `CIRCO_TEST_STEAM`, `CIRCO_TEST_INTEGRATION=yes|no` e `CIRCO_USER_DATA`.
 - `npm run gsi -- install` escreve um arquivo numa pasta do jogo: só rode com a confirmação do Costa e dizendo
   o caminho exato. Nenhum código dentro de `src/` conhece pasta do jogo.
 
@@ -63,7 +66,9 @@ outro programa.
 - `npm run test:e2e`: abre o app de verdade e usa a tela. Feche o app instalado antes (os atalhos são globais).
 - `npm run test:real -- all`: mouse e teclado reais por cima de uma janela que faz papel de jogo (`focus`,
   `window`, `blackbox`, `hideshow`). Toma o mouse por alguns minutos e assume tela 1920x1080.
-- `npm run dist`: gera `release/Circo-de-Bolso-Instalador-<versão>.exe`.
+- `npm run dist`: gera `release/Pocket-Circus-Setup-<versão>.exe`. Versão pública: suba a versão no
+  `package.json`, escreva `docs/release-notes/<versão>.md` e empurre a tag `v<versão>`; o
+  `.github/workflows/release.yml` monta, gera `SHA256SUMS.txt`, a atestação de origem e publica o release.
 - `npm run gsi -- status`: mostra se a integração com o Dota está instalada e quantas sessões foram gravadas.
 - `npm run mode -- check`: compara nomes, receitas, habilidades, lembranças e chefes com os arquivos do modo e
   lista o que o jogo mandou e a tabela não conhece. `npm run mode -- acts`: acerto do palpite de ato.
@@ -80,8 +85,10 @@ outro programa.
   de entregar, rode `blackbox` e `hideshow` no app empacotado.
 - Patch novo do modo: siga a skill `.claude/skills/dota-patch-update` (começa por `npm run mode -- check`).
   Receita que o modo mudou em relação ao painel original entra na lista `CHANGED_BY_MODE` do teste de migração.
-- Dados do usuário ficam em `%APPDATA%\Circo de Bolso` (`state.json`, `window.json`, `gsi.json`, `trajetos/`,
-  `sonda/`). Testes usam `CIRCO_USER_DATA` para nunca tocar nessa pasta.
+- Dados do usuário ficam em `%APPDATA%\Pocket Circus` (`state.json`, `window.json`, `gsi.json`, `trajetos/`,
+  `sonda/`); quem já usava continua em `%APPDATA%\Circo de Bolso` (nada é movido: `src/main/data-dir.ts`).
+  O `appId` antigo fica, para o instalador novo atualizar o antigo. Testes usam `CIRCO_USER_DATA` para nunca
+  tocar nessas pastas.
 - Doações: só os endereços de `site/src/donate.json`, e só o Costa manda trocar. A chave Pix tem de ser aleatória
   (a montagem recusa CPF, telefone ou e-mail). Prioridade dele: os meios de doar sempre no ar e funcionando.
 - O repositório é **público**: nunca suba segredo, caminho pessoal, nome ou ID de jogador. Commits usam o e-mail

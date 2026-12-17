@@ -1,9 +1,9 @@
-# Hero research brief: Circo de Bolso (Dota 2 "Midway of Madness" / "Circo da Loucura")
+# Hero research brief: Pocket Circus (Dota 2 "Midway of Madness" / "Circo da Loucura")
 
 <!-- Instruções para os ajudantes de pesquisa (em inglês, como as ferramentas). Como usar: SKILL.md, passo 4.
      Troque WORK pela pasta de trabalho (no scratchpad da sessão, nunca no repo). -->
 
-Circo de Bolso is a Windows overlay that tells the player, during a run of the Dota 2 event mode
+Pocket Circus is a Windows overlay that tells the player, during a run of the Dota 2 event mode
 "Midway of Madness" (pt-BR: "Circo da Loucura"), what to do: which souvenirs to take, which items to buy
 next, which ability to level, Strange Exchange order, augments, and short tips. Today it has full data for
 4 heroes; we are writing the same data for all 31 playable heroes. You research a few heroes and write one

@@ -17,7 +17,7 @@ npm run test:migration              # compara dados e dicas com o painel origina
 npm run test:e2e                    # abre o app de verdade e usa a tela
 npm run test:real -- all            # mouse e teclado reais; não mexa no PC enquanto roda
 npm run dist                        # gera o instalador em release/
-npm run gsi -- status               # confere a integração com o Dota (install e remove: só com o Costa)
+npm run gsi -- status               # confere a integração com o Dota (install e remove escrevem na pasta do jogo)
 npm run mode -- check               # compara a tabela de nomes e as receitas com os arquivos do modo
 npm run mode -- acts                # quanto o palpite de ato acertou nas partidas guardadas
 npm run heroes -- ref <pasta>       # material de referência para refazer as builds (roteiro na skill)
@@ -44,7 +44,7 @@ O que cada teste garante:
 ## Atualizar os dados depois de um patch
 
 Roteiro completo: `.claude/skills/dota-patch-update/SKILL.md` (no Claude Code, peça "saiu patch do Dota,
-atualize o Circo de Bolso"). Primeiro passo: `npm run mode -- check`, que lê os arquivos do modo instalados com
+atualize o Pocket Circus"). Primeiro passo: `npm run mode -- check`, que lê os arquivos do modo instalados com
 o Dota (só leitura) e diz o que mudou; `npm run mode -- write` regrava `data/game-names.json` (nomes internos do
 jogo e nomes oficiais em português) e acrescenta a `data/recipes.json` os itens que as builds usam e ainda não
 estavam lá. Herói novo ou builds velhas: a skill tem o passo das builds (`npm run heroes`), com pesquisa em
@@ -56,6 +56,24 @@ referência histórica: `npm run extract` não passa por cima dos heróis revisa
 
 Depois: `npm test` (acusa receita com custo errado, item sem tradução, dica citando item que não existe),
 atualize a data em `data/meta.json` e rode `npm run dist`.
+
+## Instalador e versões públicas
+
+`npm run dist` gera `release/Pocket-Circus-Setup-<versão>.exe` (um clique, só para o usuário atual, sem
+administrador). O instalador (`build/installer.nsh`) acha o Dota pelo Steam e pergunta se instala a integração,
+mostrando o caminho exato; numa atualização ele mantém o que já existe sem perguntar, e o desinstalador remove o
+`.cfg` e o `gsi.json`. Para testar sem tocar no Steam nem nos dados de verdade: `CIRCO_TEST_STEAM` (pasta de um
+Steam de mentira), `CIRCO_TEST_INTEGRATION=yes|no` (responde a pergunta) e `CIRCO_USER_DATA`.
+
+Versão pública:
+
+1. Suba a versão: `npm version <x.y.z> --no-git-tag-version`.
+2. Escreva as notas em `docs/release-notes/<x.y.z>.md` (em inglês, com um resumo em português).
+3. Commit, push e `git tag v<x.y.z> && git push origin v<x.y.z>`.
+
+O `.github/workflows/release.yml` confere que a tag bate com o `package.json`, roda a migração, os testes e
+monta o instalador numa máquina do GitHub, gera `SHA256SUMS.txt`, a atestação de origem e publica o release.
+Conferir um download: `gh attestation verify Pocket-Circus-Setup-<x.y.z>.exe --repo costaneto222/pocket-circus`.
 
 ## Página do projeto e doações
 

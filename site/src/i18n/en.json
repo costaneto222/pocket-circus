@@ -56,7 +56,7 @@
   "how.s3.text": "Dota has an official feature, Game State Integration, that sends your own hero's state to a program on your PC. To turn it on:",
   "how.s3.steps": [
     "In Steam, right-click **Dota 2**, **Properties**, and add `-gamestateintegration` to **Launch options**.",
-    "In the Start menu, open **Pocket Circus (Dota integration)** and confirm. It shows the exact file it creates in the Dota folder before doing anything.",
+    "When installing Pocket Circus, answer **Yes** to the auto-fill question. Before doing anything, it shows the exact file it creates in the Dota folder. Already installed? Run the installer again.",
     "Close and reopen Dota. In a match, the top of the panel says the data is coming from the game."
   ],
   "how.s3.note": "Without this, everything works by hand: choose your hero, type your gold and mark your items.",

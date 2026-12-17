@@ -83,14 +83,15 @@ programa no seu PC. Com ele, herói, ouro, itens e ato se preenchem sozinhos. Pa
 
 1. Na Steam, botão direito em **Dota 2**, **Propriedades**, e acrescente `-gamestateintegration` em
    **Opções de inicialização**.
-2. No Menu Iniciar, abra **Pocket Circus (Dota integration)** e confirme. Antes de fazer qualquer coisa, ele
-   mostra o caminho exato do único arquivo que cria na pasta do Dota:
+2. Ao instalar o Pocket Circus, responda **Sim** à pergunta do preenchimento automático (já instalou? rode o
+   instalador de novo). Antes de fazer qualquer coisa, ela mostra o caminho exato do único arquivo que é criado na
+   pasta do Dota:
    `...\steamapps\common\dota 2 beta\game\dota\cfg\gamestate_integration\gamestate_integration_circo.cfg`
 3. Feche e abra o Dota (ele só lê a configuração ao abrir).
 
 Na partida, a faixa fina do topo diz **"Do jogo"**. Lembranças continuam à mão (o jogo não envia quais você
-pegou). Para desligar, desmarque "Preencher sozinho" na engrenagem; para desfazer de vez, rode o mesmo atalho do
-Menu Iniciar e escolha remover.
+pegou). Para desligar, desmarque "Preencher sozinho" na engrenagem; desinstalar o Pocket Circus também apaga
+aquele arquivo da pasta do Dota.
 
 ## Dá ban?
 
@@ -148,8 +149,8 @@ Steam e o texto do chat nunca vão para o disco. Nada sai do seu PC. Desinstalar
 
 ## Desinstalar
 
-Configurações do Windows, **Aplicativos**, **Pocket Circus**, **Desinstalar**. Suas runs continuam salvas. Se
-ligou o preenchimento automático, rode antes **Pocket Circus (Dota integration)** e escolha remover.
+Configurações do Windows, **Aplicativos**, **Pocket Circus**, **Desinstalar**. Isso também apaga o arquivo do
+preenchimento automático da pasta do Dota (instalar uma versão nova por cima mantém). Suas runs continuam salvas.
 
 ## Montar a partir do código
 
