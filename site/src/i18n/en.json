@@ -21,7 +21,7 @@
     "**Your build, in order:** the next item to buy, how much gold is missing, and what you can buy right now with the gold you have.",
     "**Next skill point**, following the build for your hero.",
     "**Team composition:** the best partners for your hero.",
-    "**Bosses cheat sheet** and where to spend your points between runs.",
+    "**Upgrade tree for your hero:** say how many points you have and it lights up how the between-runs tree should look, with the next goal. Plus a bosses cheat sheet.",
     "**Fills in by itself:** with Dota's official integration turned on, hero, gold, items and act come straight from the game."
   ],
   "what.appLanguage": "The app itself is in Brazilian Portuguese for now. English, Spanish and Russian versions are on the way.",

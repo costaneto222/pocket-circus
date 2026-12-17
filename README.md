@@ -69,7 +69,7 @@ switches mode and closes the app.
 - **New run** resets only the current hero, with 10 seconds to **Undo**.
 
 **Full mode** (a large window to study between matches): current run, team composition, between-runs upgrades
-and bosses.
+(how the upgrade tree should look for your hero and the points you have) and bosses.
 
 Drag the window by the red bar at the top and resize it from the edges. The gear opens the options: background
 opacity, click-through, focus, auto-fill, recording what the game sends, and help.

@@ -72,7 +72,7 @@ muestra, oculta, cambia de modo y cierra la app.
 - **Nueva partida** reinicia solo el héroe actual, con 10 segundos para **Deshacer**.
 
 **Modo completo** (una ventana grande para estudiar entre partidas): partida actual, composición del equipo, mejoras
-entre partidas y jefes.
+entre partidas (cómo debería quedar el árbol de mejoras para tu héroe y los puntos que tienes) y jefes.
 
 Arrastra la ventana por la barra roja de arriba y cambia su tamaño desde los bordes. El engranaje abre las opciones:
 opacidad del fondo, dejar pasar los clics, foco, autocompletado, grabar lo que envía el juego y ayuda.

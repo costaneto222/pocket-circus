@@ -68,7 +68,8 @@ esconde, troca o modo e fecha o app.
 - **Ouro agora** e **Buscar item ou lembrança** (aceita nome em português ou inglês, sem acento).
 - **Nova run** zera só o herói atual, com 10 segundos para **Desfazer**.
 
-**Modo completo** (janela grande, para estudar entre partidas): run atual, composição, Troca Estranha e chefes.
+**Modo completo** (janela grande, para estudar entre partidas): run atual, composição, Troca Estranha
+(como a árvore de melhorias deve ficar para o seu herói e os pontos que você tem) e chefes.
 
 Arraste a janela pela barra vermelha do topo e redimensione pelas bordas. A engrenagem abre as opções:
 opacidade do fundo, clique atravessa, foco, preencher sozinho, gravação do que o jogo envia e ajuda.
