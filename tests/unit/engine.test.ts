@@ -13,12 +13,15 @@ import {
   normalize,
   perkCost,
   perkPoints,
+  queueRows,
   removeItem,
   search,
+  settlePins,
   shopLabel,
   shoppingList,
   splitBold,
   teamChecks,
+  togglePin,
 } from '../../src/shared/engine';
 import { DATA, pt } from '../../src/shared/data';
 import { emptyRun } from '../../src/shared/state';
@@ -214,6 +217,58 @@ test('fila da build: na ordem do guia, prontos saem da fila', () => {
     [...queue.map((r) => r.index)].sort((a, b) => a - b),
     'na ordem da build',
   );
+});
+
+test('fixar: os fixados passam à frente da build, na ordem em que foram fixados; desfixar devolve o lugar', () => {
+  const build = DATA.heroes.heroes.lc!.items.map((i) => i.name);
+  const r = run();
+  assert.equal(togglePin(r, build[3]!, 10), 'pinned');
+  assert.equal(togglePin(r, build[1]!, 10), 'pinned');
+  const { queue } = buildQueue(queueRows('lc', r));
+  assert.deepEqual(queue.slice(0, 3).map((x) => x.name), [build[3], build[1], build[0]]);
+  assert.deepEqual(queue.slice(0, 3).map((x) => x.pin), [0, 1, undefined]);
+  assert.equal(queue.length, build.length, 'item da build fixado não aparece duas vezes');
+
+  assert.equal(togglePin(r, build[3]!, 10), 'unpinned');
+  assert.deepEqual(r.pins, [build[1]]);
+  assert.equal(togglePin(r, build[1]!, 10), 'unpinned');
+  assert.equal(r.pins, undefined, 'sem fixados, o campo some');
+  assert.deepEqual(buildQueue(queueRows('lc', r)).queue.map((x) => x.name), build);
+});
+
+test('fixar item de fora da build: entra na fila sem lugar na build e sai sozinho quando fica pronto', () => {
+  const build = DATA.heroes.heroes.lc!.items.map((i) => i.name);
+  const outside = Object.keys(DATA_RECIPES).find((n) => !build.includes(n) && DATA_RECIPES[n]!.components?.length)!;
+  const r = run();
+  assert.equal(queueRows('lc', r).length, build.length, 'sem fixar, só a build');
+  togglePin(r, outside, 10);
+  const rows = queueRows('lc', r);
+  assert.equal(rows.length, build.length + 1);
+  assert.deepEqual({ name: rows.at(-1)!.name, extra: rows.at(-1)!.extra, pin: rows.at(-1)!.pin }, { name: outside, extra: true, pin: 0 });
+  assert.equal(rows.filter((x) => x.extra).length, 1);
+  assert.equal(buildQueue(rows).queue[0]?.name, outside, 'o da vez é o fixado');
+  assert.equal(buyNow(buildQueue(rows).queue[0]!.name, r.inv, 0).closes, false);
+
+  assert.equal(settlePins(r), false, 'ainda não ficou pronto');
+  addItem(r.inv, outside);
+  assert.equal(settlePins(r), true);
+  assert.equal(r.pins, undefined);
+  assert.equal(queueRows('lc', r).length, build.length, 'pronto, sai da fila');
+  removeItem(r.inv, outside);
+  assert.equal(r.pins, undefined, 'tirar da mochila não fixa de novo');
+});
+
+test('fixar: item já na mochila não fixa, há limite de fixados e item desconhecido é recusado', () => {
+  const r = run({ inv: { Sange: 1 } });
+  assert.equal(togglePin(r, 'Sange', 10), 'owned');
+  assert.equal(togglePin(r, 'Item Falso', 10), 'unknown');
+  assert.equal(r.pins, undefined);
+  assert.equal(togglePin(r, 'Kaya', 1), 'pinned');
+  assert.equal(togglePin(r, 'Yasha', 1), 'full');
+  assert.deepEqual(r.pins, ['Kaya']);
+  // Item fixado com peça já na mochila: só sai quando o item inteiro estiver lá.
+  r.inv = { Kaya: 0 };
+  assert.equal(settlePins(r), false);
 });
 
 test('dá para comprar agora: pega o que o ouro paga, na ordem, e diz quanto falta para o resto', () => {

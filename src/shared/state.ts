@@ -14,6 +14,8 @@ export const LIMITS = {
   itemQty: 99,
   extraCount: 40,
   extraLength: 60,
+  /** Itens fixados no topo da fila, por herói. */
+  pins: 10,
 };
 
 export function emptyRun(): HeroRun {
@@ -76,6 +78,17 @@ export function sanitizeRun(heroId: string, raw: unknown): HeroRun {
       if (qty > 0) inv[name] = qty;
     }
     run.inv = inv;
+  }
+
+  if (Array.isArray(raw.pins)) {
+    const pins: string[] = [];
+    for (const name of raw.pins) {
+      if (typeof name !== 'string' || !Object.hasOwn(DATA.recipes, name) || pins.includes(name)) continue;
+      if ((run.inv[name] ?? 0) > 0) continue; // já pronto: não fica fixado
+      pins.push(name);
+      if (pins.length >= LIMITS.pins) break;
+    }
+    if (pins.length) run.pins = pins;
   }
 
   run.gold = int(raw.gold, 0, LIMITS.gold, 0);

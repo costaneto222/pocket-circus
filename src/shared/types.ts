@@ -149,6 +149,11 @@ export interface HeroRun {
   have: Record<string, boolean>;
   extra: string[];
   inv: Inv;
+  /**
+   * Itens que o jogador fixou no topo da fila (nome em inglês, como em recipes.json), na ordem em que
+   * fixou. Pode ter item de fora da build. Sai sozinho quando o item fica pronto (vai para a mochila).
+   */
+  pins?: string[];
   gold: number;
   stage: Stage;
   /** O ato veio do palpite pelo mapa (e não de um toque do jogador). */

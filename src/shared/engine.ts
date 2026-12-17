@@ -85,25 +85,80 @@ export interface ItemRow {
   /** Progresso de 0 a 100, arredondado. */
   pct: number;
   done: boolean;
+  /** Posição entre os fixados (0 = o primeiro que o jogador fixou). */
+  pin?: number;
+  /** Item de fora da build, que só está na fila porque foi fixado. */
+  extra?: boolean;
+}
+
+function itemRow(name: string, note: string, index: number, inv: Inv): ItemRow {
+  const total = R[name]?.cost ?? 0;
+  const missing = missingGold(name, cloneInv(inv));
+  return {
+    name,
+    note,
+    index,
+    total,
+    missing,
+    pct: total > 0 ? Math.round(((total - missing) / total) * 100) : 0,
+    done: missing === 0,
+  };
 }
 
 /** Situação de cada item-alvo do herói, na ordem da build. */
 export function itemRows(heroId: string, inv: Inv): ItemRow[] {
   const hero = DATA.heroes.heroes[heroId];
   if (!hero) return [];
-  return hero.items.map((item, index) => {
-    const total = R[item.name]?.cost ?? 0;
-    const missing = missingGold(item.name, cloneInv(inv));
-    return {
-      name: item.name,
-      note: item.note,
-      index,
-      total,
-      missing,
-      pct: total > 0 ? Math.round(((total - missing) / total) * 100) : 0,
-      done: missing === 0,
-    };
-  });
+  return hero.items.map((item, index) => itemRow(item.name, item.note, index, inv));
+}
+
+/**
+ * Linhas da fila: a build do herói, marcando os fixados, e depois os itens fixados de fora da build
+ * (só enquanto estão fixados).
+ */
+export function queueRows(heroId: string, run: Pick<HeroRun, 'inv' | 'pins'>): ItemRow[] {
+  const rows = itemRows(heroId, run.inv);
+  const pins = (run.pins ?? []).filter((name) => R[name]);
+  const inBuild = new Set(rows.map((r) => r.name));
+  for (const name of pins) {
+    if (!inBuild.has(name)) rows.push({ ...itemRow(name, '', rows.length, run.inv), extra: true });
+  }
+  for (const row of rows) {
+    const at = pins.indexOf(row.name);
+    if (at >= 0) row.pin = at;
+  }
+  return rows;
+}
+
+export type PinResult = 'pinned' | 'unpinned' | 'owned' | 'full' | 'unknown';
+
+/**
+ * Fixa o item no topo da fila (depois dos que já estavam fixados) ou, se já estava, desfixa.
+ * Item que já está na mochila não se fixa: ele já está pronto.
+ */
+export function togglePin(run: HeroRun, name: string, limit: number): PinResult {
+  if (!R[name]) return 'unknown';
+  const pins = run.pins ?? [];
+  if (pins.includes(name)) {
+    const rest = pins.filter((n) => n !== name);
+    if (rest.length) run.pins = rest;
+    else delete run.pins;
+    return 'unpinned';
+  }
+  if (hasItem(run.inv, name)) return 'owned';
+  if (pins.length >= limit) return 'full';
+  run.pins = [...pins, name];
+  return 'pinned';
+}
+
+/** O item fixado que ficou pronto (chegou à mochila) sai da fixação. Devolve se mudou algo. */
+export function settlePins(run: HeroRun): boolean {
+  if (!run.pins) return false;
+  const keep = run.pins.filter((name) => R[name] && !hasItem(run.inv, name));
+  if (keep.length === run.pins.length) return false;
+  if (keep.length) run.pins = keep;
+  else delete run.pins;
+  return true;
 }
 
 /** Os itens mais perto de ficar prontos: primeiro os já começados (menos ouro faltando), depois a ordem da build. */
@@ -119,11 +174,16 @@ export function nearest(rows: ItemRow[], count = 3): ItemRow[] {
 }
 
 /**
- * Fila da build: os itens-alvo na ordem do guia. Os prontos saem da fila; o primeiro que
- * falta é o da vez.
+ * Fila da build: primeiro os itens que o jogador fixou (na ordem em que fixou), depois os itens-alvo na
+ * ordem do guia. Os prontos saem da fila; o primeiro que falta é o da vez.
  */
 export function buildQueue(rows: ItemRow[]): { done: ItemRow[]; queue: ItemRow[] } {
-  return { done: rows.filter((r) => r.done), queue: rows.filter((r) => !r.done) };
+  // Os fixados vêm primeiro, na ordem em que o jogador fixou; o resto segue a build.
+  const order = (r: ItemRow): number => r.pin ?? Number.MAX_SAFE_INTEGER;
+  return {
+    done: rows.filter((r) => r.done),
+    queue: rows.filter((r) => !r.done).sort((a, b) => order(a) - order(b) || a.index - b.index),
+  };
 }
 
 export interface BuyNow {

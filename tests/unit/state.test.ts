@@ -20,7 +20,7 @@ test('lixo vira estado padrão', () => {
 test('estado válido passa sem mudar e cada herói guarda a própria run', () => {
   const s = defaultState();
   s.hero = 'gyro';
-  s.runs.gyro = { have: { rig: true }, extra: ['Achado'], inv: { Hyperstone: 1 }, gold: 1250, stage: 3 };
+  s.runs.gyro = { have: { rig: true }, extra: ['Achado'], inv: { Hyperstone: 1 }, pins: ['Kaya', 'Yasha'], gold: 1250, stage: 3 };
   s.runs.lc = { have: { warhorn: true }, extra: [], inv: { Sange: 2 }, gold: 300, stage: 2 };
   s.team = ['lc', 'none', 'gyro', 'none'];
   s.points = 24;
@@ -54,6 +54,19 @@ test('valores fora do limite, itens e lembranças desconhecidos são descartados
   assert.equal(out.runs.pudge, undefined);
   assert.deepEqual(out.team, ['lc', 'none', 'none', 'gyro']);
   assert.equal(out.points, 0);
+});
+
+test('itens fixados: só nomes conhecidos, sem repetir, sem os que já estão na mochila e até o limite', () => {
+  const many = Object.keys(DATA.recipes).filter((n) => n !== 'Sange' && n !== 'Kaya');
+  const out = sanitizeState({ hero: 'lc', runs: { lc: { inv: { Sange: 1 }, pins: ['Kaya', 'Kaya', 'Item Falso', 5, 'Sange', '__proto__', ...many] } } });
+  const pins = out.runs.lc?.pins ?? [];
+  assert.equal(pins.length, LIMITS.pins);
+  assert.deepEqual(pins.slice(0, 2), ['Kaya', many[0]]);
+  assert.equal(new Set(pins).size, pins.length, 'sem repetir');
+  assert.ok(!pins.includes('Sange'), 'o que já está na mochila não fica fixado');
+  assert.equal(sanitizeState({ runs: { lc: { pins: [] } } }).runs.lc?.pins, undefined);
+  assert.equal(sanitizeState({ runs: { lc: { pins: 'Kaya' } } }).runs.lc?.pins, undefined);
+  assert.equal(sanitizeState({ runs: { lc: {} } }).runs.lc?.pins, undefined, 'run antiga, sem o campo');
 });
 
 test('ouro, ato e pontos aceitam texto numérico (campo de formulário)', () => {
