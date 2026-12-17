@@ -1,0 +1,184 @@
+<p align="center"><img src="build/icon.png" width="96" height="96" alt=""></p>
+<h1 align="center">Pocket Circus</h1>
+<p align="center"><b>Una guía de bolsillo gratis para la Calle de la Locura (Midway of Madness) de Dota 2</b></p>
+<p align="center"><a href="README.md">English</a> · <a href="README.pt-BR.md">Português</a> · Español · <a href="README.ru.md">Русский</a></p>
+<p align="center"><a href="https://costaneto222.github.io/pocket-circus/es/">Sitio web</a> · <a href="https://github.com/costaneto222/pocket-circus/releases/latest">Descargar</a> · <a href="#apoya-el-proyecto">Donar</a></p>
+
+Una ventana pequeña que se queda **encima de Dota 2** mientras juegas la Calle de la Locura (en España, Circo de la
+Locura) y te dice qué hacer ahora: consejos para tu héroe y el acto, la cola de objetos de tu build, lo que puedes
+comprar con tu oro, tu próximo punto de habilidad, la composición del equipo y una guía rápida de los jefes. Incluye
+los 31 héroes del modo.
+
+Hecho para quienes solo pueden jugar una o dos partidas por semana y aun así quieren aprender rápido y divertirse.
+
+> Es solo una ventana: **nunca lee la memoria del juego, nunca cambia archivos del juego y nunca se conecta a
+> internet.** Hecho por fans, no está afiliado a Valve. Por ahora, la app está en portugués de Brasil; el inglés, el
+> español y el ruso están en camino.
+
+## Apoya el proyecto
+
+Pocket Circus es gratis y seguirá siendo gratis. Si gracias a él te divertiste más, una donación de cualquier monto
+me ayuda a mantener las builds y los consejos al día después de cada parche. Los códigos QR también están en el
+[sitio web](https://costaneto222.github.io/pocket-circus/es/#donate).
+
+| | |
+| --- | --- |
+| **Pix (Brasil)** | <img src="site/src/qr/pix.svg" width="160" alt="Pix QR code"><br>Escanéalo en la app de tu banco o usa Pix copia y pega desde el [sitio web](https://costaneto222.github.io/pocket-circus/es/#donate). |
+| **Bitcoin (BTC)** | `bc1qwqqyzcmj988su5jjmlwywtlf7n0sa782dflqzu`<br>Solo por la red Bitcoin. |
+| **Ethereum (ETH) y BNB Smart Chain (BSC)** | `0xC30d2640177a1C13b79cBF68BB9aE86491DB5232`<br>La misma dirección en las dos redes. No envíes desde otras redes (Tron, Solana…): los fondos se perderían. |
+
+¡Gracias! Cada donación, grande o pequeña, mantiene vivo el proyecto.
+
+## Instalar
+
+1. Descarga `Pocket-Circus-Setup-X.Y.Z.exe` desde la [página de versiones](https://github.com/costaneto222/pocket-circus/releases/latest).
+2. Ábrelo. Se instala solo para tu usuario, no pide contraseña de administrador, crea un acceso directo
+   **Pocket Circus** en el escritorio y en el menú Inicio, y abre el panel.
+
+Windows puede mostrar **"Windows protegió su PC"** porque el instalador todavía no tiene una firma digital de pago.
+Haz clic en **Más información** y luego en **Ejecutar de todas formas**. Antes de eso, puedes
+[comprobar que el archivo es auténtico](#cómo-comprobar-que-es-seguro).
+
+## Antes de jugar: Dota en ventana sin bordes
+
+En Dota: **Configuración**, pestaña **Video**, activa la configuración avanzada y elige **Ventana sin bordes** como
+modo de pantalla. En pantalla completa exclusiva, el juego ocupa toda la pantalla y ninguna ventana puede aparecer
+encima.
+
+## Atajos (funcionan mientras el juego tiene el foco)
+
+| Atajo | Qué hace |
+| --- | --- |
+| `Ctrl+Shift+O` | Muestra u oculta el panel |
+| `Ctrl+Shift+M` | Cambia entre el modo compacto y el completo |
+| `Ctrl+Shift+C` | Activa o desactiva **dejar pasar los clics** (hacer clic en el juego a través del panel) |
+
+El ícono de la carpa en la bandeja del sistema de Windows (junto al reloj, a veces dentro de la flecha `^`) también
+muestra, oculta, cambia de modo y cierra la app.
+
+## Cómo usarlo
+
+**Modo compacto** (una columna estrecha para dejar abierta durante la partida):
+
+- **Héroe**: elígelo en una cuadrícula con los 31 héroes, separados en gratis y "por desbloquear". Con el
+  autocompletado, el héroe llega desde el juego.
+- **Acto** (Actos 1, 2, 3 o Cogliacci): con el autocompletado cambia solo (es una estimación; toca el acto correcto
+  si se equivoca).
+- **Qué hacer ahora**: los consejos cambian según el acto, los recuerdos que marcaste y los objetos de tu
+  inventario. Los urgentes, en rojo. Con los datos del juego, el primer consejo es tu **próximo punto de habilidad**.
+- **Cola de la build**: los objetos en orden, empezando por el actual, cuánto oro falta y lo que **puedes comprar
+  ahora mismo**.
+- **Oro** y **búsqueda de objetos o recuerdos**.
+- **Nueva partida** reinicia solo el héroe actual, con 10 segundos para **Deshacer**.
+
+**Modo completo** (una ventana grande para estudiar entre partidas): partida actual, composición del equipo, mejoras
+entre partidas y jefes.
+
+Arrastra la ventana por la barra roja de arriba y cambia su tamaño desde los bordes. El engranaje abre las opciones:
+opacidad del fondo, dejar pasar los clics, foco, autocompletado, grabar lo que envía el juego y ayuda.
+
+**Hacer clic en el panel no le quita el foco a Dota**: tus teclas siguen yendo al juego. Cuando haces clic en un
+campo de texto, el panel toma el teclado solo mientras escribes; `Enter`, `Esc` o un clic en el juego lo devuelven.
+
+## Autocompletado (opcional)
+
+Dota tiene una función oficial, Game State Integration: el mismo juego envía el estado de tu héroe a un programa en
+tu PC. Con ella, el héroe, el oro, los objetos y el acto se completan solos. Para activarla:
+
+1. En Steam, haz clic derecho en **Dota 2**, **Propiedades**, y agrega `-gamestateintegration` en
+   **Opciones de lanzamiento**.
+2. En el menú Inicio, abre **Pocket Circus (Dota integration)** y confirma. Antes de hacer cualquier cosa, te
+   muestra la ruta exacta del único archivo que crea en la carpeta de Dota:
+   `...\steamapps\common\dota 2 beta\game\dota\cfg\gamestate_integration\gamestate_integration_circo.cfg`
+3. Cierra y vuelve a abrir Dota (solo lee ese archivo al iniciar).
+
+En una partida, la barra delgada de arriba indica que los datos vienen del juego. Los recuerdos se siguen marcando a
+mano (el juego no envía cuáles elegiste). Para desactivarlo, desmarca el autocompletado en el engranaje; para
+deshacerlo por completo, abre el mismo acceso directo del menú Inicio y elige quitar.
+
+## ¿Me pueden banear?
+
+Pocket Circus está hecho para mantenerse lejos de todo lo que Valve castiga:
+
+- **Es solo una ventana.** No lee la memoria del juego, no inyecta código, no abre ni inspecciona el proceso de
+  Dota, no captura la pantalla y no cambia ningún archivo del juego. En febrero de 2023, Valve baneó 40 mil cuentas
+  que usaban programas para leer datos ocultos de la memoria del cliente de Dota. Pocket Circus no hace nada
+  parecido.
+- **El autocompletado usa una función oficial de Valve**, Game State Integration: el mismo Dota envía los datos de
+  tu propio héroe (cosas que ya están en tu pantalla), y solo si tú lo activas. Las herramientas de streaming, los
+  teclados RGB y las apps de coaching lo usan desde hace años.
+- **Los consejos son una guía**, del mismo tipo que la propia Valve muestra en el juego. Nada está automatizado.
+- **La Calle de la Locura es un modo cooperativo contra la computadora.** Nadie obtiene ventaja sobre otro jugador.
+- **Nunca se conecta a internet.** La única actividad de red es escuchar, en `127.0.0.1` (una dirección que solo
+  existe dentro de tu PC), lo que Dota envía, y solo acepta paquetes que llevan la clave de la integración.
+
+Valve no certifica herramientas de terceros, así que nadie más que Valve puede prometer riesgo cero. Lo que sí
+podemos prometer es transparencia: el código es público y una prueba automática
+([`tests/unit/safety.test.ts`](tests/unit/safety.test.ts)) impide que entre en él cualquier cosa que Valve castigue.
+
+## Cómo comprobar que es seguro
+
+1. **Descarga solo desde la [página de versiones](https://github.com/costaneto222/pocket-circus/releases/latest).**
+   Cada instalador de esa página se compila en GitHub a partir del código público, no en mi computadora, después
+   de que pasan las pruebas.
+2. **Comprueba la huella digital (SHA-256)** en PowerShell: `Get-FileHash .\Pocket-Circus-Setup-X.Y.Z.exe`. Debe
+   coincidir con `SHA256SUMS.txt` de la misma versión.
+3. **Comprueba la atestación de compilación** con GitHub CLI:
+   `gh attestation verify Pocket-Circus-Setup-X.Y.Z.exe --repo costaneto222/pocket-circus`. Demuestra que el archivo
+   lo compiló el flujo de trabajo de este repositorio, a partir de un commit específico.
+4. **Analízalo en [VirusTotal](https://www.virustotal.com)**: sube el archivo o busca su SHA-256.
+5. **Lee el código**: es pequeño y no tiene ninguna dependencia de ejecución.
+6. **Míralo con tus propios ojos**: mientras está abierto,
+   `Get-NetTCPConnection -OwningProcess (Get-Process 'Pocket Circus').Id` muestra como máximo una escucha en
+   `127.0.0.1` y ninguna conexión con el exterior.
+7. **Compílalo tú mismo** (ver más abajo).
+
+Para reportar un problema de seguridad en privado, consulta [SECURITY.md](SECURITY.md).
+
+## Tus datos
+
+`%APPDATA%\Pocket Circus` (pégalo en la barra de direcciones del Explorador de archivos): la partida de cada héroe,
+la posición y las opciones de la ventana, el puerto y la clave de la integración (`gsi.json`), el recorrido de tu
+héroe en las últimas 10 partidas (sin nombre ni identificadores) y, si activas la grabación, lo que envió el juego.
+Tu nombre, tus identificadores de Steam y el texto del chat nunca llegan al disco. Nada sale de tu PC. Desinstalar
+no borra esta carpeta.
+
+## Solución de problemas
+
+| Síntoma | Qué hacer |
+| --- | --- |
+| El panel no aparece encima del juego | Dota está en pantalla completa exclusiva. Cambia a **Ventana sin bordes**. |
+| Un atajo no funciona | Otro programa usa las mismas teclas. La ayuda (en el engranaje) muestra cuál. Ejecutar Dota como administrador también interfiere. |
+| Hago clic en el panel y no pasa nada | La opción de dejar pasar los clics está activada (barra de arriba). Presiona `Ctrl+Shift+C`. |
+| Mis teclas no llegan al juego | El cursor está en un campo del panel. Presiona `Esc` o haz clic en el juego. |
+| La ventana desapareció o está fuera de la pantalla | Ícono de la bandeja, **traer la ventana de vuelta a la pantalla**. |
+| El oro no se actualiza solo en una partida | Cierra y vuelve a abrir Dota. Si sigue igual, comprueba que `-gamestateintegration` esté en las opciones de lanzamiento. |
+| El acto cambió a uno equivocado | Toca el acto correcto. El panel respeta tu elección hasta que el héroe se mueva a otra parte del mapa. |
+
+## Desinstalar
+
+Configuración de Windows, **Aplicaciones**, **Pocket Circus**, **Desinstalar**. Tus partidas quedan guardadas. Si
+activaste el autocompletado, primero abre **Pocket Circus (Dota integration)** y elige quitar.
+
+## Compilar desde el código fuente
+
+Electron + TypeScript, cero dependencias de ejecución. Requiere Node 24.
+
+```
+npm ci
+npm start          # compila y abre la app
+npm test           # tipos + pruebas unitarias (incluida la prueba de seguridad)
+npm run dist       # genera el instalador en release/
+```
+
+Notas para desarrolladores (en portugués): [`docs/desenvolvimento.md`](docs/desenvolvimento.md).
+
+## Créditos y licencia
+
+Las builds y los consejos se basan en estadísticas y guías públicas de
+[dotacounterpick.com](https://dotacounterpick.com/midway-of-madness) y
+[midwaymadness.org](https://midwaymadness.org/heroes), verificados con los archivos del juego el 16 de diciembre de
+2026. Fuentes Inter y Rye bajo la SIL Open Font License.
+
+Código bajo la [licencia MIT](LICENSE). Pocket Circus es una herramienta hecha por fans, no está afiliada a Valve ni
+cuenta con su respaldo. Dota 2 es una marca registrada de Valve Corporation.

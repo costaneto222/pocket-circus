@@ -2,7 +2,11 @@
 
 App de Windows (Electron + TypeScript) que fica **por cima** do Dota 2 no modo Circo da Loucura (Midway of
 Madness) e diz o que fazer: dicas por herói e ato, itens mais perto de fechar, lista de compras, composição,
-Troca Estranha e chefes. Não é jogo e não usa o kit de jogos. Uso do dia a dia e instalação: `README.md`.
+Troca Estranha e chefes. Não é jogo e não usa o kit de jogos.
+
+**Público e de código aberto (MIT)** com o nome **Pocket Circus**: repositório `costaneto222/pocket-circus` e página
+em `https://costaneto222.github.io/pocket-circus/`. Uso e instalação: `README.md` (inglês), `README.pt-BR.md`,
+`README.es.md`, `README.ru.md`. Notas de desenvolvimento: `docs/desenvolvimento.md`.
 
 ## Regra número 1: nada de ban
 O app é **só uma janela por cima**. Ele não lê memória, não injeta código, não abre nem inspeciona o processo
@@ -47,6 +51,10 @@ outro programa.
 - `src/preload/`: a ponte. A página só enxerga as funções de `window.circo`.
 - `src/renderer/`: uma página só para os dois modos (compacto e completo), montada sem `innerHTML`.
 - `electron-builder.yml`: instalador (um clique, por usuário, sem administrador, executável travado).
+- `site/`: a página do projeto em en, pt-BR, es e ru (`src/page.html` + `src/i18n/*.json`, mesmas chaves) e as
+  doações (`src/donate.json`, fonte única; QR em `src/qr/`). `npm run site` confere traduções, somas de
+  verificação dos endereços e QR e monta em `site/dist`; `npm run site -- qr` refaz os QR. Cada push em `site/`
+  publica pelo `.github/workflows/pages.yml`. `.github/FUNDING.yml`: botão Sponsor do GitHub.
 
 ## Comandos
 - `npm start`: monta e abre o app.
@@ -74,4 +82,9 @@ outro programa.
   Receita que o modo mudou em relação ao painel original entra na lista `CHANGED_BY_MODE` do teste de migração.
 - Dados do usuário ficam em `%APPDATA%\Circo de Bolso` (`state.json`, `window.json`, `gsi.json`, `trajetos/`,
   `sonda/`). Testes usam `CIRCO_USER_DATA` para nunca tocar nessa pasta.
-- Commits em inglês (Conventional Commits, escopo = módulo). O repo não tem remoto: não há push.
+- Doações: só os endereços de `site/src/donate.json`, e só o Costa manda trocar. A chave Pix tem de ser aleatória
+  (a montagem recusa CPF, telefone ou e-mail). Prioridade dele: os meios de doar sempre no ar e funcionando.
+- O repositório é **público**: nunca suba segredo, caminho pessoal, nome ou ID de jogador. Commits usam o e-mail
+  anônimo do GitHub (configurado no repo local).
+- Commits em inglês (Conventional Commits, escopo = módulo). Push no `origin` ao concluir a entrega (autorizado
+  pelo Costa em 17/12/2026).
