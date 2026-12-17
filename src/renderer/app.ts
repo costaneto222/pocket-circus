@@ -86,6 +86,8 @@ let ui: UiSettings;
 let probe: ProbeStatus;
 let tab: Tab = 'run';
 let query = '';
+/** Onde o painel estava antes de a busca rolar até os resultados: ao fechar a busca, ele volta para lá. */
+let scrollBeforeSearch: number | undefined;
 let helpOpen = false;
 let sliding = false;
 /** Cartão aberto em "Mais perto de concluir": undefined = o primeiro; null = nenhum. */
@@ -1019,6 +1021,7 @@ function switchHero(id: string): void {
   state.hero = id;
   query = '';
   input('q').value = '';
+  scrollBeforeSearch = undefined;
   nearChoice = undefined;
   openTrees.clear();
   acts.reset();
@@ -1118,9 +1121,21 @@ function applyHit(kind: string | undefined, key: string | undefined): void {
     if (r.have[key]) delete r.have[key];
     else r.have[key] = true;
   } else return;
+  clearSearch();
+  commit();
+}
+
+/** Limpa a busca e devolve o painel para onde estava antes dos resultados. */
+function clearSearch(): void {
   query = '';
   input('q').value = '';
-  commit();
+  renderHits();
+  restoreScrollAfterSearch();
+}
+
+function restoreScrollAfterSearch(): void {
+  if (scrollBeforeSearch !== undefined) $('scroll').scrollTop = scrollBeforeSearch;
+  scrollBeforeSearch = undefined;
 }
 
 /** Fixa o item no topo da fila (ou desfixa) e avisa quando não dá. Da busca, limpa o campo. */
@@ -1132,8 +1147,7 @@ function pinItem(name: string, fromSearch: boolean): void {
   // O cartão aberto volta a ser o da vez (que agora pode ser o fixado).
   nearChoice = undefined;
   if (fromSearch) {
-    query = '';
-    input('q').value = '';
+    clearSearch();
     if (result === 'pinned') toast(t.queue.pinDone(pt(name), run().pins?.length ?? 1));
   }
   commit();
@@ -1431,6 +1445,12 @@ function wire(): void {
   const q = input('q');
   q.addEventListener('input', () => {
     query = q.value;
+    if (!query.trim()) {
+      renderHits();
+      restoreScrollAfterSearch();
+      return;
+    }
+    scrollBeforeSearch ??= $('scroll').scrollTop;
     renderHits();
     // Mantém os resultados à vista mesmo com o painel rolado.
     $('hits').scrollIntoView({ block: 'nearest' });
@@ -1442,9 +1462,7 @@ function wire(): void {
       if (first) applyHit(first.dataset.kind, first.dataset.key);
       else if (!q.value.trim()) leaveField(q);
     } else if (e.key === 'Escape') {
-      query = '';
-      q.value = '';
-      renderHits();
+      clearSearch();
       leaveField(q);
     }
   });

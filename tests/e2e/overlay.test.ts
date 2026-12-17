@@ -347,6 +347,34 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     assert.equal(v.bag.length, 1);
   });
 
+  test('a busca rola até os resultados e, ao fechar, o painel volta para onde estava', async () => {
+    const page = run.page;
+    const top = (): Promise<number> => page.$eval('#scroll', (el) => el.scrollTop);
+    // Um painel baixo, como o de quem encolhe a janela: os seis resultados com o alfinete ao lado não cabem.
+    await page.$eval('#scroll', (el) => {
+      (el as HTMLElement).style.flex = 'none';
+      (el as HTMLElement).style.height = '300px';
+      el.scrollTop = 0;
+    });
+    try {
+      await page.fill('#q', 's');
+      assert.equal(await page.$$eval('#hits .hit', (els) => els.length), 6);
+      assert.ok((await top()) > 0, 'a busca rolou até os resultados');
+      await page.press('#q', 'Escape');
+      assert.equal(await top(), 0, 'Esc fecha a busca e o painel volta ao topo');
+
+      await page.fill('#q', 's');
+      assert.ok((await top()) > 0);
+      await page.fill('#q', '');
+      assert.equal(await top(), 0, 'apagar a busca também devolve o painel');
+    } finally {
+      await page.$eval('#scroll', (el) => {
+        (el as HTMLElement).style.flex = '';
+        (el as HTMLElement).style.height = '';
+      });
+    }
+  });
+
   test('fixar: o item escolhido passa à frente da build, a busca fixa item de fora dela, e o pronto sai sozinho', async () => {
     const page = run.page;
     const queue = (): Promise<string[]> => page.$$eval('#near .nr', (els) => els.map((e) => (e as HTMLElement).dataset.item ?? ''));
