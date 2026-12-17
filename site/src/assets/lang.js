@@ -1,16 +1,20 @@
-// Escolha de língua. Na primeira visita à página em inglês (a raiz), leva para a língua do navegador;
-// depois que a pessoa escolhe no seletor, a escolha vale.
+// Escolha de língua. Na primeira visita a uma página em inglês (a raiz ou o guia), leva para a mesma página
+// na língua do navegador; depois que a pessoa escolhe no seletor, a escolha vale.
 (function () {
   var KEY = 'pocket-circus-lang';
   var PATHS = { 'pt-BR': 'pt-br/', es: 'es/', ru: 'ru/' };
-  var here = document.documentElement.getAttribute('data-lang');
+  var html = document.documentElement;
+  var here = html.getAttribute('data-lang');
+  // data-root: caminho até a raiz do site; data-page: a página dentro da pasta da língua ('' ou 'guide/').
+  var root = html.getAttribute('data-root') || '';
+  var page = html.getAttribute('data-page') || '';
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { /* sem armazenamento: só não lembra */ }
 
   if (here === 'en' && !saved) {
     var wanted = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
     var target = wanted.indexOf('pt') === 0 ? 'pt-BR' : wanted.indexOf('es') === 0 ? 'es' : wanted.indexOf('ru') === 0 ? 'ru' : null;
-    if (target) location.replace(PATHS[target] + location.hash);
+    if (target) location.replace(root + PATHS[target] + page + location.hash);
   }
 
   document.addEventListener('click', function (ev) {

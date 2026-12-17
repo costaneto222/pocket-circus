@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{@htmlLang}}" data-lang="{{@lang}}">
+<html lang="{{@htmlLang}}" data-lang="{{@lang}}" data-root="{{@base}}" data-page="{{@page}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,7 +37,7 @@
   <nav class="nav" aria-label="{{nav.label}}">
     <a href="#ban">{{nav.ban}}</a>
     <a href="#safe">{{nav.safe}}</a>
-    <a href="#how">{{nav.how}}</a>
+    <a href="{{@guide}}">{{nav.how}}</a>
     <a href="#faq">{{nav.faq}}</a>
     <a class="nav-donate" href="#donate">{{nav.donate}}</a>
   </nav>
@@ -53,6 +53,7 @@
     <p class="lead lead-why">{{hero.why}}</p>
     <div class="cta">
       <a class="btn btn-main" href="{{@releases}}">{{hero.download}}</a>
+      <a class="btn btn-guide" href="{{@guide}}">{{hero.guide}}</a>
       <a class="btn btn-donate" href="#donate">{{hero.donate}}</a>
       <a class="btn btn-ghost" href="{{@repo}}">{{hero.source}}</a>
     </div>
@@ -88,6 +89,7 @@
 
   <section class="block" id="how">
     <h2>{{how.title}}</h2>
+    <p class="callout callout-guide">{{how.guide}}</p>
     <ol class="steps">
       <li><h3>{{how.s1.title}}</h3><p>{{how.s1.text}}</p><p class="note">{{how.s1.smartscreen}}</p></li>
       <li><h3>{{how.s2.title}}</h3><p>{{how.s2.text}}</p></li>

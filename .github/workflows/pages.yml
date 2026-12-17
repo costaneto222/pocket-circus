@@ -10,7 +10,10 @@ on:
       - 'site/src/**'
       - 'scripts/site.mjs'
       - 'scripts/social-cards.mjs'
+      - 'scripts/guide-shots.mjs'
       - 'scripts/lib/donate-check.mjs'
+      # The guide shows the installer's file name, with the version from package.json.
+      - 'package.json'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -31,7 +34,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-      # Fails if a translation is missing a key or a donation address has a bad checksum.
+      # Fails if a translation is missing a key, a donation address has a bad checksum or a guide image is missing.
       - run: node scripts/site.mjs
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

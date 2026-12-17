@@ -108,6 +108,108 @@ details p{margin:0 0 16px;color:var(--soft)}
 .foot{max-width:980px;margin:40px auto 0;padding:28px clamp(16px,4vw,32px) 48px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 .foot p{margin:0 0 8px}
 
+/* Página inicial: botão e aviso que levam ao guia. */
+.btn-guide{background:var(--card);border-color:var(--teal);color:var(--ink)}
+.btn-guide:hover{background:#1c3b3a;color:#fff}
+.callout{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:12px 16px;margin:0 0 18px;color:var(--ink)}
+.callout-guide{font-size:18px}
+
+/* ---------- guia passo a passo (guide.html) ---------- */
+.nav a[aria-current]{color:var(--ink);background:var(--card)}
+.guide-hero{padding-bottom:28px}
+.guide-hero .lead{margin-left:auto;margin-right:auto}
+.facts{list-style:none;padding:0;margin:26px 0 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:left}
+.facts li{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.facts strong{font-size:17px}
+.facts span{font-size:15px;color:var(--soft)}
+
+/* Imagens com legenda. A largura e a altura no <img> reservam o espaço antes de carregar. */
+.shot{margin:0}
+.shot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg2)}
+.shot figcaption{font-size:15px;color:var(--soft);margin-top:10px}
+.shot figcaption strong{color:var(--ink)}
+.shot-hero{margin:0 auto}
+.shot-hero img{box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.shot-hero figcaption{text-align:center}
+.zoom{display:block;cursor:zoom-in}
+.zoom:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:12px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;margin:8px 0 10px}
+
+.toc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:0 0 8px}
+.toc-title{margin:0 0 6px;font-weight:800;color:#fff}
+.toc ol{margin:0;padding-left:1.3em;columns:2;column-gap:32px}
+.toc li{margin:0 0 6px;break-inside:avoid}
+.toc li::marker{color:var(--teal);font-weight:800}
+
+/* Passos da instalação em cartões, cada um com o número na bolinha vermelha. */
+.steps-cards>li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 16px 70px;margin:0 0 16px}
+.steps-cards>li::before{left:18px;top:18px}
+.steps-cards h3{margin-top:6px}
+.see{background:rgba(44,196,184,.08);border:1px solid rgba(44,196,184,.35);border-radius:10px;padding:10px 14px;font-size:15px}
+.see>strong:first-child{color:var(--teal)}
+.steps-cards .callout{font-size:15px;color:var(--soft)}
+.steps-cards .callout strong{color:var(--ink)}
+
+/* Desenhos simples das telas de Windows, Steam, Dota e do painel: só HTML e CSS, sem logotipo. */
+.mock{background:#0e0609;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0 14px;max-width:560px;font-size:15px;line-height:1.45}
+.mock p{margin:0 0 8px}
+.mock-head{font-weight:800;padding:2px 2px 8px;display:flex;align-items:center;gap:8px}
+.mock-count{font-size:12px;background:var(--line);border-radius:20px;padding:1px 8px}
+.mock-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;justify-content:space-between;border-top:1px solid var(--line);padding:8px 8px}
+.mock-file{color:var(--teal);font-weight:600;word-break:break-all}
+.mock-hl{background:rgba(44,196,184,.12);outline:2px solid var(--gold);outline-offset:-2px;border-radius:8px}
+.mock-tag{font-size:13px;font-weight:800;color:#2a1600;background:var(--gold);border-radius:20px;padding:2px 10px}
+.mock-tag::before{content:"\2190  "}
+.mock-dim{opacity:.45}
+.mock-ring{outline:3px solid var(--gold);outline-offset:2px}
+.mock-then{font-size:24px;color:var(--soft);text-align:center;align-self:center}
+.mock-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:10px}
+.mbtn{display:inline-block;border:1px solid currentColor;border-radius:4px;padding:4px 14px;font-size:14px}
+.mock-pair{display:flex;flex-wrap:wrap;gap:10px;max-width:760px;background:transparent;border:0;padding:0}
+.smart{flex:1 1 240px;background:#1d5fa6;color:#fff;border-radius:8px;padding:14px}
+.smart-title{font-size:19px;font-weight:600;line-height:1.25}
+.smart-small{font-size:13px;opacity:.9;word-break:break-all}
+.mock-link{text-decoration:underline;border-radius:3px}
+.smart .mbtn.mock-ring{background:#fff;color:#1d5fa6;border-color:#fff}
+.mock-dialog{background:#f3f3f3;color:#1a1a1a;border-color:#c9c9c9}
+.dlg-q{font-weight:800;font-size:16px}
+.dlg-path{font:12px/1.45 ui-monospace,Consolas,monospace;background:#fff;border:1px solid #d6d6d6;border-radius:4px;padding:6px 8px;word-break:break-all}
+.mock-dialog .mbtn{color:#1a1a1a;background:#fdfdfd;border-color:#9a9a9a;min-width:72px;text-align:center}
+.mock-dialog .mbtn.mock-ring{border-color:#1d5fa6}
+.mock-path{font-size:14px;color:inherit;opacity:.85}
+.mock-path span{font-weight:700}
+.mock-label{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.mock-field{font:14px/1.4 ui-monospace,Consolas,monospace;border-radius:4px;padding:8px 10px;max-width:340px}
+.mock-steam{background:#1b2838;color:#c7d5e0;border-color:#2a475e}
+.mock-steam .mock-field{background:#0f1923;border:1px solid #3d5a75;color:#fff}
+.mock-dota{background:#14161a;color:#d8dbe0;border-color:#30343b}
+.mock-dota .mock-field{font-family:Inter,system-ui,sans-serif;background:#23272e;border:1px solid #444a54;color:#fff;display:flex;justify-content:space-between;gap:12px}
+.mock-select::after{content:"\25BE"}
+.mock-check{display:flex;align-items:center;gap:10px}
+.mock-box{flex:none;width:18px;height:18px;border-radius:3px;background:var(--teal);display:grid;place-items:center}
+.mock-box::after{content:"\2713";color:#08201e;font-size:13px;font-weight:800;line-height:1}
+.mock-app{padding:0;overflow:hidden;max-width:340px;background:var(--bg)}
+.app-bar{font:400 17px/1 var(--display);color:#fff;padding:12px 14px;background:repeating-linear-gradient(100deg,#c4162f 0 46px,#a50f26 46px 92px)}
+html[lang=ru] .app-bar{font-family:Rye,Georgia,serif}
+.app-strip{display:flex;align-items:center;gap:8px;padding:7px 12px;font-size:13px;font-weight:600;color:var(--soft);background:var(--bg2);border-bottom:1px solid var(--line)}
+.app-strip::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--soft)}
+.app-live{color:var(--ink)}
+.app-live::before{background:var(--teal)}
+.mock-app .mock-then{padding:4px 0}
+
+/* Passeio pelo painel: captura à esquerda, explicação numerada à direita (uma coluna no celular). */
+.tour{display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"shot title" "shot text";column-gap:28px;row-gap:8px;align-items:start;margin:28px 0 36px}
+.tour-title{grid-area:title;font-size:21px;margin:4px 0 0}
+.tour>.shot{grid-area:shot}
+.tour-text{grid-area:text}
+.tour-text .numbered li{margin-bottom:12px}
+.shot-panel img{width:320px;max-width:100%}
+.tour-wide{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"title" "shot" "text";row-gap:14px}
+.guide code{word-break:normal;overflow-wrap:anywhere}
+.guide .keys+h3{margin-top:26px}
+.guide-end{text-align:center}
+.guide-end .lead{margin-left:auto;margin-right:auto;text-align:center}
+
 @media (max-width:760px){
   .top{flex-wrap:wrap;gap:8px}
   .nav{order:3;width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
@@ -117,4 +219,15 @@ details p{margin:0 0 16px;color:var(--soft)}
   .langs{margin-left:auto}
   html{scroll-padding-top:110px}
   .hero{padding-top:40px}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .gallery{grid-template-columns:minmax(0,1fr)}
+  .toc ol{columns:1}
+  .tour{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"title" "shot" "text";row-gap:12px}
+  .shot-panel{justify-self:center}
+  .steps-cards>li{padding:62px 16px 14px}
+  .steps-cards>li::before{left:16px;top:14px}
+  .mock-pair{flex-direction:column}
+  .smart{flex:none}
+  .mock-then{transform:rotate(90deg)}
+  .mock-app .mock-then{transform:none}
 }

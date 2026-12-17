@@ -1,19 +1,27 @@
-// Monta a página do projeto (GitHub Pages) nas quatro línguas, sem nada de fora: nem fonte, nem script,
+// Monta o site do projeto (GitHub Pages) nas quatro línguas, sem nada de fora: nem fonte, nem script,
 // nem rastreador. Roda no CI (.github/workflows/pages.yml) só com o Node, sem npm ci.
+//
+// Duas páginas por língua: a inicial (site/src/page.html) e o guia passo a passo com capturas
+// (site/src/guide.html, em <língua>/guide/). Os textos das duas ficam em site/src/i18n/<língua>.json
+// (os do guia com o prefixo "guide.").
 //
 //   node scripts/site.mjs          confere tudo e monta em site/dist
 //   node scripts/site.mjs qr       regrava os QR de doação (site/src/qr) a partir de site/src/donate.json
 //   node scripts/site.mjs social   refaz os cartões de prévia do link (site/src/assets/social), com o app
 //                                  de verdade em cada língua (antes: npm run build). Ver social-cards.mjs.
+//   node scripts/site.mjs guide    refaz as capturas do app usadas no guia (site/src/assets/guide/<língua>),
+//                                  com o app de verdade (antes: npm run build). Ver guide-shots.mjs.
 //
-// O que a montagem recusa (e o CI também): chave de tradução faltando ou sobrando em alguma língua,
-// endereço de doação com soma de verificação errada, QR que não bate com o endereço, cartão de prévia faltando.
+// O que a montagem recusa (e o CI também): chave de tradução faltando, sobrando ou sem uso em alguma língua,
+// endereço de doação com soma de verificação errada, QR que não bate com o endereço, cartão de prévia faltando,
+// imagem do guia faltando ou que não é PNG/JPEG de verdade.
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkDonate } from './lib/donate-check.mjs';
 import { writeSocialCards } from './social-cards.mjs';
+import { writeGuideShots } from './guide-shots.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const src = join(root, 'site', 'src');
@@ -33,6 +41,15 @@ const LANGS = [
   { code: 'ru', dir: 'ru/', html: 'ru', og: 'ru_RU', social: 'ru' },
 ];
 const SHORT = { en: 'EN', 'pt-BR': 'PT', es: 'ES', ru: 'RU' };
+
+// Páginas de cada língua: `path` é a subpasta dentro da pasta da língua ('' = a própria pasta).
+const PAGES = [
+  { template: 'page.html', path: '' },
+  { template: 'guide.html', path: 'guide/' },
+];
+
+// Versão do app (aparece no nome do instalador que o guia mostra).
+const VERSION = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version;
 
 const LINKS = {
   repo: REPO_URL,
@@ -86,27 +103,60 @@ function escapeHtml(s) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-function fillLinks(s) {
+// `pageLinks`: endereços relativos à página que está sendo montada ({home} e {guide}, na mesma língua).
+function fillLinks(s, pageLinks = {}) {
   return s.replace(/\{(\w+)\}/g, (m, key) => {
+    if (key in pageLinks) return pageLinks[key];
     if (!(key in LINKS)) fail(`marcador desconhecido ${m}`);
     return LINKS[key];
   });
 }
 
-function inline(text) {
+function inline(text, pageLinks) {
   const codes = [];
-  let s = escapeHtml(fillLinks(text)).replace(/`([^`]+)`/g, (_, c) => {
+  let s = escapeHtml(fillLinks(text, pageLinks)).replace(/`([^`]+)`/g, (_, c) => {
     codes.push(c);
     return `\u0000${codes.length - 1}\u0000`;
   });
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
-    if (!/^(https:\/\/|#)/.test(url)) fail(`link fora do padrão: ${url}`);
+    if (!/^(https:\/\/|#|\.\.?\/)/.test(url)) fail(`link fora do padrão: ${url}`);
     const external = url.startsWith('https://');
     return `<a href="${url}"${external ? ' rel="noopener"' : ''}>${label}</a>`;
   });
   return s.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${codes[Number(i)]}</code>`);
 }
+
+// --- imagens do guia: o tamanho vem do próprio arquivo (largura e altura no <img> evitam o salto da página)
+function imageSize(file) {
+  const b = readFileSync(file);
+  if (b.length > 24 && b.readUInt32BE(0) === 0x89504e47) return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) };
+  if (b.length > 4 && b[0] === 0xff && b[1] === 0xd8) {
+    let i = 2;
+    while (i + 9 < b.length) {
+      if (b[i] !== 0xff) break;
+      const marker = b[i + 1];
+      if (marker === 0xff) {
+        i += 1;
+        continue;
+      }
+      // SOF0..SOF15, menos DHT (C4), JPG (C8) e DAC (CC): altura e largura do quadro.
+      if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+        return { width: b.readUInt16BE(i + 7), height: b.readUInt16BE(i + 5) };
+      }
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  }
+  fail(`${file.slice(root.length + 1)} não é PNG nem JPEG`);
+}
+
+// {{img:arquivo|chave do alt}} (pasta comum, assets/guide/) e {{shot:arquivo|chave do alt}} (pasta da língua,
+// assets/guide/<língua>/). Terceiro campo opcional, palavras separadas por espaço: "eager" carrega na hora
+// (imagem do topo; sem ela, a imagem só carrega perto de aparecer) e "zoom" faz a imagem abrir inteira ao tocar.
+const IMAGE_RE = /\{\{(img|shot):([\w.-]+)\|([\w.]+)(?:\|([a-z ]+))?\}\}/g;
+const IMAGE_FLAGS = new Set(['eager', 'zoom']);
+const imagePath = (kind, file, lang) => (kind === 'img' ? `guide/${file}` : `guide/${lang.social}/${file}`);
+
 
 // --- montagem
 function donateCards(t, base, donate) {
@@ -138,14 +188,23 @@ function donateCards(t, base, donate) {
   return `<div class="cards">${cards.join('\n')}</div>`;
 }
 
-function render(template, lang, t, donate) {
-  const base = lang.dir ? '../' : '';
+// Monta uma página numa língua. Devolve o HTML e as chaves de texto que ela usou (a conferência de
+// "chave sem uso" junta as de todas as páginas). `sizes`: largura e altura de cada imagem do guia.
+function render(template, page, lang, t, donate, sizes) {
+  const depth = (lang.dir ? 1 : 0) + (page.path ? 1 : 0);
+  const base = '../'.repeat(depth);
+  const pageUrl = SITE_URL + lang.dir + page.path;
+  const pageLinks = { home: page.path ? '../' : './', guide: page.path ? './' : './guide/' };
   const special = {
     htmlLang: lang.html,
     lang: lang.code,
     base,
+    page: page.path,
+    home: pageLinks.home,
+    guide: pageLinks.guide,
+    version: VERSION,
     siteUrl: SITE_URL,
-    pageUrl: SITE_URL + lang.dir,
+    pageUrl,
     ogLocale: lang.og,
     ogLocaleAlternates: LANGS.filter((l) => l !== lang)
       .map((l) => `<meta property="og:locale:alternate" content="${l.og}">`)
@@ -154,22 +213,38 @@ function render(template, lang, t, donate) {
     repo: LINKS.repo,
     releases: LINKS.releases,
     hreflang: [
-      ...LANGS.map((l) => `<link rel="alternate" hreflang="${l.html}" href="${SITE_URL}${l.dir}">`),
-      `<link rel="alternate" hreflang="x-default" href="${SITE_URL}">`,
+      ...LANGS.map((l) => `<link rel="alternate" hreflang="${l.html}" href="${SITE_URL}${l.dir}${page.path}">`),
+      `<link rel="alternate" hreflang="x-default" href="${SITE_URL}${page.path}">`,
     ].join('\n'),
     langSwitch: `<nav class="langs" aria-label="Language">${LANGS.map(
       (l) =>
-        `<a href="${base}${l.dir || './'}" hreflang="${l.html}" lang="${l.html}" data-lang-choice="${l.code}" title="${escapeHtml(readJson(join(src, 'i18n', `${l.code}.json`))['lang.name'])}"${l.code === lang.code ? ' aria-current="page"' : ''}>${SHORT[l.code]}</a>`,
-    ).join('')}</nav>`,
+        `<a href="${base}${l.dir}${page.path}" hreflang="${l.html}" lang="${l.html}" data-lang-choice="${l.code}" title="${escapeHtml(readJson(join(src, 'i18n', `${l.code}.json`))['lang.name'])}"${l.code === lang.code ? ' aria-current="page"' : ''}>${SHORT[l.code]}</a>`,
+    ).join('')}</nav>`.replace(/href=""/g, 'href="./"'),
     donateCards: donateCards(t, base, donate),
   };
   const used = new Set();
   const get = (key) => {
-    if (!(key in t)) fail(`${lang.code}: falta a chave "${key}"`);
+    if (!(key in t)) fail(`${lang.code}: falta a chave "${key}" (${page.template})`);
     used.add(key);
     return t[key];
   };
-  const html = template.replace(/\{\{(@|list:|olist:|faq:)?([\w.]+)\}\}/g, (_, kind, key) => {
+  const text = (key) => {
+    const value = get(key);
+    if (typeof value !== 'string') fail(`${lang.code}: "${key}" devia ser texto`);
+    return value;
+  };
+  const withImages = template.replace(IMAGE_RE, (_, kind, file, altKey, flagText = '') => {
+    const flags = new Set(flagText.split(' ').filter(Boolean));
+    for (const f of flags) if (!IMAGE_FLAGS.has(f)) fail(`opção de imagem desconhecida "${f}" em ${file}`);
+    const rel = imagePath(kind, file, lang);
+    const size = sizes[rel];
+    if (!size) fail(`imagem sem tamanho: ${rel}`);
+    const url = `${base}assets/${rel}`;
+    const load = flags.has('eager') ? ' fetchpriority="high"' : ' loading="lazy"';
+    const img = `<img src="${url}" alt="${escapeHtml(text(altKey))}" width="${size.width}" height="${size.height}"${load} decoding="async">`;
+    return flags.has('zoom') ? `<a class="zoom" href="${url}">${img}</a>` : img;
+  });
+  const html = withImages.replace(/\{\{(@|list:|olist:|faq:|attr:)?([\w.]+)\}\}/g, (_, kind, key) => {
     if (kind === '@') {
       if (!(key in special)) fail(`marcador especial desconhecido @${key}`);
       return special[key];
@@ -178,22 +253,25 @@ function render(template, lang, t, donate) {
       const items = get(key);
       if (!Array.isArray(items)) fail(`${lang.code}: "${key}" devia ser uma lista`);
       const tag = kind === 'list:' ? 'ul' : 'ol';
-      return `<${tag} class="${kind === 'list:' ? 'bullets' : 'numbered'}">${items.map((i) => `<li>${inline(i)}</li>`).join('')}</${tag}>`;
+      return `<${tag} class="${kind === 'list:' ? 'bullets' : 'numbered'}">${items.map((i) => `<li>${inline(i, pageLinks)}</li>`).join('')}</${tag}>`;
     }
     if (kind === 'faq:') {
       return get(key)
-        .map(([q, a]) => `<details><summary>${inline(q)}</summary><p>${inline(a)}</p></details>`)
+        .map(([q, a]) => `<details><summary>${inline(q, pageLinks)}</summary><p>${inline(a, pageLinks)}</p></details>`)
         .join('\n');
     }
-    const value = get(key);
-    if (typeof value !== 'string') fail(`${lang.code}: "${key}" devia ser texto`);
-    return key.startsWith('meta.') ? escapeHtml(value) : inline(value);
+    // Texto que vai dentro de atributo (alt, aria-label) ou de <meta>: só escapado, sem marcação.
+    if (kind === 'attr:' || /^(guide\.)?meta\./.test(key)) return escapeHtml(text(key));
+    return inline(text(key), pageLinks);
   });
-  // Chaves usadas fora do modelo (cartões de doação, cartão de prévia, nome da língua).
-  for (const key of Object.keys(t)) if (key.startsWith('donate.') || key.startsWith('social.') || key === 'lang.name') used.add(key);
-  const unused = Object.keys(t).filter((k) => !used.has(k));
-  if (unused.length) fail(`${lang.code}: chaves sem uso: ${unused.join(', ')}`);
-  return html;
+  return { html, used };
+}
+
+/** Imagens que um modelo pede, por língua (caminho relativo a site/src/assets). */
+function imagesOf(template) {
+  const out = new Set();
+  for (const lang of LANGS) for (const [, kind, file] of template.matchAll(IMAGE_RE)) out.add(imagePath(kind, file, lang));
+  return [...out];
 }
 
 function build() {
@@ -207,7 +285,7 @@ function build() {
     if (stamp !== sha256(text)) fail(`o QR ${name} não é do endereço atual: rode "node scripts/site.mjs qr"`);
   }
 
-  const template = readFileSync(join(src, 'page.html'), 'utf8');
+  const templates = PAGES.map((p) => readFileSync(join(src, p.template), 'utf8'));
   const strings = Object.fromEntries(LANGS.map((l) => [l.code, readJson(join(src, 'i18n', `${l.code}.json`))]));
   const reference = Object.keys(strings.en).sort().join('\n');
   for (const l of LANGS) {
@@ -227,23 +305,56 @@ function build() {
     if (!existsSync(join(src, 'assets', 'social', `${l.social}.png`))) fail(`falta o cartão de prévia ${l.social}.png: rode "node scripts/site.mjs social"`);
   }
 
+  // Imagens do guia: as do jogo (uma para todas as línguas) e as do app (uma pasta por língua). Faltando
+  // alguma, as páginas ainda são montadas na memória, para as outras conferências rodarem antes do aviso.
+  const images = [...new Set(templates.flatMap(imagesOf))];
+  const missing = images.filter((rel) => !existsSync(join(src, 'assets', rel)));
+  const sizes = Object.fromEntries(
+    images.map((rel) => [rel, missing.includes(rel) ? { width: 1, height: 1 } : imageSize(join(src, 'assets', rel))]),
+  );
+
+  const pages = [];
+  for (const l of LANGS) {
+    const used = new Set();
+    PAGES.forEach((page, i) => {
+      const result = render(templates[i], page, l, strings[l.code], donate, sizes);
+      for (const key of result.used) used.add(key);
+      pages.push({ dir: join(out, l.dir, page.path), html: result.html });
+    });
+    // Chaves usadas fora dos modelos (cartões de doação, cartão de prévia, nome da língua).
+    const t = strings[l.code];
+    for (const key of Object.keys(t)) if (key.startsWith('donate.') || key.startsWith('social.') || key === 'lang.name') used.add(key);
+    const unused = Object.keys(t).filter((k) => !used.has(k));
+    if (unused.length) fail(`${l.code}: chaves sem uso: ${unused.join(', ')}`);
+  }
+  if (missing.length) {
+    const shots = missing.some((rel) => rel.split('/').length > 2);
+    const hint = shots ? '\n  As capturas do app saem de "npm run build && node scripts/site.mjs guide".' : '';
+    fail(`faltam ${missing.length} imagens do guia em site/src/assets:\n  ${missing.join('\n  ')}${hint}`);
+  }
+
   rmSync(out, { recursive: true, force: true });
   mkdirSync(join(out, 'assets', 'qr'), { recursive: true });
   mkdirSync(join(out, 'assets', 'social'), { recursive: true });
   mkdirSync(join(out, 'assets', 'fonts'), { recursive: true });
-  for (const l of LANGS) {
-    mkdirSync(join(out, l.dir), { recursive: true });
-    writeFileSync(join(out, l.dir, 'index.html'), render(template, l, strings[l.code], donate));
+  for (const p of pages) {
+    mkdirSync(p.dir, { recursive: true });
+    writeFileSync(join(p.dir, 'index.html'), p.html);
   }
   for (const f of ['site.css', 'site.js', 'lang.js', 'icon.png']) copyFileSync(join(src, 'assets', f), join(out, 'assets', f));
   for (const f of readdirSync(join(src, 'assets', 'fonts'))) copyFileSync(join(src, 'assets', 'fonts', f), join(out, 'assets', 'fonts', f));
   for (const { name } of QR_TARGETS(donate)) copyFileSync(join(src, 'qr', `${name}.svg`), join(out, 'assets', 'qr', `${name}.svg`));
   for (const l of LANGS) copyFileSync(join(src, 'assets', 'social', `${l.social}.png`), join(out, 'assets', 'social', `${l.social}.png`));
+  for (const rel of images) {
+    mkdirSync(dirname(join(out, 'assets', rel)), { recursive: true });
+    copyFileSync(join(src, 'assets', rel), join(out, 'assets', rel));
+  }
   writeFileSync(join(out, '.nojekyll'), '');
-  console.log(`site: ${LANGS.length} línguas em site/dist`);
+  console.log(`site: ${LANGS.length} línguas x ${PAGES.length} páginas em site/dist (${images.length} imagens do guia)`);
 }
 
 if (process.argv[2] === 'qr') await writeQr();
 else if (process.argv[2] === 'social') await writeSocialCards();
+else if (process.argv[2] === 'guide') await writeGuideShots();
 else if (!process.argv[2]) build();
 else fail(`comando desconhecido: ${process.argv[2]}`);

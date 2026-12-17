@@ -14,6 +14,7 @@
   "hero.lead": "A small window that sits on top of the game and tells you what to do now: tips for your hero and act, the next item in your build, what your gold can buy right now and where your next skill point goes. All 31 heroes of the mode.",
   "hero.why": "Made for people who only get to play one or two matches a week and still want to learn fast and have fun.",
   "hero.download": "Download for Windows",
+  "hero.guide": "Step-by-step guide",
   "hero.donate": "Support the project",
   "hero.source": "Source code",
   "hero.fine": "Free and open source (MIT license) · Windows 10 and 11 · Not affiliated with Valve",
@@ -49,6 +50,7 @@
   "donate.qrAlt": "QR code",
   "donate.thanks": "Thank you! Every donation, big or small, keeps the project alive.",
   "how.title": "How to use",
+  "how.guide": "New to this? The [full step-by-step guide with screenshots]({guide}) shows every click, from the download to your first match.",
   "how.s1.title": "Download and install",
   "how.s1.text": "Download the installer from the [releases page]({releases}) and open it. It installs only for your user, does not ask for an administrator password and opens the panel when it finishes.",
   "how.s1.smartscreen": "Windows may show **\"Windows protected your PC\"** because the installer does not have a paid digital signature yet. Click **More info** and **Run anyway**. Before that, you can [check that the file is genuine](#safe).",
@@ -118,5 +120,204 @@
   ],
   "foot.valve": "Pocket Circus is a fan-made tool. It is not affiliated with or endorsed by Valve. Dota 2 is a registered trademark of Valve Corporation.",
   "foot.sources": "Builds and tips are based on public statistics and guides from [dotacounterpick.com](https://dotacounterpick.com/midway-of-madness) and [midwaymadness.org](https://midwaymadness.org/heroes), checked against the game files.",
-  "foot.links": "[Source code]({repo}) · [Report a problem]({issues}) · [MIT license]({license})"
+  "foot.links": "[Source code]({repo}) · [Report a problem]({issues}) · [MIT license]({license})",
+  "guide.meta.title": "How to use Pocket Circus: step-by-step guide with screenshots",
+  "guide.meta.description": "Install Pocket Circus in about 2 minutes and learn every part of the panel during a Midway of Madness match. Real screenshots, simple steps, and how to fix common problems.",
+  "guide.title": "How to use Pocket Circus",
+  "guide.lead": "Pocket Circus is a small window that stays on top of Dota 2 while you play Midway of Madness. It tells you what to do now and what to buy next, so you can learn the mode while you play.",
+  "guide.facts.free.title": "Free and open source",
+  "guide.facts.free.text": "No ads, no account, no paid features.",
+  "guide.facts.time.title": "About 2 minutes to set up",
+  "guide.facts.time.text": "Download, install, one Steam option, one Dota setting.",
+  "guide.facts.safe.title": "Never touches the game",
+  "guide.facts.safe.text": "No memory reading, no game files changed. It is just a window on top.",
+  "guide.top.alt": "Dota 2 with the shop open and the Pocket Circus panel on the right, showing tips and the build queue",
+  "guide.top.caption": "The panel on the right, over Dota's shop: tips for your hero and act, and your build with what your gold can buy right now.",
+  "guide.top.start": "Start the steps",
+  "guide.toc.title": "On this page",
+  "guide.looks.title": "What it looks like in game",
+  "guide.looks.lead": "These pictures are from a real match. The panel is the dark column with the red bar on top. Tap a picture to see it full size.",
+  "guide.looks.pick.alt": "Hero selection screen with the Pocket Circus panel on the left",
+  "guide.looks.pick.title": "Before the match.",
+  "guide.looks.pick.text": "On the hero selection screen, the line at the top of the panel already shows that the data is coming from the game.",
+  "guide.looks.match.alt": "A Midway of Madness match with the compact panel on the left and the hero on the map",
+  "guide.looks.match.title": "During the match.",
+  "guide.looks.match.text": "The compact panel sits on the side and leaves the fight clear. The first tip is your next skill point. Hide the panel any time with Ctrl+Shift+O.",
+  "guide.looks.shop.alt": "The shop open with the panel on the right showing the build queue",
+  "guide.looks.shop.title": "At the shop.",
+  "guide.looks.shop.text": "Next to the shop, the build queue shows the next item, the gold you are missing and what you can buy right now.",
+  "guide.looks.upgrades.alt": "The game's upgrade screen with the large Pocket Circus window on the Strange Exchange tab",
+  "guide.looks.upgrades.title": "Between runs.",
+  "guide.looks.upgrades.text": "Full mode, on the Strange Exchange tab, over the game's upgrade screen: how to set up the tree for your hero.",
+  "guide.looks.note": "Other players' names are blurred.",
+  "guide.install.title": "Install, step by step",
+  "guide.install.lead": "Six short steps, about 2 minutes. Each one tells you what you should see, so you know it worked.",
+  "guide.seeLabel": "You will see:",
+  "guide.install.s1.title": "Download the installer",
+  "guide.install.s1.text": "Open the [releases page]({releases}). Scroll down to **Assets** and click the file whose name starts with `Pocket-Circus-Setup` and ends in `.exe`. You do not need the other files: “Source code” is for programmers.",
+  "guide.install.s1.mock": "The Assets list on the releases page, with the Pocket-Circus-Setup .exe file highlighted",
+  "guide.install.s1.see": "the file in your Downloads folder. Your browser may warn that the file is not commonly downloaded. That is normal for a new free program: choose to keep it. The version number in the name changes with each new version.",
+  "guide.install.s2.title": "Open it and get past the blue window",
+  "guide.install.s2.text": "Double-click the file. Windows may show a blue window, **Windows protected your PC**, because the installer does not have a paid digital signature yet. Click **More info**, then **Run anyway**.",
+  "guide.install.s2.mock": "The blue Windows window: first click More info, then Run anyway",
+  "guide.install.s2.see": "a small progress window. There is nothing to choose: it installs only for your user and does not ask for an administrator password. Want to check the file first? See [Is it safe?](#safe)",
+  "guide.install.s3.title": "Answer Yes to auto-fill",
+  "guide.install.s3.text": "The installer asks **Turn on auto-fill?** and shows the exact path of the only file it will create in the Dota folder. Click **Yes** (recommended). With it, your hero, gold and items fill in by themselves.",
+  "guide.install.s3.mock": "The installer question: Turn on auto-fill? With the file path and the Yes and No buttons",
+  "guide.install.s3.gsi": "**What is auto-fill?** It uses Game State Integration, an official Dota feature that sends your own hero's data to programs on your PC. Streaming tools and RGB keyboards use it too. If you click **No**, everything still works by hand, and you can run the installer again later to turn it on. No question at all? Then auto-fill is already set up, or the installer did not find Dota through Steam on this PC.",
+  "guide.install.s3.see": "the panel opens with a **Before you play** box. Read it and click **Got it**. You now have a **Pocket Circus** shortcut on the desktop and in the Start menu.",
+  "guide.install.s4.title": "Add one launch option in Steam",
+  "guide.install.s4.text": "In your Steam **Library**, right-click **Dota 2** and choose **Properties**. On the **General** tab, find **Launch Options** and type `-gamestateintegration`. If something is already written there, add a space at the end and type it after.",
+  "guide.install.s4.mock": "Steam, Dota 2 properties, General tab: the Launch Options box with -gamestateintegration",
+  "guide.install.s4.see": "the text in the box. Just close the window: Steam saves it by itself.",
+  "guide.install.s5.title": "Put Dota in borderless window",
+  "guide.install.s5.text": "In Dota, open **Settings** and go to the **Video** tab. Check **Use advanced settings** and set **Display mode** to **Borderless window**.",
+  "guide.install.s5.mock": "Dota video settings: Use advanced settings checked and Display mode set to Borderless window",
+  "guide.install.s5.see": "the game looks the same as before. This step matters: in exclusive fullscreen the game takes over the screen and no window can show on top of it.",
+  "guide.install.s6.title": "Restart Dota and play",
+  "guide.install.s6.text": "Close Dota and open it again: it only reads the auto-fill file when it starts. Open Pocket Circus if it is not open (desktop or Start menu shortcut) and start a Midway of Madness match.",
+  "guide.install.s6.mock": "The top of the panel: first waiting for a match, then showing the data comes from the game",
+  "guide.install.s6.see": "the line under the red bar changes as you go: first **Dota is open. Waiting for a Midway of Madness match.**, then, in the match, **From the game:** your hero, gold and items. That is it: you are ready.",
+  "guide.mock.clickThis": "this one",
+  "guide.mock.smartTitle": "Windows protected your PC",
+  "guide.mock.smartMore": "More info",
+  "guide.mock.smartDont": "Don't run",
+  "guide.mock.smartApp": "App:",
+  "guide.mock.smartPublisher": "Publisher: Unknown publisher",
+  "guide.mock.smartRun": "Run anyway",
+  "guide.mock.gsiQuestion": "Turn on auto-fill?",
+  "guide.mock.gsiText": "Dota itself will send your hero, gold and items to Pocket Circus through Valve's official Game State Integration. A single file will be created in the Dota folder:",
+  "guide.mock.yes": "Yes",
+  "guide.mock.no": "No",
+  "guide.mock.steamProps": "Properties",
+  "guide.mock.steamGeneral": "General",
+  "guide.mock.steamLaunch": "Launch Options",
+  "guide.mock.dotaSettings": "Settings",
+  "guide.mock.dotaVideo": "Video",
+  "guide.mock.dotaAdvanced": "Use advanced settings",
+  "guide.mock.dotaDisplay": "Display mode",
+  "guide.mock.dotaBorderless": "Borderless window",
+  "guide.mock.stripMenu": "Dota is open. Waiting for a Midway of Madness match.",
+  "guide.mock.stripLive": "From the game: Troll, gold and items.",
+  "guide.panel.title": "During a match: the panel, part by part",
+  "guide.panel.lead": "These are pictures of the real panel in compact mode, the narrow column you keep open while you play. Read it from top to bottom.",
+  "guide.panel.top.alt": "The top of the compact panel: red bar, status line, hero and act buttons, search field and the What to do now tips",
+  "guide.panel.top.title": "The top: where you are and what to do",
+  "guide.panel.top.items": [
+    "**The red bar.** Drag it to move the panel. On the right: the gear (options), the arrows (full mode) and the line (hide).",
+    "**The status line** says what is coming from the game. In a match: **From the game:** your hero, gold and items. If it says something else, see [Problems and fixes](#problems).",
+    "**Hero and act.** With auto-fill, your hero is picked for you. The act buttons (**Act 1**, **Act 2**, **Act 3**, **Cogliacci**) change as you move on the map. It is a guess: if it is wrong, click the right one.",
+    "**The search field** finds any item or souvenir (more on it below).",
+    "**What to do now:** short tips for your hero, the act and what you already have. Urgent ones are red. With auto-fill, the first tip is your next skill point. A tip that sends you after a souvenir has a **Got it** button: click it once you have that souvenir, and the tips move on."
+  ],
+  "guide.panel.queue.alt": "The build queue: gold from the game, the You can buy now box and the next items with their pieces and prices",
+  "guide.panel.queue.title": "The build queue: what to buy",
+  "guide.panel.queue.items": [
+    "**Gold now** comes from the game (it says “from game” next to it). Without auto-fill, type your gold there.",
+    "**The box above the cards** tells you what to do with your gold: **You can buy now:** lists the pieces your gold already pays for. If it is not enough yet, it says **Next buy:** and how much is missing.",
+    "**The first card**, marked **Next up**, is open: the pieces of the item with their prices. Pieces you can already pay for are highlighted. The bar and the percentage show how much of the item you have, and “need” shows the gold missing.",
+    "Click another card to open it. Compact mode shows the next 3 items; full mode and **Build items** show the whole build. Every item has its icon from the game, so you can spot it in the shop."
+  ],
+  "guide.panel.pin.alt": "A queue card pinned to the top of the build queue, with the pin highlighted",
+  "guide.panel.pin.title": "The pin: build something else first",
+  "guide.panel.pin.items": [
+    "Changed your plan? Click the **pin** on a card. That item jumps to the top of the queue, marked **Pinned**, and the gold missing and **You can buy now** follow it.",
+    "You can also pin from **Build items** and from the search, even items outside your build.",
+    "Pin several and they go in the order you pinned them (up to 10). Click the pin again to unpin.",
+    "A pinned item leaves the queue by itself once it is in your bag. Pins are kept for each hero until the run ends: a new match or **New run** clears them."
+  ],
+  "guide.panel.search.alt": "The search field with a few letters typed and the matching items listed below it",
+  "guide.panel.search.title": "Search: find any item",
+  "guide.panel.search.items": [
+    "Type a few letters in the search field at the top of the panel. It finds every item the app knows and your hero's souvenirs. The English name works too.",
+    "With auto-fill on, click an item to pin it to the top of the queue (the right side says **pin**).",
+    "Without auto-fill, a click adds the item to your bag, and the pin next to it pins it.",
+    "Click a souvenir to mark that you have it. **Enter** picks the first result and **Esc** clears the search."
+  ],
+  "guide.panel.more.title": "Further down the compact panel",
+  "guide.panel.more.items": [
+    "**Bag:** the build items you have. With auto-fill they come from the game.",
+    "**Souvenirs:** mark the ones you picked. The game does not send them, so this part is always by hand, and the tips use it.",
+    "**Build items:** every item of the build with the pieces it is made of. Each one has a pin.",
+    "**Skills and augments:** the skill order, the Strange Exchange rows for your hero and the augments for each phase.",
+    "**New run** (at the very bottom) starts the current hero over. You have 10 seconds to click **Undo**. With auto-fill, a new match does this by itself."
+  ],
+  "guide.panel.full.alt": "Full mode on the Strange Exchange tab, with the suggested tree for the hero and the Cogs needed",
+  "guide.panel.full.title": "Full mode: for between matches",
+  "guide.panel.full.text": "Press `Ctrl+Shift+M` (or click the arrows on the red bar) to open the big window, and again to go back. It has four tabs:",
+  "guide.panel.full.items": [
+    "**Current run:** everything from the compact panel, in two columns.",
+    "**Team:** build a team of four and see team comps that were tested.",
+    "**Strange Exchange:** type how many points you have. The panel lights up how to set up the tree for your hero, the next goal and how many Cogs it takes. The game does not send your tree, so it is a suggestion to copy in the game.",
+    "**Bosses:** a cheat sheet for each boss."
+  ],
+  "guide.keys.title": "Shortcuts and window tricks",
+  "guide.keys.lead": "The shortcuts work while you play, even with Dota in front.",
+  "guide.keys.window.title": "Move it, resize it, see through it",
+  "guide.keys.window.items": [
+    "**Move:** drag the red bar. **Resize:** drag any edge or corner. Compact and full mode remember their own size and place.",
+    "**See the game behind it:** gear, **Background opacity**. At low values the text gets an outline so it stays readable.",
+    "**Click through it:** gear, **Click-through**, or `Ctrl+Shift+C`. Your clicks go to the game and a bar at the top of the panel reminds you. Press `Ctrl+Shift+C` again to use the panel.",
+    "**Your keys stay with Dota:** clicking the panel does not take the focus from the game. Only when you type in a field (gold or search) does the panel take the keyboard; `Enter`, `Esc` or a click on the game gives it back.",
+    "**The tent icon** in the Windows tray (next to the clock, sometimes inside the `^` arrow): click it to show or hide the panel. Right-click it for compact mode, click-through, **Bring the window back on screen**, help and **Quit**.",
+    "**Closing:** the line button on the red bar only hides the panel. To close the app, use **Quit the app** under the gear, or the tray icon."
+  ],
+  "guide.safe.title": "Is it safe?",
+  "guide.safe.lead": "Short answer: it is built to be safe, and you can check it yourself.",
+  "guide.safe.items": [
+    "**Free, for real.** No paid features and no account. The app never asks for money, a login or a password, and never asks for your Steam account. Donations are optional, exist only on [the project page]({home}#donate) and change nothing in the app.",
+    "**Just a window.** It does not read the game's memory, does not inject anything and does not change game files. Auto-fill uses Dota's official Game State Integration, and only if you said Yes.",
+    "**Offline.** It never goes online. It only listens, inside your PC, to what Dota itself sends.",
+    "**Open source.** Anyone can read the code, and an automated test blocks anything Valve punishes from entering it.",
+    "**Check your download.** Compare its fingerprint (SHA-256) with `SHA256SUMS.txt` on the release, check the build attestation, or scan it on VirusTotal. Step by step: [How to check it is safe]({home}#safe)."
+  ],
+  "guide.safe.honest": "To be honest: Valve does not certify third-party tools, so no one but Valve can promise zero risk. What the app does and does not do, in detail: [Can I get banned?]({home}#ban)",
+  "guide.problems.title": "Problems and fixes",
+  "guide.problems.lead": "Click a problem to see the fix.",
+  "guide.problems.items": [
+    [
+      "The panel does not show on top of the game",
+      "Dota is in exclusive fullscreen: switch to **Borderless window** (step 5). If the panel is just hidden, press `Ctrl+Shift+O` or click the tent icon in the tray. If it went off the screen, right-click the tent icon and choose **Bring the window back on screen**."
+    ],
+    [
+      "The panel does not fill in by itself",
+      "Check in this order: `-gamestateintegration` is in Dota's launch options (step 4); you answered **Yes** in the installer (if not, run it again); you restarted Dota after that; under the gear, **Auto-fill** is on. The line under **Auto-fill** tells you what is wrong: **The Dota integration is not installed on this PC.** means run the installer again and click **Yes**. Remember it only fills in during Midway of Madness matches."
+    ],
+    [
+      "The act is wrong",
+      "The act is a guess from where your hero is on the map. Click the right act: the panel keeps your choice until your hero moves to another part of the map."
+    ],
+    [
+      "The panel is in the way",
+      "Hide it with `Ctrl+Shift+O` and bring it back when you need it. You can also make it smaller from the edges, move it by the red bar, lower the **Background opacity** under the gear, or turn on **Click-through** (`Ctrl+Shift+C`) so your clicks go to the game."
+    ],
+    [
+      "My keys do not reach the game",
+      "The cursor is in a panel field (gold or search). Press `Esc` or click the game. Clicking anywhere else on the panel never takes the keys away from Dota."
+    ],
+    [
+      "I click the panel and nothing happens",
+      "Click-through is on (a bar at the top of the panel says so). Press `Ctrl+Shift+C`."
+    ],
+    [
+      "A shortcut does not work",
+      "Another program uses the same keys. **Help and shortcuts** under the gear shows which shortcut is taken, and the tent icon in the tray does the same things. Running Dota as administrator also gets in the way."
+    ],
+    [
+      "The panel is in the wrong language",
+      "Gear, **Language**. **Automatic** follows the Windows language. Item, ability and souvenir names are the ones the game uses in that language."
+    ],
+    [
+      "How do I update?",
+      "The app never goes online, so it never updates by itself. Download the new installer from the [releases page]({releases}) and open it: it installs over the old version and keeps your saved runs and auto-fill. To be told about new versions, on GitHub click **Watch**, **Custom**, **Releases**."
+    ],
+    [
+      "How do I uninstall?",
+      "Windows **Settings**, **Apps**, find **Pocket Circus** in the list and choose **Uninstall**. It also removes the auto-fill file from the Dota folder. Your saved runs stay in `%APPDATA%\\Pocket Circus`: delete that folder if you want them gone. You can also remove `-gamestateintegration` from Steam."
+    ]
+  ],
+  "guide.problems.more": "Still stuck? [Open an issue]({issues}) on GitHub and tell us what the line at the top of the panel says.",
+  "guide.end.title": "Ready to play?",
+  "guide.end.text": "Download it, follow the six steps and have fun in the circus.",
+  "guide.end.home": "Back to the home page"
 }

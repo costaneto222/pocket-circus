@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="{{@htmlLang}}" data-lang="{{@lang}}" data-root="{{@base}}" data-page="{{@page}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>{{guide.meta.title}}</title>
+<meta name="description" content="{{guide.meta.description}}">
+<meta property="og:title" content="{{guide.meta.title}}">
+<meta property="og:description" content="{{guide.meta.description}}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pocket Circus">
+<meta property="og:url" content="{{@pageUrl}}">
+<meta property="og:locale" content="{{@ogLocale}}">
+{{@ogLocaleAlternates}}
+<meta property="og:image" content="{{@ogImage}}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{meta.imageAlt}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{guide.meta.title}}">
+<meta name="twitter:description" content="{{guide.meta.description}}">
+<meta name="twitter:image" content="{{@ogImage}}">
+<meta name="twitter:image:alt" content="{{meta.imageAlt}}">
+<link rel="canonical" href="{{@pageUrl}}">
+{{@hreflang}}
+<link rel="icon" href="{{@base}}assets/icon.png">
+<link rel="stylesheet" href="{{@base}}assets/site.css">
+<script src="{{@base}}assets/lang.js"></script>
+<script src="{{@base}}assets/site.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{{@home}}"><img src="{{@base}}assets/icon.png" alt="" width="32" height="32"><span>Pocket Circus</span></a>
+  <nav class="nav" aria-label="{{nav.label}}">
+    <a href="{{@home}}#ban">{{nav.ban}}</a>
+    <a href="{{@home}}#safe">{{nav.safe}}</a>
+    <a href="{{@guide}}" aria-current="page">{{nav.how}}</a>
+    <a href="{{@home}}#faq">{{nav.faq}}</a>
+    <a class="nav-donate" href="{{@home}}#donate">{{nav.donate}}</a>
+  </nav>
+  {{@langSwitch}}
+</header>
+
+<main id="top" class="guide">
+  <section class="hero guide-hero">
+    <h1>{{guide.title}}</h1>
+    <p class="lead">{{guide.lead}}</p>
+    <ul class="facts">
+      <li><strong>{{guide.facts.free.title}}</strong><span>{{guide.facts.free.text}}</span></li>
+      <li><strong>{{guide.facts.time.title}}</strong><span>{{guide.facts.time.text}}</span></li>
+      <li><strong>{{guide.facts.safe.title}}</strong><span>{{guide.facts.safe.text}}</span></li>
+    </ul>
+    <figure class="shot shot-hero">
+      {{img:game-shop.jpg|guide.top.alt|eager zoom}}
+      <figcaption>{{guide.top.caption}}</figcaption>
+    </figure>
+    <div class="cta">
+      <a class="btn btn-main" href="#install">{{guide.top.start}}</a>
+      <a class="btn btn-ghost" href="{{@releases}}">{{hero.download}}</a>
+    </div>
+  </section>
+
+  <nav class="toc" aria-label="{{attr:guide.toc.title}}">
+    <p class="toc-title">{{guide.toc.title}}</p>
+    <ol>
+      <li><a href="#looks">{{guide.looks.title}}</a></li>
+      <li><a href="#install">{{guide.install.title}}</a></li>
+      <li><a href="#panel">{{guide.panel.title}}</a></li>
+      <li><a href="#keys">{{guide.keys.title}}</a></li>
+      <li><a href="#safe">{{guide.safe.title}}</a></li>
+      <li><a href="#problems">{{guide.problems.title}}</a></li>
+    </ol>
+  </nav>
+
+  <section class="block" id="looks">
+    <h2>{{guide.looks.title}}</h2>
+    <p class="lead">{{guide.looks.lead}}</p>
+    <div class="gallery">
+      <figure class="shot">
+        {{img:game-pick.jpg|guide.looks.pick.alt|zoom}}
+        <figcaption><strong>{{guide.looks.pick.title}}</strong> {{guide.looks.pick.text}}</figcaption>
+      </figure>
+      <figure class="shot">
+        {{img:game-match.jpg|guide.looks.match.alt|zoom}}
+        <figcaption><strong>{{guide.looks.match.title}}</strong> {{guide.looks.match.text}}</figcaption>
+      </figure>
+      <figure class="shot">
+        {{img:game-shop.jpg|guide.looks.shop.alt|zoom}}
+        <figcaption><strong>{{guide.looks.shop.title}}</strong> {{guide.looks.shop.text}}</figcaption>
+      </figure>
+      <figure class="shot">
+        {{img:game-upgrades.jpg|guide.looks.upgrades.alt|zoom}}
+        <figcaption><strong>{{guide.looks.upgrades.title}}</strong> {{guide.looks.upgrades.text}}</figcaption>
+      </figure>
+    </div>
+    <p class="note">{{guide.looks.note}}</p>
+  </section>
+
+  <section class="block" id="install">
+    <h2>{{guide.install.title}}</h2>
+    <p class="lead">{{guide.install.lead}}</p>
+    <ol class="steps steps-cards">
+      <li>
+        <h3>{{guide.install.s1.title}}</h3>
+        <p>{{guide.install.s1.text}}</p>
+        <div class="mock" role="img" aria-label="{{attr:guide.install.s1.mock}}">
+          <div class="mock-head">Assets <span class="mock-count">4</span></div>
+          <div class="mock-row mock-hl"><span class="mock-file">Pocket-Circus-Setup-{{@version}}.exe</span><span class="mock-tag">{{guide.mock.clickThis}}</span></div>
+          <div class="mock-row"><span class="mock-file">SHA256SUMS.txt</span></div>
+          <div class="mock-row mock-dim"><span class="mock-file">Source code (zip)</span></div>
+          <div class="mock-row mock-dim"><span class="mock-file">Source code (tar.gz)</span></div>
+        </div>
+        <p class="see"><strong>{{guide.seeLabel}}</strong> {{guide.install.s1.see}}</p>
+      </li>
+      <li>
+        <h3>{{guide.install.s2.title}}</h3>
+        <p>{{guide.install.s2.text}}</p>
+        <div class="mock mock-pair" role="img" aria-label="{{attr:guide.install.s2.mock}}">
+          <div class="smart">
+            <p class="smart-title">{{guide.mock.smartTitle}}</p>
+            <p><span class="mock-link mock-ring">{{guide.mock.smartMore}}</span></p>
+            <div class="mock-btns"><span class="mbtn">{{guide.mock.smartDont}}</span></div>
+          </div>
+          <div class="mock-then" aria-hidden="true">&rarr;</div>
+          <div class="smart">
+            <p class="smart-title">{{guide.mock.smartTitle}}</p>
+            <p class="smart-small">{{guide.mock.smartApp}} Pocket-Circus-Setup-{{@version}}.exe<br>{{guide.mock.smartPublisher}}</p>
+            <div class="mock-btns"><span class="mbtn mock-ring">{{guide.mock.smartRun}}</span><span class="mbtn">{{guide.mock.smartDont}}</span></div>
+          </div>
+        </div>
+        <p class="see"><strong>{{guide.seeLabel}}</strong> {{guide.install.s2.see}}</p>
+      </li>
+      <li>
+        <h3>{{guide.install.s3.title}}</h3>
+        <p>{{guide.install.s3.text}}</p>
+        <div class="mock mock-dialog" role="img" aria-label="{{attr:guide.install.s3.mock}}">
+          <p class="dlg-q">{{guide.mock.gsiQuestion}}</p>
+          <p>{{guide.mock.gsiText}}</p>
+          <p class="dlg-path">C:\Program Files (x86)\Steam\steamapps\common\dota 2 beta\game\dota\cfg\gamestate_integration\gamestate_integration_circo.cfg</p>
+          <div class="mock-btns"><span class="mbtn mock-ring">{{guide.mock.yes}}</span><span class="mbtn">{{guide.mock.no}}</span></div>
+        </div>
+        <p class="callout">{{guide.install.s3.gsi}}</p>
+        <p class="see"><strong>{{guide.seeLabel}}</strong> {{guide.install.s3.see}}</p>
+      </li>
+      <li>
+        <h3>{{guide.install.s4.title}}</h3>
+        <p>{{guide.install.s4.text}}</p>
+        <div class="mock mock-steam" role="img" aria-label="{{attr:guide.install.s4.mock}}">
+          <p class="mock-path"><span>Dota 2</span> &rsaquo; <span>{{guide.mock.steamProps}}</span> &rsaquo; <span>{{guide.mock.steamGeneral}}</span></p>
+          <p class="mock-label">{{guide.mock.steamLaunch}}</p>
+          <div class="mock-field mock-ring">-gamestateintegration</div>
+        </div>
+        <p class="see"><strong>{{guide.seeLabel}}</strong> {{guide.install.s4.see}}</p>
+      </li>
+      <li>
+        <h3>{{guide.install.s5.title}}</h3>
+        <p>{{guide.install.s5.text}}</p>
+        <div class="mock mock-dota" role="img" aria-label="{{attr:guide.install.s5.mock}}">
+          <p class="mock-path"><span>{{guide.mock.dotaSettings}}</span> &rsaquo; <span>{{guide.mock.dotaVideo}}</span></p>
+          <p class="mock-check"><span class="mock-box" aria-hidden="true"></span>{{guide.mock.dotaAdvanced}}</p>
+          <p class="mock-label">{{guide.mock.dotaDisplay}}</p>
+          <div class="mock-field mock-select mock-ring">{{guide.mock.dotaBorderless}}</div>
+        </div>
+        <p class="see"><strong>{{guide.seeLabel}}</strong> {{guide.install.s5.see}}</p>
+      </li>
+      <li>
+        <h3>{{guide.install.s6.title}}</h3>
+        <p>{{guide.install.s6.text}}</p>
+        <div class="mock mock-app" role="img" aria-label="{{attr:guide.install.s6.mock}}">
+          <div class="app-bar">Pocket Circus</div>
+          <div class="app-strip">{{guide.mock.stripMenu}}</div>
+          <div class="mock-then" aria-hidden="true">&darr;</div>
+          <div class="app-bar">Pocket Circus</div>
+          <div class="app-strip app-live">{{guide.mock.stripLive}}</div>
+        </div>
+        <p class="see"><strong>{{guide.seeLabel}}</strong> {{guide.install.s6.see}}</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="block" id="panel">
+    <h2>{{guide.panel.title}}</h2>
+    <p class="lead">{{guide.panel.lead}}</p>
+
+    <div class="tour">
+      <h3 class="tour-title">{{guide.panel.top.title}}</h3>
+      <figure class="shot shot-panel">{{shot:panel-top.png|guide.panel.top.alt|zoom}}</figure>
+      <div class="tour-text">{{olist:guide.panel.top.items}}</div>
+    </div>
+
+    <div class="tour">
+      <h3 class="tour-title">{{guide.panel.queue.title}}</h3>
+      <figure class="shot shot-panel">{{shot:panel-queue.png|guide.panel.queue.alt|zoom}}</figure>
+      <div class="tour-text">{{olist:guide.panel.queue.items}}</div>
+    </div>
+
+    <div class="tour">
+      <h3 class="tour-title">{{guide.panel.pin.title}}</h3>
+      <figure class="shot shot-panel">{{shot:panel-pin.png|guide.panel.pin.alt|zoom}}</figure>
+      <div class="tour-text">{{olist:guide.panel.pin.items}}</div>
+    </div>
+
+    <div class="tour">
+      <h3 class="tour-title">{{guide.panel.search.title}}</h3>
+      <figure class="shot shot-panel">{{shot:panel-search.png|guide.panel.search.alt|zoom}}</figure>
+      <div class="tour-text">{{olist:guide.panel.search.items}}</div>
+    </div>
+
+    <h3>{{guide.panel.more.title}}</h3>
+    {{list:guide.panel.more.items}}
+
+    <div class="tour tour-wide">
+      <h3 class="tour-title">{{guide.panel.full.title}}</h3>
+      <figure class="shot">{{shot:full-perks.png|guide.panel.full.alt|zoom}}</figure>
+      <div class="tour-text">
+        <p>{{guide.panel.full.text}}</p>
+        {{list:guide.panel.full.items}}
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="keys">
+    <h2>{{guide.keys.title}}</h2>
+    <p class="lead">{{guide.keys.lead}}</p>
+    <table class="keys">
+      <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td><td>{{how.keys.o}}</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>{{how.keys.m}}</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></td><td>{{how.keys.c}}</td></tr>
+    </table>
+    <h3>{{guide.keys.window.title}}</h3>
+    {{list:guide.keys.window.items}}
+  </section>
+
+  <section class="block" id="safe">
+    <h2>{{guide.safe.title}}</h2>
+    <p class="lead">{{guide.safe.lead}}</p>
+    {{list:guide.safe.items}}
+    <p class="note">{{guide.safe.honest}}</p>
+  </section>
+
+  <section class="block" id="problems">
+    <h2>{{guide.problems.title}}</h2>
+    <p class="lead">{{guide.problems.lead}}</p>
+    {{faq:guide.problems.items}}
+    <p class="note">{{guide.problems.more}}</p>
+  </section>
+
+  <section class="block guide-end">
+    <h2>{{guide.end.title}}</h2>
+    <p class="lead">{{guide.end.text}}</p>
+    <div class="cta">
+      <a class="btn btn-main" href="{{@releases}}">{{hero.download}}</a>
+      <a class="btn btn-ghost" href="{{@home}}">{{guide.end.home}}</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>{{foot.valve}}</p>
+  <p>{{foot.sources}}</p>
+  <p>{{foot.links}}</p>
+</footer>
+</body>
+</html>

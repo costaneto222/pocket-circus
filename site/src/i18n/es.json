@@ -14,6 +14,7 @@
   "hero.lead": "Una ventana pequeña que se queda encima del juego y te dice qué hacer ahora: consejos para tu héroe y el acto, el siguiente objeto de tu build, lo que puedes comprar ya con tu oro y dónde va tu próximo punto de habilidad. Incluye los 31 héroes de la Calle de la Locura (en España, Circo de la Locura).",
   "hero.why": "Hecho para quienes solo pueden jugar una o dos partidas por semana y aun así quieren aprender rápido y divertirse.",
   "hero.download": "Descargar para Windows",
+  "hero.guide": "Guía paso a paso",
   "hero.donate": "Apoyar el proyecto",
   "hero.source": "Código fuente",
   "hero.fine": "Gratis y de código abierto (licencia MIT) · Windows 10 y 11 · No está afiliado a Valve",
@@ -49,11 +50,12 @@
   "donate.qrAlt": "Código QR",
   "donate.thanks": "¡Gracias! Cada donación, grande o pequeña, mantiene vivo el proyecto.",
   "how.title": "Cómo usarlo",
+  "how.guide": "¿Primera vez? La [guía completa paso a paso, con imágenes]({guide}) muestra cada clic, desde la descarga hasta tu primera partida.",
   "how.s1.title": "Descarga e instala",
   "how.s1.text": "Descarga el instalador desde la [página de versiones]({releases}) y ábrelo. Se instala solo para tu usuario, no pide contraseña de administrador y abre el panel al terminar.",
   "how.s1.smartscreen": "Windows puede mostrar **\"Windows protegió su PC\"** porque el instalador todavía no tiene una firma digital de pago. Haz clic en **Más información** y luego en **Ejecutar de todas formas**. Antes de eso, puedes [comprobar que el archivo es auténtico](#safe).",
   "how.s2.title": "Pon Dota en ventana sin bordes",
-  "how.s2.text": "En Dota: **Configuración**, pestaña **Video**, activa la configuración avanzada y elige **Ventana sin bordes** como modo de pantalla. En pantalla completa exclusiva, el juego ocupa toda la pantalla y ninguna ventana puede aparecer encima.",
+  "how.s2.text": "En Dota: **Opciones**, pestaña **Video**, marca **Utilizar ajustes avanzados** y elige **Ventana sin bordes** en **Modo de presentación**. En pantalla completa exclusiva, el juego ocupa toda la pantalla y ninguna ventana puede aparecer encima.",
   "how.s3.title": "Opcional: deja que se complete solo",
   "how.s3.text": "Dota tiene una función oficial, Game State Integration, que envía el estado de tu propio héroe a un programa en tu PC. Para activarla:",
   "how.s3.steps": [
@@ -118,5 +120,204 @@
   ],
   "foot.valve": "Pocket Circus es una herramienta hecha por fans. No está afiliada a Valve ni cuenta con su respaldo. Dota 2 es una marca registrada de Valve Corporation.",
   "foot.sources": "Las builds y los consejos se basan en estadísticas y guías públicas de [dotacounterpick.com](https://dotacounterpick.com/midway-of-madness) y [midwaymadness.org](https://midwaymadness.org/heroes), verificados con los archivos del juego.",
-  "foot.links": "[Código fuente]({repo}) · [Reportar un problema]({issues}) · [Licencia MIT]({license})"
+  "foot.links": "[Código fuente]({repo}) · [Reportar un problema]({issues}) · [Licencia MIT]({license})",
+  "guide.meta.title": "Cómo usar Pocket Circus: guía paso a paso con imágenes",
+  "guide.meta.description": "Instala Pocket Circus en unos 2 minutos y entiende cada parte del panel durante una partida de la Calle de la Locura (Midway of Madness). Imágenes reales, pasos simples y cómo resolver los problemas más comunes.",
+  "guide.title": "Cómo usar Pocket Circus",
+  "guide.lead": "Pocket Circus es una ventana pequeña que se queda encima de Dota 2 mientras juegas la Calle de la Locura. Te dice qué hacer ahora y qué comprar después, para que aprendas el modo mientras juegas.",
+  "guide.facts.free.title": "Gratis y de código abierto",
+  "guide.facts.free.text": "Sin anuncios, sin cuenta, sin nada de pago.",
+  "guide.facts.time.title": "Unos 2 minutos para dejarlo listo",
+  "guide.facts.time.text": "Descargar, instalar, una opción en Steam y un ajuste en Dota.",
+  "guide.facts.safe.title": "No toca el juego",
+  "guide.facts.safe.text": "No lee la memoria ni cambia archivos del juego. Es solo una ventana encima.",
+  "guide.top.alt": "Dota 2 con la tienda abierta y el panel de Pocket Circus a la derecha, con consejos y la cola de la build",
+  "guide.top.caption": "El panel a la derecha, encima de la tienda de Dota: consejos para tu héroe y el acto, y tu build con lo que tu oro puede comprar ahora mismo.",
+  "guide.top.start": "Empezar el paso a paso",
+  "guide.toc.title": "En esta página",
+  "guide.looks.title": "Cómo se ve en el juego",
+  "guide.looks.lead": "Estas imágenes son de una partida real, con el juego y el panel en inglés. El panel es la columna oscura con la barra roja arriba. Toca una imagen para verla en tamaño completo.",
+  "guide.looks.pick.alt": "Pantalla de selección de héroe con el panel de Pocket Circus a la izquierda",
+  "guide.looks.pick.title": "Antes de la partida.",
+  "guide.looks.pick.text": "En la pantalla de selección de héroe, la línea de arriba del panel ya muestra que los datos vienen del juego.",
+  "guide.looks.match.alt": "Una partida de la Calle de la Locura con el panel compacto a la izquierda y el héroe en el mapa",
+  "guide.looks.match.title": "Durante la partida.",
+  "guide.looks.match.text": "El panel compacto se queda a un lado y deja libre la pelea. El primer consejo es tu próximo punto de habilidad. Oculta el panel cuando quieras con Ctrl+Shift+O.",
+  "guide.looks.shop.alt": "La tienda abierta con el panel a la derecha mostrando la cola de la build",
+  "guide.looks.shop.title": "En la tienda.",
+  "guide.looks.shop.text": "Junto a la tienda, la cola de la build muestra el siguiente objeto, el oro que te falta y lo que puedes comprar ahora mismo.",
+  "guide.looks.upgrades.alt": "La pantalla de mejoras del juego con la ventana grande de Pocket Circus en la pestaña Intercambio extraño",
+  "guide.looks.upgrades.title": "Entre partidas.",
+  "guide.looks.upgrades.text": "El modo completo, en la pestaña Intercambio extraño, encima de la pantalla de mejoras del juego: cómo dejar el árbol para tu héroe.",
+  "guide.looks.note": "Los nombres de los otros jugadores están difuminados.",
+  "guide.install.title": "Instalación, paso a paso",
+  "guide.install.lead": "Seis pasos cortos, unos 2 minutos. Cada uno te dice lo que deberías ver, para que sepas que salió bien.",
+  "guide.seeLabel": "Vas a ver:",
+  "guide.install.s1.title": "Descarga el instalador",
+  "guide.install.s1.text": "Abre la [página de versiones]({releases}). Baja hasta **Assets** y haz clic en el archivo cuyo nombre empieza con `Pocket-Circus-Setup` y termina en `.exe`. No necesitas los otros archivos: “Source code” es para programadores.",
+  "guide.install.s1.mock": "La lista Assets de la página de versiones, con el archivo .exe Pocket-Circus-Setup resaltado",
+  "guide.install.s1.see": "el archivo en tu carpeta Descargas. Tu navegador puede avisar que el archivo no se descarga con frecuencia. Es normal en un programa nuevo y gratis: elige conservarlo. El número de versión del nombre cambia con cada versión nueva.",
+  "guide.install.s2.title": "Ábrelo y pasa la ventana azul",
+  "guide.install.s2.text": "Haz doble clic en el archivo. Windows puede mostrar una ventana azul, **Windows protegió su PC**, porque el instalador todavía no tiene una firma digital de pago. Haz clic en **Más información** y luego en **Ejecutar de todas formas**.",
+  "guide.install.s2.mock": "La ventana azul de Windows: primero haz clic en Más información y luego en Ejecutar de todas formas",
+  "guide.install.s2.see": "una ventanita de progreso. No hay nada que elegir: se instala solo para tu usuario y no pide contraseña de administrador. ¿Quieres revisar el archivo antes? Mira [¿Es seguro?](#safe)",
+  "guide.install.s3.title": "Responde Sí al autocompletado",
+  "guide.install.s3.text": "El instalador pregunta **¿Activar el llenado automático?** y muestra la ruta exacta del único archivo que va a crear en la carpeta de Dota. Haz clic en **Sí** (recomendado). Así, tu héroe, tu oro y tus objetos se completan solos.",
+  "guide.install.s3.mock": "La pregunta del instalador: ¿Activar el llenado automático? Con la ruta del archivo y los botones Sí y No",
+  "guide.install.s3.gsi": "**¿Qué es el autocompletado?** Usa Game State Integration, una función oficial de Dota que envía los datos de tu propio héroe a programas en tu PC. Las herramientas de streaming y los teclados RGB también la usan. Si haces clic en **No**, todo sigue funcionando a mano, y puedes volver a ejecutar el instalador después para activarlo. ¿No apareció ninguna pregunta? Entonces el autocompletado ya está listo, o el instalador no encontró Dota a través de Steam en esta PC.",
+  "guide.install.s3.see": "el panel se abre con el cuadro **Antes de jugar**. Léelo y haz clic en **Entendido**. Ahora tienes un acceso directo **Pocket Circus** en el escritorio y en el menú Inicio.",
+  "guide.install.s4.title": "Agrega una opción de lanzamiento en Steam",
+  "guide.install.s4.text": "En tu **Biblioteca** de Steam, haz clic derecho en **Dota 2** y elige **Propiedades**. En la pestaña **General**, busca **Opciones de lanzamiento** y escribe `-gamestateintegration`. Si ya hay algo escrito, agrega un espacio al final y escríbelo después.",
+  "guide.install.s4.mock": "Steam, propiedades de Dota 2, pestaña General: el campo Opciones de lanzamiento con -gamestateintegration",
+  "guide.install.s4.see": "el texto en el campo. Solo cierra la ventana: Steam lo guarda solo.",
+  "guide.install.s5.title": "Pon Dota en ventana sin bordes",
+  "guide.install.s5.text": "En Dota, abre **Opciones** y ve a la pestaña **Video**. Marca **Utilizar ajustes avanzados** y, en **Modo de presentación**, elige **Ventana sin bordes**.",
+  "guide.install.s5.mock": "Opciones de video de Dota: Utilizar ajustes avanzados marcado y Modo de presentación en Ventana sin bordes",
+  "guide.install.s5.see": "el juego se ve igual que antes. Este paso importa: en pantalla completa exclusiva, el juego ocupa toda la pantalla y ninguna ventana puede aparecer encima.",
+  "guide.install.s6.title": "Vuelve a abrir Dota y juega",
+  "guide.install.s6.text": "Cierra Dota y ábrelo otra vez: solo lee el archivo del autocompletado al abrir. Abre Pocket Circus si no está abierto (acceso directo en el escritorio o en el menú Inicio) y empieza una partida de la Calle de la Locura.",
+  "guide.install.s6.mock": "La parte de arriba del panel: primero esperando una partida y luego mostrando que los datos vienen del juego",
+  "guide.install.s6.see": "la línea debajo de la barra roja cambia a medida que avanzas: primero **Dota abierto. Esperando una partida de la Calle de la Locura.** y, en la partida, **Del juego:** tu héroe, oro y objetos. Listo: ya está todo.",
+  "guide.mock.clickThis": "este",
+  "guide.mock.smartTitle": "Windows protegió su PC",
+  "guide.mock.smartMore": "Más información",
+  "guide.mock.smartDont": "No ejecutar",
+  "guide.mock.smartApp": "Aplicación:",
+  "guide.mock.smartPublisher": "Editor: Editor desconocido",
+  "guide.mock.smartRun": "Ejecutar de todas formas",
+  "guide.mock.gsiQuestion": "¿Activar el llenado automático?",
+  "guide.mock.gsiText": "Así, el propio Dota envía héroe, oro y objetos a Pocket Circus, con la función oficial de Valve (Game State Integration). Se creará un único archivo en la carpeta de Dota:",
+  "guide.mock.yes": "Sí",
+  "guide.mock.no": "No",
+  "guide.mock.steamProps": "Propiedades",
+  "guide.mock.steamGeneral": "General",
+  "guide.mock.steamLaunch": "Opciones de lanzamiento",
+  "guide.mock.dotaSettings": "Opciones",
+  "guide.mock.dotaVideo": "Video",
+  "guide.mock.dotaAdvanced": "Utilizar ajustes avanzados",
+  "guide.mock.dotaDisplay": "Modo de presentación",
+  "guide.mock.dotaBorderless": "Ventana sin bordes",
+  "guide.mock.stripMenu": "Dota abierto. Esperando una partida de la Calle de la Locura.",
+  "guide.mock.stripLive": "Del juego: Troll, oro y objetos.",
+  "guide.panel.title": "En la partida: el panel, parte por parte",
+  "guide.panel.lead": "Estas son imágenes del panel real en modo compacto, la columna angosta que dejas abierta mientras juegas. Léelo de arriba hacia abajo.",
+  "guide.panel.top.alt": "La parte de arriba del panel compacto: barra roja, línea de estado, botones de héroe y acto, campo de búsqueda y los consejos de Qué hacer ahora",
+  "guide.panel.top.title": "Arriba: dónde estás y qué hacer",
+  "guide.panel.top.items": [
+    "**La barra roja.** Arrástrala para mover el panel. A la derecha: el engranaje (opciones), las flechas (modo completo) y la raya (ocultar).",
+    "**La línea de estado** dice qué está llegando del juego. En la partida: **Del juego:** tu héroe, oro y objetos. Si dice otra cosa, mira [Problemas y soluciones](#problems).",
+    "**Héroe y acto.** Con el autocompletado, el héroe se elige solo. Los botones de acto (**Acto 1**, **Acto 2**, **Acto 3**, **Cogliacci**) cambian a medida que te mueves por el mapa. Es una estimación: si está mal, toca el correcto.",
+    "**El campo de búsqueda** encuentra cualquier objeto o Recuerdo (más abajo te explicamos).",
+    "**Qué hacer ahora:** consejos cortos para tu héroe, el acto y lo que ya tienes. Los urgentes van en rojo. Con el autocompletado, el primer consejo es tu próximo punto de habilidad. Un consejo que te manda a buscar un Recuerdo tiene el botón **Lo tengo**: haz clic cuando lo tengas, y los consejos avanzan."
+  ],
+  "guide.panel.queue.alt": "La cola de la build: el oro que viene del juego, el cuadro Puedes comprar ahora y los siguientes objetos con sus piezas y precios",
+  "guide.panel.queue.title": "La cola de la build: qué comprar",
+  "guide.panel.queue.items": [
+    "**Oro ahora** viene del juego (al lado dice “del juego”). Sin el autocompletado, escribe tu oro ahí.",
+    "**El cuadro encima de las tarjetas** te dice qué hacer con tu oro: **Puedes comprar ahora:** lista las piezas que tu oro ya paga. Si todavía no alcanza, muestra la **Próxima compra:** y cuánto falta.",
+    "**La primera tarjeta**, marcada **Ahora**, está abierta: las piezas del objeto con sus precios. Las piezas que ya puedes pagar aparecen resaltadas. La barra y el porcentaje muestran cuánto del objeto ya tienes, y “faltan” muestra el oro que falta.",
+    "Toca otra tarjeta para abrirla. El modo compacto muestra los 3 siguientes objetos; el modo completo y **Objetos de la build** muestran la build entera. Cada objeto tiene su ícono del juego, para que lo encuentres fácil en la tienda."
+  ],
+  "guide.panel.pin.alt": "Una tarjeta fijada arriba de la cola de la build, con el alfiler resaltado",
+  "guide.panel.pin.title": "El alfiler: armar otra cosa primero",
+  "guide.panel.pin.items": [
+    "¿Cambiaste de plan? Haz clic en el **alfiler** de una tarjeta. Ese objeto sube arriba de la cola, marcado **Fijado**, y el oro que falta y **Puedes comprar ahora** pasan a seguirlo.",
+    "También puedes fijar desde **Objetos de la build** y desde la búsqueda, incluso objetos que no están en tu build.",
+    "Fija varios y siguen el orden en que los fijaste (hasta 10). Haz clic de nuevo en el alfiler para desfijar.",
+    "Un objeto fijado sale solo de la cola cuando entra en tu inventario. Los fijados se guardan por héroe hasta que termina la partida: una partida nueva o **Nueva partida** los borra."
+  ],
+  "guide.panel.search.alt": "El campo de búsqueda con unas letras escritas y los objetos encontrados debajo",
+  "guide.panel.search.title": "Búsqueda: encuentra cualquier objeto",
+  "guide.panel.search.items": [
+    "Escribe unas letras en el campo de búsqueda, arriba del panel. Encuentra todos los objetos que la app conoce y los Recuerdos de tu héroe. El nombre en inglés también funciona.",
+    "Con el autocompletado activado, haz clic en un objeto para fijarlo arriba de la cola (a la derecha dice **fijar**).",
+    "Sin el autocompletado, el clic agrega el objeto a tu inventario, y el alfiler de al lado lo fija.",
+    "Haz clic en un Recuerdo para marcar que lo tienes. **Enter** elige el primer resultado y **Esc** borra la búsqueda."
+  ],
+  "guide.panel.more.title": "Más abajo en el panel compacto",
+  "guide.panel.more.items": [
+    "**Inventario:** los objetos de la build que tienes. Con el autocompletado, vienen del juego.",
+    "**Recuerdos:** marca los que elegiste. El juego no los envía, así que esta parte siempre es a mano, y los consejos usan lo que marques.",
+    "**Objetos de la build:** cada objeto de la build con las piezas que lo forman. Cada uno tiene un alfiler.",
+    "**Habilidades y aumentos:** el orden de las habilidades, las líneas del Intercambio extraño para tu héroe y los aumentos de cada fase.",
+    "**Nueva partida** (abajo del todo) empieza de cero con el héroe actual. Tienes 10 segundos para hacer clic en **Deshacer**. Con el autocompletado, una partida nueva lo hace sola."
+  ],
+  "guide.panel.full.alt": "El modo completo en la pestaña Intercambio extraño, con el árbol sugerido para el héroe y los engranajes necesarios",
+  "guide.panel.full.title": "Modo completo: para entre partidas",
+  "guide.panel.full.text": "Presiona `Ctrl+Shift+M` (o haz clic en las flechas de la barra roja) para abrir la ventana grande, y otra vez para volver. Tiene cuatro pestañas:",
+  "guide.panel.full.items": [
+    "**Partida actual:** todo lo del panel compacto, en dos columnas.",
+    "**Composición:** arma un equipo de cuatro y mira composiciones probadas.",
+    "**Intercambio extraño:** escribe cuántos puntos tienes. El panel muestra cómo dejar el árbol para tu héroe, la próxima meta y cuántos engranajes cuesta. El juego no envía tu árbol, así que es una sugerencia para que la copies en el juego.",
+    "**Jefes:** una guía rápida de cada jefe."
+  ],
+  "guide.keys.title": "Atajos y trucos de la ventana",
+  "guide.keys.lead": "Los atajos funcionan mientras juegas, incluso con Dota al frente.",
+  "guide.keys.window.title": "Moverla, cambiar el tamaño, ver a través",
+  "guide.keys.window.items": [
+    "**Mover:** arrastra la barra roja. **Cambiar el tamaño:** arrastra cualquier borde o esquina. El modo compacto y el completo recuerdan cada uno su tamaño y su lugar.",
+    "**Ver el juego detrás:** engranaje, **Opacidad del fondo**. Con valores bajos, el texto lleva un contorno para seguir siendo legible.",
+    "**Hacer clic a través:** engranaje, **Clic a través**, o `Ctrl+Shift+C`. Tus clics van al juego y una barra arriba del panel te lo recuerda. Presiona `Ctrl+Shift+C` otra vez para usar el panel.",
+    "**Tus teclas se quedan con Dota:** hacer clic en el panel no le quita el foco al juego. Solo cuando escribes en un campo (oro o búsqueda) el panel toma el teclado; `Enter`, `Esc` o un clic en el juego lo devuelve.",
+    "**El ícono de la carpa** en la bandeja del sistema de Windows (junto al reloj, a veces dentro de la flechita `^`): haz clic para mostrar u ocultar el panel. Con clic derecho: modo compacto, clic a través, **Traer la ventana de vuelta a la pantalla**, ayuda y **Salir**.",
+    "**Cerrar:** el botón de raya de la barra roja solo oculta el panel. Para cerrar la app, usa **Salir de la app** en el engranaje o el ícono de la bandeja."
+  ],
+  "guide.safe.title": "¿Es seguro?",
+  "guide.safe.lead": "Respuesta corta: está hecho para ser seguro, y puedes comprobarlo tú mismo.",
+  "guide.safe.items": [
+    "**Gratis de verdad.** Nada de pago y ninguna cuenta. La app nunca pide dinero, inicio de sesión ni contraseña, y nunca pide tu cuenta de Steam. Las donaciones son opcionales, solo están en la [página del proyecto]({home}#donate) y no cambian nada en la app.",
+    "**Es solo una ventana.** No lee la memoria del juego, no inyecta nada y no cambia archivos del juego. El autocompletado usa Game State Integration, una función oficial de Dota, y solo si dijiste Sí.",
+    "**Sin internet.** Nunca se conecta. Solo escucha, dentro de tu PC, lo que envía el propio Dota.",
+    "**Código abierto.** Cualquiera puede leer el código, y una prueba automática impide que entre en él cualquier cosa que Valve castigue.",
+    "**Revisa tu descarga.** Compara su huella digital (SHA-256) con el `SHA256SUMS.txt` de la versión, comprueba la atestación de compilación o analízalo en VirusTotal. Paso a paso: [Cómo comprobar que es seguro]({home}#safe)."
+  ],
+  "guide.safe.honest": "Siendo honestos: Valve no certifica herramientas de terceros, así que nadie más que Valve puede prometer riesgo cero. Lo que la app hace y lo que no hace, en detalle: [¿Me pueden banear?]({home}#ban)",
+  "guide.problems.title": "Problemas y soluciones",
+  "guide.problems.lead": "Toca un problema para ver la solución.",
+  "guide.problems.items": [
+    [
+      "El panel no aparece encima del juego",
+      "Dota está en pantalla completa exclusiva: cambia a **Ventana sin bordes** (paso 5). Si el panel solo está oculto, presiona `Ctrl+Shift+O` o haz clic en el ícono de la carpa en la bandeja. Si quedó fuera de la pantalla, haz clic derecho en el ícono de la carpa y elige **Traer la ventana de vuelta a la pantalla**."
+    ],
+    [
+      "El panel no se completa solo",
+      "Revisa en este orden: `-gamestateintegration` está en las opciones de lanzamiento de Dota (paso 4); respondiste **Sí** en el instalador (si no, ejecútalo otra vez); volviste a abrir Dota después; en el engranaje, **Autocompletar** está activado. La línea debajo de **Autocompletar** te dice qué está mal: **La conexión con Dota no está instalada en esta PC.** significa que debes ejecutar el instalador otra vez y hacer clic en **Sí**. Recuerda que solo se completa en partidas de la Calle de la Locura."
+    ],
+    [
+      "El acto está mal",
+      "El acto es una estimación según dónde está tu héroe en el mapa. Toca el acto correcto: el panel guarda tu elección hasta que el héroe se mueva a otra parte del mapa."
+    ],
+    [
+      "El panel estorba",
+      "Ocúltalo con `Ctrl+Shift+O` y tráelo de vuelta cuando lo necesites. También puedes achicarlo desde los bordes, moverlo con la barra roja, bajar la **Opacidad del fondo** en el engranaje o activar **Clic a través** (`Ctrl+Shift+C`) para que tus clics vayan al juego."
+    ],
+    [
+      "Mis teclas no llegan al juego",
+      "El cursor está en un campo del panel (oro o búsqueda). Presiona `Esc` o haz clic en el juego. Hacer clic en cualquier otra parte del panel nunca le quita las teclas a Dota."
+    ],
+    [
+      "Hago clic en el panel y no pasa nada",
+      "El clic a través está activado (una barra arriba del panel lo avisa). Presiona `Ctrl+Shift+C`."
+    ],
+    [
+      "Un atajo no funciona",
+      "Otro programa usa las mismas teclas. **Ayuda y atajos**, en el engranaje, muestra qué atajo está ocupado, y el ícono de la carpa en la bandeja hace lo mismo. Ejecutar Dota como administrador también estorba."
+    ],
+    [
+      "El panel está en otro idioma",
+      "Engranaje, **Idioma**. **Automático** sigue el idioma de Windows. Los nombres de objetos, habilidades y Recuerdos son los que usa el juego en ese idioma."
+    ],
+    [
+      "¿Cómo lo actualizo?",
+      "La app nunca se conecta a internet, así que nunca se actualiza sola. Descarga el instalador nuevo desde la [página de versiones]({releases}) y ábrelo: se instala encima de la versión anterior y conserva tus partidas guardadas y el autocompletado. Para enterarte de las versiones nuevas, en GitHub haz clic en **Watch**, **Custom**, **Releases**."
+    ],
+    [
+      "¿Cómo lo desinstalo?",
+      "**Configuración** de Windows, **Aplicaciones**, busca **Pocket Circus** en la lista y elige **Desinstalar**. También quita el archivo del autocompletado de la carpeta de Dota. Tus partidas guardadas se quedan en `%APPDATA%\\Pocket Circus`: borra esa carpeta si quieres eliminarlas. También puedes quitar `-gamestateintegration` de Steam."
+    ]
+  ],
+  "guide.problems.more": "¿Sigues con problemas? [Abre un issue]({issues}) en GitHub y cuéntanos qué dice la línea de arriba del panel.",
+  "guide.end.title": "¿Listo para jugar?",
+  "guide.end.text": "Descárgalo, sigue los seis pasos y diviértete en el circo.",
+  "guide.end.home": "Volver a la página de inicio"
 }
