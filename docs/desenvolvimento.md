@@ -78,17 +78,20 @@ Conferir um download: `gh attestation verify Pocket-Circus-Setup-<x.y.z>.exe --r
 
 ## Página do projeto e doações
 
-A página (GitHub Pages) sai de `site/src`: `page.html` é o modelo, `i18n/<língua>.json` os textos (en, pt-BR, es,
-ru, todas com as mesmas chaves) e `donate.json` a fonte única dos meios de doação.
+A página (GitHub Pages) sai de `site/src`: `page.html` é o modelo da página inicial, `guide.html` o do guia passo a
+passo, `i18n/<língua>.json` os textos das duas (en, pt-BR, es, ru, todas com as mesmas chaves; as do guia começam
+com `guide.`) e `donate.json` a fonte única dos meios de doação.
 
 ```
 npm run site -- qr       # regrava os QR de doação depois de mudar donate.json
 npm run build && npm run site -- social   # refaz os cartões de prévia do link (site/src/assets/social)
-npm run site             # confere traduções, somas de verificação, QR e cartões, e monta em site/dist
+npm run build && npm run site -- guide    # refaz as capturas do app no guia (site/src/assets/guide/<língua>)
+npm run site             # confere traduções, somas de verificação, QR, cartões e imagens, e monta em site/dist
 ```
 
-A montagem recusa chave de tradução faltando, endereço com soma de verificação errada (Bitcoin bech32,
-Ethereum/BSC EIP-55, Pix CRC e chave aleatória), QR que não bate com o endereço e cartão de prévia faltando. Cada
+A montagem recusa chave de tradução faltando, sobrando ou sem uso nas duas páginas, endereço com soma de
+verificação errada (Bitcoin bech32, Ethereum/BSC EIP-55, Pix CRC e chave aleatória), QR que não bate com o
+endereço, cartão de prévia faltando e imagem do guia faltando (ela lista quais). Cada
 push que mexe em `site/` publica pelo `.github/workflows/pages.yml`. Para ligar GitHub Sponsors ou Ko-fi, preencha
 o nome de usuário em `donate.json` e em `.github/FUNDING.yml`.
 
@@ -99,6 +102,27 @@ Cada língua tem a sua página (`/`, `/pt-br/`, `/es/`, `/ru/`) com título, des
 cartão (`scripts/social-cards.mjs`) é o app de verdade na língua, recebendo um trecho da partida gravada, com o
 título e a linha de segurança da página. Refaça os cartões quando a tela do app ou esses textos mudarem. O Reddit
 lê a prévia uma vez só, na hora em que o post é criado: publique o site antes de postar.
+
+### Guia passo a passo
+
+`/guide/` em cada língua (`/guide/`, `/pt-br/guide/`, `/es/guide/`, `/ru/guide/`): o que é, como fica no jogo,
+instalação em seis passos (com desenhos simples, só HTML e CSS, das telas do Windows, da Steam e do Dota), o
+painel parte por parte, atalhos, segurança e problemas comuns. Os nomes de botões e seções citados são os de
+`src/shared/ui-text/` em cada língua: mudou um texto da tela, confira o guia.
+
+- No modelo, `{{img:arquivo|chave do alt}}` usa uma imagem comum a todas as línguas (`site/src/assets/guide/`) e
+  `{{shot:arquivo|chave do alt}}` a da pasta da língua (`site/src/assets/guide/<en|pt-br|es|ru>/`). Um terceiro
+  campo aceita `eager` (carrega na hora; as outras só perto de aparecer) e `zoom` (tocar abre a imagem inteira).
+  Largura e altura do `<img>` saem do próprio arquivo, então trocar o tamanho das capturas não pede mudança no
+  modelo.
+- Imagens do jogo (`game-shop.jpg`, `game-pick.jpg`, `game-match.jpg`, `game-upgrades.jpg`, 1600x900): de uma
+  partida de verdade, em inglês, com os nomes dos outros jogadores borrados. São feitas à mão.
+- Capturas do app (`scripts/guide-shots.mjs`): o app de verdade em cada língua, recebendo o mesmo trecho da
+  partida gravada dos cartões de prévia. Compacto em 1,5x (`panel-top`, `panel-queue`, `panel-pin`,
+  `panel-search`) e completo em 1x (`full-perks`). Abre janelas por alguns minutos: rode quando ninguém estiver
+  jogando. Refaça quando a tela do app mudar.
+- O nome do instalador no guia usa a versão do `package.json` (por isso o `pages.yml` também publica quando ele
+  muda).
 
 ## Números do GitHub (`npm run stats`)
 

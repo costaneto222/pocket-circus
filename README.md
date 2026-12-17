@@ -4,6 +4,9 @@
 <p align="center">English · <a href="README.pt-BR.md">Português</a> · <a href="README.es.md">Español</a> · <a href="README.ru.md">Русский</a></p>
 <p align="center"><a href="https://costaneto222.github.io/pocket-circus/">Website</a> · <a href="https://github.com/costaneto222/pocket-circus/releases/latest">Download</a> · <a href="#support-the-project">Donate</a></p>
 
+<p align="center"><a href="https://costaneto222.github.io/pocket-circus/guide/"><img src="site/src/assets/guide/game-shop.jpg" width="800" alt="Pocket Circus on top of the Dota 2 shop: tips for the hero and act, and the build queue with what the gold can buy now"></a></p>
+<p align="center"><b><a href="https://costaneto222.github.io/pocket-circus/guide/">Step-by-step guide with screenshots</a></b>: install it in about 2 minutes and learn every part of the panel.</p>
+
 A small window that sits **on top of Dota 2** while you play Midway of Madness and tells you what to do now: tips
 for your hero and act, the item queue of your build, what your gold can buy, your next skill point, team
 composition and a bosses cheat sheet. All 31 heroes of the mode.

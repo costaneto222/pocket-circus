@@ -4,6 +4,9 @@
 <p align="center"><a href="README.md">English</a> · Português · <a href="README.es.md">Español</a> · <a href="README.ru.md">Русский</a></p>
 <p align="center"><a href="https://costaneto222.github.io/pocket-circus/pt-br/">Site</a> · <a href="https://github.com/costaneto222/pocket-circus/releases/latest">Baixar</a> · <a href="#apoie-o-projeto">Doar</a></p>
 
+<p align="center"><a href="https://costaneto222.github.io/pocket-circus/pt-br/guide/"><img src="site/src/assets/guide/game-shop.jpg" width="800" alt="Pocket Circus por cima da loja do Dota 2: dicas para o herói e o ato, e a fila da build com o que o ouro compra agora"></a></p>
+<p align="center"><b><a href="https://costaneto222.github.io/pocket-circus/pt-br/guide/">Guia passo a passo com imagens</a></b>: instale em uns 2 minutos e entenda cada parte do painel.</p>
+
 Uma janelinha que fica **por cima do Dota 2** enquanto você joga o Circo da Loucura (Midway of Madness) e diz o
 que fazer agora: dicas para o seu herói e o ato, a fila de itens da build, o que dá para comprar com o seu ouro,
 a próxima habilidade, a composição do time e a cola dos chefes. Vale para os 31 heróis do modo.

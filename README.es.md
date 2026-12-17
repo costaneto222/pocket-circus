@@ -4,6 +4,9 @@
 <p align="center"><a href="README.md">English</a> · <a href="README.pt-BR.md">Português</a> · Español · <a href="README.ru.md">Русский</a></p>
 <p align="center"><a href="https://costaneto222.github.io/pocket-circus/es/">Sitio web</a> · <a href="https://github.com/costaneto222/pocket-circus/releases/latest">Descargar</a> · <a href="#apoya-el-proyecto">Donar</a></p>
 
+<p align="center"><a href="https://costaneto222.github.io/pocket-circus/es/guide/"><img src="site/src/assets/guide/game-shop.jpg" width="800" alt="Pocket Circus encima de la tienda de Dota 2: consejos para el héroe y el acto, y la cola de la build con lo que el oro puede comprar ahora"></a></p>
+<p align="center"><b><a href="https://costaneto222.github.io/pocket-circus/es/guide/">Guía paso a paso con imágenes</a></b>: instálalo en unos 2 minutos y entiende cada parte del panel.</p>
+
 Una ventana pequeña que se queda **encima de Dota 2** mientras juegas la Calle de la Locura (en España, Circo de la
 Locura) y te dice qué hacer ahora: consejos para tu héroe y el acto, la cola de objetos de tu build, lo que puedes
 comprar con tu oro, tu próximo punto de habilidad, la composición del equipo y una guía rápida de los jefes. Incluye

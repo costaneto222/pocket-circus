@@ -4,6 +4,9 @@
 <p align="center"><a href="README.md">English</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.es.md">Español</a> · Русский</p>
 <p align="center"><a href="https://costaneto222.github.io/pocket-circus/ru/">Сайт</a> · <a href="https://github.com/costaneto222/pocket-circus/releases/latest">Скачать</a> · <a href="#поддержите-проект">Поддержать</a></p>
 
+<p align="center"><a href="https://costaneto222.github.io/pocket-circus/ru/guide/"><img src="site/src/assets/guide/game-shop.jpg" width="800" alt="Pocket Circus поверх лавки Dota 2: советы для героя и акта и очередь билда с тем, что можно купить на золото прямо сейчас"></a></p>
+<p align="center"><b><a href="https://costaneto222.github.io/pocket-circus/ru/guide/">Пошаговое руководство с картинками</a></b>: установка примерно за 2 минуты и разбор каждой части панели.</p>
+
 Небольшое окно, которое висит **поверх Dota 2**, пока вы играете в Балаган безумия (Midway of Madness), и
 подсказывает, что делать сейчас: советы для вашего героя и акта, очередь предметов из билда, что можно купить на
 ваше золото, следующее очко навыка, состав команды и шпаргалка по боссам. Все 31 герой режима.

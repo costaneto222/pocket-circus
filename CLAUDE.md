@@ -73,12 +73,15 @@ outro programa.
 - `src/preload/`: a ponte. A página só enxerga as funções de `window.circo`.
 - `src/renderer/`: uma página só para os dois modos (compacto e completo), montada sem `innerHTML`.
 - `electron-builder.yml`: instalador (um clique, por usuário, sem administrador, executável travado).
-- `site/`: a página do projeto em en, pt-BR, es e ru (`src/page.html` + `src/i18n/*.json`, mesmas chaves) e as
+- `site/`: a página do projeto em en, pt-BR, es e ru (`src/page.html` + `src/i18n/*.json`, mesmas chaves), o
+  guia passo a passo com imagens (`src/guide.html`, em `<língua>/guide/`, textos com o prefixo `guide.`) e as
   doações (`src/donate.json`, fonte única; QR em `src/qr/`). `npm run site` confere traduções, somas de
-  verificação dos endereços e QR e monta em `site/dist`; `npm run site -- qr` refaz os QR; `npm run site --
-  social` refaz os cartões de prévia do link por língua (`src/assets/social/`, com o app de verdade; antes
-  `npm run build`). Cada push em `site/` publica pelo `.github/workflows/pages.yml`. `.github/FUNDING.yml`: botão
-  Sponsor do GitHub. Desempenho medido: `docs/desenvolvimento.md`.
+  verificação dos endereços e QR e imagens do guia e monta em `site/dist`; `npm run site -- qr` refaz os QR;
+  `npm run site -- social` refaz os cartões de prévia do link por língua (`src/assets/social/`) e `npm run site --
+  guide` as capturas do app no guia (`src/assets/guide/<língua>/`), as duas com o app de verdade (antes `npm run
+  build`). As imagens do jogo no guia (`src/assets/guide/game-*.jpg`, nomes de jogadores borrados) são à mão.
+  Cada push em `site/` publica pelo `.github/workflows/pages.yml`. `.github/FUNDING.yml`: botão Sponsor do GitHub.
+  Desempenho medido: `docs/desenvolvimento.md`.
 
 ## Comandos
 - `npm start`: monta e abre o app.
