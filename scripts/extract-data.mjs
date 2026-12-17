@@ -2,7 +2,7 @@
 // Uso: node scripts/extract-data.mjs [--force]
 // Sem --force, não sobrescreve arquivos que já existem: depois da extração,
 // os JSON passam a ser a fonte da verdade e podem ter sido editados à mão.
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadLegacyPanel } from './lib/legacy-panel.mjs';
@@ -126,8 +126,17 @@ const files = {
 
 const dir = join(root, 'data');
 mkdirSync(dir, { recursive: true });
+// Os heróis foram revisados depois do painel (31 heróis, 16/12/2026): nem com --force o painel antigo,
+// que só tem 4, passa por cima deles. Atualizar heróis: npm run heroes (roteiro na skill de patch).
+const revised = new Set(['heroes.json', 'tips.json', 'teams.json', 'skills.json', 'recipes.json', 'meta.json', 'perks.json']);
+const current = existsSync(join(dir, 'heroes.json')) ? JSON.parse(readFileSync(join(dir, 'heroes.json'), 'utf8')) : null;
+const beyondPanel = (current?.order ?? []).some((id) => !H[id]);
 for (const [file, value] of Object.entries(files)) {
   const path = join(dir, file);
+  if (existsSync(path) && revised.has(file) && beyondPanel) {
+    console.log(`mantido   data/${file} (os dados têm heróis que o painel não tem; use npm run heroes)`);
+    continue;
+  }
   if (existsSync(path) && !force) {
     console.log(`mantido   data/${file} (já existe; use --force para sobrescrever)`);
     continue;

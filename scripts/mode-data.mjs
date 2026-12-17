@@ -4,14 +4,16 @@
 //
 //   npm run mode -- check [--dota "<pasta do Dota 2>"]   mostra o que mudou e o que falta (não grava nada)
 //   npm run mode -- write [--dota "<pasta do Dota 2>"]   grava data/game-names.json e data/mode-source.json
+//                                                         (e acrescenta a data/recipes.json o que as builds usam)
 //   npm run mode -- dump  [--dota "<pasta do Dota 2>"]   imprime tudo o que foi lido (JSON grande)
 //   npm run mode -- acts [--write]   quanto o palpite de ato acertou nas partidas guardadas; com
 //                                    --write, junta os pontos delas em data/acts.json
 //
 // O check também lê os trajetos que o app guardou (%APPDATA%\Circo de Bolso\trajetos) e lista
-// itens e habilidades que o jogo mandou e a tabela não conhece. Receitas, dicas e lembranças
-// continuam escritas à mão: o check só aponta as diferenças. Roteiro completo para patch novo:
-// .claude/skills/dota-patch-update/SKILL.md.
+// itens e habilidades que o jogo mandou e a tabela não conhece. Item que uma build ou dica usa e
+// data/recipes.json ainda não tem entra pelo write, com peças e custo tirados do modo. As receitas
+// que já existem, as dicas e as lembranças continuam escritas à mão: o check só aponta as
+// diferenças. Roteiro completo para patch novo: .claude/skills/dota-patch-update/SKILL.md.
 //
 // Nada aqui grava na pasta do jogo, e nada em src/ conhece a pasta do jogo.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -71,6 +73,8 @@ const ptPanel = readJson(join(dataDir, 'pt-br.json')).items ?? {};
 const heroesData = readJson(join(dataDir, 'heroes.json'));
 const bossesData = readJson(join(dataDir, 'bosses.json'));
 const skills = readJson(join(dataDir, 'skills.json'));
+const tipsData = readJson(join(dataDir, 'tips.json'));
+const recipesFile = join(dataDir, 'recipes.json');
 
 /* --------------------------------------------------------- tabela a partir do modo */
 
@@ -83,6 +87,75 @@ function itemScore(i) {
   if (i.recipe && !i.recipe.disabledInMode) s += 1;
   if (i.neutral) s -= 6;
   return s;
+}
+
+/** Nomes de item (em inglês) que as builds e as dicas usam. */
+function usedItems() {
+  const used = new Set();
+  for (const id of heroesData.order) for (const t of heroesData.heroes[id].items ?? []) used.add(t.name);
+  const visit = (entries) => {
+    for (const e of entries ?? []) {
+      if (e.firstOf) visit(e.firstOf);
+      for (const n of [...(e.when?.bag ?? []), ...(e.when?.noBag ?? [])]) used.add(n);
+    }
+  };
+  for (const entries of Object.values(tipsData.heroes ?? {})) visit(entries);
+  visit(tipsData.general);
+  return used;
+}
+
+/**
+ * Receitas que faltam: item que uma build ou dica usa e recipes.json não tem, com as peças dele,
+ * tirado do modo. O custo é a soma das peças mais a receita (o mesmo que o teste de receitas exige);
+ * se o arquivo do modo declara outro preço, vai para os avisos.
+ */
+function recipeAdditions(mode) {
+  const byName = new Map(mode.items.map((i) => [i.name, i]));
+  const best = new Map();
+  for (const i of mode.items) {
+    if (!i.en || i.name.startsWith('item_recipe_') || i.neutral) continue;
+    const k = norm(i.en);
+    if (!best.has(k) || itemScore(i) > itemScore(best.get(k))) best.set(k, i);
+  }
+  const panelKey = new Map(Object.keys(recipes).map((en) => [norm(en), en]));
+  const added = {};
+  const notes = [];
+  const add = (en, path) => {
+    const key = panelKey.get(norm(en)) ?? en;
+    if (recipes[key] || added[key]) return key;
+    if (path.includes(key)) {
+      notes.push(`${[...path, key].join(' → ')}: receita em círculo, ignorei`);
+      return null;
+    }
+    const i = best.get(norm(key));
+    if (!i) {
+      notes.push(`${key}: não achei no modo (confira o nome na build)`);
+      return null;
+    }
+    const pieces = i.recipe && !i.recipe.disabledInMode ? i.recipe.components : [];
+    if (!pieces.length) {
+      const cost = i.totalCost ?? i.cost;
+      if (!cost) {
+        notes.push(`${key}: o modo não diz o preço`);
+        return null;
+      }
+      added[key] = { cost };
+      return key;
+    }
+    const components = [];
+    for (const c of pieces) {
+      const ck = add(byName.get(c)?.en ?? c, [...path, key]);
+      if (!ck) return null;
+      components.push(ck);
+    }
+    const recipe = i.recipe.cost ?? 0;
+    const cost = components.reduce((sum, c) => sum + (recipes[c] ?? added[c]).cost, 0) + recipe;
+    if (i.costMismatch) notes.push(`${key}: o modo declara ${i.costMismatch.declared}, peças + receita somam ${cost} (usei a soma)`);
+    added[key] = { cost, components, recipe };
+    return key;
+  };
+  for (const en of usedItems()) add(en, []);
+  return { added, notes };
 }
 
 function buildNames(mode) {
@@ -102,9 +175,12 @@ function buildNames(mode) {
     chosen[en] = cands[0] ?? null;
   }
 
+  // Nome que o jogo em português mostra. Item sem tradução nos arquivos do modo aparece em inglês
+  // no jogo, e assim fica aqui (a não ser que o painel original tenha um nome para ele).
   const ptBr = {};
   for (const [en, internal] of Object.entries(chosen)) {
-    const official = internal && byName.get(internal)?.ptBr;
+    const item = internal && byName.get(internal);
+    const official = item?.ptBr ?? (item && !ptPanel[en] ? item.en : undefined);
     if (official) ptBr[en] = official;
   }
 
@@ -116,11 +192,13 @@ function buildNames(mode) {
     heroes[h.name] = id ? { name: h.en, id } : { name: h.en };
   }
 
+  // Escondida só entra quando a ordem de habilidades a usa como par de outra (o Sai do Kez).
+  const paired = new Set(Object.values(skills.heroes ?? {}).flatMap((p) => Object.keys(p.same ?? {})));
   const abilities = {};
   for (const [hero, entry] of Object.entries(mode.abilities)) {
     if (!heroes[hero]?.id) continue;
     for (const a of entry.abilities) {
-      if (a.innate || a.notLearnable || a.hidden || !a.maxLevel) continue;
+      if (a.innate || a.notLearnable || (a.hidden && !paired.has(a.name)) || !a.maxLevel) continue;
       const rec = { name: a.ptBr ?? a.en ?? a.name, max: a.maxLevel };
       if (a.ultimate) rec.ultimate = true;
       const required = Number(a.requiredLevel);
@@ -261,13 +339,15 @@ function skillFindings(names) {
       lines.push(`${id}: sem ordem de habilidades em data/skills.json`);
       continue;
     }
-    for (const key of [...plan.order, plan.ult]) if (!names.abilities[key]) lines.push(`${id}: "${key}" não existe mais no modo`);
+    const pairs = plan.same ?? {};
+    for (const key of [...plan.order, plan.ult, ...Object.keys(pairs)].filter(Boolean)) if (!names.abilities[key]) lines.push(`${id}: "${key}" não existe mais no modo`);
     const hero = Object.keys(names.heroes).find((h) => names.heroes[h].id === id);
     const prefix = hero?.replace(/^npc_dota_hero_/, '');
     const learnable = Object.entries(names.abilities)
       .filter(([k]) => prefix && (k.startsWith(`${prefix}_`) || k.includes(`_${prefix}_`)))
       .map(([k, v]) => ({ k, ...v }));
     for (const a of learnable) {
+      if (pairs[a.k]) continue;
       if (a.ultimate && a.k !== plan.ult) lines.push(`${id}: a ult agora é "${a.k}" (${a.name})`);
       if (!a.ultimate && !plan.order.includes(a.k)) lines.push(`${id}: habilidade nova fora da ordem: "${a.k}" (${a.name})`);
     }
@@ -276,7 +356,9 @@ function skillFindings(names) {
 }
 
 /** Itens e habilidades que o jogo mandou nas partidas guardadas e a tabela não conhece. */
-function routeFindings(names) {
+function routeFindings(names, mode) {
+  // Habilidade que o modo define para o herói (como as que o Invoker invoca) não é desconhecida.
+  const inMode = new Set(Object.values(mode.abilities).flatMap((e) => e.abilities.map((a) => a.name)));
   const dir = join(userDir, 'trajetos');
   if (!existsSync(dir)) return { count: 0, lines: [] };
   const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
@@ -290,7 +372,7 @@ function routeFindings(names) {
     const prefix = hero?.replace(/^npc_dota_hero_/, '');
     for (const ab of route.abilities ?? []) {
       // Só as do próprio herói: minigames e o renascer do modo também chegam como habilidade.
-      if (!prefix || !ab.startsWith(`${prefix}_`) || names.abilities[ab]) continue;
+      if (!prefix || !ab.startsWith(`${prefix}_`) || names.abilities[ab] || inMode.has(ab)) continue;
       abilities.set(ab, (abilities.get(ab) ?? 0) + 1);
     }
   }
@@ -377,6 +459,8 @@ if (command === 'dump') {
   process.exit(0);
 }
 
+const { added: newRecipes, notes: recipeNotes } = recipeAdditions(mode);
+Object.assign(recipes, newRecipes);
 const { names, chosen, byName } = buildNames(mode);
 const oldNames = readJson(namesFile, null);
 const saved = readJson(sourceFile, null);
@@ -391,31 +475,40 @@ for (const w of mode.warnings) say(`Aviso do leitor: ${w}`);
 section('Arquivos do jogo que mudaram desde a última gravação', saved ? inputChanges(saved, mode) : ['(nunca gravado: rode "npm run mode -- write")']);
 section('Tabela de nomes (data/game-names.json): o que "write" muda', nameChanges);
 section('Itens do painel sem nome interno no modo', missing);
+section(
+  'Itens que as builds e dicas usam e data/recipes.json ainda não tem ("write" acrescenta, com as peças)',
+  [...Object.entries(newRecipes).map(([en, r]) => `${en}: ${r.cost} de ouro${r.components ? ` = ${r.components.join(' + ')} + receita ${r.recipe}` : ''}`), ...recipeNotes],
+);
 section('Receitas e custos: painel × jogo (só aviso; recipes.json é escrito à mão)', recipeDiffs(chosen, byName));
 section(
   'Nome em português: o painel original escreve diferente do jogo (o app já mostra o do jogo)',
   Object.entries(names.ptBr).filter(([en, pt]) => ptPanel[en] && ptPanel[en] !== pt).map(([en, pt]) => `${en}: painel "${ptPanel[en]}", jogo "${pt}"`),
 );
+section(
+  'Heróis jogáveis sem dados no painel (patch trouxe herói novo: npm run heroes, roteiro na skill)',
+  mode.heroes.filter((h) => h.inHeroList && h.en && !names.heroes[h.name]?.id).map((h) => `${h.en} (${h.name})`),
+);
 section('Habilidades e ordem (data/skills.json)', skillFindings(names));
 section('Lembranças das dicas (data/heroes.json)', souvenirFindings(mode));
 section('Chefes (data/bosses.json)', bossFindings(mode));
-const routes = routeFindings(names);
+const routes = routeFindings(names, mode);
 section(`O que o jogo mandou nas partidas guardadas (${routes.count} trajeto(s)) e a tabela não conhece`, routes.lines);
 section('Itens próprios do modo que nenhuma build do painel usa', newShopItems(mode, chosen), 60);
 
 if (command === 'write') {
   writeFileSync(namesFile, `${JSON.stringify(names, null, 2)}\n`);
+  if (Object.keys(newRecipes).length) writeFileSync(recipesFile, `${JSON.stringify(recipes, null, 2)}\n`);
   const source = {
     note: 'Arquivos do modo lidos pela última vez por "npm run mode -- write", com o SHA-1 de cada um. Serve para o check dizer o que um patch mudou.',
     generatedAt: new Date().toISOString(),
     inputs: sortKeys(Object.fromEntries(mode.inputs.map((i) => [i.file, i.sha1]))),
   };
   writeFileSync(sourceFile, `${JSON.stringify(source, null, 2)}\n`);
-  say(`\nGravei ${namesFile} e ${sourceFile}.`);
+  say(`\nGravei ${namesFile} e ${sourceFile}${Object.keys(newRecipes).length ? ` e acrescentei ${Object.keys(newRecipes).length} item(ns) a ${recipesFile}` : ''}.`);
   say('Agora rode "npm test" e "npm run test:migration".');
-} else if (nameChanges.length || missing.length) {
+} else if (nameChanges.length || missing.length || Object.keys(newRecipes).length) {
   say('\nA tabela está desatualizada: rode "npm run mode -- write".');
 }
 
 console.log(out.join('\n'));
-if (command === 'check' && (nameChanges.length || missing.length)) process.exit(1);
+if (command === 'check' && (nameChanges.length || missing.length || Object.keys(newRecipes).length)) process.exit(1);

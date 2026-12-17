@@ -19,6 +19,7 @@
     "icons": "electron scripts/make-icons.cjs",
     "gsi": "node scripts/gsi-config.mjs",
     "mode": "node scripts/mode-data.mjs",
+    "heroes": "node scripts/hero-data.mjs",
     "dist": "npm run test && npm run build && electron-builder --win nsis --x64 --publish never"
   },
   "devDependencies": {
