@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:04.790
+Never sure what to buy in Midway of Madness, or what to do next?
+
+2
+00:00:04.829 --> 00:00:10.109
+Pocket Circus is a free little window on top of Dota 2 that tells you, while you play.
+
+3
+00:00:10.109 --> 00:00:12.663
+It covers all 31 heroes of the mode:
+
+4
+00:00:12.663 --> 00:00:18.464
+tips for your hero and act, your build, and what your gold can buy right now.
+
+5
+00:00:18.664 --> 00:00:20.069
+Setup takes a minute.
+
+6
+00:00:20.069 --> 00:00:23.958
+Download the installer from the GitHub releases page and open it.
+
+7
+00:00:23.958 --> 00:00:29.670
+If Windows says it protected your PC, that's only because the app has no paid signature yet:
+
+8
+00:00:29.670 --> 00:00:32.817
+click More info, then Run anyway.
+
+9
+00:00:32.817 --> 00:00:34.847
+When it asks about auto-fill, say yes.
+
+10
+00:00:34.847 --> 00:00:40.965
+Then, just once: in Steam, add -gamestateintegration to Dota's launch options.
+
+11
+00:00:40.965 --> 00:00:45.664
+And in Dota's video settings, choose Borderless window.
+
+12
+00:00:45.864 --> 00:00:47.164
+Now just play.
+
+13
+00:00:47.164 --> 00:00:54.198
+The panel fills itself in: your hero, gold, items, even your act.
+
+14
+00:00:54.198 --> 00:00:57.089
+"What to do now" gives you tips for your hero and act,
+
+15
+00:00:57.089 --> 00:00:59.653
+starting with your next skill point.
+
+16
+00:00:59.653 --> 00:01:03.380
+The build queue shows your next item, the gold you're missing,
+
+17
+00:01:03.380 --> 00:01:07.291
+and what you can buy right now, with the same icons as the shop.
+
+18
+00:01:07.291 --> 00:01:10.935
+Want another item first? Pin it, and it jumps to the top.
+
+19
+00:01:10.935 --> 00:01:14.859
+Ctrl+Shift+O hides and shows the panel.
+
+20
+00:01:14.859 --> 00:01:20.420
+Ctrl+Shift+M opens the big mode, with your team, upgrades and bosses.
+
+21
+00:01:20.420 --> 00:01:25.142
+And clicking the panel never takes your keys away from the game.
+
+22
+00:01:25.342 --> 00:01:26.515
+Is it safe?
+
+23
+00:01:26.515 --> 00:01:30.717
+It's just a window: it never reads the game's memory, never changes game files,
+
+24
+00:01:30.717 --> 00:01:33.860
+never captures your screen, never goes online.
+
+25
+00:01:33.899 --> 00:01:37.962
+Auto-fill uses Game State Integration, an official Valve feature:
+
+26
+00:01:37.962 --> 00:01:40.688
+Dota itself sends your own hero's data.
+
+27
+00:01:40.688 --> 00:01:44.554
+The mode is co-op against bots, so nobody gets an edge.
+
+28
+00:01:44.554 --> 00:01:48.165
+Only Valve can promise zero risk, but the code is public,
+
+29
+00:01:48.165 --> 00:01:52.759
+and every installer is built by GitHub, straight from that code.
+
+30
+00:01:52.959 --> 00:01:56.848
+Pocket Circus is free, in English, Portuguese, Spanish and Russian.
+
+31
+00:01:56.848 --> 00:02:00.986
+The link is in the description. Have fun at the circus!

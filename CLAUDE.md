@@ -74,7 +74,8 @@ outro programa.
 - `src/renderer/`: uma página só para os dois modos (compacto e completo), montada sem `innerHTML`.
 - `electron-builder.yml`: instalador (um clique, por usuário, sem administrador, executável travado).
 - `site/`: a página do projeto em en, pt-BR, es e ru (`src/page.html` + `src/i18n/*.json`, mesmas chaves), o
-  guia passo a passo com imagens (`src/guide.html`, em `<língua>/guide/`, textos com o prefixo `guide.`) e as
+  guia passo a passo com imagens e o vídeo de 2 minutos (`src/guide.html`, em `<língua>/guide/`, textos com o
+  prefixo `guide.`; vídeo e legendas em `src/assets/guide/video/`, feitos fora do repositório) e as
   doações (`src/donate.json`, fonte única; QR em `src/qr/`). `npm run site` confere traduções, somas de
   verificação dos endereços e QR e imagens do guia e monta em `site/dist`; `npm run site -- qr` refaz os QR;
   `npm run site -- social` refaz os cartões de prévia do link por língua (`src/assets/social/`) e `npm run site --

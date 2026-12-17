@@ -157,6 +157,19 @@ const IMAGE_RE = /\{\{(img|shot):([\w.-]+)\|([\w.]+)(?:\|([a-z ]+))?\}\}/g;
 const IMAGE_FLAGS = new Set(['eager', 'zoom']);
 const imagePath = (kind, file, lang) => (kind === 'img' ? `guide/${file}` : `guide/${lang.social}/${file}`);
 
+// O vídeo do guia ({{@video}}): um arquivo só (narração em inglês) e as legendas como trilhas, uma por
+// língua, com a da página ligada. Feito fora do repositório; aqui ficam só o arquivo final, a capa e as legendas.
+const VIDEO_DIR = 'guide/video';
+const VIDEO_FILES = ['pocket-circus.mp4', 'poster.jpg', ...LANGS.map((l) => `${l.social}.vtt`)];
+function videoTag(base, lang) {
+  const dir = `${base}assets/${VIDEO_DIR}/`;
+  const tracks = LANGS.map((l) => {
+    const label = readJson(join(src, 'i18n', `${l.code}.json`))['lang.name'];
+    return `<track kind="subtitles" src="${dir}${l.social}.vtt" srclang="${l.html}" label="${escapeHtml(label)}"${l === lang ? ' default' : ''}>`;
+  }).join('');
+  return `<video controls playsinline preload="none" poster="${dir}poster.jpg" width="1920" height="1080" aria-labelledby="video-title"><source src="${dir}pocket-circus.mp4" type="video/mp4">${tracks}</video>`;
+}
+
 
 // --- montagem
 function donateCards(t, base, donate) {
@@ -221,6 +234,7 @@ function render(template, page, lang, t, donate, sizes) {
         `<a href="${base}${l.dir}${page.path}" hreflang="${l.html}" lang="${l.html}" data-lang-choice="${l.code}" title="${escapeHtml(readJson(join(src, 'i18n', `${l.code}.json`))['lang.name'])}"${l.code === lang.code ? ' aria-current="page"' : ''}>${SHORT[l.code]}</a>`,
     ).join('')}</nav>`.replace(/href=""/g, 'href="./"'),
     donateCards: donateCards(t, base, donate),
+    video: videoTag(base, lang),
   };
   const used = new Set();
   const get = (key) => {
@@ -327,6 +341,12 @@ function build() {
     const unused = Object.keys(t).filter((k) => !used.has(k));
     if (unused.length) fail(`${l.code}: chaves sem uso: ${unused.join(', ')}`);
   }
+  const videoMissing = VIDEO_FILES.filter((f) => !existsSync(join(src, 'assets', VIDEO_DIR, f)));
+  if (videoMissing.length) fail(`faltam arquivos do vídeo em site/src/assets/${VIDEO_DIR}: ${videoMissing.join(', ')}`);
+  for (const l of LANGS) {
+    const vtt = readFileSync(join(src, 'assets', VIDEO_DIR, `${l.social}.vtt`), 'utf8');
+    if (!vtt.startsWith('WEBVTT')) fail(`a legenda ${l.social}.vtt não começa com WEBVTT`);
+  }
   if (missing.length) {
     const shots = missing.some((rel) => rel.split('/').length > 2);
     const hint = shots ? '\n  As capturas do app saem de "npm run build && node scripts/site.mjs guide".' : '';
@@ -349,8 +369,10 @@ function build() {
     mkdirSync(dirname(join(out, 'assets', rel)), { recursive: true });
     copyFileSync(join(src, 'assets', rel), join(out, 'assets', rel));
   }
+  mkdirSync(join(out, 'assets', VIDEO_DIR), { recursive: true });
+  for (const f of VIDEO_FILES) copyFileSync(join(src, 'assets', VIDEO_DIR, f), join(out, 'assets', VIDEO_DIR, f));
   writeFileSync(join(out, '.nojekyll'), '');
-  console.log(`site: ${LANGS.length} línguas x ${PAGES.length} páginas em site/dist (${images.length} imagens do guia)`);
+  console.log(`site: ${LANGS.length} línguas x ${PAGES.length} páginas em site/dist (${images.length} imagens do guia e o vídeo)`);
 }
 
 if (process.argv[2] === 'qr') await writeQr();

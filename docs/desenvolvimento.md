@@ -123,6 +123,13 @@ painel parte por parte, atalhos, segurança e problemas comuns. Os nomes de bot�
   jogando. Refaça quando a tela do app mudar.
 - O nome do instalador no guia usa a versão do `package.json` (por isso o `pages.yml` também publica quando ele
   muda).
+- Vídeo de 2 minutos (`{{@video}}`, logo abaixo da apresentação, `#video`; a página inicial tem um botão para
+  ele): `site/src/assets/guide/video/` guarda só o resultado, `pocket-circus.mp4` (narração em inglês, sem
+  legenda gravada na imagem, H.264 1080p para a web com `+faststart`), `poster.jpg` (a capa) e uma legenda
+  `<en|pt-br|es|ru>.vtt` por língua. A página abre com a legenda da sua língua ligada e o menu do vídeo troca ou
+  desliga. O vídeo é montado fora do repositório (gravação da partida, voz e cartões); trocou o vídeo, troque as
+  quatro legendas juntas. Por causa dele, o CSP do guia tem `media-src 'self'`. A montagem recusa arquivo
+  faltando e legenda que não começa com `WEBVTT`.
 
 ## Números do GitHub (`npm run stats`)
 

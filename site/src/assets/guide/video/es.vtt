@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:04.790
+¿Nunca sabes qué comprar en la Calle de la Locura, ni qué hacer ahora?
+
+2
+00:00:04.829 --> 00:00:10.109
+Pocket Circus es una ventanita gratis encima de Dota 2 que te lo dice mientras juegas.
+
+3
+00:00:10.109 --> 00:00:12.663
+Cubre los 31 héroes del modo:
+
+4
+00:00:12.663 --> 00:00:18.464
+consejos para tu héroe y acto, tu build y lo que tu oro puede comprar ahora.
+
+5
+00:00:18.664 --> 00:00:20.069
+Instalarlo toma un minuto.
+
+6
+00:00:20.069 --> 00:00:23.958
+Descarga el instalador en la página de releases de GitHub y ábrelo.
+
+7
+00:00:23.958 --> 00:00:29.670
+Si Windows dice que protegió tu PC, es solo porque la app todavía no tiene firma de pago:
+
+8
+00:00:29.670 --> 00:00:32.817
+haz clic en Más información y luego en Ejecutar de todas formas.
+
+9
+00:00:32.817 --> 00:00:34.847
+Cuando pregunte por el autocompletado, di que sí.
+
+10
+00:00:34.847 --> 00:00:40.965
+Luego, una sola vez: en Steam, agrega -gamestateintegration a las opciones de lanzamiento de Dota.
+
+11
+00:00:40.965 --> 00:00:45.664
+Y en la configuración de video de Dota, elige Ventana sin bordes.
+
+12
+00:00:45.864 --> 00:00:47.164
+Ahora solo juega.
+
+13
+00:00:47.164 --> 00:00:54.198
+El panel se completa solo: tu héroe, oro, objetos y hasta el acto.
+
+14
+00:00:54.198 --> 00:00:57.089
+"Qué hacer ahora" te da consejos para tu héroe y acto,
+
+15
+00:00:57.089 --> 00:00:59.653
+empezando por tu próximo punto de habilidad.
+
+16
+00:00:59.653 --> 00:01:03.380
+La cola de la build muestra tu próximo objeto, el oro que te falta
+
+17
+00:01:03.380 --> 00:01:07.291
+y lo que puedes comprar ahora, con los mismos iconos de la tienda.
+
+18
+00:01:07.291 --> 00:01:10.935
+¿Quieres otro objeto primero? Fíjalo y sube arriba de todo.
+
+19
+00:01:10.935 --> 00:01:14.859
+Ctrl+Shift+O oculta y muestra el panel.
+
+20
+00:01:14.859 --> 00:01:20.420
+Ctrl+Shift+M abre el modo grande, con tu equipo, mejoras y jefes.
+
+21
+00:01:20.420 --> 00:01:25.142
+Y hacer clic en el panel nunca le quita el teclado al juego.
+
+22
+00:01:25.342 --> 00:01:26.515
+¿Es seguro?
+
+23
+00:01:26.515 --> 00:01:30.717
+Es solo una ventana: nunca lee la memoria del juego, nunca cambia archivos del juego,
+
+24
+00:01:30.717 --> 00:01:33.860
+nunca captura tu pantalla y nunca se conecta a internet.
+
+25
+00:01:33.899 --> 00:01:37.962
+El autocompletado usa Game State Integration, una función oficial de Valve:
+
+26
+00:01:37.962 --> 00:01:40.688
+el propio Dota envía los datos de tu héroe.
+
+27
+00:01:40.688 --> 00:01:44.554
+El modo es cooperativo contra la computadora: nadie obtiene ventaja.
+
+28
+00:01:44.554 --> 00:01:48.165
+Solo Valve puede prometer riesgo cero, pero el código es público,
+
+29
+00:01:48.165 --> 00:01:52.759
+y cada instalador lo arma GitHub directamente desde ese código.
+
+30
+00:01:52.959 --> 00:01:56.848
+Pocket Circus es gratis, en inglés, portugués, español y ruso.
+
+31
+00:01:56.848 --> 00:02:00.986
+El enlace está en la descripción. ¡Diviértete en el circo!
