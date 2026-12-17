@@ -301,10 +301,11 @@ span.chip,span.nd{cursor:default}
 .tn{display:flex;align-items:center;gap:6px;font-weight:700}
 .rk{padding:1px 7px;border-radius:999px;background:var(--teal-soft);color:var(--teal);font:800 12px/1.5 Inter,sans-serif;font-style:normal}
 .tc{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
-.nd{display:grid;place-items:center;height:30px;border-radius:7px;border:1.5px solid var(--line);color:var(--mut);font:700 13px/1 Inter,sans-serif;font-style:normal}
-.nd.key{border-width:2.5px}
-.nd.on{background:var(--teal);border-color:var(--teal);color:#06302d}
-.nd.goal{border-color:#f2b84b;box-shadow:0 0 0 2px rgb(242 184 75/.45);color:#f2b84b}
+/* Só os quadrinhos da Troca Estranha: sem o .tc, estas regras desmontavam a árvore dos itens (mesma classe). */
+.tc>.nd{display:grid;place-items:center;height:30px;border-radius:7px;border:1.5px solid var(--line);color:var(--mut);font:700 13px/1 Inter,sans-serif;font-style:normal}
+.tc>.nd.key{border-width:2.5px}
+.tc>.nd.on{background:var(--teal);border-color:var(--teal);color:#06302d}
+.tc>.nd.goal{border-color:#f2b84b;box-shadow:0 0 0 2px rgb(242 184 75/.45);color:#f2b84b}
 .ts{text-align:right;font-weight:800}
 .ts small{font-weight:600;color:var(--mut)}
 .tree-next{padding:12px 14px;border:1.5px solid #f2b84b;border-radius:12px;background:rgb(242 184 75/.1);margin-bottom:10px}
