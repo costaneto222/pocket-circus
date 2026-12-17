@@ -23,7 +23,7 @@ import {
   Tray,
 } from 'electron';
 import type { IpcMainEvent, IpcMainInvokeEvent } from 'electron';
-import { appendFileSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DATA } from '../shared/data';
@@ -41,6 +41,7 @@ import type {
   ShortcutStatus,
   UiSettings,
 } from '../shared/types';
+import { chooseDataDir } from './data-dir';
 import { GsiReceiver, loadGsiConfig } from './gsi';
 import { JsonFile, loadJson, type LoadSource } from './json-store';
 import { RouteLog } from './routes';
@@ -54,11 +55,12 @@ import {
 } from './settings';
 
 const APP_ID = 'com.costaneto.circodebolso';
-const TITLE = 'Circo de bolso';
+const TITLE = 'Pocket Circus';
 
-// Pasta de dados alternativa, usada só pelos testes automáticos.
+// Pasta de dados: %APPDATA%\Pocket Circus, ou a do nome antigo para quem já usava.
+// A alternativa (CIRCO_USER_DATA) é usada só pelos testes automáticos.
 const dataOverride = process.env.CIRCO_USER_DATA;
-if (dataOverride) app.setPath('userData', resolve(dataOverride));
+app.setPath('userData', dataOverride ? resolve(dataOverride) : chooseDataDir(app.getPath('appData'), existsSync));
 
 // A tela é leve: sem aceleração por GPU o painel não disputa placa de vídeo com o jogo.
 app.disableHardwareAcceleration();

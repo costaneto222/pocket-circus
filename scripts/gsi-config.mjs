@@ -1,8 +1,9 @@
 // Instala, confere ou remove a integração oficial do Dota 2 (Game State Integration)
-// usada pela opção "Gravar o que o jogo envia".
+// usada pelas opções "Preencher sozinho" e "Gravar o que o jogo envia". O instalador faz o mesmo
+// (build/installer.nsh), perguntando antes; este script serve para desenvolvimento e conserto.
 //
 // Só roda quando alguém chama, e sempre diz o caminho exato do que escreve. NÃO rode
-// "install" sem a confirmação do Costa: um dos arquivos fica numa pasta do jogo.
+// "install" sem a confirmação de quem usa o PC: um dos arquivos fica numa pasta do jogo.
 //
 //   node scripts/gsi-config.mjs status
 //   node scripts/gsi-config.mjs install [--dota "<pasta do Dota 2>"] [--probe-on]
@@ -11,7 +12,7 @@
 // O que "install" cria (e só isto):
 //   <Dota 2>\game\dota\cfg\gamestate_integration\gamestate_integration_circo.cfg
 //       O Dota lê ao abrir. Diz a ele para enviar o estado da partida para 127.0.0.1.
-//   %APPDATA%\Circo de Bolso\gsi.json
+//   %APPDATA%\Pocket Circus\gsi.json (ou %APPDATA%\Circo de Bolso, de quem já usava)
 //       O app lê. Guarda a porta e a chave que o Dota manda junto de cada pacote.
 // Com --probe-on, também liga a opção no window.json do app (feche o app antes).
 //
@@ -20,6 +21,14 @@
 import { randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+
+// Mesma regra do app (src/main/data-dir.ts): a pasta nova, a não ser que só exista a do nome antigo.
+function appDataDir() {
+  const base = process.env.APPDATA ?? '';
+  const current = join(base, 'Pocket Circus');
+  const legacy = join(base, 'Circo de Bolso');
+  return !existsSync(current) && existsSync(legacy) ? legacy : current;
+}
 
 const PORT = 38417;
 const CFG_NAME = 'gamestate_integration_circo.cfg';
@@ -36,7 +45,7 @@ const dota = resolve(option('--dota') ?? DEFAULT_DOTA);
 const cfgRoot = join(dota, 'game', 'dota', 'cfg');
 const cfgDir = join(cfgRoot, 'gamestate_integration');
 const cfgFile = join(cfgDir, CFG_NAME);
-const dataDir = resolve(process.env.CIRCO_USER_DATA ?? join(process.env.APPDATA ?? '', 'Circo de Bolso'));
+const dataDir = resolve(process.env.CIRCO_USER_DATA ?? appDataDir());
 const gsiFile = join(dataDir, 'gsi.json');
 const windowFile = join(dataDir, 'window.json');
 
@@ -63,7 +72,7 @@ function cfgText(token) {
   // "minimap" e "wearables" ficam de fora: são grandes, mudam o tempo todo e não servem ao painel.
   const blocks = ['provider', 'map', 'player', 'hero', 'abilities', 'items', 'neutralitems', 'draft', 'events', 'buildings', 'roshan', 'couriers', 'league'];
   return [
-    '"Circo de Bolso"',
+    '"Pocket Circus"',
     '{',
     `\t"uri"\t\t"http://127.0.0.1:${PORT}/"`,
     '\t"timeout"\t"5.0"',

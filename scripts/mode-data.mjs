@@ -9,7 +9,7 @@
 //   npm run mode -- acts [--write]   quanto o palpite de ato acertou nas partidas guardadas; com
 //                                    --write, junta os pontos delas em data/acts.json
 //
-// O check também lê os trajetos que o app guardou (%APPDATA%\Circo de Bolso\trajetos) e lista
+// O check também lê os trajetos que o app guardou (%APPDATA%\Pocket Circus\trajetos) e lista
 // itens e habilidades que o jogo mandou e a tabela não conhece. Item que uma build ou dica usa e
 // data/recipes.json ainda não tem entra pelo write, com peças e custo tirados do modo. As receitas
 // que já existem, as dicas e as lembranças continuam escritas à mão: o check só aponta as
@@ -20,12 +20,20 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { extractMode } from './mode/extract.mjs';
 
+// Mesma regra do app (src/main/data-dir.ts): a pasta nova, a não ser que só exista a do nome antigo.
+function appDataDir() {
+  const base = process.env.APPDATA ?? '';
+  const current = join(base, 'Pocket Circus');
+  const legacy = join(base, 'Circo de Bolso');
+  return !existsSync(current) && existsSync(legacy) ? legacy : current;
+}
+
 const DEFAULT_DOTA = 'C:\\Program Files (x86)\\Steam\\steamapps\\common\\dota 2 beta';
 const root = resolve(import.meta.dirname, '..');
 const dataDir = join(root, 'data');
 const namesFile = join(dataDir, 'game-names.json');
 const sourceFile = join(dataDir, 'mode-source.json');
-const userDir = resolve(process.env.CIRCO_USER_DATA ?? join(process.env.APPDATA ?? '', 'Circo de Bolso'));
+const userDir = resolve(process.env.CIRCO_USER_DATA ?? appDataDir());
 
 const [command, ...rest] = process.argv.slice(2);
 const option = (name) => {

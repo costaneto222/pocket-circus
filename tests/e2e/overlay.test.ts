@@ -2,7 +2,7 @@
  * Testes de ponta a ponta: abrem o app de verdade (com uma pasta de dados só do teste)
  * e usam a tela como o jogador usa. Rode com `npm run test:e2e`.
  *
- * Feche o Circo de Bolso instalado antes de rodar: os atalhos globais são de quem pegar primeiro.
+ * Feche o Pocket Circus (ou o antigo Circo de Bolso) instalado antes de rodar: os atalhos globais são de quem pegar primeiro.
  */
 import assert from 'node:assert/strict';
 import { spawnSync, type ChildProcess } from 'node:child_process';
@@ -144,7 +144,7 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     assert.deepEqual(
       keys.filter((k) => k.bad).map((k) => k.text),
       [],
-      'atalho ocupado por outro programa (feche o Circo de Bolso instalado antes de testar)',
+      'atalho ocupado por outro programa (feche o Pocket Circus instalado antes de testar)',
     );
     for (const combo of ['Ctrl+Shift+O', 'Ctrl+Shift+C', 'Ctrl+Shift+M']) assert.ok(keys.some((k) => k.text.includes(combo)), combo);
   });
@@ -156,7 +156,7 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     assert.equal(w.focusable, false, 'clicar no painel não tira o foco do jogo');
     assert.equal(w.focused, false);
     assert.equal(w.resizable, false, 'o redimensionamento é o do próprio app');
-    assert.equal(w.title, 'Circo de bolso');
+    assert.equal(w.title, 'Pocket Circus');
     const d = w.displays[0]!;
     assert.equal(w.bounds.width, Math.min(320, d.width));
     assert.ok(w.bounds.x >= d.x && w.bounds.y >= d.y && w.bounds.y + w.bounds.height <= d.y + d.height);

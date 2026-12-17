@@ -55,7 +55,7 @@ const measure = (page, sel) => page.evaluate((s) => { const b = document.querySe
     k.check('empacotado: clique real troca o herói e grava', st.hero === 'gyro', st.hero);
 
     k.os('click', ...S(pos.q)); await k.sleep(500);
-    k.check('empacotado: clicar na busca dá o teclado ao painel', k.fg().pid === child.pid || k.fg().title === 'Circo de bolso', JSON.stringify(k.fg()));
+    k.check('empacotado: clicar na busca dá o teclado ao painel', k.fg().pid === child.pid || k.fg().title === 'Pocket Circus', JSON.stringify(k.fg()));
     k.os('keys', 's,a,n,g,e'); await k.sleep(500);
     cap('p3-search');
     k.os('keys', 'ENTER'); await k.sleep(900);

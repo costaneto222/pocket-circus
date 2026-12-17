@@ -17,7 +17,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..', '..');
 const work = path.join(root, '.cache', 'real');
 fs.mkdirSync(path.join(work, 'shots'), { recursive: true });
-const packed = process.argv[3] ?? path.join(root, 'release', 'win-unpacked', 'Circo de Bolso.exe');
+const packed = process.argv[3] ?? path.join(root, 'release', 'win-unpacked', 'Pocket Circus.exe');
 
 const suites = {
   focus: ['focus.cjs', root, work],
