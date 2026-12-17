@@ -34,6 +34,8 @@ O check sai com código 1 quando a tabela de nomes está desatualizada. Leia cad
 | Habilidades e ordem | Ajuste `data/skills.json` (ordem tirada das dicas de `heroes.json`, campo `skills`). Habilidade que mudou de nome interno quebra a sugestão "Próximo ponto de habilidade". |
 | Lembranças das dicas | Lembrança que não existe mais, ou duas dicas que são a mesma lembrança: corrija `data/heroes.json`. |
 | Chefes | Chefe novo ou renomeado: `data/bosses.json`. |
+| Árvore da Troca Estranha | O `write` regrava `data/tree.json` (custos, valores e textos nas 5 línguas). Linha nova ou renomeada: confira `data/perks.json` (`plan`) e as 3 linhas de cada herói em `heroes.json` (`exchange`, nome da linha em português como no jogo); `tests/unit/tree.test.ts` acusa o que não bate. Se o leitor avisar "KV3", o formato binário mudou: ajuste `scripts/mode/kv3.mjs`. |
+| Liberar heróis | Só aviso: o campo `unlock` de `heroes.json` diferente da lista de heróis pagos do jogo. Confira com o Costa e corrija à mão. |
 | Partidas guardadas | Item ou habilidade que o jogo mandou e a tabela não conhece. Depois do `write`, o que continuar desconhecido é coisa nova do modo: investigue com `npm run mode -- dump`. |
 | Itens próprios do modo | Candidatos para as builds. Só entram com o "sim" do Costa. |
 

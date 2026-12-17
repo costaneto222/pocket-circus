@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { extractTree } from './tree.mjs';
 
 const warnings = [];
 const warn = (msg) => {
@@ -306,6 +307,17 @@ class LayeredReader { // first reader that has the file wins (loose files overri
 // Loading KV trees with #base, keeping per-entry origin
 // ---------------------------------------------------------------------------------------------
 const inputs = [];
+function readTrackedBuffer(reader, rel, encoding = 'binary') {
+  const buf = reader.read(rel);
+  inputs.push({
+    file: reader.label(rel),
+    bytes: buf.length,
+    encoding,
+    sha1: crypto.createHash('sha1').update(buf).digest('hex'),
+  });
+  return buf;
+}
+
 function readTracked(reader, rel) {
   const buf = reader.read(rel);
   const { text, encoding } = decode(buf);
@@ -930,6 +942,28 @@ export function extractMode(modeDirArg, baseDirArg) {
       .map((k) => ({ name: k, en: locText('en', [`${k}:n`, k]), ptBr: locText('pt', [`${k}:n`, k]) })),
   };
 
+  // --- Troca Estranha (árvore de melhorias): só existe no pacote do jogo base
+  let tree = null;
+  if (baseReader) {
+    try {
+      tree = extractTree({
+        exists: (rel) => baseReader.exists(rel),
+        read: (rel) => readTrackedBuffer(baseReader, rel),
+        text: (rel) => readTracked(baseReader, rel),
+        loc: (rel) => {
+          const l = loadLoc(baseReader, rel);
+          return (key) => {
+            const lk = key.toLowerCase();
+            return (l.map.get(lk) ?? l.alias.get(lk))?.v ?? null;
+          };
+        },
+      });
+      for (const p of tree.problems) warn(`Troca Estranha: ${p}`);
+    } catch (e) {
+      warn(`Troca Estranha: ${e.message}`);
+    }
+  }
+
   // ---------------------------------------------------------------------------------------------
   // Output
   // ---------------------------------------------------------------------------------------------
@@ -959,6 +993,7 @@ export function extractMode(modeDirArg, baseDirArg) {
       augments: augments.length,
       heroes: heroes.length,
       bosses: bosses.length,
+      treeNodes: tree ? tree.rows.reduce((s, r) => s + r.nodes.length, 0) : 0,
     },
     items,
     heroItems,
@@ -969,6 +1004,7 @@ export function extractMode(modeDirArg, baseDirArg) {
     augments,
     bosses,
     run,
+    tree,
     otherBaseItems,
     inputs: [...new Map(inputs.map((x) => [x.file, x])).values()],
     warnings,

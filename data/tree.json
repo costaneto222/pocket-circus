@@ -1,0 +1,1322 @@
+{
+  "note": "Árvore da Troca Estranha lida do jogo por \"npm run mode -- write\" (não edite à mão). Custo do ponto: first + step × pontos já comprados; max = limite de pontos.",
+  "pointCost": {
+    "first": 20,
+    "step": 2,
+    "max": 80
+  },
+  "rows": [
+    {
+      "id": "power",
+      "names": {
+        "en": "Power",
+        "pt-BR": "Poder",
+        "es-ES": "Poder",
+        "es-419": "Poder",
+        "ru": "Мощь"
+      },
+      "nodes": [
+        {
+          "cost": 1,
+          "type": "bonus_primary_stat",
+          "value": 3,
+          "names": {
+            "en": "Attributes",
+            "pt-BR": "Atributos",
+            "es-ES": "Atributos",
+            "es-419": "Atributos",
+            "ru": "Атрибуты"
+          },
+          "desc": {
+            "en": "+3 to your primary attribute, or a third as much to all attributes for Universal heroes.",
+            "pt-BR": "+3 ao seu atributo primário, ou um terço do valor para todos os atributos de heróis Universais.",
+            "es-ES": "+3 de tu atributo principal o un tercio de esa cantidad de todos los atributos para los héroes universales.",
+            "es-419": "+3 de tu atributo principal o un tercio de esa cantidad de todos los atributos para los héroes universales.",
+            "ru": "+3 к основному атрибуту, или втрое меньше к каждому атрибуту для универсальных героев."
+          }
+        },
+        {
+          "cost": 1,
+          "type": "bonus_primary_stat",
+          "value": 3,
+          "names": {
+            "en": "Attributes",
+            "pt-BR": "Atributos",
+            "es-ES": "Atributos",
+            "es-419": "Atributos",
+            "ru": "Атрибуты"
+          },
+          "desc": {
+            "en": "+3 to your primary attribute, or a third as much to all attributes for Universal heroes.",
+            "pt-BR": "+3 ao seu atributo primário, ou um terço do valor para todos os atributos de heróis Universais.",
+            "es-ES": "+3 de tu atributo principal o un tercio de esa cantidad de todos los atributos para los héroes universales.",
+            "es-419": "+3 de tu atributo principal o un tercio de esa cantidad de todos los atributos para los héroes universales.",
+            "ru": "+3 к основному атрибуту, или втрое меньше к каждому атрибуту для универсальных героев."
+          }
+        },
+        {
+          "cost": 1,
+          "type": "bonus_all_stat",
+          "value": 2,
+          "names": {
+            "en": "All Attributes",
+            "pt-BR": "Todos os Atributos",
+            "es-ES": "Todos los atributos",
+            "es-419": "Todos los atributos",
+            "ru": "Все атрибуты"
+          },
+          "desc": {
+            "en": "+2 to all attributes.",
+            "pt-BR": "+2 a todos os atributos.",
+            "es-ES": "+2 de todos los atributos.",
+            "es-419": "+2 de todos los atributos.",
+            "ru": "+2 ко всем атрибутам."
+          }
+        },
+        {
+          "cost": 3,
+          "type": "starting_enchantment_scroll",
+          "value": 1,
+          "names": {
+            "en": "Starting Augment",
+            "pt-BR": "Aprimoramento Inicial",
+            "es-ES": "Aumento inicial",
+            "es-419": "Aumento inicial",
+            "ru": "Стартовая примочка"
+          },
+          "desc": {
+            "en": "Start each run with a random common Augment for your hero.",
+            "pt-BR": "Começa cada partida com um aprimoramento comum aleatório para o seu herói.",
+            "es-ES": "Empieza cada partida con un aumento común aleatorio para tu héroe.",
+            "es-419": "Empieza cada partida con un aumento común aleatorio para tu héroe.",
+            "ru": "Ваш герой начинает каждую игру со случайной обычной примочкой."
+          }
+        },
+        {
+          "cost": 2,
+          "type": "bonus_primary_stat",
+          "value": 3,
+          "names": {
+            "en": "Attributes",
+            "pt-BR": "Atributos",
+            "es-ES": "Atributos",
+            "es-419": "Atributos",
+            "ru": "Атрибуты"
+          },
+          "desc": {
+            "en": "+3 to your primary attribute, or a third as much to all attributes for Universal heroes.",
+            "pt-BR": "+3 ao seu atributo primário, ou um terço do valor para todos os atributos de heróis Universais.",
+            "es-ES": "+3 de tu atributo principal o un tercio de esa cantidad de todos los atributos para los héroes universales.",
+            "es-419": "+3 de tu atributo principal o un tercio de esa cantidad de todos los atributos para los héroes universales.",
+            "ru": "+3 к основному атрибуту, или втрое меньше к каждому атрибуту для универсальных героев."
+          }
+        },
+        {
+          "cost": 2,
+          "type": "starting_enchantment_scroll_upgrade",
+          "value": 1,
+          "names": {
+            "en": "Starting Augment Upgrade",
+            "pt-BR": "Melhoria do Aprimoramento Inicial",
+            "es-ES": "Mejora del aumento inicial",
+            "es-419": "Mejora del aumento inicial",
+            "ru": "Улучшение стартовой примочки"
+          },
+          "desc": {
+            "en": "Your random starting Augment is upgraded one rarity.",
+            "pt-BR": "O seu aprimoramento inicial aleatório vai uma raridade para cima.",
+            "es-ES": "Tu aumento inicial aleatorio mejora un nivel de rareza.",
+            "es-419": "Tu aumento inicial aleatorio fue mejorado un nivel de rareza.",
+            "ru": "Ваша случайная стартовая примочка имеет следующий уровень редкости."
+          }
+        },
+        {
+          "cost": 2,
+          "type": "bonus_all_stat",
+          "value": 3,
+          "names": {
+            "en": "All Attributes",
+            "pt-BR": "Todos os Atributos",
+            "es-ES": "Todos los atributos",
+            "es-419": "Todos los atributos",
+            "ru": "Все атрибуты"
+          },
+          "desc": {
+            "en": "+3 to all attributes.",
+            "pt-BR": "+3 a todos os atributos.",
+            "es-ES": "+3 de todos los atributos.",
+            "es-419": "+3 de todos los atributos.",
+            "ru": "+3 ко всем атрибутам."
+          }
+        },
+        {
+          "cost": 6,
+          "type": "starting_enchantment_scroll_upgrade",
+          "value": 1,
+          "names": {
+            "en": "Starting Augment Upgrade",
+            "pt-BR": "Melhoria do Aprimoramento Inicial",
+            "es-ES": "Mejora del aumento inicial",
+            "es-419": "Mejora del aumento inicial",
+            "ru": "Улучшение стартовой примочки"
+          },
+          "desc": {
+            "en": "Your random starting Augment is upgraded one rarity.",
+            "pt-BR": "O seu aprimoramento inicial aleatório vai uma raridade para cima.",
+            "es-ES": "Tu aumento inicial aleatorio mejora un nivel de rareza.",
+            "es-419": "Tu aumento inicial aleatorio fue mejorado un nivel de rareza.",
+            "ru": "Ваша случайная стартовая примочка имеет следующий уровень редкости."
+          }
+        }
+      ]
+    },
+    {
+      "id": "resources",
+      "names": {
+        "en": "Resources",
+        "pt-BR": "Recursos",
+        "es-ES": "Recursos",
+        "es-419": "Recursos",
+        "ru": "Ресурсы"
+      },
+      "nodes": [
+        {
+          "cost": 1,
+          "type": "max_health_per_level",
+          "value": 3,
+          "names": {
+            "en": "Vitality",
+            "pt-BR": "Vitalidade",
+            "es-ES": "Vitalidad",
+            "es-419": "Vitalidad",
+            "ru": "Жизненная сила"
+          },
+          "desc": {
+            "en": "+3 max health per level.",
+            "pt-BR": "+3 de vida máxima por nível.",
+            "es-ES": "+3 de vida máxima por nivel.",
+            "es-419": "+3 de salud máx. por nivel.",
+            "ru": "+3 к максимальному здоровью за уровень."
+          }
+        },
+        {
+          "cost": 1,
+          "type": "max_mana_per_level",
+          "value": 3,
+          "names": {
+            "en": "Energy",
+            "pt-BR": "Energia",
+            "es-ES": "Energía",
+            "es-419": "Energía",
+            "ru": "Энергия"
+          },
+          "desc": {
+            "en": "+3 max mana per level.",
+            "pt-BR": "+3 de mana máximo por nível.",
+            "es-ES": "+3 de maná máximo por nivel.",
+            "es-419": "+3 de maná máx. por nivel.",
+            "ru": "+3 к максимальной мане за уровень."
+          }
+        },
+        {
+          "cost": 1,
+          "type": "potion_effectiveness",
+          "value": 5,
+          "names": {
+            "en": "Potent Potions",
+            "pt-BR": "Poções Potentes",
+            "es-ES": "Pociones potentes",
+            "es-419": "Pociones potentes",
+            "ru": "Заряженные зелья"
+          },
+          "desc": {
+            "en": "Potions are 5% more effective.",
+            "pt-BR": "Poções são 5% mais eficazes.",
+            "es-ES": "Las pociones son un 5 % más eficaces.",
+            "es-419": "Las pociones son un 5 % más eficaces.",
+            "ru": "Зелья на 5% эффективнее."
+          }
+        },
+        {
+          "cost": 3,
+          "type": "starting_life",
+          "value": 1,
+          "names": {
+            "en": "Extra Life",
+            "pt-BR": "❤ Adicional",
+            "es-ES": "Vida extra",
+            "es-419": "Vida extra",
+            "ru": "Дополнительная жизнь"
+          },
+          "desc": {
+            "en": "Start each run with 1 additional life.",
+            "pt-BR": "Começa cada partida com 1 ❤ adicional.",
+            "es-ES": "Empieza cada partida con 1 vida extra.",
+            "es-419": "Empieza cada partida con 1 vida adicional.",
+            "ru": "+1 жизнь в начале каждой игры."
+          }
+        },
+        {
+          "cost": 2,
+          "type": "potion_effectiveness",
+          "value": 10,
+          "names": {
+            "en": "Potent Potions",
+            "pt-BR": "Poções Potentes",
+            "es-ES": "Pociones potentes",
+            "es-419": "Pociones potentes",
+            "ru": "Заряженные зелья"
+          },
+          "desc": {
+            "en": "Potions are 10% more effective.",
+            "pt-BR": "Poções são 10% mais eficazes.",
+            "es-ES": "Las pociones son un 10 % más eficaces.",
+            "es-419": "Las pociones son un 10 % más eficaces.",
+            "ru": "Зелья на 10% эффективнее."
+          }
+        },
+        {
+          "cost": 2,
+          "type": "max_mana_per_level",
+          "value": 6,
+          "names": {
+            "en": "Energy",
+            "pt-BR": "Energia",
+            "es-ES": "Energía",
+            "es-419": "Energía",
+            "ru": "Энергия"
+          },
+          "desc": {
+            "en": "+6 max mana per level.",
+            "pt-BR": "+6 de mana máximo por nível.",
+            "es-ES": "+6 de maná máximo por nivel.",
+            "es-419": "+6 de maná máx. por nivel.",
+            "ru": "+6 к максимальной мане за уровень."
+          }
+        },
+        {
+          "cost": 2,
+          "type": "max_health_per_level",
+          "value": 6,
+          "names": {
+            "en": "Vitality",
+            "pt-BR": "Vitalidade",
+            "es-ES": "Vitalidad",
+            "es-419": "Vitalidad",
+            "ru": "Жизненная сила"
+          },
+          "desc": {
+            "en": "+6 max health per level.",
+            "pt-BR": "+6 de vida máxima por nível.",
+            "es-ES": "+6 de vida máxima por nivel.",
+            "es-419": "+6 de salud máx. por nivel.",
+            "ru": "+6 к максимальному здоровью за уровень."
+          }
+        },
+        {
+          "cost": 6,
+          "type": "max_life_starting_life",
+          "value": 1,
+          "names": {
+            "en": "Extra Max Life",
+            "pt-BR": "❤ Máximo Adicional",
+            "es-ES": "Vida máxima adicional",
+            "es-419": "Vida máx. adicional",
+            "ru": "Повышенный запас жизней"
+          },
+          "desc": {
+            "en": "+1 max life, and start each run with 1 additional life.",
+            "pt-BR": "+1 ❤ máximo, e começa cada rodada com 1 ❤ adicional.",
+            "es-ES": "+1 vida máxima, y empieza cada ronda con 1 vida adicional.",
+            "es-419": "+1 de vida máxima, e iniciar cada ronda con 1 de vida adicional.",
+            "ru": "+1 к максимуму жизней и +1 жизнь в начале каждой игры."
+          }
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "names": {
+        "en": "Attack",
+        "pt-BR": "Ataque",
+        "es-ES": "Ataque",
+        "es-419": "Atacar",
+        "ru": "Атака"
+      },
+      "nodes": [
+        {
+          "cost": 1,
+          "type": "bonus_attack_damage",
+          "value": 4,
+          "names": {
+            "en": "Attack Damage",
+            "pt-BR": "Dano de Ataque",
+            "es-ES": "Daño de ataque",
+            "es-419": "Daño de ataque",
+            "ru": "Урон от атак"
+          },
+          "desc": {
+            "en": "+4 attack damage.",
+            "pt-BR": "+4 de dano de ataque.",
+            "es-ES": "+4 de daño de ataque.",
+            "es-419": "+4 de daño de ataque.",
+            "ru": "+4 к урону от атак."
+          }
+        },
+        {
+          "cost": 1,
+          "type": "bonus_attack_speed",
+          "value": 5,
+          "names": {
+            "en": "Attack Speed",
+            "pt-BR": "Velocidade de Ataque",
+            "es-ES": "Velocidad de ataque",
+            "es-419": "Velocidad de ataque",
+            "ru": "Скорость атаки"
+          },
+          "desc": {
+            "en": "+5 attack speed.",
+            "pt-BR": "+5 de velocidade de ataque.",
+            "es-ES": "+5 de velocidad de ataque.",
+            "es-419": "+5 de velocidad de ataque.",
+            "ru": "+5 к скорости атаки."
+          }
+        },
+        {
+          "cost": 1,
+          "type": "bonus_attack_damage",
+          "value": 3,
+          "names": {
+            "en": "Attack Damage",
+            "pt-BR": "Dano de Ataque",
+            "es-ES": "Daño de ataque",
+            "es-419": "Daño de ataque",
+            "ru": "Урон от атак"
+          },
+          "desc": {
+            "en": "+3 attack damage.",
+            "pt-BR": "+3 de dano de ataque.",
+            "es-ES": "+3 de daño de ataque.",
+            "es-419": "+3 de daño de ataque.",
+            "ru": "+3 к урону от атак."
+          }
+        },
+        {
+          "cost": 3,
+          "type": "bonus_attack_range",
+          "value": 80,
+          "names": {
+            "en": "Attack Range",
+            "pt-BR": "Alcance de Ataque",
+            "es-ES": "Alcance de ataque",
+            "es-419": "Alcance de ataque",
+            "ru": "Дальность атаки"
+          },
+          "desc": {
+            "en": "+80 attack range. Melee heroes gain half.",
+            "pt-BR": "+80 unidades de alcance de ataque. Metade para heróis corpo a corpo.",
+            "es-ES": "+80 de alcance de ataque. Los héroes cuerpo a cuerpo obtienen la mitad.",
+            "es-419": "+80 de alcance de lanzamiento. Héroes cuerpo a cuerpo obtienen la mitad.",
+            "ru": "+80 к дальности атаки. Герои ближнего боя получают половину."
+          }
+        },
+        {
+          "cost": 2,
+          "type": "bonus_attack_speed",
+          "value": 10,
+          "names": {
+            "en": "Attack Speed",
+            "pt-BR": "Velocidade de Ataque",
+            "es-ES": "Velocidad de ataque",
+            "es-419": "Velocidad de ataque",
+            "ru": "Скорость атаки"
+          },
+          "desc": {
+            "en": "+10 attack speed.",
+            "pt-BR": "+10 de velocidade de ataque.",
+            "es-ES": "+10 de velocidad de ataque.",
+            "es-419": "+10 de velocidad de ataque.",
+            "ru": "+10 к скорости атаки."
+          }
+        },
+        {
+          "cost": 2,
+          "type": "bonus_attack_damage",
+          "value": 8,
+          "names": {
+            "en": "Attack Damage",
+            "pt-BR": "Dano de Ataque",
+            "es-ES": "Daño de ataque",
+            "es-419": "Daño de ataque",
+            "ru": "Урон от атак"
+          },
+          "desc": {
+            "en": "+8 attack damage.",
+            "pt-BR": "+8 de dano de ataque.",
+            "es-ES": "+8 de daño de ataque.",
+            "es-419": "+8 de daño de ataque.",
+            "ru": "+8 к урону от атак."
+          }
+        },
+        {
+          "cost": 2,
+          "type": "bonus_attack_speed_pct",
+          "value": 5,
+          "names": {
+            "en": "Greater Attack Speed",
+            "pt-BR": "Grande Velocidade de Ataque",
+            "es-ES": "Más velocidad de ataque",
+            "es-419": "Más velocidad de ataque",
+            "ru": "Больше скорости атаки"
+          },
+          "desc": {
+            "en": "+5% attack speed.",
+            "pt-BR": "+5% de velocidade de ataque.",
+            "es-ES": "+5 % de velocidad de ataque.",
+            "es-419": "+5 % de velocidad de ataque.",
+            "ru": "+5% к скорости атаки."
+          }
+        },
+        {
+          "cost": 6,
+          "type": "bonus_lifesteal",
+          "value": 8,
+          "names": {
+            "en": "Lifesteal",
+            "pt-BR": "Roubo de Vida",
+            "es-ES": "Robo de vida",
+            "es-419": "Robo de vida",
+            "ru": "Вампиризм"
+          },
+          "desc": {
+            "en": "+8% lifesteal.",
+            "pt-BR": "+8% de roubo de vida.",
+            "es-ES": "+8 % de robo de vida.",
+            "es-419": "+8 % de robo de vida.",
+            "ru": "+8% к вампиризму."
+          }
+        }
+      ]
+    },
+    {
+      "id": "spells",
+      "names": {
+        "en": "Spells",
+        "pt-BR": "Habilidades",
+        "es-ES": "Hechizos",
+        "es-419": "Hechizos",
+        "ru": "Заклинания"
+      },
+      "nodes": [
+        {
+          "cost": 1,
+          "type": "bonus_cast_range",
+          "value": 40,
+          "names": {
+            "en": "Cast Range",
+            "pt-BR": "Alcance de Uso",
+            "es-ES": "Alcance de lanzamiento",
+            "es-419": "Alcance de lanzamiento",
+            "ru": "Дальность заклинаний"
+          },
+          "desc": {
+            "en": "+40 cast range.",
+            "pt-BR": "+40 unidades de alcance de uso.",
+            "es-ES": "+40 de alcance de lanzamiento.",
+            "es-419": "+40 de alcance de lanzamiento.",
+            "ru": "+40 к дальности заклинаний."
+          }
+        },
+        {
+          "cost": 1,
+          "type": "bonus_spell_amp",
+          "value": 2,
+          "names": {
+            "en": "Spell Amplification",
+            "pt-BR": "Amplificação Arcana",
+            "es-ES": "Amplificación de hechizos",
+            "es-419": "Otorga amplificaciones de hechizo.",
+            "ru": "Урон от заклинаний"
+          },
+          "desc": {
+            "en": "+2% spell amplification.",
+            "pt-BR": "+2% de amplificação arcana.",
+            "es-ES": "+2 % de amplificación de hechizos.",
+            "es-419": "+2 % de amplificación de hechizo.",
+            "ru": "+2% к урону от заклинаний."
+          }
+        },
+        {
+          "cost": 1,
+          "type": "bonus_cast_range",
+          "value": 40,
+          "names": {
+            "en": "Cast Range",
+            "pt-BR": "Alcance de Uso",
+            "es-ES": "Alcance de lanzamiento",
+            "es-419": "Alcance de lanzamiento",
+            "ru": "Дальность заклинаний"
+          },
+          "desc": {
+            "en": "+40 cast range.",
+            "pt-BR": "+40 unidades de alcance de uso.",
+            "es-ES": "+40 de alcance de lanzamiento.",
+            "es-419": "+40 de alcance de lanzamiento.",
+            "ru": "+40 к дальности заклинаний."
+          }
+        },
+        {
+          "cost": 3,
+          "type": "cooldown_reduction",
+          "value": 5,
+          "names": {
+            "en": "Cooldown Reduction",
+            "pt-BR": "Redução de Intervalo Entre Usos",
+            "es-ES": "Reducción del tiempo de recarga",
+            "es-419": "Reducción de tiempo de recarga",
+            "ru": "Уменьшение перезарядок"
+          },
+          "desc": {
+            "en": "+5% cooldown reduction.",
+            "pt-BR": "+5% de redução de intervalos entre usos.",
+            "es-ES": "+5 % de reducción del tiempo de recarga.",
+            "es-419": "+5 % de reducción de tiempo de recarga.",
+            "ru": "+5% к уменьшению перезарядок."
+          }
+        },
+        {
+          "cost": 2,
+          "type": "bonus_spell_amp",
+          "value": 2,
+          "names": {
+            "en": "Spell Amplification",
+            "pt-BR": "Amplificação Arcana",
+            "es-ES": "Amplificación de hechizos",
+            "es-419": "Otorga amplificaciones de hechizo.",
+            "ru": "Урон от заклинаний"
+          },
+          "desc": {
+            "en": "+2% spell amplification.",
+            "pt-BR": "+2% de amplificação arcana.",
+            "es-ES": "+2 % de amplificación de hechizos.",
+            "es-419": "+2 % de amplificación de hechizo.",
+            "ru": "+2% к урону от заклинаний."
+          }
+        },
+        {
+          "cost": 4,
+          "type": "bonus_aoe",
+          "value": 50,
+          "names": {
+            "en": "Area of Effect",
+            "pt-BR": "Área de Efeito",
+            "es-ES": "Área de efecto",
+            "es-419": "Área de efecto",
+            "ru": "Радиус заклинаний"
+          },
+          "desc": {
+            "en": "+50 AoE bonus.",
+            "pt-BR": "+50 unidades de área de efeito adicional.",
+            "es-ES": "+50 de bonificación del área de efecto.",
+            "es-419": "+50 de área de efecto adicional.",
+            "ru": "+50 к радиусу заклинаний."
+          }
+        },
+        {
+          "cost": 2,
+          "type": "bonus_spell_amp",
+          "value": 2,
+          "names": {
+            "en": "Spell Amplification",
+            "pt-BR": "Amplificação Arcana",
+            "es-ES": "Amplificación de hechizos",
+            "es-419": "Otorga amplificaciones de hechizo.",
+            "ru": "Урон от заклинаний"
+          },
+          "desc": {
+            "en": "+2% spell amplification.",
+            "pt-BR": "+2% de amplificação arcana.",
+            "es-ES": "+2 % de amplificación de hechizos.",
+            "es-419": "+2 % de amplificación de hechizo.",
+            "ru": "+2% к урону от заклинаний."
+          }
+        },
+        {
+          "cost": 6,
+          "type": "bonus_spell_lifesteal",
+          "value": 8,
+          "names": {
+            "en": "Spell Lifesteal",
+            "pt-BR": "Roubo de Vida Arcano",
+            "es-ES": "Robo de vida por hechizo",
+            "es-419": "Robo de vida por hechizo",
+            "ru": "Вампиризм заклинаниями"
+          },
+          "desc": {
+            "en": "+8% spell lifesteal.",
+            "pt-BR": "+8% de roubo de vida arcano.",
+            "es-ES": "+8 % de robo de vida por hechizo.",
+            "es-419": "+8 % de robo de vida por hechizo.",
+            "ru": "+8% к вампиризму заклинаниями."
+          }
+        }
+      ]
+    },
+    {
+      "id": "survival",
+      "names": {
+        "en": "Survival",
+        "pt-BR": "Sobrevivência",
+        "es-ES": "Supervivencia",
+        "es-419": "Supervivencia",
+        "ru": "Выживание"
+      },
+      "nodes": [
+        {
+          "cost": 1,
+          "type": "bonus_magic_resistance",
+          "value": 2,
+          "names": {
+            "en": "Magic Resistance",
+            "pt-BR": "Resistência Mágica",
+            "es-ES": "Resistencia a la magia",
+            "es-419": "Resistencia a la magia",
+            "ru": "Сопротивление магии"
+          },
+          "desc": {
+            "en": "+2% magic resistance.",
+            "pt-BR": "+2% de resistência mágica.",
+            "es-ES": "+2 % de resistencia a la magia.",
+            "es-419": "+2 % de resistencia mágica.",
+            "ru": "+2% к сопротивлению магии."
+          }
+        },
+        {
+          "cost": 1,
+          "type": "bonus_movement_speed",
+          "value": 4,
+          "names": {
+            "en": "Swiftness",
+            "pt-BR": "Rapidez",
+            "es-ES": "Rapidez",
+            "es-419": "Rapidez",
+            "ru": "Проворство"
+          },
+          "desc": {
+            "en": "+4 movement speed.",
+            "pt-BR": "+4 de velocidade de movimento.",
+            "es-ES": "+4 de velocidad de movimiento.",
+            "es-419": "+4 de velocidad de movimiento.",
+            "ru": "+4 к скорости передвижения."
+          }
+        },
+        {
+          "cost": 1,
+          "type": "bonus_armor",
+          "value": 2,
+          "names": {
+            "en": "Armor",
+            "pt-BR": "Armadura",
+            "es-ES": "Armadura",
+            "es-419": "Armadura",
+            "ru": "Броня"
+          },
+          "desc": {
+            "en": "+2 armor.",
+            "pt-BR": "+2 de armadura.",
+            "es-ES": "+2 de armadura.",
+            "es-419": "+2 de armadura.",
+            "ru": "+2 к броне."
+          }
+        },
+        {
+          "cost": 3,
+          "type": "bonus_evasion",
+          "value": 4,
+          "names": {
+            "en": "Evasion",
+            "pt-BR": "Esquiva",
+            "es-ES": "Evasión",
+            "es-419": "Evasión",
+            "ru": "Уклонение"
+          },
+          "desc": {
+            "en": "+4% evasion.",
+            "pt-BR": "+4% de esquiva.",
+            "es-ES": "+4 % de evasión.",
+            "es-419": "+4 % de evasión.",
+            "ru": "+4% к уклонению."
+          }
+        },
+        {
+          "cost": 2,
+          "type": "bonus_movement_speed",
+          "value": 4,
+          "names": {
+            "en": "Swiftness",
+            "pt-BR": "Rapidez",
+            "es-ES": "Rapidez",
+            "es-419": "Rapidez",
+            "ru": "Проворство"
+          },
+          "desc": {
+            "en": "+4 movement speed.",
+            "pt-BR": "+4 de velocidade de movimento.",
+            "es-ES": "+4 de velocidad de movimiento.",
+            "es-419": "+4 de velocidad de movimiento.",
+            "ru": "+4 к скорости передвижения."
+          }
+        },
+        {
+          "cost": 2,
+          "type": "bonus_magic_resistance",
+          "value": 4,
+          "names": {
+            "en": "Magic Resistance",
+            "pt-BR": "Resistência Mágica",
+            "es-ES": "Resistencia a la magia",
+            "es-419": "Resistencia a la magia",
+            "ru": "Сопротивление магии"
+          },
+          "desc": {
+            "en": "+4% magic resistance.",
+            "pt-BR": "+4% de resistência mágica.",
+            "es-ES": "+4 % de resistencia a la magia.",
+            "es-419": "+4 % de resistencia mágica.",
+            "ru": "+4% к сопротивлению магии."
+          }
+        },
+        {
+          "cost": 2,
+          "type": "bonus_movement_speed",
+          "value": 4,
+          "names": {
+            "en": "Swiftness",
+            "pt-BR": "Rapidez",
+            "es-ES": "Rapidez",
+            "es-419": "Rapidez",
+            "ru": "Проворство"
+          },
+          "desc": {
+            "en": "+4 movement speed.",
+            "pt-BR": "+4 de velocidade de movimento.",
+            "es-ES": "+4 de velocidad de movimiento.",
+            "es-419": "+4 de velocidad de movimiento.",
+            "ru": "+4 к скорости передвижения."
+          }
+        },
+        {
+          "cost": 6,
+          "type": "bonus_movement_speed_pct",
+          "value": 5,
+          "names": {
+            "en": "Greater Swiftness",
+            "pt-BR": "Grande Rapidez",
+            "es-ES": "Más rapidez",
+            "es-419": "Más rapidez",
+            "ru": "Больше проворства"
+          },
+          "desc": {
+            "en": "+5% movement speed.",
+            "pt-BR": "+5% de velocidade de movimento.",
+            "es-ES": "+5 % de velocidad de movimiento.",
+            "es-419": "+5 % de velocidad de movimiento.",
+            "ru": "+5% к скорости передвижения."
+          }
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "names": {
+        "en": "Shop",
+        "pt-BR": "Loja",
+        "es-ES": "Tienda",
+        "es-419": "Tienda",
+        "ru": "Лавка"
+      },
+      "nodes": [
+        {
+          "cost": 1,
+          "type": "bonus_starting_gold",
+          "value": 25,
+          "names": {
+            "en": "Starting Gold",
+            "pt-BR": "Ouro inicial",
+            "es-ES": "Oro inicial",
+            "es-419": "Oro inicial",
+            "ru": "Стартовое золото"
+          },
+          "desc": {
+            "en": "Start each run with 25 additional gold.",
+            "pt-BR": "Começa cada partida com mais 25 de ouro.",
+            "es-ES": "Empieza cada partida con 25 de oro adicional.",
+            "es-419": "Empieza cada partida con 25 de oro adicional.",
+            "ru": "+25 к золоту в начале каждой игры."
+          }
+        },
+        {
+          "cost": 1,
+          "type": "shop_reroll_cost",
+          "value": 5,
+          "names": {
+            "en": "Cheaper Rerolls",
+            "pt-BR": "Renovações Acessíveis",
+            "es-ES": "Renovaciones más baratas",
+            "es-419": "Renovaciones más baratas",
+            "ru": "Замены дешевле"
+          },
+          "desc": {
+            "en": "Shop rerolls cost 5% less.",
+            "pt-BR": "Renovações da loja custam 5% a menos.",
+            "es-ES": "Las renovaciones de la tienda cuestan un 5 % menos.",
+            "es-419": "Las renovaciones de tienda cuestan un 5 % menos.",
+            "ru": "Замены товаров в лавке стоят на 5% дешевле."
+          }
+        },
+        {
+          "cost": 1,
+          "type": "bonus_starting_gold",
+          "value": 25,
+          "names": {
+            "en": "Starting Gold",
+            "pt-BR": "Ouro inicial",
+            "es-ES": "Oro inicial",
+            "es-419": "Oro inicial",
+            "ru": "Стартовое золото"
+          },
+          "desc": {
+            "en": "Start each run with 25 additional gold.",
+            "pt-BR": "Começa cada partida com mais 25 de ouro.",
+            "es-ES": "Empieza cada partida con 25 de oro adicional.",
+            "es-419": "Empieza cada partida con 25 de oro adicional.",
+            "ru": "+25 к золоту в начале каждой игры."
+          }
+        },
+        {
+          "cost": 3,
+          "type": "limited_time_offer_slot",
+          "value": 1,
+          "names": {
+            "en": "Extra Limited Offer",
+            "pt-BR": "Nova Oferta Limitada",
+            "es-ES": "Oferta limitada adicional",
+            "es-419": "Oferta limitada adicional",
+            "ru": "Ограниченное предложение"
+          },
+          "desc": {
+            "en": "The shop offers one additional Limited Offer.",
+            "pt-BR": "A loja oferece uma oferta limitada adicional.",
+            "es-ES": "La tienda tiene una oferta limitada adicional.",
+            "es-419": "La tienda tiene una oferta limitada adicional.",
+            "ru": "В лавке появляется ещё одно ограниченное предложение."
+          }
+        },
+        {
+          "cost": 2,
+          "type": "shop_free_reroll",
+          "value": 1,
+          "names": {
+            "en": "Free Reroll",
+            "pt-BR": "Renovação Gratuita",
+            "es-ES": "Renovación gratuita",
+            "es-419": "Renovación gratis",
+            "ru": "Бесплатная замена"
+          },
+          "desc": {
+            "en": "Gain 1 free shop reroll per run.",
+            "pt-BR": "Ganha 1 renovação gratuita na loja por partida.",
+            "es-ES": "Consigue 1 renovación gratuita de la tienda cada partida.",
+            "es-419": "Obtén 1 renovación gratis de la tienda gratis por partida.",
+            "ru": "1 бесплатная замена товаров в лавке на каждую игру."
+          }
+        },
+        {
+          "cost": 2,
+          "type": "bonus_starting_gold",
+          "value": 50,
+          "names": {
+            "en": "Starting Gold",
+            "pt-BR": "Ouro inicial",
+            "es-ES": "Oro inicial",
+            "es-419": "Oro inicial",
+            "ru": "Стартовое золото"
+          },
+          "desc": {
+            "en": "Start each run with 50 additional gold.",
+            "pt-BR": "Começa cada partida com mais 50 de ouro.",
+            "es-ES": "Empieza cada partida con 50 de oro adicional.",
+            "es-419": "Empieza cada partida con 50 de oro adicional.",
+            "ru": "+50 к золоту в начале каждой игры."
+          }
+        },
+        {
+          "cost": 2,
+          "type": "shop_free_reroll",
+          "value": 1,
+          "names": {
+            "en": "Free Reroll",
+            "pt-BR": "Renovação Gratuita",
+            "es-ES": "Renovación gratuita",
+            "es-419": "Renovación gratis",
+            "ru": "Бесплатная замена"
+          },
+          "desc": {
+            "en": "Gain 1 free shop reroll per run.",
+            "pt-BR": "Ganha 1 renovação gratuita na loja por partida.",
+            "es-ES": "Consigue 1 renovación gratuita de la tienda cada partida.",
+            "es-419": "Obtén 1 renovación gratis de la tienda gratis por partida.",
+            "ru": "1 бесплатная замена товаров в лавке на каждую игру."
+          }
+        },
+        {
+          "cost": 6,
+          "type": "shop_item_slot",
+          "value": 1,
+          "names": {
+            "en": "Extra Shop Slot",
+            "pt-BR": "Espaço Adicional na Loja",
+            "es-ES": "Espacio de la tienda adicional",
+            "es-419": "Espacio de la tienda adicional",
+            "ru": "Ячейка в лавке"
+          },
+          "desc": {
+            "en": "The shop offers one additional item.",
+            "pt-BR": "A loja oferece um item adicional.",
+            "es-ES": "La tienda ofrece un objeto adicional.",
+            "es-419": "La tienda ofrece un objeto adicional.",
+            "ru": "В лавке появляется ещё один предмет."
+          }
+        }
+      ]
+    },
+    {
+      "id": "discounts",
+      "names": {
+        "en": "Discounts",
+        "pt-BR": "Descontos",
+        "es-ES": "Descuentos",
+        "es-419": "Descuentos",
+        "ru": "Скидки"
+      },
+      "nodes": [
+        {
+          "cost": 1,
+          "type": "shop_discount_amount",
+          "value": 1,
+          "names": {
+            "en": "Bigger Discounts",
+            "pt-BR": "Descontos Maiores",
+            "es-ES": "Mayores descuentos",
+            "es-419": "Mayores descuentos",
+            "ru": "Скидки крупнее"
+          },
+          "desc": {
+            "en": "Discounted shop items are an additional 1% off.",
+            "pt-BR": "Aplica mais 1% ao desconto de itens em oferta na loja.",
+            "es-ES": "Los objetos con descuento de la tienda tienen una rebaja adicional del 1 %.",
+            "es-419": "Los objetos con descuento de la tienda tienen una rebaja adicional del 1 %.",
+            "ru": "Увеличивает скидки в лавке ещё на 1%."
+          }
+        },
+        {
+          "cost": 1,
+          "type": "augment_cost",
+          "value": 1,
+          "names": {
+            "en": "Cheaper Augments",
+            "pt-BR": "Aprimoramentos Acessíveis",
+            "es-ES": "Aumentos más baratos",
+            "es-419": "Aumentos más baratos",
+            "ru": "Примочки дешевле"
+          },
+          "desc": {
+            "en": "Augments in the shop cost 1% less gold.",
+            "pt-BR": "Aprimoramentos na loja custam 1% a menos de ouro.",
+            "es-ES": "Los aumentos de la tienda cuestan un 1 % menos de oro.",
+            "es-419": "Los aumentos de la tienda cuestan un 1 % menos de oro.",
+            "ru": "Примочки в лавке стоят на 1% дешевле."
+          }
+        },
+        {
+          "cost": 1,
+          "type": "shop_discount_amount",
+          "value": 1,
+          "names": {
+            "en": "Bigger Discounts",
+            "pt-BR": "Descontos Maiores",
+            "es-ES": "Mayores descuentos",
+            "es-419": "Mayores descuentos",
+            "ru": "Скидки крупнее"
+          },
+          "desc": {
+            "en": "Discounted shop items are an additional 1% off.",
+            "pt-BR": "Aplica mais 1% ao desconto de itens em oferta na loja.",
+            "es-ES": "Los objetos con descuento de la tienda tienen una rebaja adicional del 1 %.",
+            "es-419": "Los objetos con descuento de la tienda tienen una rebaja adicional del 1 %.",
+            "ru": "Увеличивает скидки в лавке ещё на 1%."
+          }
+        },
+        {
+          "cost": 3,
+          "type": "life_cost",
+          "value": 15,
+          "names": {
+            "en": "Cheaper Lives",
+            "pt-BR": "❤ Acessível",
+            "es-ES": "Vidas más baratas",
+            "es-419": "Vidas más baratas",
+            "ru": "Жизни дешевле"
+          },
+          "desc": {
+            "en": "Lives cost 15% less.",
+            "pt-BR": "❤ custa 15% a menos.",
+            "es-ES": "Las vidas cuestan un 15 % menos.",
+            "es-419": "Las vidas cuestan un 15 % menos.",
+            "ru": "Жизни в лавке стоят на 15% дешевле."
+          }
+        },
+        {
+          "cost": 2,
+          "type": "augment_cost",
+          "value": 2,
+          "names": {
+            "en": "Cheaper Augments",
+            "pt-BR": "Aprimoramentos Acessíveis",
+            "es-ES": "Aumentos más baratos",
+            "es-419": "Aumentos más baratos",
+            "ru": "Примочки дешевле"
+          },
+          "desc": {
+            "en": "Augments in the shop cost 2% less gold.",
+            "pt-BR": "Aprimoramentos na loja custam 2% a menos de ouro.",
+            "es-ES": "Los aumentos de la tienda cuestan un 2 % menos de oro.",
+            "es-419": "Los aumentos de la tienda cuestan un 2 % menos de oro.",
+            "ru": "Примочки в лавке стоят на 2% дешевле."
+          }
+        },
+        {
+          "cost": 2,
+          "type": "shop_discount_amount",
+          "value": 3,
+          "names": {
+            "en": "Bigger Discounts",
+            "pt-BR": "Descontos Maiores",
+            "es-ES": "Mayores descuentos",
+            "es-419": "Mayores descuentos",
+            "ru": "Скидки крупнее"
+          },
+          "desc": {
+            "en": "Discounted shop items are an additional 3% off.",
+            "pt-BR": "Aplica mais 3% ao desconto de itens em oferta na loja.",
+            "es-ES": "Los objetos con descuento de la tienda tienen una rebaja adicional del 3 %.",
+            "es-419": "Los objetos con descuento de la tienda tienen una rebaja adicional del 3 %.",
+            "ru": "Увеличивает скидки в лавке ещё на 3%."
+          }
+        },
+        {
+          "cost": 2,
+          "type": "augment_cost",
+          "value": 2,
+          "names": {
+            "en": "Cheaper Augments",
+            "pt-BR": "Aprimoramentos Acessíveis",
+            "es-ES": "Aumentos más baratos",
+            "es-419": "Aumentos más baratos",
+            "ru": "Примочки дешевле"
+          },
+          "desc": {
+            "en": "Augments in the shop cost 2% less gold.",
+            "pt-BR": "Aprimoramentos na loja custam 2% a menos de ouro.",
+            "es-ES": "Los aumentos de la tienda cuestan un 2 % menos de oro.",
+            "es-419": "Los aumentos de la tienda cuestan un 2 % menos de oro.",
+            "ru": "Примочки в лавке стоят на 2% дешевле."
+          }
+        },
+        {
+          "cost": 6,
+          "type": "shop_discount_item",
+          "value": 50,
+          "names": {
+            "en": "More Discounts",
+            "pt-BR": "Mais Descontos",
+            "es-ES": "Más descuentos",
+            "es-419": "Más descuentos",
+            "ru": "Больше скидок"
+          },
+          "desc": {
+            "en": "50% chance for each shop roll to discount an additional item.",
+            "pt-BR": "50% de chance de cada loja ter um desconto em um item adicional.",
+            "es-ES": "Cada renovación de la tienda tiene una probabilidad del 50 % de ofrecer un objeto adicional con descuento.",
+            "es-419": "Cada renovación de la tienda tiene una probabilidad del 50 % de ofrecer un objeto adicional con descuento.",
+            "ru": "Шанс в 50% получить на одну скидку больше при замене товаров в лавке."
+          }
+        }
+      ]
+    },
+    {
+      "id": "fortune",
+      "names": {
+        "en": "Fortune",
+        "pt-BR": "Sorte",
+        "es-ES": "Fortuna",
+        "es-419": "Fortuna",
+        "ru": "Везение"
+      },
+      "nodes": [
+        {
+          "cost": 1,
+          "type": "luck_increase",
+          "value": 4,
+          "names": {
+            "en": "Lucky Charm",
+            "pt-BR": "Amuleto da Sorte",
+            "es-ES": "Amuleto de la suerte",
+            "es-419": "Amuleto de la Suerte",
+            "ru": "Талисман удачи"
+          },
+          "desc": {
+            "en": "More luck.",
+            "pt-BR": "Mais sorte.",
+            "es-ES": "Más suerte.",
+            "es-419": "Más suerte.",
+            "ru": "Больше удачи."
+          }
+        },
+        {
+          "cost": 1,
+          "type": "luck_increase",
+          "value": 4,
+          "names": {
+            "en": "Lucky Charm",
+            "pt-BR": "Amuleto da Sorte",
+            "es-ES": "Amuleto de la suerte",
+            "es-419": "Amuleto de la Suerte",
+            "ru": "Талисман удачи"
+          },
+          "desc": {
+            "en": "More luck.",
+            "pt-BR": "Mais sorte.",
+            "es-ES": "Más suerte.",
+            "es-419": "Más suerte.",
+            "ru": "Больше удачи."
+          }
+        },
+        {
+          "cost": 1,
+          "type": "luck_increase",
+          "value": 4,
+          "names": {
+            "en": "Lucky Charm",
+            "pt-BR": "Amuleto da Sorte",
+            "es-ES": "Amuleto de la suerte",
+            "es-419": "Amuleto de la Suerte",
+            "ru": "Талисман удачи"
+          },
+          "desc": {
+            "en": "More luck.",
+            "pt-BR": "Mais sorte.",
+            "es-ES": "Más suerte.",
+            "es-419": "Más suerte.",
+            "ru": "Больше удачи."
+          }
+        },
+        {
+          "cost": 3,
+          "type": "legendary_augment_chance",
+          "value": 1,
+          "names": {
+            "en": "Legendary Augments",
+            "pt-BR": "Aprimoramentos Lendários",
+            "es-ES": "Aumentos legendarios",
+            "es-419": "Aumentos legendarios",
+            "ru": "Легендарные примочки"
+          },
+          "desc": {
+            "en": "Doubles chance for Augments to be Legendary.",
+            "pt-BR": "Dobra a chance de obter aprimoramentos lendários.",
+            "es-ES": "Las probabilidades de que los aumentos sean legendarios se duplican.",
+            "es-419": "Las probabilidades de que los aumentos sean legendarios se duplican.",
+            "ru": "Удваивает шанс найти примочку легендарной редкости."
+          }
+        },
+        {
+          "cost": 2,
+          "type": "luck_increase",
+          "value": 8,
+          "names": {
+            "en": "Lucky Charm",
+            "pt-BR": "Amuleto da Sorte",
+            "es-ES": "Amuleto de la suerte",
+            "es-419": "Amuleto de la Suerte",
+            "ru": "Талисман удачи"
+          },
+          "desc": {
+            "en": "Even more luck.",
+            "pt-BR": "Ainda mais sorte.",
+            "es-ES": "Aún más suerte.",
+            "es-419": "Aún más suerte.",
+            "ru": "Ещё больше удачи."
+          }
+        },
+        {
+          "cost": 2,
+          "type": "luck_increase",
+          "value": 8,
+          "names": {
+            "en": "Lucky Charm",
+            "pt-BR": "Amuleto da Sorte",
+            "es-ES": "Amuleto de la suerte",
+            "es-419": "Amuleto de la Suerte",
+            "ru": "Талисман удачи"
+          },
+          "desc": {
+            "en": "Even more luck.",
+            "pt-BR": "Ainda mais sorte.",
+            "es-ES": "Aún más suerte.",
+            "es-419": "Aún más suerte.",
+            "ru": "Ещё больше удачи."
+          }
+        },
+        {
+          "cost": 2,
+          "type": "luck_increase",
+          "value": 8,
+          "names": {
+            "en": "Lucky Charm",
+            "pt-BR": "Amuleto da Sorte",
+            "es-ES": "Amuleto de la suerte",
+            "es-419": "Amuleto de la Suerte",
+            "ru": "Талисман удачи"
+          },
+          "desc": {
+            "en": "Even more luck.",
+            "pt-BR": "Ainda mais sorte.",
+            "es-ES": "Aún más suerte.",
+            "es-419": "Aún más suerte.",
+            "ru": "Ещё больше удачи."
+          }
+        },
+        {
+          "cost": 6,
+          "type": "augment_frequency",
+          "value": 1,
+          "names": {
+            "en": "Extra Augments",
+            "pt-BR": "Aprimoramentos Adicionais",
+            "es-ES": "Aumentos adicionales",
+            "es-419": "Aumentos adicionales",
+            "ru": "Дополнительные примочки"
+          },
+          "desc": {
+            "en": "Shop rolls 1 additional item component with an Augment.",
+            "pt-BR": "A loja oferece 1 componente de item com um aprimoramento.",
+            "es-ES": "Las renovaciones de la tienda ofrecen 1 componente de objetos adicionales con un aumento.",
+            "es-419": "Las renovaciones de la tienda ofrecen 1 componente de objetos adicionales con un aumento.",
+            "ru": "При замене товаров в лавке появится ещё 1 базовый предмет с примочкой."
+          }
+        }
+      ]
+    }
+  ]
+}

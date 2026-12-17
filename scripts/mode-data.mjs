@@ -3,8 +3,10 @@
 // Game State Integration, e o nome oficial em português de cada item do painel.
 //
 //   npm run mode -- check [--dota "<pasta do Dota 2>"]   mostra o que mudou e o que falta (não grava nada)
-//   npm run mode -- write [--dota "<pasta do Dota 2>"]   grava data/game-names.json e data/mode-source.json
-//                                                         (e acrescenta a data/recipes.json o que as builds usam)
+//   npm run mode -- write [--dota "<pasta do Dota 2>"]   grava data/game-names.json, data/tree.json (a árvore
+//                                                         da Troca Estranha, com os textos nas línguas do app) e
+//                                                         data/mode-source.json (e acrescenta a data/recipes.json
+//                                                         o que as builds usam)
 //   npm run mode -- dump  [--dota "<pasta do Dota 2>"]   imprime tudo o que foi lido (JSON grande)
 //   npm run mode -- acts [--write]   quanto o palpite de ato acertou nas partidas guardadas; com
 //                                    --write, junta os pontos delas em data/acts.json
@@ -33,6 +35,7 @@ const root = resolve(import.meta.dirname, '..');
 const dataDir = join(root, 'data');
 const namesFile = join(dataDir, 'game-names.json');
 const sourceFile = join(dataDir, 'mode-source.json');
+const treeFile = join(dataDir, 'tree.json');
 const userDir = resolve(process.env.CIRCO_USER_DATA ?? appDataDir());
 
 const [command, ...rest] = process.argv.slice(2);
@@ -467,6 +470,68 @@ if (command === 'dump') {
   process.exit(0);
 }
 
+/** A árvore como fica em data/tree.json. */
+function treeData(mode) {
+  if (!mode.tree) return null;
+  return {
+    note: 'Árvore da Troca Estranha lida do jogo por "npm run mode -- write" (não edite à mão). Custo do ponto: first + step × pontos já comprados; max = limite de pontos.',
+    pointCost: mode.tree.pointCost,
+    rows: mode.tree.rows,
+  };
+}
+
+/** O que mudou na árvore desde a última gravação. */
+function treeFindings(tree) {
+  if (!tree) return ['Não consegui ler a árvore (precisa do pacote do jogo base; veja os avisos do leitor).'];
+  const old = readJson(treeFile, null);
+  if (!old) return ['data/tree.json ainda não existe ("write" grava).'];
+  const lines = [];
+  for (const k of ['first', 'step', 'max']) {
+    if (old.pointCost?.[k] !== tree.pointCost[k]) lines.push(`custo dos pontos, ${k}: ${old.pointCost?.[k]} -> ${tree.pointCost[k]}`);
+  }
+  const oldRows = new Map((old.rows ?? []).map((r) => [r.id, r]));
+  for (const row of tree.rows) {
+    const before = oldRows.get(row.id);
+    if (!before) { lines.push(`linha nova: ${row.names['pt-BR'] ?? row.id}`); continue; }
+    row.nodes.forEach((n, i) => {
+      const b = before.nodes[i];
+      const label = `${row.names['pt-BR'] ?? row.id} ${i + 1}`;
+      if (!b) lines.push(`${label}: melhoria nova (${n.names['pt-BR']})`);
+      else if (b.cost !== n.cost || b.type !== n.type || b.value !== n.value) {
+        lines.push(`${label}: ${b.names['pt-BR']} ${b.value} (${b.cost} pt) -> ${n.names['pt-BR']} ${n.value} (${n.cost} pt)`);
+      } else if (JSON.stringify(b.names) !== JSON.stringify(n.names) || JSON.stringify(b.desc) !== JSON.stringify(n.desc)) {
+        lines.push(`${label}: texto mudou`);
+      }
+    });
+    if (before.nodes.length > row.nodes.length) lines.push(`${row.names['pt-BR'] ?? row.id}: perdeu ${before.nodes.length - row.nodes.length} melhoria(s)`);
+    oldRows.delete(row.id);
+  }
+  for (const r of oldRows.values()) lines.push(`linha sumiu: ${r.names?.['pt-BR'] ?? r.id}`);
+  return lines;
+}
+
+/** "Liberar" de cada herói (data/heroes.json, escrito à mão) contra a lista de heróis pagos do jogo. */
+function unlockFindings(mode) {
+  if (!mode.tree?.heroUnlocks) return [];
+  const paid = new Map(mode.tree.heroUnlocks.map((u) => [`npc_dota_hero_${u.hero.replace(/^npc_dota_hero_/, '')}`, u]));
+  const names = readJson(namesFile, { heroes: {} }).heroes;
+  const heroes = readJson(join(dataDir, 'heroes.json'), { heroes: {} }).heroes;
+  const lines = [];
+  for (const [internal, h] of Object.entries(names)) {
+    const mine = h.id && heroes[h.id];
+    if (!mine) continue;
+    const u = paid.get(internal);
+    const game = u ? `${u.cost} Engrenagens${u.afterAct2Chapter2 ? ', depois do capítulo 2 do Ato 2' : ''}` : 'grátis';
+    const free = /grátis/i.test(mine.unlock ?? '');
+    if (free === !!u || (u && !String(mine.unlock).includes(String(u.cost)))) lines.push(`${h.name}: dados "${mine.unlock}", jogo ${game}`);
+  }
+  return lines;
+}
+
+const tree = treeData(mode);
+const treeChanges = treeFindings(tree);
+const treeStale = !tree || treeChanges.length > 0;
+
 const { added: newRecipes, notes: recipeNotes } = recipeAdditions(mode);
 Object.assign(recipes, newRecipes);
 const { names, chosen, byName } = buildNames(mode);
@@ -499,12 +564,15 @@ section(
 section('Habilidades e ordem (data/skills.json)', skillFindings(names));
 section('Lembranças das dicas (data/heroes.json)', souvenirFindings(mode));
 section('Chefes (data/bosses.json)', bossFindings(mode));
+section('Árvore da Troca Estranha (data/tree.json): o que "write" muda', treeChanges);
+section('Liberar heróis: data/heroes.json × jogo (só aviso; heroes.json é escrito à mão)', unlockFindings(mode));
 const routes = routeFindings(names, mode);
 section(`O que o jogo mandou nas partidas guardadas (${routes.count} trajeto(s)) e a tabela não conhece`, routes.lines);
 section('Itens próprios do modo que nenhuma build do painel usa', newShopItems(mode, chosen), 60);
 
 if (command === 'write') {
   writeFileSync(namesFile, `${JSON.stringify(names, null, 2)}\n`);
+  if (tree) writeFileSync(treeFile, `${JSON.stringify(tree, null, 2)}\n`);
   if (Object.keys(newRecipes).length) writeFileSync(recipesFile, `${JSON.stringify(recipes, null, 2)}\n`);
   const source = {
     note: 'Arquivos do modo lidos pela última vez por "npm run mode -- write", com o SHA-1 de cada um. Serve para o check dizer o que um patch mudou.',
@@ -512,11 +580,11 @@ if (command === 'write') {
     inputs: sortKeys(Object.fromEntries(mode.inputs.map((i) => [i.file, i.sha1]))),
   };
   writeFileSync(sourceFile, `${JSON.stringify(source, null, 2)}\n`);
-  say(`\nGravei ${namesFile} e ${sourceFile}${Object.keys(newRecipes).length ? ` e acrescentei ${Object.keys(newRecipes).length} item(ns) a ${recipesFile}` : ''}.`);
+  say(`\nGravei ${namesFile}${tree ? `, ${treeFile}` : ''} e ${sourceFile}${Object.keys(newRecipes).length ? ` e acrescentei ${Object.keys(newRecipes).length} item(ns) a ${recipesFile}` : ''}.`);
   say('Agora rode "npm test" e "npm run test:migration".');
-} else if (nameChanges.length || missing.length || Object.keys(newRecipes).length) {
+} else if (nameChanges.length || missing.length || Object.keys(newRecipes).length || treeStale) {
   say('\nA tabela está desatualizada: rode "npm run mode -- write".');
 }
 
 console.log(out.join('\n'));
-if (command === 'check' && (nameChanges.length || missing.length || Object.keys(newRecipes).length)) process.exit(1);
+if (command === 'check' && (nameChanges.length || missing.length || Object.keys(newRecipes).length || treeStale)) process.exit(1);
