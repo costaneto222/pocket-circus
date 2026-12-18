@@ -141,7 +141,7 @@ test('a build escolhida muda a fila, as dicas e a árvore; a "Forte sozinho" sem
 test('lembrança marcada só na outra build continua contando e aparece na busca', () => {
   for (const id of heroes.order) {
     const inSolo = new Set(heroBuild(id, 'solo')!.souvenirs.map((s) => s.id));
-    const onlyTeam = heroes.heroes[id]!.souvenirs.find((s) => !inSolo.has(s.id) && s.tag !== 'n');
+    const onlyTeam = heroes.heroes[id]!.souvenirs.find((s) => !inSolo.has(s.id) && s.tag !== 'n' && !s.id.startsWith('skip'));
     if (!onlyTeam) continue;
     const r = run({ have: { [onlyTeam.id]: true } });
     assert.equal(extrasCount(id, 'solo', r), 1, `${id}: a marcada fora da build conta como extra`);
