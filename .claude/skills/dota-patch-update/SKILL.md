@@ -101,6 +101,19 @@ esta (o `merge` mantém a `solo` antiga, que pode ficar desatualizada).
 4. `npm run mode -- write` (receitas e ícones dos itens e lembranças novos), traduções (passo 5) e
    `tests/unit/builds.test.ts`.
 
+## 4c. Conferir as builds com os números do dia (sem patch, "as builds estão velhas")
+Quando o modo não mudou (`npm run mode -- check` sem arquivos alterados) e só os números do dotacounterpick
+andaram, não refaça a pesquisa: compare e mude só o que os números mudaram.
+1. `npm run heroes -- ref "<scratchpad>/team"` e copie `ref` para `<scratchpad>/solo`. Copie `hero-research.md`
+   (para `team` e `solo`), `solo-research.md` (para `solo`) e `refresh-research.md` (na raiz) trocando `WORK`.
+2. Dispare ajudantes em paralelo (4 heróis cada; um deles também escreve `team/research/_meta.json` com as
+   forças dos 31, as composições e o time padrão). Cada um escreve o arquivo do time de todo herói, o da
+   "Forte sozinho" só quando ela muda, e `changes/<id>.md` com os números.
+3. `npm run heroes -- merge "<scratchpad>/team"`, depois `npm run heroes -- solo "<scratchpad>/solo"` (nessa
+   ordem), `npm run mode -- write`, traduções (passo 5) e testes.
+4. Leia os `changes/*.md`: decisões de conteúdo vão para o Costa; regra dele (17/12/2026): **vale o número da
+   ferramenta, não opinião**. No Venomancer, as duas builds seguem os números em tudo.
+
 ## 5. Traduções (en, es, ru)
 Os textos dos dados (dicas, notas dos heróis, chefes, composição, Troca Estranha) têm tradução em
 `data/i18n/<língua>.json`; os nomes do jogo nas 5 línguas vêm de `data/game-names-i18n.json` (o `write` regrava).
@@ -110,12 +123,14 @@ termos do modo marcados (`MARKED_TERMS` em `scripts/i18n.mjs`: o NPC dos aprimor
 Nome que o português cita sem marca o tradutor chuta: confira o `export` (procure nomes próprios sem `[[`).
 A interface tem o próprio dicionário em `src/shared/ui-text/` (texto novo de tela: escreva nas 4 línguas).
 1. `npm run i18n -- check` diz o que falta ou ficou velho (o texto em português mudou depois da tradução).
-2. `npm run i18n -- export "<scratchpad>/i18n"` escreve `<língua>.todo.json` (só o que falta) e os glossários.
+2. `npm run i18n -- export "<scratchpad>/i18n"` escreve `<língua>.todo.json` (só o que falta, com `previous` =
+   a tradução antiga da mesma chave), `<língua>.reused.json` (texto idêntico já traduzido noutra chave, entra
+   sozinho no import) e os glossários.
 3. Copie `translate.md` para a pasta, troque WORK, LANG e PART e dispare um ajudante por língua (ou por pedaço,
    se passar de ~500 textos). Cada um grava `<língua>.done.<pedaço>.json`; junte os pedaços em
    `<língua>.done.json` (um objeto só).
-4. `npm run i18n -- import "<scratchpad>/i18n"` confere marcas de nome, valores e negrito e grava; o que for
-   recusado volta para o ajudante. Feche com `npm test` (`tests/unit/data-i18n.test.ts` exige tudo em dia).
+4. `npm run i18n -- import "<scratchpad>/i18n"` confere marcas de nome, valores e negrito e grava (com o
+   `reused`), e tira da tabela as chaves que saíram dos dados; o que for recusado volta para o ajudante. Feche com `npm test` (`tests/unit/data-i18n.test.ts` exige tudo em dia).
 
 ## 6. Fechar
 1. `npm test` e `npm run test:migration`. Depois de mexer em `recipes.json` ou nas dicas por causa do patch, a

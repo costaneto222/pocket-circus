@@ -159,6 +159,14 @@ Nothing leaves your PC. Uninstalling does not delete this folder.
 | Gold does not update by itself in a match | Close and reopen Dota. If it persists, check that `-gamestateintegration` is in the launch options. |
 | The act changed to the wrong one | Tap the right act. The panel keeps your choice until the hero moves to another part of the map. |
 
+## Updates
+
+New versions come out when the mode or the builds change. The app never goes online to check: a few days after
+your version came out, the full mode shows a line at the bottom with **See versions** (it opens the releases page
+in your browser) and **Later** (it comes back 4 days later). You can check any time too: tray icon, **Check for a new
+version**. Run the new installer over the old one: your runs and the auto-fill stay. With a
+GitHub account, **Watch**, **Custom**, **Releases** on the repository page emails you each new version.
+
 ## Uninstall
 
 Windows Settings, **Apps**, **Pocket Circus**, **Uninstall**. It also removes the auto-fill file from the Dota

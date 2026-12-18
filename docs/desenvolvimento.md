@@ -37,7 +37,9 @@ O que cada teste garante:
 - **Ponta a ponta**: escolha de herói pela grade, busca, ouro, abas, Nova run e Desfazer, gravação, arquivo
   corrompido, bloqueio de rede; a partida reenviada como se fosse de outro herói (Axe);
   a partida real reenviada como o Dota envia (herói, ouro, itens, ato, partida nova com Desfazer, correção do
-  ato à mão); sem a integração nada escuta; desligar "Preencher sozinho"; gravar em arquivo; porta ocupada.
+  ato à mão); sem a integração nada escuta; desligar "Preencher sozinho"; gravar em arquivo; porta ocupada;
+  o aviso de versão nova (o teste finge o dia com `CIRCO_TEST_TODAY=AAAA-MM-DD`, que só vale com `CIRCO_TEST=1`;
+  `CIRCO_BUILT_ON=AAAA-MM-DD` no `npm run build` fixa o dia da montagem).
 - **Reais** (`tests/real`): foco, atalhos, clique atravessa, arrastar e o app instalado, com mouse e teclado
   de verdade por cima de uma janela que faz papel de jogo. Existem porque a ferramenta de teste comum
   (Playwright) esconde defeitos de foco.

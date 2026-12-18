@@ -168,6 +168,15 @@ no borra esta carpeta.
 | El oro no se actualiza solo en una partida | Cierra y vuelve a abrir Dota. Si sigue igual, comprueba que `-gamestateintegration` esté en las opciones de lanzamiento. |
 | El acto cambió a uno equivocado | Toca el acto correcto. El panel respeta tu elección hasta que el héroe se mueva a otra parte del mapa. |
 
+## Versiones nuevas
+
+Sale una versión nueva cuando cambian el modo o las builds. La app no se conecta a internet para saberlo: unos días
+después de tu versión, el modo completo muestra una línea abajo con **Ver versiones** (abre la página de versiones
+en el navegador) y **Después** (vuelve 4 días después). También puedes mirar cuando quieras: icono de la bandeja, **Buscar
+versión nueva**. Ejecuta el instalador nuevo encima del anterior: tus runs y el llenado
+automático se mantienen. Con una cuenta de GitHub, **Watch**, **Custom**, **Releases** en la página del
+repositorio te envía un correo con cada versión.
+
 ## Desinstalar
 
 Configuración de Windows, **Aplicaciones**, **Pocket Circus**, **Desinstalar**. También quita el archivo del

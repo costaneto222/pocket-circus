@@ -21,15 +21,21 @@ outro programa.
   integração está instalada (o app lê `gsi.json`, nunca cria; quem cria é o instalador, se o jogador aceitar) e com "Preencher sozinho" (ligado por padrão) ou
   "Gravar o que o jogo envia" (desligado por padrão) ligado. Nunca liga para fora. O texto do chat nunca é
   guardado. O teste de segurança descreve e trava essa exceção.
-- Estado (0.10.0): **preenchimento automático pronto** (herói, ouro, itens, ato por palpite, partida nova,
+- Estado (0.11.0): **preenchimento automático pronto** (herói, ouro, itens, ato por palpite, partida nova,
   próxima habilidade, fila da build e "dá para comprar agora"), **os 31 heróis do modo** com build, dicas e
   parceiros (pesquisa de 16/12/2026), o app **em 4 línguas** (pt-BR, en, es, ru; segue o Windows ou o menu
   "Idioma"), **o ícone do jogo ao lado de cada item e lembrança**, **itens fixados no topo da fila** (também
   de fora da build, pela busca; saem sozinhos quando ficam prontos) e **duas builds por herói**: "Forte
   sozinho" (dano e sobrevivência do próprio herói, sem contar com o time; o app abre nela, decisão do Costa em
   17/12/2026) e "Para o time" (a dos números de vitória). Decisões em `docs/kickoff-fase-3.md` e `docs/kickoff-fase-4.md`.
-- Links que o app abre no navegador: as fontes dos dados (`meta.json`) e a página de doações (`DONATE_URL` em
-  `src/main/main.ts`, 4 endereços fixos). O teste de segurança trava os dois.
+  Venomancer: as duas builds seguem os números do dotacounterpick em tudo (decisão do Costa em 17/12/2026).
+- Aviso de versão nova **sem internet** (`src/shared/update.ts`): o app guarda o dia da montagem
+  (`scripts/build.mjs`, `CIRCO_BUILT_ON`); a partir de 4 dias, o modo completo mostra uma barra na base com "Ver
+  versões" e "Depois" (volta 4 dias depois; o Costa pediu de 3 a 5). "Procurar versão nova" fica na bandeja (na
+  engrenagem não cabe: o menu passaria da altura do modo compacto). Testes fingem o dia com `CIRCO_TEST_TODAY` (só com `CIRCO_TEST=1`).
+- Links que o app abre no navegador: as fontes dos dados (`meta.json`), a página de doações (`DONATE_URL` em
+  `src/main/main.ts`, 4 endereços fixos) e a página de versões (`RELEASES_URL`, mesmo arquivo). O teste de
+  segurança trava os três.
 - O instalador (`build/installer.nsh`) acha o Dota pelo Steam e **pergunta** se instala a integração (mostra o
   caminho exato). Atualização mantém a integração sem perguntar; desinstalar remove o `.cfg` e o `gsi.json`.
   Teste sem tocar no Steam de verdade: `CIRCO_TEST_STEAM`, `CIRCO_TEST_INTEGRATION=yes|no` e `CIRCO_USER_DATA`.

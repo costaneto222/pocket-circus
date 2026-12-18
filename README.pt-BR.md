@@ -160,6 +160,13 @@ Steam e o texto do chat nunca vão para o disco. Nada sai do seu PC. Desinstalar
 | O ouro não muda sozinho na partida | Feche e abra o Dota. Se continuar, confira se `-gamestateintegration` está nas opções de inicialização. |
 | O ato mudou errado | Toque no ato certo. O painel respeita até o herói ir para outro lugar do mapa. |
 
+## Versões novas
+
+Sai versão nova quando o modo ou as builds mudam. O app não vai à internet para saber: alguns dias depois da sua
+versão, o modo completo mostra uma linha embaixo com **Ver versões** (abre a página de versões no navegador) e
+**Depois** (volta 4 dias depois). Dá para conferir a qualquer hora: ícone da bandeja, **Procurar versão nova**. Rode o instalador novo por cima do antigo: suas runs e o preenchimento automático continuam.
+Com uma conta no GitHub, **Watch**, **Custom**, **Releases** na página do repositório manda um e-mail a cada versão.
+
 ## Desinstalar
 
 Configurações do Windows, **Aplicativos**, **Pocket Circus**, **Desinstalar**. Isso também apaga o arquivo do

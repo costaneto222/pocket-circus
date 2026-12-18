@@ -17,6 +17,10 @@ and bosses. Its data texts are written in Brazilian Portuguese. You translate a 
 - `WORK/glossary.LANG.json`: how the game itself writes the mode terms, the upgrade tree rows and nodes, and the hero
   names in LANG. Use these exact words in the prose (outside the marks).
 
+Some entries also have `previous`: the old translation of an earlier version of the same text. Reuse its wording
+where the meaning did not change, and change only what changed (numbers, names, sentences added or removed);
+translate from scratch when the text now says something different.
+
 ## Output
 Write `WORK/LANG.done.PART.json`: one JSON object `{ "<key>": "<translation>", ... }` with every key of the input,
 UTF-8, valid JSON. Translate `source` (not `pt`).
