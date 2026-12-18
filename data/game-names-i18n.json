@@ -71,6 +71,13 @@
       "es-419": "Banda de Piel Élfica",
       "ru": "Band of Elvenskin"
     },
+    "Battle Fury": {
+      "en": "Battle Fury",
+      "pt-BR": "Fúria de Batalha",
+      "es-ES": "Furia de Batalla",
+      "es-419": "Furia de Batalla",
+      "ru": "Battle Fury"
+    },
     "Belt of Strength": {
       "en": "Belt of Strength",
       "pt-BR": "Cinturão da Força",
@@ -288,6 +295,13 @@
       "es-419": "Canto del Águila",
       "ru": "Eaglesong"
     },
+    "Echo Sabre": {
+      "en": "Echo Sabre",
+      "pt-BR": "Sabre Ecoante",
+      "es-ES": "Sable de Eco",
+      "es-419": "Sable de Eco",
+      "ru": "Echo Sabre"
+    },
     "Elven Tunic": {
       "en": "Elven Tunic",
       "pt-BR": "Túnica Élfica",
@@ -386,6 +400,13 @@
       "es-419": "Guantes de Rapidez",
       "ru": "Gloves of Haste"
     },
+    "Harpoon": {
+      "en": "Harpoon",
+      "pt-BR": "Arpão",
+      "es-ES": "Arpón",
+      "es-419": "Arpón",
+      "ru": "Harpoon"
+    },
     "Havoc Hammer": {
       "en": "Havoc Hammer",
       "pt-BR": "Martelo da Destruição",
@@ -427,6 +448,13 @@
       "es-ES": "Kaya",
       "es-419": "Kaya",
       "ru": "Kaya"
+    },
+    "Kaya and Sange": {
+      "en": "Kaya and Sange",
+      "pt-BR": "Kaya e Sange",
+      "es-ES": "Kaya y Sange",
+      "es-419": "Kaya y Sange",
+      "ru": "Kaya and Sange"
     },
     "Keen Optic": {
       "en": "Keen Optic",
@@ -1043,6 +1071,13 @@
       "es-ES": "Yasha",
       "es-419": "Yasha",
       "ru": "Yasha"
+    },
+    "Yasha and Kaya": {
+      "en": "Yasha and Kaya",
+      "pt-BR": "Yasha e Kaya",
+      "es-ES": "Yasha y Kaya",
+      "es-419": "Yasha y Kaya",
+      "ru": "Yasha and Kaya"
     }
   },
   "abilities": {

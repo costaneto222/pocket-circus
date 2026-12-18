@@ -934,5 +934,48 @@
       "Ring of Tarrasque"
     ],
     "recipe": 0
+  },
+  "Echo Sabre": {
+    "cost": 2700,
+    "components": [
+      "Ogre Axe",
+      "Broadsword",
+      "Void Stone"
+    ],
+    "recipe": 0
+  },
+  "Harpoon": {
+    "cost": 4700,
+    "components": [
+      "Echo Sabre",
+      "Dragon Lance"
+    ],
+    "recipe": 0
+  },
+  "Battle Fury": {
+    "cost": 3900,
+    "components": [
+      "Perseverance",
+      "Broadsword",
+      "Broadsword",
+      "Quelling Blade"
+    ],
+    "recipe": 400
+  },
+  "Yasha and Kaya": {
+    "cost": 4000,
+    "components": [
+      "Yasha",
+      "Kaya"
+    ],
+    "recipe": 0
+  },
+  "Kaya and Sange": {
+    "cost": 4000,
+    "components": [
+      "Kaya",
+      "Sange"
+    ],
+    "recipe": 0
   }
 }

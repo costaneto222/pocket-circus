@@ -1209,6 +1209,7 @@
     "Assault Cuirass": "Couraça de Combate",
     "Ballista": "Balista",
     "Band of Elvenskin": "Braçadeira Élfica",
+    "Battle Fury": "Fúria de Batalha",
     "Belt of Strength": "Cinturão da Força",
     "Black King Bar": "Bastão Preto da Realeza",
     "Blade of Alacrity": "Lâmina da Alacridade",
@@ -1240,6 +1241,7 @@
     "Dragon Lance": "Lança Dracônica",
     "Drum of Endurance": "Tambor de Resistência",
     "Eaglesong": "Canto da Águia",
+    "Echo Sabre": "Sabre Ecoante",
     "Elven Tunic": "Túnica Élfica",
     "Enchanted Quiver": "Aljava Encantada",
     "Energy Booster": "Amplificador de Energia",
@@ -1254,12 +1256,14 @@
     "Giant's Ring": "Anel do Gigante",
     "Glimmer Cape": "Capa Cintilante",
     "Gloves of Haste": "Luvas de Ímpeto",
+    "Harpoon": "Arpão",
     "Havoc Hammer": "Martelo da Destruição",
     "Headdress": "Cocar",
     "Helm of Iron Will": "Elmo da Vontade Férrea",
     "Hydra's Breath": "Sopro da Hidra",
     "Hyperstone": "Pedra do Ímpeto",
     "Kaya": "Kaya",
+    "Kaya and Sange": "Kaya e Sange",
     "Keen Optic": "Visor Keen",
     "Khanda": "Khanda",
     "Mage Slayer": "Assassina de Magos",
@@ -1347,6 +1351,7 @@
     "Wind Waker": "Domador Eólico",
     "Witch Blade": "Lâmina do Bruxo",
     "Wizard Hat": "Chapéu do Feiticeiro",
-    "Yasha": "Yasha"
+    "Yasha": "Yasha",
+    "Yasha and Kaya": "Yasha e Kaya"
   }
 }

@@ -254,26 +254,26 @@
           {
             "when": {
               "lack": [
-                "orb"
+                "pincer"
               ]
             },
-            "text": "Procure o **Engorger's Orb**: Massa Uivante no nível 1, e cada abate dentro dela aumenta a área e a duração.",
+            "text": "Procure a **Pinça do Rei**: todo efeito negativo envenena, e o inimigo envenenado explode ao morrer. É a melhor para começar.",
             "warn": true,
-            "mark": "orb"
+            "mark": "pincer"
           },
           {
-            "text": "Com o Engorger's Orb, role a Massa Uivante para dentro do grupo e mate o que puder: cada abate estica a duração."
+            "text": "Com a Pinça do Rei, acerte o grupo todo com os Horrores Cósmicos e o Berro: cada inimigo envenenado que morre explode nos vizinhos."
           }
         ]
       },
       {
         "when": {
           "lack": [
-            "staff"
+            "bilesac"
           ]
         },
-        "text": "**Cajado do Descendente** é a outra lembrança núcleo: Energia Arcana automática a cada 1,2s.",
-        "mark": "staff"
+        "text": "**Bloated Bilesac** é a outra lembrança núcleo: os Horrores Cósmicos explodem ao morrer com o dano do impacto.",
+        "mark": "bilesac"
       },
       {
         "firstOf": [
@@ -310,6 +310,14 @@
             "text": "Próximo: **Túnica Carmesim**."
           }
         ]
+      },
+      {
+        "when": {
+          "have": [
+            "orb"
+          ]
+        },
+        "text": "Com o Engorger's Orb, role a Massa Uivante para dentro do grupo e mate o que puder: cada abate estica a duração."
       },
       {
         "text": "Prenda o Aperto Ancestral num aliado da linha de frente e encha as ondas de Horrores Cósmicos."
@@ -538,6 +546,15 @@
       },
       {
         "text": "Na canalização da Guardiã Solar você fica imune a efeitos negativos: pode usá-la mesmo cercada."
+      },
+      {
+        "when": {
+          "have": [
+            "pebble"
+          ]
+        },
+        "text": "A Pedrinha Antiga tira velocidade de ataque a cada fase. Na próxima, pule.",
+        "warn": true
       }
     ],
     "dazzle": [
@@ -691,7 +708,7 @@
                 "Eye of Skadi"
               ]
             },
-            "text": "Próximo: **Olho de Skadi**, o item que mais vence no Gyrocopter."
+            "text": "Próximo: **Olho de Skadi**, um dos itens que mais vencem no Gyrocopter."
           }
         ]
       },
@@ -878,7 +895,7 @@
                 "wstaff"
               ]
             },
-            "text": "Procure o **Wizard's Staff**: Forma Espiritual no nível 1 e dano em volta que cresce a cada feitiço. É a única indicada para começar.",
+            "text": "Procure o **Wizard's Staff**: Forma Espiritual no nível 1 e dano em volta que cresce a cada feitiço. É a melhor para começar.",
             "warn": true,
             "mark": "wstaff"
           },
@@ -962,7 +979,7 @@
             "spear"
           ]
         },
-        "text": "**Azwraith's Spear** e **Bola de Neve de Cobalto** são as outras núcleo para começar: pegue a que aparecer.",
+        "text": "**Azwraith's Spear** e **Uchigatana Rossonante** são as outras núcleo para começar: pegue a que aparecer.",
         "mark": "spear"
       },
       {
@@ -1092,11 +1109,11 @@
       {
         "when": {
           "lack": [
-            "totem"
+            "swan"
           ]
         },
-        "text": "**Totem de Nishai** é a outra lembrança núcleo: cada habilidade atordoa os inimigos em volta.",
-        "mark": "totem"
+        "text": "**Swan Song Score** é a outra lembrança núcleo: quem morre com dano pendente do Coaxado Genial explode em volta.",
+        "mark": "swan"
       },
       {
         "when": {
@@ -1285,6 +1302,14 @@
           {
             "when": {
               "noBag": [
+                "Daedalus"
+              ]
+            },
+            "text": "Próximo: **Dédalo**, crítico no seu soco."
+          },
+          {
+            "when": {
+              "noBag": [
                 "Satanic"
               ]
             },
@@ -1364,6 +1389,15 @@
       },
       {
         "text": "Jogue a Arena Sangrenta no caminho até os inimigos de trás e prenda o alvo principal na muralha com a Lança; o time bate de fora."
+      },
+      {
+        "when": {
+          "have": [
+            "cutlass"
+          ]
+        },
+        "text": "O Alfanje do Almirante geralmente não vale. Na próxima, pule.",
+        "warn": true
       }
     ],
     "mirana": [
@@ -1497,6 +1531,14 @@
               ]
             },
             "text": "Próximo: **Balista**."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Treads of Ermacor"
+              ]
+            },
+            "text": "Próximo: **Coturnos de Ermacor**."
           },
           {
             "when": {
@@ -2471,26 +2513,26 @@
           {
             "when": {
               "lack": [
-                "orb"
+                "pincer"
               ]
             },
-            "text": "Procure o **Engorger's Orb**: Massa Uivante no nível 1, e cada abate dentro dela aumenta a área e a duração.",
+            "text": "Procure a **Pinça do Rei**: todo efeito negativo envenena, e o inimigo envenenado explode ao morrer. É a melhor para começar.",
             "warn": true,
-            "mark": "orb"
+            "mark": "pincer"
           },
           {
-            "text": "Com o Engorger's Orb, role a Massa Uivante para dentro do grupo e mate o que puder: cada abate estica a duração e o escudo te protege."
+            "text": "Com a Pinça do Rei, acerte o grupo todo com os Horrores Cósmicos e o Berro: cada inimigo envenenado que morre explode nos vizinhos."
           }
         ]
       },
       {
         "when": {
           "lack": [
-            "staff"
+            "bilesac"
           ]
         },
-        "text": "**Cajado do Descendente** é a outra lembrança núcleo: Energia Arcana automática a cada 1,2s.",
-        "mark": "staff"
+        "text": "**Bloated Bilesac** é a outra lembrança núcleo: os Horrores Cósmicos explodem ao morrer com o dano do impacto.",
+        "mark": "bilesac"
       },
       {
         "firstOf": [
@@ -2535,6 +2577,14 @@
             "text": "Próximo: **Túnica Carmesim**."
           }
         ]
+      },
+      {
+        "when": {
+          "have": [
+            "orb"
+          ]
+        },
+        "text": "Com o Engorger's Orb, role a Massa Uivante para dentro do grupo e mate o que puder: cada abate estica a duração e o escudo te protege."
       },
       {
         "text": "Sem aliado na frente, prenda o Aperto Ancestral num Horror Cósmico perto dos inimigos: ele conta como aliado e os tentáculos puxam o grupo para ele."
@@ -3539,105 +3589,6 @@
         },
         "text": "O Spirit Breaker é o herói mais fraco do modo agora: não invista longe do grupo, onde os inimigos te cercam.",
         "warn": true
-      }
-    ],
-    "veno": [
-      {
-        "firstOf": [
-          {
-            "when": {
-              "lack": [
-                "beacon"
-              ]
-            },
-            "text": "Procure o **Farol Keen**, a melhor lembrança para começar: a cada 3 magias caem 2 torres que atiram mísseis.",
-            "warn": true,
-            "mark": "beacon"
-          },
-          {
-            "text": "Com o Farol Keen, gaste as magias assim que voltarem: cada 3 soltam 2 torres no meio da luta."
-          }
-        ]
-      },
-      {
-        "firstOf": [
-          {
-            "when": {
-              "lack": [
-                "sidegun"
-              ]
-            },
-            "text": "**Artilharia Lateral** é a outra lembrança núcleo: um atirador extra ataca sozinho com o seu ataque a cada 1,5s.",
-            "mark": "sidegun"
-          },
-          {
-            "when": {
-              "lack": [
-                "gorgon"
-              ],
-              "stageMin": 2
-            },
-            "text": "Mais para o fim, **Gema da Górgona**: sua mana vira escudo contra todo dano e a Inteligência extra fortalece as torres.",
-            "mark": "gorgon"
-          }
-        ]
-      },
-      {
-        "firstOf": [
-          {
-            "when": {
-              "have": [
-                "circlet"
-              ]
-            },
-            "text": "Com a Tiara da Onisciência, mantenha a Picada de Cobra em você: cada cura vira dano mágico em volta."
-          },
-          {
-            "text": "Jogue a Picada de Cobra em você mesmo: ganha velocidade de ataque e se cura a cada ataque seu e das suas sentinelas."
-          }
-        ]
-      },
-      {
-        "firstOf": [
-          {
-            "when": {
-              "noBag": [
-                "Timeless Relic"
-              ]
-            },
-            "text": "Primeira antiguidade: **Timeless Relic**, +15% de dano de magia e a de maior vitória com ele."
-          },
-          {
-            "when": {
-              "noBag": [
-                "Trickster Cloak"
-              ]
-            },
-            "text": "Próxima: **Capa do Trapaceiro**: armadura, resistência mágica e escudo de 550 para você."
-          },
-          {
-            "when": {
-              "noBag": [
-                "Force Boots"
-              ]
-            },
-            "text": "Próximas: **Botas de Força**, vida e alcance de magia; o empurrão te tira do aperto."
-          },
-          {
-            "when": {
-              "noBag": [
-                "Trident"
-              ]
-            },
-            "text": "Próxima antiguidade: **Tridente**."
-          }
-        ]
-      },
-      {
-        "text": "Ponha as Sentinelas de Praga no caminho que os inimigos lentos precisam seguir. Com o Nesting Urn, a nova a menos de 200 das antigas funde todas."
-      },
-      {
-        "text": "Cuidado com a Praga Nociva em grupos muito grandes: jogadores relatam que ela pode travar o jogo para todos."
       }
     ],
     "wr": [

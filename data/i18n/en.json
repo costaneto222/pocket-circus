@@ -146,24 +146,28 @@
       "text": "Crit. The most bought item on the list, win rate 57.0% (+6.6)."
     },
     "heroes.arc.items.2.note": {
-      "src": "603ab32b",
-      "text": "Attack sustain for the final stages. Win rate 61.1% (+10.7)."
+      "src": "39baef80",
+      "text": "Attack sustain for the final stages. Win rate 62.1% (+10.9)."
     },
     "heroes.arc.items.3.note": {
-      "src": "608a6eec",
-      "text": "Antique. Win rate 59.7% (+9.3) in long runs."
+      "src": "63ef45b1",
+      "text": "Antique. Win rate 61.8% (+10.6) in long runs."
     },
     "heroes.arc.items.4.note": {
-      "src": "e249150b",
-      "text": "Attributes and slow on attack. Win rate 59.8% (+9.4)."
+      "src": "517267f2",
+      "text": "Attributes and slow on attack. Win rate 61.5% (+10.3)."
     },
     "heroes.arc.items.5.note": {
       "src": "a52b3383",
       "text": "Antique. Petrifies in a cone and attacks reduce armor: good against Cogliacci. Few runs (81)."
     },
+    "heroes.arc.items.6.note": {
+      "src": "d6262095",
+      "text": "Antique. +400 range, a push and guaranteed hits. Win rate 59.3% (+8.1)."
+    },
     "heroes.arc.rating": {
-      "src": "8c7fda6b",
-      "text": "Average: +0.1 on dotacounterpick, 17th of 31. Costs 100 Cogs."
+      "src": "b7cb7679",
+      "text": "Average: +0.5 on dotacounterpick, 15th of 31. Costs 100 Cogs."
     },
     "heroes.arc.skillNote": {
       "src": "deb9d8c7",
@@ -238,16 +242,16 @@
       "text": "Antique. Stunning charge; nothing disables you during the charge and for 3s after."
     },
     "heroes.axe.items.1.note": {
-      "src": "45a82233",
-      "text": "Antique. Pulls and slows nearby enemies; hits harder with more Strength. Win rate 53.4% (+7.2)."
+      "src": "4de2f28f",
+      "text": "Antique. Pulls and slows nearby enemies; hits harder with more Strength. Win rate 54.5% (+8.3)."
     },
     "heroes.axe.items.2.note": {
       "src": "543558c0",
       "text": "Antique. You grow, and anyone underneath takes your Strength as magic damage per second."
     },
     "heroes.axe.items.3.note": {
-      "src": "bcd4c9c2",
-      "text": "Antique. Attack and spell lifesteal. Win rate 54.1% (+7.9) in long runs."
+      "src": "a7af40f5",
+      "text": "Antique. Attack and spell lifesteal. Win rate 55.6% (+9.4) in long runs."
     },
     "heroes.axe.items.4.note": {
       "src": "63bf1676",
@@ -258,12 +262,16 @@
       "text": "Win rate 56.8% (+10.6) in dotacounterpick's long runs."
     },
     "heroes.axe.items.6.note": {
-      "src": "acf698fe",
-      "text": "Antique. +15% spell damage. Win rate 60.6% (+14.4), but with few runs (142)."
+      "src": "11ac4ebb",
+      "text": "Antique. +15% spell damage. Win rate 62.9% (+16.7), but with few runs (116)."
+    },
+    "heroes.axe.items.7.note": {
+      "src": "f5ea433e",
+      "text": "Boots. The most built item late in the run (29%): win rate 51.9% (+5.7) in 981 runs."
     },
     "heroes.axe.rating": {
-      "src": "44325825",
-      "text": "Average: +0.1 on dotacounterpick, 15th of 31. Costs 100 Cogs."
+      "src": "9e2bc740",
+      "text": "Average: +0.3 on dotacounterpick, 16th of 31. Costs 100 Cogs."
     },
     "heroes.axe.skillNote": {
       "src": "7eddd0f7",
@@ -358,20 +366,32 @@
       "text": "Antique. Burns nearby enemies (75 per second) and blocks attack damage. Win rate 64.8% (+17.4)."
     },
     "heroes.bex.items.4.note": {
-      "src": "5bdb7424",
-      "text": "Antique. Boots with strong attributes. Win rate 57.6% (+10.2)."
+      "src": "98e5c2a3",
+      "text": "Antique. A push on yourself to escape and +200 spell range. Win rate 60.5% (147 runs)."
     },
     "heroes.bex.items.5.note": {
-      "src": "ec6d4ec7",
-      "text": "Attack speed and armor. Win rate 55.2% (+7.8)."
+      "src": "dec547ef",
+      "text": "Attack speed and armor. Win rate 56.3% (+8.9)."
     },
     "heroes.bex.items.6.note": {
-      "src": "60a6bc4d",
-      "text": "Win rate 55.1% (+7.7) in dotacounterpick's long runs."
+      "src": "8a3ada78",
+      "text": "Win rate 58.2% (+10.8) in dotacounterpick's long runs."
+    },
+    "heroes.bex.items.7.note": {
+      "src": "88cf4b66",
+      "text": "The aura works on you: 18% spell lifesteal and +10 armor. Win rate 55.9% in 449 runs."
+    },
+    "heroes.bex.items.8.note": {
+      "src": "ba983480",
+      "text": "+17 armor and +60 spell area; the wave damages and slows. Win rate 55.4% in 424 runs."
+    },
+    "heroes.bex.items.9.note": {
+      "src": "c32b1469",
+      "text": "More cooldown reduction, stacks with the Prism. The most bought item in long runs: win rate 54.4% in 682 runs."
     },
     "heroes.bex.rating": {
-      "src": "53f7b828",
-      "text": "Below average: −1.4 on dotacounterpick, 24th of 31. Costs 100 Cogs."
+      "src": "9a81417e",
+      "text": "Below average: −1.5 on dotacounterpick, 25th of 31. Costs 100 Cogs."
     },
     "heroes.bex.skillNote": {
       "src": "7498722f",
@@ -426,20 +446,24 @@
       "text": "Win rate 58.2% (141 runs) in dotacounterpick's long runs."
     },
     "heroes.bex.solo.why": {
-      "src": "c48ef139",
-      "text": "Swaps [[i:Assault Cuirass|Assault Cuirass]] and [[i:Treads of Ermacor|Treads of Ermacor]] for spell lifesteal, [[i:Shiva's Guard|Shiva's Guard]] and [[i:Force Boots|Force Boots]]: more health and escape."
+      "src": "905a3d89",
+      "text": "Gets [[i:Ristul's Devotion|Ristul's Devotion]] earlier (spell lifesteal for you) and leaves out [[i:Assault Cuirass|Assault Cuirass]] and [[i:Octarine Core|Octarine Core]]: more health early."
     },
     "heroes.bex.souvenirs.bilesac.note": {
-      "src": "4c8196cd",
-      "text": "[[a:bex_cosmic_horrors|Cosmic Horrors]] explode on death (100% of impact damage, with a slow). The most used in the guide's player builds."
+      "src": "30237ac6",
+      "text": "Recommended to start. [[a:bex_cosmic_horrors|Cosmic Horrors]] explode on death (100% of impact damage, with a slow); the most used in the guide's player builds."
     },
     "heroes.bex.souvenirs.gorgon.note": {
       "src": "ab654aa6",
       "text": "Base Strength becomes Intelligence and mana becomes a barrier; spells restore mana. Better late in the run."
     },
     "heroes.bex.souvenirs.orb.note": {
-      "src": "fdb81522",
-      "text": "[[a:bex_howling_mass|The Howling Mass]] at level 1 and +1 max level; each nearby kill increases its area and duration. Recommended to start."
+      "src": "8074ba89",
+      "text": "[[a:bex_howling_mass|The Howling Mass]] at level 1 and +1 max level; each nearby kill increases its area and duration."
+    },
+    "heroes.bex.souvenirs.pincer.note": {
+      "src": "450fd4c3",
+      "text": "To start with (dotacounterpick): debuffs poison for 6s, and poisoned enemies explode on death (400 radius). Clears waves."
     },
     "heroes.bex.souvenirs.runes.note": {
       "src": "40337a7f",
@@ -450,8 +474,8 @@
       "text": "No site recommends these for Bex & Bogg. Skip all of them."
     },
     "heroes.bex.souvenirs.staff.note": {
-      "src": "7e0401eb",
-      "text": "Every 1.2s, fires an [[a:skywrath_mage_arcane_bolt|Arcane Bolt]] at the nearest enemy (25 + 150% of Intelligence). Recommended early and late."
+      "src": "e44c8d9a",
+      "text": "Every 1.2s, fires an [[a:skywrath_mage_arcane_bolt|Arcane Bolt]] at the nearest enemy (25 + 150% of Intelligence). Better later in the run."
     },
     "heroes.bex.souvenirs.voodoo.note": {
       "src": "7c036dbd",
@@ -486,24 +510,36 @@
       "text": "Antique. 20% cooldown reduction: more spells for [[s:Farol Keen|Keen Beacon]]."
     },
     "heroes.cm.items.3.note": {
-      "src": "6c2f4ad3",
-      "text": "Win rate 59.6% (+10.5), the best item in dotacounterpick's long runs."
+      "src": "1af7e41e",
+      "text": "Win rate 61.2% (+11.6), the best item in dotacounterpick's long runs."
     },
     "heroes.cm.items.4.note": {
       "src": "2e79a7f3",
       "text": "Antique. +15% spell damage. Win rate 57.5% (+8.4)."
     },
     "heroes.cm.items.5.note": {
-      "src": "6df63eb9",
-      "text": "Antique. Armor and magic resistance for the team; active barrier. Win rate 58.4% (+9.3)."
+      "src": "c7198319",
+      "text": "Antique. Armor and magic resistance for the team; active barrier. Win rate 60.5% (+10.9)."
     },
     "heroes.cm.items.6.note": {
       "src": "db52145a",
       "text": "Win rate 57.1% (+8.0), the most bought on the list (604 runs)."
     },
+    "heroes.cm.items.7.note": {
+      "src": "8d65327f",
+      "text": "Health, mana and spell lifesteal. Win rate 58.1% (+8.5) in 358 long runs."
+    },
+    "heroes.cm.items.8.note": {
+      "src": "8c7f9576",
+      "text": "Antique. A 550 shield, armor and speed for you and an ally, then both turn invisible. Win rate 58.0% (+8.4)."
+    },
+    "heroes.cm.items.9.note": {
+      "src": "0916e7c1",
+      "text": "Antique. Puts an ally in a bubble for 3s: they take no damage and heal. Win rate 55.9% (+6.3)."
+    },
     "heroes.cm.rating": {
-      "src": "a04f9b29",
-      "text": "Below average: −2.5 on dotacounterpick, 27th of 31. Free."
+      "src": "b60dc2df",
+      "text": "Below average: −2.7 on dotacounterpick, 27th of 31. Free."
     },
     "heroes.cm.skillNote": {
       "src": "fe4aed5d",
@@ -613,13 +649,17 @@
       "src": "d6ef795d",
       "text": "Toggle: spells cost 20% more mana and deal 20% more damage. It was nerfed (it was 30%)."
     },
+    "heroes.cm.souvenirs.chausses.note": {
+      "src": "98dbce2a",
+      "text": "One of the 3 best to start with. The neutral item key gives max speed and 4s of invisibility; passing through enemies deals 150 damage."
+    },
     "heroes.cm.souvenirs.coat.note": {
       "src": "fbb469a1",
       "text": "[[a:crystal_maiden_freezing_field_dc|Freezing Field]] at level 1 and +1 max level; you aim up to 800 away and move the field without leaving your spot."
     },
     "heroes.cm.souvenirs.gorgon.note": {
-      "src": "ab654aa6",
-      "text": "Base Strength becomes Intelligence and mana becomes a barrier; spells restore mana. Better late in the run."
+      "src": "774e2075",
+      "text": "Base Strength becomes Intelligence and mana becomes a barrier; spells restore mana."
     },
     "heroes.cm.souvenirs.igloo.note": {
       "src": "245fef46",
@@ -634,8 +674,8 @@
       "text": "No site recommends these for Crystal Maiden. Skip all of them."
     },
     "heroes.cm.souvenirs.staff.note": {
-      "src": "7e0401eb",
-      "text": "Every 1.2s, fires an [[a:skywrath_mage_arcane_bolt|Arcane Bolt]] at the nearest enemy (25 + 150% of Intelligence). Recommended early and late."
+      "src": "7bb97858",
+      "text": "Every 1.2s, fires an [[a:skywrath_mage_arcane_bolt|Arcane Bolt]] at the nearest enemy (25 + 150% of Intelligence). The best for late in the run."
     },
     "heroes.cm.unlock": {
       "src": "9ee4ca89",
@@ -654,32 +694,40 @@
       "text": "Antique. The guide's second. Wins 58.9% in long runs (few runs)."
     },
     "heroes.dawn.items.2.note": {
-      "src": "dd29cb0c",
-      "text": "Antique. The guide's third. Wins 56.8% in long runs (her average: 46.9%)."
+      "src": "ee0f22b8",
+      "text": "Antique. The guide's third. Wins 59.4% in long runs (her average: 47.5%)."
     },
     "heroes.dawn.items.3.note": {
       "src": "68bb414d",
       "text": "The boots with the most data: wins 56.5% in 508 long runs."
     },
     "heroes.dawn.items.4.note": {
+      "src": "3e7e9f5f",
+      "text": "A double strike that slows and an active that pulls you to the target. Wins 60.8% in 125 long runs."
+    },
+    "heroes.dawn.items.5.note": {
+      "src": "a152743d",
+      "text": "Antique. Petrifies in a cone and each attack removes 8 armor. Wins 57.3% in 281 long runs."
+    },
+    "heroes.dawn.items.6.note": {
       "src": "bfc385ac",
       "text": "Late sustain. Wins 56.4% in long runs."
     },
-    "heroes.dawn.items.5.note": {
-      "src": "6fb4fb3c",
-      "text": "Antique. Expensive defense for late. Wins 60.6% in long runs."
+    "heroes.dawn.items.7.note": {
+      "src": "41dc368d",
+      "text": "Antique. Expensive defense for late. Wins 58.8% in long runs."
     },
-    "heroes.dawn.items.6.note": {
+    "heroes.dawn.items.8.note": {
       "src": "40f54013",
       "text": "Armor for the front line. Wins 58.0% in long runs."
     },
-    "heroes.dawn.items.7.note": {
-      "src": "28a0acea",
-      "text": "Antique. Wins 64.7%, but in few runs (68): only if you have gold to spare."
+    "heroes.dawn.items.9.note": {
+      "src": "75649cb8",
+      "text": "Antique. Wins 66.7%, but in few runs (60): only if you have gold to spare."
     },
     "heroes.dawn.rating": {
-      "src": "0af95c60",
-      "text": "Average: 0.0 on dotacounterpick, 18th of 31. Costs 100 Cogs."
+      "src": "87163b99",
+      "text": "Average: +0.3 on dotacounterpick, 17th of 31. Costs 100 Cogs."
     },
     "heroes.dawn.skillNote": {
       "src": "d905671b",
@@ -722,8 +770,8 @@
       "text": "[[a:dawnbreaker_solar_guardian|Solar Guardian]] at level 1 and +1 level. On landing, drops 8 Celestial Hammers and fills [[a:dawnbreaker_break_of_dawn|Break of Dawn]] for 8s: lots of damage of your own."
     },
     "heroes.dawn.solo.souvenirs.runes.note": {
-      "src": "b2432c63",
-      "text": "Better later on: the effect of a random Power Rune at the start of each stage and every 50s."
+      "src": "19502aec",
+      "text": "The effect of a random Power Rune at the start of each stage and every 50s."
     },
     "heroes.dawn.solo.souvenirs.saw.note": {
       "src": "0a124f43",
@@ -750,8 +798,8 @@
       "text": "To survive: a shield of 20% of your health and a strong dispel every 22s; the shield explodes around you when it ends."
     },
     "heroes.dawn.solo.why": {
-      "src": "982d3fe0",
-      "text": "Moves [[s:Sunward Armor|Sunward Armor]] up and adds [[s:Bola de Neve de Cobalto|Snowball from Cobalt]] for more damage of your own; the tips stop asking you to save the ult to rescue allies."
+      "src": "0915e226",
+      "text": "Puts [[s:Sunward Armor|Sunward Armor]] in the core and moves [[s:Véu de Averno|Veil of Avernus]] up to hold out; the tips stop asking you to save the ult to rescue allies."
     },
     "heroes.dawn.souvenirs.battery.note": {
       "src": "b7d3c2e8",
@@ -766,16 +814,16 @@
       "text": "[[a:dawnbreaker_solar_guardian|Solar Guardian]] at level 1. [[a:dawnbreaker_celestial_hammer|Celestial Hammer]] stays on the ground for 10s with a [[a:dawnbreaker_solar_guardian|Solar Guardian]] aura (40% of the damage and healing)."
     },
     "heroes.dawn.souvenirs.pebble.note": {
-      "src": "4e19974e",
-      "text": "The guide mentions it for the front line: +20 base damage and +1 armor per stage, but −5% attack speed."
+      "src": "c8758b88",
+      "text": "Usually not worth it (dotacounterpick): +20 damage and +1 armor per stage, but −5% attack speed each stage."
     },
     "heroes.dawn.souvenirs.pulsar.note": {
       "src": "623cba97",
       "text": "[[a:dawnbreaker_solar_guardian|Solar Guardian]] at level 1 and +1 level. On landing, drops 8 Celestial Hammers and doubles and fills [[a:dawnbreaker_break_of_dawn|Break of Dawn]] for 8s. The guide bets on it."
     },
     "heroes.dawn.souvenirs.runes.note": {
-      "src": "b2432c63",
-      "text": "Better late: effect of a random Power Rune at the start of each stage and every 50s."
+      "src": "19502aec",
+      "text": "The effect of a random Power Rune at the start of each stage and every 50s."
     },
     "heroes.dawn.souvenirs.saw.note": {
       "src": "8cd0dcf5",
@@ -789,9 +837,13 @@
       "src": "d8c84ce5",
       "text": "The guide mentions it for the front line: 2 birds that swoop with 75% of your Strength and root for 0.8s."
     },
+    "heroes.dawn.souvenirs.snowball.note": {
+      "src": "5fdf528e",
+      "text": "Good for later: nearby enemies lose 40 attack speed and take +10% physical damage; 20% chance of a 250% crit."
+    },
     "heroes.dawn.souvenirs.sunward.note": {
-      "src": "3ef7fe57",
-      "text": "17% chance to strike back with a [[a:dawnbreaker_fire_wreath|Starbreaker]] blow when hit. No source puts it among the best."
+      "src": "47ff7f25",
+      "text": "The 2nd best to start with (dotacounterpick). Strikes back with [[a:dawnbreaker_fire_wreath|Starbreaker]] blows, and the charged attack becomes an area strike."
     },
     "heroes.dawn.souvenirs.veil.note": {
       "src": "7b6e72d5",
@@ -810,28 +862,28 @@
       "text": "Antique. Lower cooldown to heal more often. Wins 63.2% in long runs (his average: 51.4%)."
     },
     "heroes.dazzle.items.1.note": {
-      "src": "020879c7",
-      "text": "Antique. Support protection. Wins 60.9% in long runs."
+      "src": "89e83a03",
+      "text": "Antique. Support protection. Wins 63.6% in long runs."
     },
     "heroes.dazzle.items.2.note": {
-      "src": "f3c2cfd7",
-      "text": "Antique. Wins 59.2% in 201 long runs."
+      "src": "a41494bf",
+      "text": "Antique. Wins 63.7% in 193 long runs."
     },
     "heroes.dazzle.items.3.note": {
       "src": "bbbef215",
       "text": "Antique. Wins 62.4% in long runs and helps against Cogliacci's 65 armor."
     },
     "heroes.dazzle.items.4.note": {
-      "src": "f5ad0949",
-      "text": "Crit: wins 63.9% in long runs. Pairs with [[s:Hexbloom Orchid|Hexbloom Orchid]] and [[s:Martelo do Paradigma|Paragon's Hammer]]."
+      "src": "8596086f",
+      "text": "Crit: wins 61.1% in long runs. Pairs with [[s:Hexbloom Orchid|Hexbloom Orchid]] and [[s:Martelo do Paradigma|Paragon's Hammer]]."
     },
     "heroes.dazzle.items.5.note": {
-      "src": "90a6ef04",
-      "text": "Expensive Antique for late. Wins 62.5%, but in few runs (88)."
+      "src": "aede1322",
+      "text": "Expensive Antique for late. Wins 63.6%, but in few runs (88)."
     },
     "heroes.dazzle.rating": {
-      "src": "b1658086",
-      "text": "Below average: −1.3 on dotacounterpick, 23rd of 31. Costs 100 Cogs."
+      "src": "de313190",
+      "text": "Below average: −1.1 on dotacounterpick, 23rd of 31. Costs 100 Cogs."
     },
     "heroes.dazzle.skillNote": {
       "src": "9640a2c8",
@@ -977,6 +1029,10 @@
       "src": "a5a20933",
       "text": "The guide's suggestion: [[a:skywrath_mage_arcane_bolt|Arcane Bolt]] every 1.2s at the nearest enemy. Not on dotacounterpick's lists."
     },
+    "heroes.dazzle.souvenirs.threads.note": {
+      "src": "cde68999",
+      "text": "Better later on: links you to the nearest ally; both of you gain 8% speed and share part of the healing and mana received."
+    },
     "heroes.dazzle.unlock": {
       "src": "6a7b970f",
       "text": "100 Cogs"
@@ -994,8 +1050,8 @@
       "text": "Antique. Mobility, and dispels effects on an ally. Wins 58.5% in long runs (his average: 49.8%)."
     },
     "heroes.ds.items.2.note": {
-      "src": "352778be",
-      "text": "Antique. Lower cooldown for [[a:dark_seer_ion_shell|Ion Shell]] and [[a:dark_seer_vacuum_dc|Vacuum]]. Wins 59.1% in long runs."
+      "src": "94ded5fe",
+      "text": "Antique. Lower cooldown for [[a:dark_seer_ion_shell|Ion Shell]] and [[a:dark_seer_vacuum_dc|Vacuum]]. Wins 60.1% in long runs."
     },
     "heroes.ds.items.3.note": {
       "src": "5410f4e9",
@@ -1010,16 +1066,16 @@
       "text": "Mana and health to keep casting. Wins 58.1% in long runs."
     },
     "heroes.ds.items.6.note": {
-      "src": "639106e3",
-      "text": "Antique. Wins 59.3% in long runs."
+      "src": "6655ac70",
+      "text": "Antique. Wins 58.3% in long runs."
     },
     "heroes.ds.items.7.note": {
       "src": "6cde8803",
       "text": "The most bought (36% have it). Wins 54.7%, above his average."
     },
     "heroes.ds.rating": {
-      "src": "1d4725d3",
-      "text": "Strong: +4.7 on dotacounterpick, 3rd of 31. Free."
+      "src": "3aaa0817",
+      "text": "Strong: +3.6 on dotacounterpick, 5th of 31. Free."
     },
     "heroes.ds.skillNote": {
       "src": "b406539c",
@@ -1169,6 +1225,10 @@
       "src": "87b6f799",
       "text": "Good to start: [[a:skywrath_mage_arcane_bolt|Arcane Bolt]] every 1.2s at the nearest enemy (25 + 150% of Intelligence)."
     },
+    "heroes.ds.souvenirs.storm.note": {
+      "src": "f70050f2",
+      "text": "Taking more than 15% of your health at once pushes enemies away, deals damage (300% of Intelligence) and makes you invulnerable for 0.4s. For late."
+    },
     "heroes.ds.unlock": {
       "src": "9ee4ca89",
       "text": "Free"
@@ -1190,24 +1250,28 @@
       "text": "Antique. +400 attack range, knockback and True Strike. Wins 58.1% in long runs."
     },
     "heroes.gyro.items.3.note": {
-      "src": "4a1ed415",
-      "text": "A third of Gyrocopters buy it. Wins 59.6% in long runs (his average: 50.5%)."
+      "src": "81faeb1c",
+      "text": "A third of Gyrocopters buy it. Wins 60.9% in long runs (his average: 50.5%)."
     },
     "heroes.gyro.items.4.note": {
-      "src": "a8e04dcf",
-      "text": "The item that wins most on Gyrocopter: 61.3% in long runs."
+      "src": "164848a2",
+      "text": "One of the items that win most on Gyrocopter: 60.7% in long runs."
     },
     "heroes.gyro.items.5.note": {
       "src": "b95cca61",
       "text": "Lifesteal to survive the final stages. Wins 57.5% in long runs."
     },
     "heroes.gyro.items.6.note": {
-      "src": "fdb0d2c8",
-      "text": "Wins 58.2% in long runs."
+      "src": "cb088a9a",
+      "text": "Wins 56.6% in long runs."
     },
     "heroes.gyro.items.7.note": {
       "src": "8d9ae357",
       "text": "Evasion and attack speed to finish. Wins 56.9% in long runs."
+    },
+    "heroes.gyro.items.8.note": {
+      "src": "5b96b02b",
+      "text": "Antique. Damage and lifesteal. The one that wins most late: 65.0% (+14.5), but in only 120 runs."
     },
     "heroes.gyro.rating": {
       "src": "6ca7b34f",
@@ -1237,6 +1301,10 @@
       "src": "d462a6a1",
       "text": "The team build is already the strongest for you: souvenirs and items are all damage, range and evasion for your Gyrocopter."
     },
+    "heroes.gyro.souvenirs.beacon.note": {
+      "src": "7904b9c8",
+      "text": "The 2nd best to start with on dotacounterpick: every 3 spells, drops 2 turrets that fire missiles."
+    },
     "heroes.gyro.souvenirs.cape.note": {
       "src": "a02fe261",
       "text": "The best to start with on dotacounterpick, and also good late. Each attack: +6% speed and +3% evasion for 6s."
@@ -1246,8 +1314,8 @@
       "text": "Better late: +20 attack speed per attack, up to 10 stacks. Moving resets the stacks."
     },
     "heroes.gyro.souvenirs.gauntlets.note": {
-      "src": "89ffa0cc",
-      "text": "Good to start: 50% chance per attack to release an [[a:zuus_arc_lightning|Arc Lightning]] that bounces between up to 6 enemies."
+      "src": "43440440",
+      "text": "50% chance per attack to release an [[a:zuus_arc_lightning|Arc Lightning]] that bounces between up to 6 enemies."
     },
     "heroes.gyro.souvenirs.glaive.note": {
       "src": "b09dbfd2",
@@ -1261,21 +1329,25 @@
       "src": "0d7447c7",
       "text": "The 1st [[a:gyrocopter_flak_cannon|Flak Cannon]] attack leaves fire for 4s dealing 40% of attack damage every 0.5s (it was 50%)."
     },
+    "heroes.gyro.souvenirs.pincer.note": {
+      "src": "9b64877b",
+      "text": "Debuffs poison the enemy for 6s; if it dies, it explodes around it (50 + 20% of attributes). Good to start with."
+    },
     "heroes.gyro.souvenirs.radio.note": {
-      "src": "f39872fd",
-      "text": "Ult at level 1. Each [[a:gyrocopter_homing_missile_dc|Homing Missile]] calls a [[a:gyrocopter_call_down|Call Down]] with 60% of the damage (buffed on Dec 14)."
+      "src": "92de3310",
+      "text": "Ult at level 1. Each [[a:gyrocopter_homing_missile_dc|Homing Missile]] calls a [[a:gyrocopter_call_down|Call Down]] with 75% of the damage (buffed on Dec 17)."
     },
     "heroes.gyro.souvenirs.rig.note": {
-      "src": "9e18371d",
-      "text": "[[a:gyrocopter_rocket_barrage_dc|Rocket Barrage]] lasts 1s longer and goes on an ally (they fire for you) or on the ground (becomes an invulnerable turret)."
+      "src": "8506fcfe",
+      "text": "[[a:gyrocopter_rocket_barrage_dc|Rocket Barrage]] lasts 1.5s longer and goes on an ally (they fire for you) or on the ground (becomes an invulnerable turret)."
     },
     "heroes.gyro.souvenirs.skip.note": {
       "src": "63718d60",
       "text": "Skip all of these: no source recommends them for Gyrocopter."
     },
     "heroes.gyro.souvenirs.staff.note": {
-      "src": "87b6f799",
-      "text": "Good to start: [[a:skywrath_mage_arcane_bolt|Arcane Bolt]] every 1.2s at the nearest enemy (25 + 150% of Intelligence)."
+      "src": "762048e5",
+      "text": "[[a:skywrath_mage_arcane_bolt|Arcane Bolt]] every 1.2s at the nearest enemy (25 + 150% of Intelligence)."
     },
     "heroes.gyro.souvenirs.tachi.note": {
       "src": "45c42ca8",
@@ -1306,20 +1378,20 @@
       "text": "Antique. +400 range, knockback and True Strike. 62.8% win rate with it."
     },
     "heroes.hood.items.3.note": {
-      "src": "c5e17b42",
-      "text": "Antique. Petrifies in a cone and +25% physical damage taken. Win rate 60.4%."
+      "src": "de8e1472",
+      "text": "Antique. Petrifies in a cone and +25% physical damage taken. Win rate 61.5%."
     },
     "heroes.hood.items.4.note": {
-      "src": "13dde3c0",
-      "text": "Agility and evasion. In 33% of Hoodwink's long runs (win rate 56.4%)."
+      "src": "99f6990e",
+      "text": "Agility and evasion. In 32% of Hoodwink's long runs (win rate 57.8%)."
     },
     "heroes.hood.items.5.note": {
-      "src": "f44a7330",
-      "text": "Blink with Agility to complete the build. Win rate 61.6%."
+      "src": "81b230e9",
+      "text": "Blink with Agility to complete the build. Win rate 64.8%."
     },
     "heroes.hood.rating": {
-      "src": "33c7131d",
-      "text": "Good: +2.3 on dotacounterpick, 9th of 31. Free."
+      "src": "35002f35",
+      "text": "Good: +1.8 on dotacounterpick, 10th of 31. Free."
     },
     "heroes.hood.skillNote": {
       "src": "98393a16",
@@ -1402,28 +1474,32 @@
       "text": "Antique. Start with the boots. 55.6% win rate with them."
     },
     "heroes.invoker.items.1.note": {
-      "src": "3599a98e",
-      "text": "Antique. +400 range and True Strike. The item with the highest win rate on Invoker (74.2%)."
+      "src": "4ea5fe27",
+      "text": "Antique. +400 range and True Strike. The item with the highest win rate on Invoker (75.2%)."
     },
     "heroes.invoker.items.2.note": {
       "src": "2307d84c",
       "text": "Silences the target and boosts your attack. Win rate 65.5%."
     },
     "heroes.invoker.items.3.note": {
-      "src": "30c1fe3b",
-      "text": "Antique. The most bought among the winning ones (24% of long runs). Win rate 59.3%."
+      "src": "6c04a234",
+      "text": "Antique. The most bought among the winning ones (25% of long runs). Win rate 61.6%."
     },
     "heroes.invoker.items.4.note": {
       "src": "017bf2b8",
       "text": "Antique. 20% cooldown reduction for your spells. Win rate 56.7%."
     },
     "heroes.invoker.items.5.note": {
-      "src": "402a6ed2",
-      "text": "Blink for Intelligence users. Win rate 60.0%."
+      "src": "17823e39",
+      "text": "Blink for Intelligence users. Win rate 61.0%."
+    },
+    "heroes.invoker.items.6.note": {
+      "src": "56b476f8",
+      "text": "Antique. +15% spell damage. Win rate 56.1%."
     },
     "heroes.invoker.rating": {
-      "src": "ccf65bdf",
-      "text": "Weak in this mode: −5.4 on dotacounterpick, 30th of 31. Costs 100 Cogs. Pick another hero if you can."
+      "src": "e78a7cf1",
+      "text": "Weak in this mode: −5.6 on dotacounterpick, 30th of 31. Costs 100 Cogs. Pick another hero if you can."
     },
     "heroes.invoker.skillNote": {
       "src": "23988e2b",
@@ -1510,32 +1586,32 @@
       "text": "Antique. Start with the boots. 59.5% win rate with them."
     },
     "heroes.kez.items.1.note": {
-      "src": "b015f619",
-      "text": "Crit. In 66% of Kez's long runs (win rate 58.7%)."
+      "src": "82677ba1",
+      "text": "Crit. In 69% of Kez's long runs (win rate 61.0%)."
     },
     "heroes.kez.items.2.note": {
-      "src": "15ead4f6",
-      "text": "Antique. Kez's most reliable item: win rate 68.3% in 240 runs."
+      "src": "1faf5e55",
+      "text": "Antique. Kez's most reliable item: win rate 72.0% in 225 runs."
     },
     "heroes.kez.items.3.note": {
-      "src": "dcc33544",
-      "text": "Lifesteal to survive late. Win rate 59.2%."
+      "src": "cf613e4f",
+      "text": "Lifesteal to survive late. Win rate 62.9%."
     },
     "heroes.kez.items.4.note": {
       "src": "d079a858",
       "text": "Antique. Petrifies in a cone and +25% physical damage taken. Win rate 58.3%."
     },
     "heroes.kez.items.5.note": {
-      "src": "67f29db9",
-      "text": "Attributes and slow on attack. Win rate 60.9% (few runs)."
+      "src": "6c50384f",
+      "text": "Attributes and slow on attack. Win rate 64.7% (few runs)."
     },
     "heroes.kez.items.6.note": {
       "src": "b965f67b",
       "text": "Antique. 76.9%, but in only 52 runs: buy it if you have gold to spare."
     },
     "heroes.kez.rating": {
-      "src": "fba42629",
-      "text": "Below average: −1.1 on dotacounterpick, 22nd of 31. Costs 100 Cogs."
+      "src": "0cf7db1a",
+      "text": "Below average: −1.8 on dotacounterpick, 26th of 31. Costs 100 Cogs."
     },
     "heroes.kez.skillNote": {
       "src": "3bedae31",
@@ -1598,8 +1674,8 @@
       "text": "After 20 kills, become a long-range dragon for 15s. The guide's pick in the flexible group."
     },
     "heroes.kez.souvenirs.snowball.note": {
-      "src": "452222ab",
-      "text": "Nearby enemies are slowed and take +10% physical damage; 20% chance of a 250% crit. Recommended to start."
+      "src": "a98c94bd",
+      "text": "Nearby enemies are slowed and take +10% physical damage; 20% chance of a 250% crit. Recommended for later."
     },
     "heroes.kez.souvenirs.spear.note": {
       "src": "2ae8e41b",
@@ -1610,8 +1686,8 @@
       "text": "Sai mode only: [[a:kez_shodo_sai|Shodo Sai]] parries any damage, and the marking attack has 50% lifesteal."
     },
     "heroes.kez.souvenirs.uchi.note": {
-      "src": "b079e70e",
-      "text": "[[a:kez_echo_slash|Echo Slash]] gets wider and each strike gains a backward echo. Pairs with maxing [[a:kez_echo_slash|Echo Slash]]."
+      "src": "f15408e2",
+      "text": "[[a:kez_echo_slash|Echo Slash]] gets wider and each strike gains a backward echo. Recommended to start; pairs with maxing [[a:kez_echo_slash|Echo Slash]]."
     },
     "heroes.kez.unlock": {
       "src": "6a7b970f",
@@ -1622,32 +1698,36 @@
       "text": "The guides give no priority by phase. The guide highlights [[a:keeper_of_the_light_chakra_magic|Chakra Magic]]: extra levels and mana returned."
     },
     "heroes.kotl.items.0.note": {
-      "src": "6722f1a5",
-      "text": "Antique. Extra mobility, and dispels effects on an ally. Win rate 58.2%."
+      "src": "fbe00df4",
+      "text": "Antique. Extra mobility, and dispels effects on an ally. Win rate 61.1%."
     },
     "heroes.kotl.items.1.note": {
-      "src": "10428d1f",
-      "text": "Antique. 20% cooldown reduction. The most bought among the winning ones (win rate 60.5%)."
+      "src": "c0642b4d",
+      "text": "Antique. 20% cooldown reduction. The most bought among the winning ones (win rate 62.9%)."
     },
     "heroes.kotl.items.2.note": {
-      "src": "660b294b",
-      "text": "Lifesteal and armor aura for the team. Win rate 60.5%."
+      "src": "ecb962ac",
+      "text": "Lifesteal and armor aura for the team. Win rate 59.4%."
     },
     "heroes.kotl.items.3.note": {
-      "src": "853e6711",
-      "text": "Antique. First on dotacounterpick's list: win rate 64.4%."
+      "src": "1f054ace",
+      "text": "Antique. First on dotacounterpick's list: win rate 67.2%."
     },
     "heroes.kotl.items.4.note": {
-      "src": "b7c0cef1",
-      "text": "Antique. 3s invulnerable bubble on an ally: saves from lethal mechanics. Win rate 59.3%."
+      "src": "d119de03",
+      "text": "Antique. 3s invulnerable bubble on an ally: saves from lethal mechanics. Win rate 60.5%."
     },
     "heroes.kotl.items.5.note": {
-      "src": "70d7d88b",
-      "text": "Expensive Antique to finish. Win rate 65.8%, but in fewer than 100 runs."
+      "src": "a2c2c6f4",
+      "text": "Antique. +30 to all attributes, +15% spell damage and 30% status resistance. Win rate 59.3%."
+    },
+    "heroes.kotl.items.6.note": {
+      "src": "2e879600",
+      "text": "Expensive Antique to finish the build. Win rate 59.0%, but in fewer than 100 runs."
     },
     "heroes.kotl.rating": {
-      "src": "10f28ee9",
-      "text": "Good: +1.2 on dotacounterpick, 12th of 31. Costs 100 Cogs."
+      "src": "b5799d7a",
+      "text": "Good: +1.6 on dotacounterpick, 11th of 31. Costs 100 Cogs."
     },
     "heroes.kotl.skillNote": {
       "src": "5b754b81",
@@ -1742,16 +1822,16 @@
       "text": "Swaps what only helps allies ([[s:Prayer Beads|Prayer Beads]], [[i:Ristul's Devotion|Ristul's Devotion]]) for Intelligence and spell damage, with [[i:Trickster Cloak|Trickster Cloak]] early to hold out."
     },
     "heroes.kotl.souvenirs.beads.note": {
-      "src": "2e4275f0",
-      "text": "[[a:keeper_of_the_light_chakra_magic|Chakra Magic]] hits 1 more hero: one cast serves two allies. The guide highlights it."
+      "src": "6ff004a0",
+      "text": "To start with (dotacounterpick) and highlighted by the guide: [[a:keeper_of_the_light_chakra_magic|Chakra Magic]] hits 1 more hero; one cast serves two allies."
     },
     "heroes.kotl.souvenirs.circlet.note": {
       "src": "1827f3f2",
       "text": "Healing becomes magic damage around you (75% of the healing, radius 450). Recommended more for late."
     },
     "heroes.kotl.souvenirs.gem.note": {
-      "src": "3b71c471",
-      "text": "Base Strength becomes Intelligence and mana becomes a barrier; spells restore mana. Recommended more for late."
+      "src": "323a48dd",
+      "text": "Base Strength becomes Intelligence and mana becomes a barrier; spells restore mana."
     },
     "heroes.kotl.souvenirs.magus.note": {
       "src": "eea66b65",
@@ -1794,8 +1874,8 @@
       "text": "Antique. 20% cooldown reduction. The one that wins most on Kunkka: 61.1% (baseline 49.5%)."
     },
     "heroes.kunkka.items.1.note": {
-      "src": "4508cbaa",
-      "text": "Lower cooldown. The most built late in the run (38%): win rate 56.2%."
+      "src": "a7b1bf6d",
+      "text": "Lower cooldown. Built in 38% of long runs: win rate 55.5%."
     },
     "heroes.kunkka.items.2.note": {
       "src": "43bb1bae",
@@ -1810,16 +1890,28 @@
       "text": "Win rate 56.7% late in the run (baseline 49.5%)."
     },
     "heroes.kunkka.items.5.note": {
+      "src": "a9a03986",
+      "text": "For attack Kunkka. Win rate 58.1% (+8.8), but with few runs (129)."
+    },
+    "heroes.kunkka.items.6.note": {
+      "src": "57863402",
+      "text": "Attack speed and armor. Win rate 56.0% (+6.7) in 794 long runs."
+    },
+    "heroes.kunkka.items.7.note": {
+      "src": "bd07374e",
+      "text": "The most built late in the run (58%): win rate 54.9% (+5.6)."
+    },
+    "heroes.kunkka.items.8.note": {
       "src": "b1bda271",
       "text": "Antique. The guide's 1st, for attack Kunkka; it isn't among the ones that win most."
     },
-    "heroes.kunkka.items.6.note": {
+    "heroes.kunkka.items.9.note": {
       "src": "3e931d53",
       "text": "Strong lifesteal for late. Win rate 55.1% (baseline 49.5%)."
     },
     "heroes.kunkka.rating": {
-      "src": "a83f9d31",
-      "text": "Good: +1.7 on dotacounterpick, 11th of 31. Free."
+      "src": "7e1e2474",
+      "text": "Average: +0.7 on dotacounterpick, 14th of 31. Free."
     },
     "heroes.kunkka.skillNote": {
       "src": "2089c952",
@@ -1902,36 +1994,40 @@
       "text": "Antique. The guide's 1st: reaches separated allies and dispels effects."
     },
     "heroes.largo.items.1.note": {
-      "src": "a95f7ea5",
-      "text": "Antique. 20% cooldown reduction. Win rate 60.8% (baseline 51.5%). Finish it before the Wand."
+      "src": "7aaf0ab8",
+      "text": "Antique. 20% cooldown reduction. Win rate 63.4% (baseline 52.8%). Finish it before the Wand."
     },
     "heroes.largo.items.2.note": {
-      "src": "bf9f5fd9",
-      "text": "Lifesteal and armor aura for the team. The most built (45%): win rate 57.7%."
+      "src": "4db1375d",
+      "text": "Lifesteal and armor aura for the team. The most built (46%): win rate 60.2%."
     },
     "heroes.largo.items.3.note": {
       "src": "872bc4c7",
       "text": "Antique. 3s invulnerable bubble on an ally: saves from lethal mechanics."
     },
     "heroes.largo.items.4.note": {
-      "src": "72134cf8",
-      "text": "New Antique (Dec 10). Win rate 64.4% late in the run (baseline 51.5%)."
+      "src": "af3f9329",
+      "text": "New Antique (Dec 10). Win rate 70.4% late in the run (baseline 52.8%)."
     },
     "heroes.largo.items.5.note": {
-      "src": "9d95a1b5",
-      "text": "Antique. Win rate 64.2%, but with few matches (109)."
+      "src": "ae3333fa",
+      "text": "Antique. Win rate 63.2%, but with few matches (95)."
     },
     "heroes.largo.items.6.note": {
-      "src": "e2101bc4",
-      "text": "Win rate 58.2% late in the run (baseline 51.5%)."
+      "src": "34b1d6af",
+      "text": "Win rate 62.4% late in the run (baseline 52.8%)."
     },
     "heroes.largo.items.7.note": {
-      "src": "91549c84",
-      "text": "Sustain Antique. Win rate 56.6% (baseline 51.5%)."
+      "src": "b175a080",
+      "text": "Active: attack and movement speed for allies and healing for you. Win rate 63.1% (baseline 52.8%)."
+    },
+    "heroes.largo.items.8.note": {
+      "src": "f876d854",
+      "text": "Sustain Antique. No new numbers on dotacounterpick: buy it if you have gold to spare."
     },
     "heroes.largo.rating": {
-      "src": "65c52b54",
-      "text": "Very strong: +7.2 on dotacounterpick, 2nd of 31. Costs 100 Cogs."
+      "src": "c2108b42",
+      "text": "Very strong: +6.5 on dotacounterpick, 2nd of 31. Costs 100 Cogs."
     },
     "heroes.largo.skillNote": {
       "src": "4b3ab08f",
@@ -2045,6 +2141,10 @@
       "src": "40927f0b",
       "text": "Spirits that explode on Captains. Dropped from dotacounterpick's picks: backup option."
     },
+    "heroes.largo.souvenirs.chasuble.note": {
+      "src": "8b699a23",
+      "text": "When you or an ally within 700 take more than 200 damage at once, a [[a:dazzle_shadow_wave_dc|Shadow Wave]] goes out that heals and damages. Better later on."
+    },
     "heroes.largo.souvenirs.circlet.note": {
       "src": "e4b7eb1f",
       "text": "Healing becomes magic damage around you (75%, radius 450). Worth it with a strong [[a:largo_song_good_vibrations|Island Elixir]] and [[a:item_guardian_greaves|Guardian Greaves]]; without that, it pays off little."
@@ -2086,8 +2186,8 @@
       "text": "Links you to the nearest ally (600): both gain speed and share part of the healing and mana."
     },
     "heroes.largo.souvenirs.totem.note": {
-      "src": "eea20a97",
-      "text": "Each ability stuns enemies within 350 for 1.1s and deals 90 damage. dotacounterpick's 1st pick to start."
+      "src": "a882ea40",
+      "text": "Each ability stuns enemies within 350 for 1.1s and deals 90 damage. No longer among dotacounterpick's picks."
     },
     "heroes.largo.unlock": {
       "src": "6a7b970f",
@@ -2114,32 +2214,32 @@
       "text": "Antique. Petrifies in a cone and +25% physical damage taken. The most built: win rate 64.8%."
     },
     "heroes.lc.items.4.note": {
-      "src": "e27714e2",
-      "text": "Antique. Win rate 65.8% late in the run (Legion's baseline: 57.1%)."
+      "src": "9c6b1647",
+      "text": "Antique. Win rate 67.0% late in the run (Legion's baseline: 57.6%)."
     },
     "heroes.lc.items.5.note": {
-      "src": "8e4fd287",
-      "text": "Antique. Win rate 66.5% late in the run (baseline 57.1%)."
+      "src": "ea3362b5",
+      "text": "Antique. Win rate 69.7% late in the run (baseline 57.6%)."
     },
     "heroes.lc.items.6.note": {
-      "src": "d9363754",
-      "text": "Antique. 20% cooldown reduction. Win rate 67.5% (baseline 57.1%)."
+      "src": "ae609296",
+      "text": "Antique. 20% cooldown reduction. Win rate 69.2% (baseline 57.6%)."
     },
     "heroes.lc.items.7.note": {
       "src": "2d16ea83",
       "text": "New Antique (Dec 10). Win rate 68.1%, but with few matches (188)."
     },
     "heroes.lc.items.8.note": {
-      "src": "da85386e",
-      "text": "New Antique (Dec 10). Win rate 68.8% late in the run (baseline 57.1%)."
+      "src": "b36dcedf",
+      "text": "New Antique (Dec 10). Win rate 71.8% late in the run (baseline 57.6%)."
     },
     "heroes.lc.items.9.note": {
-      "src": "7d625f6d",
-      "text": "New Antique (Dec 10). The one that wins most on Legion: 70.4%. Expensive (8,250): leave it for last."
+      "src": "cf4ae5ca",
+      "text": "New Antique (Dec 10). The one that wins most on Legion: 73.2%. Expensive (8,250): leave it for last."
     },
     "heroes.lc.rating": {
-      "src": "29099745",
-      "text": "Best hero right now: +8.7 on dotacounterpick, 1st of 31. Free."
+      "src": "721e15a0",
+      "text": "Best hero right now: +8.4 on dotacounterpick, 1st of 31. Free."
     },
     "heroes.lc.skillNote": {
       "src": "babb66ce",
@@ -2249,7 +2349,7 @@
       "src": "798684ec",
       "text": "2 free Shop rerolls per stage, without raising the price. Works on almost any hero, according to dotacounterpick."
     },
-    "heroes.lc.solo.souvenirs.skip-solo.note": {
+    "heroes.lc.solo.souvenirs.skip.note": {
       "src": "c2990c20",
       "text": "Skip all of these: they don't make Legion stronger."
     },
@@ -2266,20 +2366,20 @@
       "text": "[[a:legion_commander_gladiators_unite|Gladiators, Unite!]] at level 1 and +1 max level. Summons 3 invulnerable soldiers; the damage you gain in duels is permanent."
     },
     "heroes.lc.solo.why": {
-      "src": "4e630b5a",
-      "text": "Uses [[a:legion_commander_press_the_attack|Press The Attack]] on yourself, adds [[s:Lança de Nothl|Nothl Spear]] and [[s:Capa de Zaru'Kina|Zaru'Kina Cape]], and gets [[i:Watcher's Gaze|Watcher's Gaze]] before [[i:Giant's Ring|Giant's Ring]]."
+      "src": "f1e1a588",
+      "text": "Uses [[a:legion_commander_press_the_attack|Press The Attack]] on yourself and gets [[i:Watcher's Gaze|Watcher's Gaze]] before [[i:Giant's Ring|Giant's Ring]]."
     },
     "heroes.lc.souvenirs.backplate.note": {
       "src": "f7053156",
       "text": "Legion wins fewer matches with it (dotacounterpick)."
     },
+    "heroes.lc.souvenirs.cape.note": {
+      "src": "7d966a39",
+      "text": "Each attack gives +6% movement speed and +3% evasion for 6s, with no speed cap. Better later on."
+    },
     "heroes.lc.souvenirs.circlet.note": {
       "src": "77e61a0a",
       "text": "Healing turns into magic damage around you (75% of the healing, radius 450). The guide recommends it; dotacounterpick doesn't list it for Legion."
-    },
-    "heroes.lc.souvenirs.cutlass.note": {
-      "src": "f894cd2c",
-      "text": "The guide suggests it; dotacounterpick marks it as \"usually not worth it\". Only if you're out of options."
     },
     "heroes.lc.souvenirs.emblem.note": {
       "src": "2d223545",
@@ -2317,9 +2417,9 @@
       "src": "d518aa47",
       "text": "Skip all of these."
     },
-    "heroes.lc.souvenirs.snowball.note": {
-      "src": "db0bd6d0",
-      "text": "[[a:tusk_tag_team|Tag Team]] effect: slows and weakens nearby enemies, with crit chance. Backup option."
+    "heroes.lc.souvenirs.spear.note": {
+      "src": "89e6bebd",
+      "text": "No mana: spells cost health (1.5x the cost). Each attack stacks a burn of 12 damage per second for 8s. Good to start with."
     },
     "heroes.lc.souvenirs.veil.note": {
       "src": "1eec7a2e",
@@ -2358,8 +2458,8 @@
       "text": "Antique. +150 range for the team. Win rate 64.4%, but with few matches (188)."
     },
     "heroes.lina.items.5.note": {
-      "src": "e8a50164",
-      "text": "Antique. Win rate 63.5%, but with few matches (137)."
+      "src": "8e436f7c",
+      "text": "Antique. Win rate 64.9%, but with few matches (114)."
     },
     "heroes.lina.items.6.note": {
       "src": "b2abba56",
@@ -2370,12 +2470,16 @@
       "text": "Win rate 59.9% late in the run (baseline 49.4%)."
     },
     "heroes.lina.items.8.note": {
-      "src": "0fd732e3",
-      "text": "Antique. Attack and spell lifesteal. Win rate 58.0%."
+      "src": "19f72e47",
+      "text": "Antique. Attack and spell lifesteal. Win rate 60.5%."
+    },
+    "heroes.lina.items.9.note": {
+      "src": "099ecc7d",
+      "text": "Antique. +400 attack range. Win rate 59.2% late in the run (375 games)."
     },
     "heroes.lina.rating": {
-      "src": "3719addf",
-      "text": "Average: −0.8 on dotacounterpick, 20th of 31. Free."
+      "src": "5e90dc40",
+      "text": "Average: −0.8 on dotacounterpick, 21st of 31. Free."
     },
     "heroes.lina.skillNote": {
       "src": "663133a5",
@@ -2470,28 +2574,32 @@
       "text": "Antique. Also builds from [[i:Sange|Sange]]. Charge that stuns for 1.5s to reach the target; breaks Cogliacci's box."
     },
     "heroes.marci.items.2.note": {
-      "src": "e88916ae",
-      "text": "Antique. Save gold for it once you can handle melee fights. Win rate 64.0% in long matches."
+      "src": "f5407e1f",
+      "text": "Antique. Save gold for it once you can handle melee fights. Win rate 62.7% in long matches."
     },
     "heroes.marci.items.3.note": {
       "src": "1f39c628",
       "text": "Antique. Boots with attributes and attack speed. Win rate 59.5% in long matches."
     },
     "heroes.marci.items.4.note": {
-      "src": "5676880b",
-      "text": "The most bought in long matches (37%): win rate 58.4%. Late sustain."
+      "src": "704bfb39",
+      "text": "Crit on your punch. The most bought in long games (73% have it): win rate 59.5% (her average: 53.2%)."
     },
     "heroes.marci.items.5.note": {
-      "src": "2c61b706",
-      "text": "Antique. +40 Strength and stomps on enemies. Win rate 67.7%, but with few matches."
+      "src": "585f6ef8",
+      "text": "Lifesteal to hold out late. Win rate 60.4% in 389 long games."
     },
     "heroes.marci.items.6.note": {
-      "src": "5beda75c",
-      "text": "Antique. +75 to primary attribute. Win rate 62.5%, with few matches."
+      "src": "2f40772d",
+      "text": "Antique. +40 Strength and stomps on enemies. Win rate 70.0%, but with few games."
+    },
+    "heroes.marci.items.7.note": {
+      "src": "f325e962",
+      "text": "Antique. +75 to your primary attribute. Win rate 63.6%, with few games."
     },
     "heroes.marci.rating": {
-      "src": "49554b8f",
-      "text": "Strong: +4.4 on dotacounterpick, 4th of 31. Costs 100 Cogs."
+      "src": "d3cd3e95",
+      "text": "Strong: +5.0 on dotacounterpick, 3rd of 31. Costs 100 Cogs."
     },
     "heroes.marci.skillNote": {
       "src": "362f9e5b",
@@ -2630,36 +2738,44 @@
       "text": "The guide gives no order by phase. [[a:mars_arena_of_blood_dc|Arena Of Blood]]: damage and healing per kill (10% to 25% and 5% to 20%) and duration (+0.5 to +1.25s)."
     },
     "heroes.mars.items.0.note": {
-      "src": "4cf47ade",
-      "text": "Antique. 20% cooldown reduction. The most bought (29%): win rate 54.6% in long matches."
+      "src": "5a81b072",
+      "text": "Antique. 20% cooldown reduction. The most bought (28%): win rate 54.3% in long matches."
     },
     "heroes.mars.items.1.note": {
-      "src": "830699d7",
-      "text": "More cooldown reduction; stacks with the Prism. Win rate 54.7% in long matches."
+      "src": "52cf641e",
+      "text": "More cooldown reduction; stacks with the Prism. Win rate 55.7% in long matches."
     },
     "heroes.mars.items.2.note": {
-      "src": "345fee12",
-      "text": "Antique. Shield for the team and 30% magic resistance. Win rate 55.9% in long matches."
+      "src": "c41e7662",
+      "text": "Antique. Shield for the team and 30% magic resistance. Win rate 57.3% in long matches."
     },
     "heroes.mars.items.3.note": {
       "src": "65738cce",
       "text": "Antique. +75 to primary attribute. Win rate 53.1% in long matches."
     },
     "heroes.mars.items.4.note": {
-      "src": "2024eeab",
-      "text": "Antique. Damage aura around you and block for allies. Win rate 52.3% in long matches."
+      "src": "2e238345",
+      "text": "Antique. Damage aura around you and block for allies. Win rate 54.7% in long matches."
     },
     "heroes.mars.items.5.note": {
-      "src": "143c2a37",
-      "text": "Antique. +15% spell amplification for Spear and Arena. Win rate 52.4%."
+      "src": "14a6822e",
+      "text": "Antique. +15% spell amplification for Spear and Arena. Win rate 55.4%."
     },
     "heroes.mars.items.6.note": {
-      "src": "f792342d",
-      "text": "Spell immunity. Win rate 56.2%, but with only 73 matches: leave it for last."
+      "src": "a6ed2d8a",
+      "text": "Antique. +35 Strength and damage; the active pulls in and slows nearby enemies. Win rate 52.8%."
+    },
+    "heroes.mars.items.7.note": {
+      "src": "f84f034a",
+      "text": "Antique. +20 Strength and +350 health; the active is a charge that stuns. Win rate 53.0%."
+    },
+    "heroes.mars.items.8.note": {
+      "src": "927dc923",
+      "text": "Magic immunity. Win rate 55.4%, but with only 56 games: leave it for last."
     },
     "heroes.mars.rating": {
-      "src": "1e1df051",
-      "text": "Average: −0.2 on dotacounterpick, 19th of 31. Costs 100 Cogs."
+      "src": "d63d8fb8",
+      "text": "Average: −0.1 on dotacounterpick, 19th of 31. Costs 100 Cogs."
     },
     "heroes.mars.skillNote": {
       "src": "f0ee8b8d",
@@ -2694,8 +2810,8 @@
       "text": "[[a:mars_arena_of_blood_dc|Arena Of Blood]] with 2 walls, each with its own spears; inside both, the bonuses stack on you. dotacounterpick's starter."
     },
     "heroes.mars.solo.souvenirs.cutlass.note": {
-      "src": "fce7616f",
-      "text": "Next attack with 35 + 150% of Strength and huge cleave, every 10s. A backup option suggested by the guide."
+      "src": "e9297228",
+      "text": "Usually not worth it (dotacounterpick): next attack with 35 + 150% of Strength and huge cleave, every 10s."
     },
     "heroes.mars.solo.souvenirs.pole.note": {
       "src": "d9a555bf",
@@ -2714,28 +2830,32 @@
       "text": "None of the sites recommends these for Mars: skip them."
     },
     "heroes.mars.solo.souvenirs.snowball.note": {
-      "src": "5cb06450",
-      "text": "Enemies within 350 are slowed and take 10% more physical damage; attacks have a crit chance. Better later on."
+      "src": "70aebbbd",
+      "text": "Enemies within 350 are slowed and take 10% more physical damage; attacks have a crit chance."
     },
     "heroes.mars.solo.souvenirs.standard.note": {
       "src": "0d823541",
       "text": "During [[a:mars_bulwark_dc|Bulwark]], 4 invulnerable soldiers hit with your attack + 75, push and slow: damage of your own while you hold."
     },
     "heroes.mars.solo.why": {
-      "src": "0c584b72",
-      "text": "Adds [[s:Tiara da Onisciência|Circlet of the Omniscience]]: the regeneration from [[a:mars_arena_of_blood_dc|Arena Of Blood]] becomes damage around you. The items are already health and damage for Mars."
+      "src": "14deb724",
+      "text": "The items are already health and damage for Mars. What changes is the approach: fight inside the Arena with the [[s:Tiara da Onisciência|Circlet of the Omniscience]] and do the hitting yourself, without waiting for the team."
     },
     "heroes.mars.souvenirs.boomstick.note": {
       "src": "7cae81bc",
       "text": "[[a:mars_spear_dc|Spear of Mars]] explodes at the end of its path: 150% of the damage within 600, and knocks back. Each skewered Captain explodes."
+    },
+    "heroes.mars.souvenirs.circlet.note": {
+      "src": "3b0bc373",
+      "text": "Healing becomes magic damage around you (75%, 450 radius), and regeneration counts: the regeneration from [[a:mars_arena_of_blood_dc|Arena Of Blood]] (80 to 160) becomes damage. A late pick."
     },
     "heroes.mars.souvenirs.colosseum.note": {
       "src": "7c108fd1",
       "text": "[[a:mars_arena_of_blood_dc|Arena Of Blood]] with 2 walls, each with its own spears; the bonuses of each wall add up. dotacounterpick's starting pick."
     },
     "heroes.mars.souvenirs.cutlass.note": {
-      "src": "fce7616f",
-      "text": "Next attack with 35 + 150% of Strength and huge cleave, every 10s. Backup option suggested by the guide."
+      "src": "e9297228",
+      "text": "Usually not worth it (dotacounterpick): next attack with 35 + 150% of Strength and huge cleave, every 10s."
     },
     "heroes.mars.souvenirs.pole.note": {
       "src": "51e1fe66",
@@ -2754,8 +2874,8 @@
       "text": "No site recommends these for Mars: skip."
     },
     "heroes.mars.souvenirs.snowball.note": {
-      "src": "5cb06450",
-      "text": "Enemies within 350 are slowed and take 10% more physical damage; attacks have crit chance. Better late."
+      "src": "70aebbbd",
+      "text": "Enemies within 350 are slowed and take 10% more physical damage; attacks have crit chance."
     },
     "heroes.mars.souvenirs.standard.note": {
       "src": "c2457dc1",
@@ -2770,36 +2890,36 @@
       "text": "The guide gives no order by phase. [[a:mirana_arrow|Sacred Arrow]]: max bonus damage (90 to 225) or extra levels (1 on rare, 2 on legendary). [[a:mirana_starfall_dc|Starstorm]]: cooldown and mana cost."
     },
     "heroes.mirana.items.0.note": {
-      "src": "e22823d2",
-      "text": "Antique. Start with the boots. Win rate 67.2% in long matches, Mirana's highest."
+      "src": "a97435bd",
+      "text": "Antique. Start with the boots. Win rate 65.9% in long matches, Mirana's highest."
     },
     "heroes.mirana.items.1.note": {
-      "src": "45613775",
-      "text": "Crit. The most bought item in long matches (51%): win rate 62.7%."
+      "src": "d218d62d",
+      "text": "Crit. The most bought item in long matches (53%): win rate 64.3%."
     },
     "heroes.mirana.items.2.note": {
-      "src": "c97ce110",
-      "text": "Bought in 46% of long matches: win rate 59.4%."
+      "src": "b86528c9",
+      "text": "Bought in 47% of long matches: win rate 61.9%."
     },
     "heroes.mirana.items.3.note": {
-      "src": "c8a39b30",
-      "text": "Lifesteal to survive late. Win rate 66.0% in long matches."
+      "src": "d58c9af6",
+      "text": "Lifesteal to survive late. Win rate 64.0% in long matches."
     },
     "heroes.mirana.items.4.note": {
-      "src": "15fab695",
-      "text": "Antique. +30 to all attributes, damage and attack speed. Win rate 62.9%."
+      "src": "def6aa6a",
+      "text": "Antique. +30 to all attributes, damage and attack speed. Win rate 65.3%."
     },
     "heroes.mirana.items.5.note": {
-      "src": "12dc653b",
-      "text": "Agility and evasion. Win rate 61.0% in long matches."
+      "src": "09a53add",
+      "text": "Agility and evasion. Win rate 62.9% in long matches."
     },
     "heroes.mirana.items.6.note": {
       "src": "56671301",
       "text": "Antique. 20% cooldown reduction for [[a:mirana_starfall_dc|Starstorm]], Arrow and [[a:mirana_leap|Leap]]. Win rate 59.5%."
     },
     "heroes.mirana.rating": {
-      "src": "5ed9ce63",
-      "text": "Good: +2.4 on dotacounterpick, 8th of 31. Costs 100 Cogs."
+      "src": "595a7ec8",
+      "text": "Good: +2.3 on dotacounterpick, 8th of 31. Costs 100 Cogs."
     },
     "heroes.mirana.skillNote": {
       "src": "b0fd2e71",
@@ -2862,8 +2982,8 @@
       "text": "Attacks stack bleed (4% of damage per second for 7s). Better toward the end of the run."
     },
     "heroes.mirana.solo.why": {
-      "src": "b5e9b50a",
-      "text": "Adds the [[s:Glaive de Noiteprata|Nightsilver Glaive]], which spreads your attacks, and focuses the tips on your damage; items and abilities stay the same."
+      "src": "076ef4f0",
+      "text": "Gets the [[s:Glaive de Noiteprata|Nightsilver Glaive]] early, in Act 1, and focuses the tips on your damage and on escaping with [[a:mirana_leap|Leap]]; items and abilities stay the same."
     },
     "heroes.mirana.souvenirs.beacon.note": {
       "src": "f2a20ed3",
@@ -2874,8 +2994,12 @@
       "text": "Each attack gives 6% speed and 3% evasion for 6s, with no speed cap. Better late in the run."
     },
     "heroes.mirana.souvenirs.fletching.note": {
-      "src": "e1ad0e0b",
-      "text": "Killing a Captain or boss with [[a:mirana_arrow|Sacred Arrow]] gives the arrow +3% permanent damage (the guide still says 2%)."
+      "src": "b9109e34",
+      "text": "Killing a Captain or boss with the [[a:mirana_arrow|Sacred Arrow]] gives +4% permanent arrow damage (the guide still says 2%)."
+    },
+    "heroes.mirana.souvenirs.glaive.note": {
+      "src": "6699a816",
+      "text": "The 3rd best to start with (dotacounterpick): your attacks release glaives that bounce 3 times between enemies within 500."
     },
     "heroes.mirana.souvenirs.saddle.note": {
       "src": "2c5d46ee",
@@ -2918,24 +3042,32 @@
       "text": "Antique. +400 range and True Strike with magic damage. Win rate 65.7% (24% buy it)."
     },
     "heroes.muerta.items.2.note": {
-      "src": "0529b430",
-      "text": "Antique. 20% lifesteal and 10% spell lifesteal. Win rate 62.7%."
+      "src": "8b359356",
+      "text": "Antique. Boots with attack speed and attributes. Win rate 60.4% in long matches (22% buy it)."
     },
     "heroes.muerta.items.3.note": {
+      "src": "b7477701",
+      "text": "Antique. 20% lifesteal and 10% spell lifesteal. Win rate 61.7%."
+    },
+    "heroes.muerta.items.4.note": {
       "src": "f8466a57",
       "text": "Antique. Damage, attack speed and lifesteal. Win rate 67.8% in long matches."
     },
-    "heroes.muerta.items.4.note": {
-      "src": "4608ab8a",
-      "text": "Attack speed: [[a:muerta_gunslinger|Gunslinger]] fires more. Win rate 61.8% in long matches."
-    },
     "heroes.muerta.items.5.note": {
-      "src": "3bd8f7c7",
-      "text": "Mobility and Agility. Win rate 67.1% in long matches."
+      "src": "908c0baf",
+      "text": "Attack speed: [[a:muerta_gunslinger|Gunslinger]] fires more often. Win rate 63.7% in long matches."
+    },
+    "heroes.muerta.items.6.note": {
+      "src": "35445c52",
+      "text": "Mobility and agility. Win rate 69.2% in long games."
+    },
+    "heroes.muerta.items.7.note": {
+      "src": "ec2fe28f",
+      "text": "Intelligence and mana (a shield with [[s:Gema da Górgona|Gorgon's Gem]]) and a cyclone to escape. Win rate 65.0% in long games."
     },
     "heroes.muerta.rating": {
-      "src": "24162e17",
-      "text": "Below average: −1.7 on dotacounterpick, 26th of 31. Costs 100 Cogs."
+      "src": "b80f7744",
+      "text": "Average: −0.5 on dotacounterpick, 20th of 31. Costs 100 Cogs."
     },
     "heroes.muerta.skillNote": {
       "src": "ba50fa02",
@@ -2972,6 +3104,10 @@
     "heroes.muerta.souvenirs.gatling.note": {
       "src": "7fa108c1",
       "text": "+20 attack speed per attack, up to 10. Moving resets it. Recommended early and late by dotacounterpick."
+    },
+    "heroes.muerta.souvenirs.gauntlets.note": {
+      "src": "3b96bd49",
+      "text": "Good to start with: 50% chance per attack to release an [[a:zuus_arc_lightning|Arc Lightning]] (10 + 50% of Intelligence). Pays off more with [[s:Gema da Górgona|Gorgon's Gem]]."
     },
     "heroes.muerta.souvenirs.gorgon.note": {
       "src": "0dc9c99e",
@@ -3010,28 +3146,28 @@
       "text": "The guide gives no order by phase. [[a:oracle_purifying_flames_dc|Purifying Flames]]: damage (90 to 225), healing per second (5 to 20), extra levels, or cooldown and mana cost."
     },
     "heroes.oracle.items.0.note": {
-      "src": "d463922d",
-      "text": "Antique. 20% cooldown reduction. Start with [[i:Quickening Charm|Quickening Charm]]. Win rate 71.1%."
+      "src": "6d480700",
+      "text": "Antique. 20% cooldown reduction. Start with [[i:Quickening Charm|Quickening Charm]]. Win rate 69.1%."
     },
     "heroes.oracle.items.1.note": {
-      "src": "d735e4c1",
-      "text": "Antique. Speed, health and mana. Oracle's highest win rate (75.7%), but with few runs."
+      "src": "3e38e467",
+      "text": "Antique. Speed, health and mana. Win rate 72.0%, but with few runs."
     },
     "heroes.oracle.items.2.note": {
-      "src": "97200bc1",
-      "text": "The most bought item on Oracle (59%): cooldown and mana. Win rate 64.4%."
+      "src": "692d24ee",
+      "text": "The most bought item on Oracle (60%): cooldown and mana. Win rate 63.6%."
     },
     "heroes.oracle.items.3.note": {
       "src": "f166b123",
       "text": "Antique. +10 armor and 25% magic resistance. Win rate 67.6%."
     },
     "heroes.oracle.items.4.note": {
-      "src": "a8ef0202",
-      "text": "Antique. Attributes, spell amplification and heal amplification. Win rate 73.0%."
+      "src": "747b2823",
+      "text": "Antique. Attributes, spell amplification and heal amplification. Oracle's highest win rate: 74.7% (few runs)."
     },
     "heroes.oracle.items.5.note": {
-      "src": "9fcd1d9c",
-      "text": "Antique. 30% magic resistance and health. Win rate 73.8% (few runs)."
+      "src": "a3a8f078",
+      "text": "Antique. 30% magic resistance and health. Win rate 71.6% (few runs)."
     },
     "heroes.oracle.items.6.note": {
       "src": "b20b78db",
@@ -3042,8 +3178,8 @@
       "text": "To close out the build: win rate 64.9%."
     },
     "heroes.oracle.rating": {
-      "src": "29952070",
-      "text": "Strong: +4.1 on dotacounterpick, 6th of 31. Costs 100 Cogs."
+      "src": "f049ca8a",
+      "text": "Strong: +4.5 on dotacounterpick, 4th of 31. Costs 100 Cogs."
     },
     "heroes.oracle.skillNote": {
       "src": "5ecade6a",
@@ -3154,8 +3290,8 @@
       "text": "dotacounterpick says it works on almost any hero, if it shows up."
     },
     "heroes.oracle.souvenirs.manuscripts.note": {
-      "src": "756006f4",
-      "text": "The best to start with. [[a:oracle_false_promise_dc|False Promise]] at level 1; when it ends, the ally gains speed and +20% damage until the end of the stage."
+      "src": "efe463b8",
+      "text": "The best to start with. [[a:oracle_false_promise_dc|False Promise]] at level 1; when it ends, the ally gains speed and +15% damage until the end of the stage."
     },
     "heroes.oracle.souvenirs.mask.note": {
       "src": "5751fd5e",
@@ -3194,28 +3330,36 @@
       "text": "Antique. Damage, Strength and area. Win rate 59.3% (few runs)."
     },
     "heroes.sb.items.1.note": {
-      "src": "c36773f1",
-      "text": "Antique. +10 armor and 25% magic resistance. Win rate 57.9% (few runs)."
+      "src": "a82a5a36",
+      "text": "Antique. +10 armor and 25% magic resistance. Win rate 52.5% (few runs)."
     },
     "heroes.sb.items.2.note": {
-      "src": "5bc579c8",
-      "text": "Antique. 30% magic resistance, health and armor. Win rate 57.7%."
+      "src": "1a56d727",
+      "text": "Antique. 30% magic resistance, health and armor. Win rate 56.7% (few runs)."
     },
     "heroes.sb.items.3.note": {
-      "src": "72e02176",
-      "text": "Win rate 49.4% in 352 long runs, well above his average (39.1%)."
+      "src": "5730639b",
+      "text": "Win rate 51.1% in 348 long runs, well above his average (40.1%)."
     },
     "heroes.sb.items.4.note": {
+      "src": "7ab4d5b5",
+      "text": "Antique. Attributes, damage, speed and 30% status resistance. The most built: 47.1% (average 40.1%)."
+    },
+    "heroes.sb.items.5.note": {
+      "src": "df2e84dc",
+      "text": "Lifesteal and armor aura for the team. Win rate 46.2% in 355 long runs (his average 40.1%)."
+    },
+    "heroes.sb.items.6.note": {
       "src": "4cc390c6",
       "text": "Expensive antique: health, armor, damage and evasion. Win rate 53.7% (few runs)."
     },
-    "heroes.sb.items.5.note": {
+    "heroes.sb.items.7.note": {
       "src": "f3d0a7bd",
       "text": "Antique. Speed, evasion and lifesteal. Win rate 46.8%."
     },
     "heroes.sb.rating": {
-      "src": "5e8e757b",
-      "text": "Weak in the mode: −8.6 on dotacounterpick, 31st of 31. Costs 100 Cogs. Pick another hero if you can."
+      "src": "35b09819",
+      "text": "Weak in the mode: −8.4 on dotacounterpick, 31st of 31. Costs 100 Cogs. Pick another hero if you can."
     },
     "heroes.sb.skillNote": {
       "src": "451c266a",
@@ -3314,20 +3458,20 @@
       "text": "Every 350 distance moved, deals 60% of attack damage around you (300 radius). Recommended by the guide."
     },
     "heroes.sb.souvenirs.dice.note": {
-      "src": "afa986cf",
-      "text": "[[a:spirit_breaker_greater_bash_dc|Greater Bash]] heals 50% of the damage dealt and can hit the same target again (60% of the chance)."
+      "src": "555acf2d",
+      "text": "[[a:spirit_breaker_greater_bash_dc|Greater Bash]] heals 65% of the damage dealt and can hit the same target again (75% of the chance)."
     },
     "heroes.sb.souvenirs.gauntlets.note": {
-      "src": "aa7b1ecb",
-      "text": "The best one to start with. [[a:spirit_breaker_nether_strike_dc|Nether Strike]] at level 1 and +1 level; after it, 6s ethereal with +75 attack and movement speed."
+      "src": "7c4e0f6d",
+      "text": "The best one to start with. [[a:spirit_breaker_nether_strike_dc|Nether Strike]] at level 1 and +1 level; after it, 6s ethereal with +95 attack and movement speed."
     },
     "heroes.sb.souvenirs.prowlers.note": {
       "src": "3fccb154",
       "text": "Always phased, more speed, and enemies who step on your trail take damage. Better later in the run."
     },
     "heroes.sb.souvenirs.regalia.note": {
-      "src": "fa5d16cf",
-      "text": "Every 600 distance moved with [[a:spirit_breaker_bulldoze|Bulldoze]] leaves a Spirit Clone (up to 30s). The guide's second pick."
+      "src": "d536ca24",
+      "text": "Every 480 distance moved with [[a:spirit_breaker_bulldoze|Bulldoze]] leaves a Spirit Clone (up to 40s). The guide's second pick."
     },
     "heroes.sb.souvenirs.runes.note": {
       "src": "8240cd0b",
@@ -3362,24 +3506,28 @@
       "text": "Antique. +400 attack range. Win rate 56.7%."
     },
     "heroes.snap.items.2.note": {
-      "src": "48260e83",
-      "text": "Antique. Her most common item (35%). Pierces Cogliacci's 65 armor. Win rate 57.4%."
+      "src": "fc8bb1b3",
+      "text": "Antique. The most common of her Antiques (34%). Pierces Cogliacci's 65 armor. Win rate 57.4%."
     },
     "heroes.snap.items.3.note": {
-      "src": "557eb0df",
-      "text": "Antique. Attack and spell lifesteal. Snapfire's highest win rate: 60.2%."
+      "src": "1ce3aba0",
+      "text": "Antique. Attack and spell lifesteal. Snapfire's highest win rate: 58.6%."
     },
     "heroes.snap.items.4.note": {
-      "src": "f56cd466",
-      "text": "Antique. Speed, evasion and lifesteal. Win rate 57.3%."
+      "src": "9d872025",
+      "text": "Antique. Speed, evasion and lifesteal. Win rate 55.0%."
     },
     "heroes.snap.items.5.note": {
+      "src": "fde4f7c4",
+      "text": "Crit. The most bought item in long matches (74%): win rate 54.3% (baseline 49.5%)."
+    },
+    "heroes.snap.items.6.note": {
       "src": "5cb13a21",
       "text": "Late sustain. Win rate 54.2%."
     },
     "heroes.snap.rating": {
-      "src": "11135b6b",
-      "text": "Below average: −1.6 on dotacounterpick, 25th of 31. Costs 100 Cogs."
+      "src": "bb3fd17f",
+      "text": "Below average: −1.5 on dotacounterpick, 24th of 31. Costs 100 Cogs."
     },
     "heroes.snap.skillNote": {
       "src": "5c2c2630",
@@ -3474,20 +3622,28 @@
       "text": "Win rate 56.5% in more than 1,200 long runs."
     },
     "heroes.sniper.items.5.note": {
-      "src": "2f58bed7",
-      "text": "Antique. Damage and lifesteal. Sniper's highest late win rate: 60.6%."
+      "src": "94e66a0f",
+      "text": "Antique. Damage and lifesteal. First on dotacounterpick's late-run list: 61.3%."
     },
     "heroes.sniper.items.6.note": {
-      "src": "3af9d903",
-      "text": "Reposition late in the run. Win rate 59.4%."
+      "src": "8a9bd10d",
+      "text": "Reposition late in the run. Win rate 57.8%."
     },
     "heroes.sniper.items.7.note": {
-      "src": "d8ed1dc2",
-      "text": "Antique. 20% cooldown reduction. Win rate 58.7%."
+      "src": "11454cf0",
+      "text": "Antique. 20% cooldown reduction. Win rate 60.4%."
+    },
+    "heroes.sniper.items.8.note": {
+      "src": "b31b2266",
+      "text": "Antique. +45 damage and 20% attack lifesteal. Win rate 61.0% (+13.9) in 146 runs."
+    },
+    "heroes.sniper.items.9.note": {
+      "src": "78c27ed5",
+      "text": "Agility, attack speed and spell damage. Win rate 63.6% (+16.5), but in only 107 runs."
     },
     "heroes.sniper.rating": {
-      "src": "f780fa57",
-      "text": "Average: +0.4 on dotacounterpick, 14th of 31. Costs 100 Cogs."
+      "src": "10f28ee9",
+      "text": "Good: +1.2 on dotacounterpick, 12th of 31. Costs 100 Cogs."
     },
     "heroes.sniper.skillNote": {
       "src": "429cc46c",
@@ -3546,12 +3702,12 @@
       "text": "Swaps [[i:Telescope|Telescope]], which helps the team more, for lifesteal: [[i:Vindicator's Axe|Vindicator's Axe]] early and [[i:Paladin Sword|Paladin Sword]] to hold out alone."
     },
     "heroes.sniper.souvenirs.ball.note": {
-      "src": "5658655a",
-      "text": "Creates a spirit every 2s (up to 3) that explodes on Captains. Good to start the run."
+      "src": "abe5de64",
+      "text": "Creates a spirit every 2s (up to 3) that explodes on Captains."
     },
     "heroes.sniper.souvenirs.barrel.note": {
-      "src": "4613d994",
-      "text": "[[a:sniper_headshot_dc|Headshot]] becomes a 600 cone spell with a guaranteed [[a:sniper_headshot_dc|Headshot]] on everyone. Damage doubled in a recent patch."
+      "src": "6531a8b1",
+      "text": "[[a:sniper_headshot_dc|Headshot]] becomes a 750 cone spell with a guaranteed [[a:sniper_headshot_dc|Headshot]] (2.5× the damage). Buffed on Dec 17."
     },
     "heroes.sniper.souvenirs.cape.note": {
       "src": "377a26da",
@@ -3570,8 +3726,8 @@
       "text": "+20 attack speed per attack, up to 10 stacks. Recommended by the guide."
     },
     "heroes.sniper.souvenirs.gunner.note": {
-      "src": "a0793e03",
-      "text": "Attacks on its own with your attack every 1.5s. Better late in the run."
+      "src": "46a9c04f",
+      "text": "Attacks on its own with your attack every 1.5s. Good to start with and the best for late in the run."
     },
     "heroes.sniper.souvenirs.hammer.note": {
       "src": "729e41fc",
@@ -3614,32 +3770,32 @@
       "text": "The guide gives no order by phase. [[a:techies_reactive_tazer_dc|Reactive Tazer]]: extra levels and damage (the coil uses its damage). [[a:techies_sticky_bomb|Sticky Bomb]]: damage (90 to 225) and extra levels."
     },
     "heroes.techies.items.0.note": {
-      "src": "e81d940c",
-      "text": "Antique. Start with the boots: win rate 62.9% with them. [[i:Boots of Bearing|Boots of Bearing]] (59.4%) also work."
+      "src": "a45ecd97",
+      "text": "Antique. Start with the boots: win rate 65.3% with them. [[i:Boots of Bearing|Boots of Bearing]] (59.4%) also work."
     },
     "heroes.techies.items.1.note": {
-      "src": "f85a8189",
-      "text": "Antique. Lower cooldown for Tazer and Bombs. Win rate 64.8%, the most bought among winners."
+      "src": "c678868c",
+      "text": "Antique. Lower cooldown for Tazer and Bombs. Win rate 66.0%, 1st on the dotacounterpick list."
     },
     "heroes.techies.items.2.note": {
       "src": "59b6595e",
       "text": "Antique. Win rate 64.0%; almost 1 in 3 late-run Techies has it."
     },
     "heroes.techies.items.3.note": {
-      "src": "7eaf5eb2",
-      "text": "Antique. +15% spell damage. Win rate 59.4%."
+      "src": "eb74f731",
+      "text": "Antique. +15% spell damage. Win rate 64.5%."
     },
     "heroes.techies.items.4.note": {
-      "src": "fd2ca52d",
-      "text": "Antique. Highest win rate (69.0%), but with few matches. Good to finish the build."
+      "src": "6897a28f",
+      "text": "Antique. Highest win rate (70.0%), but with few matches. Good to finish the build."
     },
     "heroes.techies.items.5.note": {
-      "src": "82ae31a1",
-      "text": "Antique. Defense for the end. Win rate 68.3%, with few matches."
+      "src": "6f602bcc",
+      "text": "Antique. Defense for the end. Win rate 63.9%, with few matches."
     },
     "heroes.techies.rating": {
-      "src": "d1410fca",
-      "text": "Average: +0.1 on dotacounterpick, 16th of 31. Costs 100 Cogs."
+      "src": "c6587871",
+      "text": "Average: −0.1 on dotacounterpick, 18th of 31. Costs 100 Cogs."
     },
     "heroes.techies.skillNote": {
       "src": "9832e3db",
@@ -3722,16 +3878,16 @@
       "text": "Antique. +15% spell damage. Win rate 63.7% (+12.2)."
     },
     "heroes.timber.items.3.note": {
-      "src": "2c5b2545",
-      "text": "Antique. The most bought among winners: win rate 61.4% (+9.9)."
+      "src": "bb7fb2f5",
+      "text": "Antique. The most bought of the winning Antiques: win rate 61.1% (+9.2)."
     },
     "heroes.timber.items.4.note": {
       "src": "b1b24c70",
       "text": "Antique. Burns around you and protects the front line. Win rate 62.1% (+10.6)."
     },
     "heroes.timber.items.5.note": {
-      "src": "ccd3eea8",
-      "text": "Win rate 58.5% (+7.0); the most common late item among Timbers."
+      "src": "85ef6160",
+      "text": "Cyclone to escape or save an ally. Dropped off the dotacounterpick list (it was 58.5%)."
     },
     "heroes.timber.items.6.note": {
       "src": "a3e9241b",
@@ -3741,9 +3897,17 @@
       "src": "0aefb48c",
       "text": "Antique. The guide's third buy, lower cooldowns. dotacounterpick doesn't show its win rate."
     },
+    "heroes.timber.items.8.note": {
+      "src": "94b7fcf6",
+      "text": "The most common late item among Timbersaws (46%). Win rate 58.4% (+6.5) in 1,412 runs."
+    },
+    "heroes.timber.items.9.note": {
+      "src": "07d3a0a2",
+      "text": "Antique. +75 to your primary attribute. Win rate 64.2% (+12.3) in 151 runs."
+    },
     "heroes.timber.rating": {
-      "src": "86081547",
-      "text": "Strong: +4.1 on dotacounterpick, 5th of 31. Free."
+      "src": "0a90c495",
+      "text": "Strong: +3.3 on dotacounterpick, 6th of 31. Free."
     },
     "heroes.timber.skillNote": {
       "src": "39f02be6",
@@ -3774,8 +3938,8 @@
       "text": "Every 10 stacks of [[a:shredder_reactive_armor_dc|Reactive Armor]], a mini [[a:shredder_chakram|Chakram]] spins around you with 50% of its damage, as pure damage. Needs a lot of stacks."
     },
     "heroes.timber.souvenirs.beacon.note": {
-      "src": "826fd09c",
-      "text": "Good to start with: every 3 spells, drops 2 turrets that fire missiles."
+      "src": "d77fd564",
+      "text": "The best one to start with on dotacounterpick: every 3 spells, drops 2 turrets that fire missiles."
     },
     "heroes.timber.souvenirs.frost.note": {
       "src": "0bcbb6ce",
@@ -3786,24 +3950,28 @@
       "text": "The only one on both dotacounterpick lists (early and late): base Strength becomes Intelligence and mana becomes a barrier."
     },
     "heroes.timber.souvenirs.lifeline.note": {
-      "src": "fca65720",
-      "text": "[[a:shredder_timber_chain_dc|Timber Chain]] gives a barrier equal to 100% of its damage for 10s and can target allies, who also get the barrier."
+      "src": "3833428a",
+      "text": "[[a:shredder_timber_chain_dc|Timber Chain]] gives a barrier equal to 125% of its damage for 13s and can target allies, who also get the barrier."
     },
     "heroes.timber.souvenirs.rig.note": {
-      "src": "78fdefcc",
-      "text": "[[a:shredder_timber_chain_dc|Timber Chain]] releases [[a:shredder_whirling_death_dc|Whirling Death]] at 40% strength when it latches and again when you arrive."
+      "src": "0021a981",
+      "text": "[[a:shredder_timber_chain_dc|Timber Chain]] releases [[a:shredder_whirling_death_dc|Whirling Death]] at 65% strength when it latches and again when you arrive."
     },
     "heroes.timber.souvenirs.skip.note": {
       "src": "dca96ab1",
       "text": "Usually not worth it."
     },
     "heroes.timber.souvenirs.slom.note": {
-      "src": "b7c2f177",
-      "text": "Good to start with: summons 2 raptors that dive and root enemies."
+      "src": "0301a673",
+      "text": "Summons 2 raptors that dive and root enemies."
+    },
+    "heroes.timber.souvenirs.staff.note": {
+      "src": "d299ca5f",
+      "text": "Every 1.2s, an [[a:skywrath_mage_arcane_bolt|Arcane Bolt]] at the nearest enemy (25 + 150% of Intelligence). One of the 3 best for late."
     },
     "heroes.timber.souvenirs.storm.note": {
-      "src": "ab96c3a3",
-      "text": "Better later on: pushes nearby enemies away when you take heavy damage."
+      "src": "496801b2",
+      "text": "Pushes nearby enemies away when you take heavy damage."
     },
     "heroes.timber.souvenirs.trample.note": {
       "src": "0559793e",
@@ -3814,8 +3982,12 @@
       "text": "Take it if it shows up: Timbers with it reach Cogliacci much more often. The ult summons a [[a:witch_doctor_death_ward|Death Ward]]."
     },
     "heroes.timber.souvenirs.warped.note": {
-      "src": "d87e5933",
-      "text": "[[a:shredder_chakram|Chakram]] at level 1 and +1 max level, plus a second [[a:shredder_chakram|Chakram]] that curves and comes back. Great later on."
+      "src": "aa49c393",
+      "text": "[[a:shredder_chakram|Chakram]] at level 1 and +1 max level, plus a second [[a:shredder_chakram|Chakram]] that curves and comes back. One of the 3 best to start with."
+    },
+    "heroes.timber.souvenirs.xin.note": {
+      "src": "773c5805",
+      "text": "Burns enemies within 300 of you (50% of your primary attribute per second). One of the 3 best for late."
     },
     "heroes.timber.unlock": {
       "src": "9ee4ca89",
@@ -3830,8 +4002,8 @@
       "text": "First item, the most bought among winners: win rate 55.3% (+7.7)."
     },
     "heroes.troll.items.1.note": {
-      "src": "ea271e0c",
-      "text": "Antique. The top winner with many matches: 61.2% (+13.6). Pierces Cogliacci's armor."
+      "src": "2e8d7291",
+      "text": "Antique. The top winner with many matches: 60.3% (+12.4). Pierces Cogliacci's armor."
     },
     "heroes.troll.items.2.note": {
       "src": "5c18426a",
@@ -3842,16 +4014,28 @@
       "text": "Antique. Win rate 57.9% (+10.3)."
     },
     "heroes.troll.items.4.note": {
-      "src": "bd140e22",
-      "text": "Win rate 59.1% (+11.5)."
+      "src": "543a4172",
+      "text": "Win rate 60.3% (+12.4)."
     },
     "heroes.troll.items.5.note": {
-      "src": "a7245ff6",
-      "text": "Antique. +400 attack range. Win rate 64.1%, but with only 78 matches."
+      "src": "0bd5698a",
+      "text": "Blink with Agility, to get in and out. Win rate 58.4% (+10.5)."
+    },
+    "heroes.troll.items.6.note": {
+      "src": "296adab7",
+      "text": "Attributes and slow on attack. Win rate 56.3% (+8.4) in 348 games."
+    },
+    "heroes.troll.items.7.note": {
+      "src": "29d3d856",
+      "text": "Antique. Lifesteal and attack frenzy; the active silences you. Win rate 57.0% (+9.1)."
+    },
+    "heroes.troll.items.8.note": {
+      "src": "b9b71943",
+      "text": "Antique. +400 attack range. Win rate 61.8%, but with only 55 games."
     },
     "heroes.troll.rating": {
-      "src": "3bdf47f6",
-      "text": "Weak in the mode: −4.3 on dotacounterpick, 28th of 31. Costs 100 Cogs. Pick another hero if you can."
+      "src": "f120ae5c",
+      "text": "Below average: −3.6 on dotacounterpick, 28th of 31. Costs 100 Cogs."
     },
     "heroes.troll.skillNote": {
       "src": "743385dd",
@@ -3886,8 +4070,8 @@
       "text": "When you switch stance, the first attack also throws a Whirling Axe (3s cooldown)."
     },
     "heroes.troll.souvenirs.katana.note": {
-      "src": "91fe1999",
-      "text": "The only one on both dotacounterpick lists (early and late): crit chance and extra quick strikes."
+      "src": "60aabd62",
+      "text": "On both dotacounterpick lists (early and late): crit chance and extra quick strikes."
     },
     "heroes.troll.souvenirs.kit.note": {
       "src": "4977fbf5",
@@ -3918,8 +4102,8 @@
       "text": "Usually not worth it."
     },
     "heroes.troll.souvenirs.snowball.note": {
-      "src": "2ecc4637",
-      "text": "Good to start with: nearby enemies are slowed and attack slower, and you gain crit chance."
+      "src": "2dae96c8",
+      "text": "Good early and late: nearby enemies are slowed and attack slower, and you gain crit chance."
     },
     "heroes.troll.souvenirs.tachi.note": {
       "src": "60b21f2e",
@@ -3934,32 +4118,36 @@
       "text": "The guide gives no order by phase. [[a:ursa_fury_swipes_dc|Fury Swipes]] always: time until reset (1 to 2.5s, also against bosses), damage per attack (3 to 6) and max stacks."
     },
     "heroes.ursa.items.0.note": {
-      "src": "55cdc123",
-      "text": "Antique. The top winner with many matches: 58.1% (+11.6). Pierces Cogliacci's armor."
+      "src": "27d8910d",
+      "text": "Antique. The top winner with many matches: 60.3% (+13.1). Pierces Cogliacci's armor."
     },
     "heroes.ursa.items.1.note": {
-      "src": "0ba3dcf2",
-      "text": "The cheapest on the list. Win rate 52.6% (+6.1)."
+      "src": "7c98872a",
+      "text": "The cheapest on the list. Win rate 55.9% (+8.7)."
     },
     "heroes.ursa.items.2.note": {
-      "src": "9b494369",
-      "text": "Crit. The most bought (almost half of all Ursas): win rate 52.9% (+6.4)."
+      "src": "8619eb13",
+      "text": "Crit. The most bought (more than half of all Ursas): win rate 54.6% (+7.4)."
     },
     "heroes.ursa.items.3.note": {
-      "src": "f5ae13d8",
-      "text": "Antique. Win rate 60.7% (+14.2), but with few matches."
+      "src": "d55d4316",
+      "text": "Antique. Win rate 54.9% (+7.7), but with few matches."
     },
     "heroes.ursa.items.4.note": {
-      "src": "e5c71a8e",
-      "text": "Antique. Sustain on the front line. Win rate 57.4%, with few matches."
+      "src": "723a2d5c",
+      "text": "[[i:Phase Boots|Phase Boots]] with [[i:Armlet of Mordiggian|Armlet of Mordiggian]]. Win rate 55.7% (+8.5) in 230 long runs."
     },
     "heroes.ursa.items.5.note": {
+      "src": "28c7adb8",
+      "text": "Antique. Sustain on the front line. Win rate 58.9%, with few matches."
+    },
+    "heroes.ursa.items.6.note": {
       "src": "049f84d8",
       "text": "Late-game sustain. Win rate 51.8% (+5.3)."
     },
     "heroes.ursa.rating": {
-      "src": "9023bd79",
-      "text": "Weak in the mode: −4.5 on dotacounterpick, 29th of 31. Costs 100 Cogs. Pick another hero if you can."
+      "src": "2d321bad",
+      "text": "Weak in the mode: −4.1 on dotacounterpick, 29th of 31. Costs 100 Cogs. Pick another hero if you can."
     },
     "heroes.ursa.skillNote": {
       "src": "95eb53a0",
@@ -3986,8 +4174,8 @@
       "text": "The team build is already the strongest for you: everything in it is damage and health for your Ursa."
     },
     "heroes.ursa.souvenirs.claws.note": {
-      "src": "99d9d10f",
-      "text": "[[a:ursa_earthshock|Earthshock]] applies a [[a:ursa_fury_swipes_dc|Fury Swipes]] stack and extra magic damage, with 30% spell lifesteal."
+      "src": "6137f778",
+      "text": "[[a:ursa_earthshock|Earthshock]] applies 2 [[a:ursa_fury_swipes_dc|Fury Swipes]] stacks and extra magic damage, with 50% spell lifesteal."
     },
     "heroes.ursa.souvenirs.cutlass.note": {
       "src": "51cedd44",
@@ -4030,40 +4218,40 @@
       "text": "100 Cogs"
     },
     "heroes.veno.augments": {
-      "src": "db1d4140",
-      "text": "[[a:venomancer_plague_ward|Plague Ward]]: extra levels (rare +1, legendary +2) or ward damage (+15 to +30). The guide doesn't split them by phase; in the site's winning builds, [[a:venomancer_snakekiss|Snakekiss]] is the most augmented."
+      "src": "840ae919",
+      "text": "[[a:venomancer_plague_ward|Plague Ward]]: extra levels (rare +1, legendary +2) or ward damage (+25 to +70, with +65 to +260 health). The guide doesn't split them by phase; in the site's winning builds, [[a:venomancer_snakekiss|Snakekiss]] is the most augmented."
     },
     "heroes.veno.items.0.note": {
-      "src": "6ce81647",
-      "text": "Boots with an aura for the team. The most common in long wins: 56.7% with them."
+      "src": "16a1de5b",
+      "text": "Boots with an aura for the team. The most common in long wins: 58.5% with them."
     },
     "heroes.veno.items.1.note": {
-      "src": "a3477cde",
-      "text": "Antique. More spell damage; the highest win rate with him (64.6%)."
+      "src": "a84f15f7",
+      "text": "Antique. More spell damage; the highest win rate with him (67.4%)."
     },
     "heroes.veno.items.2.note": {
       "src": "8af8bc54",
       "text": "Strong item in long runs: win rate 59.0% with it."
     },
     "heroes.veno.items.3.note": {
-      "src": "00b32bb4",
-      "text": "Antique. [[i:Kaya|Kaya]], [[i:Sange and Yasha|Sange and Yasha]] combined; the most bought in wins (57.8%)."
+      "src": "859cb43e",
+      "text": "Antique. [[i:Kaya|Kaya]], [[i:Sange and Yasha|Sange and Yasha]] combined; the most bought in wins (59.8%)."
     },
     "heroes.veno.items.4.note": {
-      "src": "27c2422e",
-      "text": "Antique. 550 shield, armor and invisibility for you and an ally; win rate 62.3%."
+      "src": "81661341",
+      "text": "Antique. 550 shield, armor and invisibility for you and an ally; win rate 65.9%."
     },
     "heroes.veno.items.5.note": {
-      "src": "b356a450",
-      "text": "More magic damage on attacks; win rate 58.1% with it."
+      "src": "9f54467a",
+      "text": "More magic damage on attacks; win rate 61.3% with it."
     },
     "heroes.veno.items.6.note": {
-      "src": "f1fd97d6",
-      "text": "Antique. A 3s bubble that protects and heals an ally; win rate 58.3%."
+      "src": "f4e014f4",
+      "text": "Antique. +400 attack range and magic damage on every attack. Win rate 62.3% (few runs)."
     },
     "heroes.veno.rating": {
-      "src": "de36be90",
-      "text": "Strong: +3.3 on dotacounterpick, 7th of 31. Costs 100 Cogs."
+      "src": "cc1e6cf5",
+      "text": "Strong: +3.2 on dotacounterpick, 7th of 31. Costs 100 Cogs."
     },
     "heroes.veno.skillNote": {
       "src": "743f38af",
@@ -4085,157 +4273,61 @@
       "src": "16ce7774",
       "text": "Ult whenever you can (level 1 with the [[s:Spiteblood Gland|Spiteblood Gland]])"
     },
-    "heroes.veno.solo.items.0.note": {
-      "src": "33f13532",
-      "text": "Antique. +15% spell damage and +35 Intelligence. The highest win rate on him: 67.4%."
+    "heroes.veno.solo.why": {
+      "src": "92c71fbd",
+      "text": "The numbers already make the team build the strongest one for you: souvenirs, items and abilities follow the win rates."
     },
-    "heroes.veno.solo.items.1.note": {
-      "src": "1788ba5a",
-      "text": "Antique. For you: +10 armor, magic resistance and a 550 shield with invisibility. Win rate 65.9%."
+    "heroes.veno.souvenirs.beacon.note": {
+      "src": "dc8e35c9",
+      "text": "The best one to start with: win rate 65.3% when it's the 1st souvenir. Every 3 spells, 2 towers drop and fire missiles for 9s."
     },
-    "heroes.veno.solo.items.2.note": {
-      "src": "c627fc34",
-      "text": "Antique. Boots for you: +175 health, regeneration, +200 cast range and a push to escape."
+    "heroes.veno.souvenirs.bell.note": {
+      "src": "4cf74c76",
+      "text": "Wins in both phases: 56.8% as the 1st and 54.9% later. Each spell calls a little frog: damage, speed or healing for the team."
     },
-    "heroes.veno.solo.items.3.note": {
-      "src": "7432585f",
-      "text": "Antique. Attributes, +15% spell damage and status resistance. The most bought in wins (59.8%)."
+    "heroes.veno.souvenirs.circlet.note": {
+      "src": "9ee3b818",
+      "text": "3rd for later: win rate 57.1%. Every heal becomes magic damage around you (75%, 450 radius), including the one from [[a:venomancer_snakekiss|Snakekiss]]."
     },
-    "heroes.veno.solo.items.4.note": {
-      "src": "b94e08ac",
-      "text": "More magic damage on your attacks; win rate 61.3% with it."
+    "heroes.veno.souvenirs.gorgon.note": {
+      "src": "c7a38ed7",
+      "text": "2nd best for later: win rate 59.7%. Strength becomes Intelligence and mana becomes a shield against all damage."
     },
-    "heroes.veno.solo.items.5.note": {
-      "src": "d5222e8f",
-      "text": "A strong item in long runs: win rate 59.1% with it."
+    "heroes.veno.souvenirs.hellchains.note": {
+      "src": "fabbbf2b",
+      "text": "Mixed signal: 47.5% as the 1st and 54.1% later. Enemies with a debuff share 15% of the damage you deal."
     },
-    "heroes.veno.solo.items.6.note": {
-      "src": "24639a8c",
-      "text": "Antique. Lifesteal on attacks and spells to hold out late. Win rate 60.0% (few runs)."
+    "heroes.veno.souvenirs.locket.note": {
+      "src": "500ed77a",
+      "text": "2nd best to start with: win rate 56.0% as the 1st. Ally attacks with [[a:venomancer_snakekiss|Snakekiss]] burst 40% of the target's poison."
     },
-    "heroes.veno.solo.skillNote": {
-      "src": "2efd5bc5",
-      "text": "dotacounterpick's order ([[a:venomancer_snakekiss|Snakekiss]] first). Solo, cast it on yourself: attack speed and healing with each attack from you and the wards."
+    "heroes.veno.souvenirs.miasma.note": {
+      "src": "2ea82a31",
+      "text": "Mixed signal: 48.7% as the 1st and 54.7% later. An enemy with [[a:venomancer_venomous_gale|Venomous Gale]] that dies releases a poison ring."
     },
-    "heroes.veno.solo.skills.0": {
-      "src": "9d3fe6fe",
-      "text": "Max [[a:venomancer_snakekiss|Snakekiss]] first (cast it on yourself)"
+    "heroes.veno.souvenirs.pincer.note": {
+      "src": "4bb82a3c",
+      "text": "Close to average: 51.1% as the 1st and 53.2% later. Enemies with a debuff explode when they die."
     },
-    "heroes.veno.solo.skills.1": {
-      "src": "d6f23472",
-      "text": "Then [[a:venomancer_plague_ward|Plague Ward]]"
+    "heroes.veno.souvenirs.scion.note": {
+      "src": "cb6767c5",
+      "text": "Close to average: 54.5% as the 1st (few runs) and 51.4% later. An arcane bolt every 1.2s at the nearest enemy."
     },
-    "heroes.veno.solo.skills.2": {
-      "src": "58a2c8e0",
-      "text": "[[a:venomancer_venomous_gale|Venomous Gale]] last (never max it first)"
+    "heroes.veno.souvenirs.sidegun.note": {
+      "src": "323aa54d",
+      "text": "The best one for later: win rate 57.4%. Attacks on its own with your attack every 1.5s."
     },
-    "heroes.veno.solo.skills.3": {
-      "src": "16ce7774",
-      "text": "Ult whenever you can (level 1 with [[s:Spiteblood Gland|Spiteblood Gland]])"
-    },
-    "heroes.veno.solo.souvenirs.beacon.note": {
-      "src": "9937f2db",
-      "text": "The best to start with. Every 3 spells, 2 towers drop and fire missiles for 9s; the damage grows with your Intelligence."
-    },
-    "heroes.veno.solo.souvenirs.bell.note": {
-      "src": "8a614cc9",
-      "text": "Each spell summons a little frog that sings: damage, speed or healing. A good part of the effect goes to the team."
-    },
-    "heroes.veno.solo.souvenirs.circlet.note": {
-      "src": "a9ac9aae",
-      "text": "3rd for later: each heal of yours becomes magic damage around you (75%, 450 radius). Cast [[a:venomancer_snakekiss|Snakekiss]] on yourself."
-    },
-    "heroes.veno.solo.souvenirs.gorgon.note": {
-      "src": "7d0c2309",
-      "text": "2nd for later: mana becomes a shield against all damage and your spells give mana back. More Intelligence for the towers."
-    },
-    "heroes.veno.solo.souvenirs.hellchains.note": {
-      "src": "7098ddea",
-      "text": "The guide's pick in the main group: debuffed enemies share 15% of the damage you deal."
-    },
-    "heroes.veno.solo.souvenirs.locket.note": {
-      "src": "458fefe5",
-      "text": "Made for the team: pops the poison with attacks from allies under [[a:venomancer_snakekiss|Snakekiss]]. Solo, it's worth less."
-    },
-    "heroes.veno.solo.souvenirs.miasma.note": {
-      "src": "8410d9ca",
-      "text": "An enemy with [[a:venomancer_venomous_gale|Venomous Gale]] that dies releases a poison ring (−15% magic resistance). No source highlights it."
-    },
-    "heroes.veno.solo.souvenirs.pincer.note": {
-      "src": "96a3c392",
-      "text": "The guide's pick in the flexible group: poisoned enemies explode on death."
-    },
-    "heroes.veno.solo.souvenirs.scion.note": {
-      "src": "ad295c61",
-      "text": "An arcane bolt every 1.2s at the nearest enemy (25 + 150% of Intelligence). Damage that doesn't depend on anyone."
-    },
-    "heroes.veno.solo.souvenirs.sidegun.note": {
-      "src": "54e0d3ef",
-      "text": "Good on almost any hero and the 1st for later (dotacounterpick): an extra gunner attacks with your attack every 1.5s."
-    },
-    "heroes.veno.solo.souvenirs.skip-solo.note": {
+    "heroes.veno.souvenirs.skip.note": {
       "src": "f4628cc2",
       "text": "No source recommends these for Venomancer, and Old Pebble and [[s:Unicycle|Unicycle]] are almost never worth it. Skip all of them."
     },
-    "heroes.veno.solo.souvenirs.spite.note": {
-      "src": "f0ff42a1",
-      "text": "[[a:venomancer_noxious_plague|Noxious Plague]] at level 1 and +1 level. You take 20% less damage from those with the plague and pass the plague back to whoever hits hard."
-    },
-    "heroes.veno.solo.souvenirs.urn.note": {
-      "src": "431e1dc8",
-      "text": "Merges Plague Wards within 200 into a bigger one (110% of their combined health and damage), with renewed duration."
-    },
-    "heroes.veno.solo.why": {
-      "src": "21d78826",
-      "text": "Swaps the aura boots and the ally-saving wand for spell damage and defense for you, and uses [[a:venomancer_snakekiss|Snakekiss]] on yourself."
-    },
-    "heroes.veno.souvenirs.beacon.note": {
-      "src": "5385ca70",
-      "text": "The best one to start with on dotacounterpick. Every 3 spells, 2 towers drop and fire missiles for 9s."
-    },
-    "heroes.veno.souvenirs.bell.note": {
-      "src": "02f8a10f",
-      "text": "For later (dotacounterpick): each spell calls a little frog that gives damage, speed or healing to the team."
-    },
-    "heroes.veno.souvenirs.gorgon.note": {
-      "src": "6d9b2d1d",
-      "text": "For later (dotacounterpick): Strength becomes Intelligence and mana becomes a shield against all damage."
-    },
-    "heroes.veno.souvenirs.hellchains.note": {
-      "src": "7098ddea",
-      "text": "The guide's pick in the main group: enemies with a debuff share 15% of the damage you deal."
-    },
-    "heroes.veno.souvenirs.locket.note": {
-      "src": "7173af92",
-      "text": "Ally attacks with [[a:venomancer_snakekiss|Snakekiss]] burst 40% of the target's poison. Take it with fast-attacking heroes."
-    },
-    "heroes.veno.souvenirs.miasma.note": {
-      "src": "8410d9ca",
-      "text": "An enemy with [[a:venomancer_venomous_gale|Venomous Gale]] that dies releases a poison ring (−15% magic resistance). No source highlights it."
-    },
-    "heroes.veno.souvenirs.pincer.note": {
-      "src": "96a3c392",
-      "text": "The guide's pick in the flexible group: poisoned enemies explode when they die."
-    },
-    "heroes.veno.souvenirs.scion.note": {
-      "src": "c0374d3b",
-      "text": "To start with (dotacounterpick): an arcane bolt every 1.2s at the nearest enemy."
-    },
-    "heroes.veno.souvenirs.sidegun.note": {
-      "src": "bbc3ebd8",
-      "text": "For later (dotacounterpick): attacks on its own every 1.5s."
-    },
-    "heroes.veno.souvenirs.skip.note": {
-      "src": "bafb5ad1",
-      "text": "None of the sources recommends these for Venomancer. Skip all of them."
-    },
     "heroes.veno.souvenirs.spite.note": {
-      "src": "c10f7c52",
-      "text": "[[a:venomancer_noxious_plague|Noxious Plague]] at level 1 and +1 max level; sends the plague back to whoever hits you hard."
+      "src": "a4786d3b",
+      "text": "Mixed signal: 49.3% as the 1st and 54.0% later. [[a:venomancer_noxious_plague|Noxious Plague]] at level 1 and +1 level; sends the plague back to whoever hits you hard."
     },
     "heroes.veno.souvenirs.urn.note": {
-      "src": "b2bc6614",
-      "text": "Merges the Plague Wards within 200 into one bigger ward, with its duration renewed. The guide plays around it."
+      "src": "87b8c2f4",
+      "text": "Loses on the numbers: 44.3% as the 1st and 48.5% later (before the Dec 17 buff). Merges the Plague Wards into a bigger one."
     },
     "heroes.veno.unlock": {
       "src": "6a7b970f",
@@ -4246,8 +4338,8 @@
       "text": "[[a:void_spirit_astral_step|Astral Step]]: charge cooldown (−8% to −20%) and mana cost (−4% to −10%); extra levels only at legendary (+1). The guide doesn't split them by phase; in the winning builds, [[a:void_spirit_intrinsic_edge|Intrinsic Edge]] also shows up a lot."
     },
     "heroes.void.items.0.note": {
-      "src": "ae8d6b3f",
-      "text": "First item: the highest win rate among common items, 58.6% with it (baseline 46.3%)."
+      "src": "b1bb1d15",
+      "text": "First item: the common item with the highest win rate over many runs, 57.9% with it (baseline 45.3%)."
     },
     "heroes.void.items.1.note": {
       "src": "4421f435",
@@ -4266,16 +4358,20 @@
       "text": "Antique. Attack and spell lifesteal; win rate 59.0%."
     },
     "heroes.void.items.5.note": {
-      "src": "117c0471",
-      "text": "Antique. More spell damage; win rate 57.5%."
+      "src": "2aae8199",
+      "text": "Antique. More spell damage; win rate 59.3%."
     },
     "heroes.void.items.6.note": {
-      "src": "28f841ba",
-      "text": "Antique. +75 to the primary attribute; 61.3% with it, but in few runs (62)."
+      "src": "6e141fbb",
+      "text": "Antique. +75 to the primary attribute; 63.1% with it, but in few runs (65)."
+    },
+    "heroes.void.items.7.note": {
+      "src": "83b20afb",
+      "text": "Lifesteal to hold out late. Win rate 54.1% (baseline 45.3%)."
     },
     "heroes.void.rating": {
-      "src": "9d785961",
-      "text": "Below average: −1.0 on dotacounterpick, 21st of 31. Costs 100 Cogs."
+      "src": "914d7771",
+      "text": "Average: −0.8 on dotacounterpick, 22nd of 31. Costs 100 Cogs."
     },
     "heroes.void.skillNote": {
       "src": "55ac7803",
@@ -4321,6 +4417,10 @@
       "src": "93127a35",
       "text": "The guide's pick in the main group: each spell stuns enemies within 350 for 1.1s."
     },
+    "heroes.void.souvenirs.pincer.note": {
+      "src": "3f0b36bd",
+      "text": "To start with (dotacounterpick): debuffs poison for 6s, and poisoned enemies explode on death (400 radius)."
+    },
     "heroes.void.souvenirs.riftkit.note": {
       "src": "4272c079",
       "text": "[[a:void_spirit_dissimilate|Dissimilate]] takes allies along and heals everyone on exit. More help for the team than damage."
@@ -4330,16 +4430,16 @@
       "text": "For later (dotacounterpick): each spell spins pure-damage blades around you; taking hits gives armor."
     },
     "heroes.void.souvenirs.scion.note": {
-      "src": "84628e85",
-      "text": "For later (dotacounterpick): an arcane bolt every 1.2s at the nearest enemy."
+      "src": "662494c7",
+      "text": "An arcane bolt every 1.2s at the nearest enemy."
     },
     "heroes.void.souvenirs.skip.note": {
       "src": "e48c1e86",
       "text": "None of the sources recommends these for Void Spirit. Skip all of them."
     },
     "heroes.void.souvenirs.voodoo.note": {
-      "src": "9dce5894",
-      "text": "To start with (dotacounterpick): using the ult summons, for 7s, a ward whose attacks bounce between up to 6 enemies."
+      "src": "c6c974a0",
+      "text": "Using the ult summons, for 7s, a ward whose attacks bounce between up to 6 enemies."
     },
     "heroes.void.souvenirs.xin.note": {
       "src": "1b40e026",
@@ -4354,36 +4454,36 @@
       "text": "[[a:windrunner_focusfire_dc|Focus Fire]]: duration (+2 to +8 s) and damage reduction (3% to 12%). The guide doesn't split them by phase; in the winning builds, the ult is the most augmented, then [[a:windrunner_windrun_dc|Windrun]]."
     },
     "heroes.wr.items.0.note": {
-      "src": "27993cbe",
-      "text": "Antique. Start with the boots; win rate 61.1% with them."
+      "src": "5afb806a",
+      "text": "Antique. Start with the boots; win rate 62.6% with them."
     },
     "heroes.wr.items.1.note": {
-      "src": "a87fe6b6",
-      "text": "Antique. The highest win rate (64.2%): attacks that knock back and, every 4s, a long shot that never misses."
+      "src": "2c8b29cf",
+      "text": "Antique. The highest win rate (66.3%): attacks that push and, every 4s, a long shot that never misses."
     },
     "heroes.wr.items.2.note": {
-      "src": "51dd743c",
-      "text": "Antique. [[i:Kaya|Kaya]], [[i:Sange and Yasha|Sange and Yasha]] combined; win rate 59.2%."
+      "src": "d1f44624",
+      "text": "Antique. [[i:Kaya|Kaya]] and [[i:Sange and Yasha|Sange and Yasha]] together; win rate 60.6%."
     },
     "heroes.wr.items.3.note": {
       "src": "98bdaf9e",
       "text": "Antique. Petrifies in a cone and +25% physical damage taken; win rate 56.0%."
     },
     "heroes.wr.items.4.note": {
-      "src": "d7f53752",
-      "text": "Antique. Lower spell cooldowns; win rate 60.5%."
+      "src": "0e7ccd93",
+      "text": "Antique. Lower spell cooldowns; win rate 62.0%."
     },
     "heroes.wr.items.5.note": {
-      "src": "1706c07a",
-      "text": "Antique. Attack and spell lifesteal; win rate 60.5%."
+      "src": "28054126",
+      "text": "Antique. Attack and spell lifesteal; win rate 58.4%."
     },
     "heroes.wr.items.6.note": {
-      "src": "8d27243c",
-      "text": "Late-game sustain; the most bought common item in long wins (54.8%)."
+      "src": "6d277626",
+      "text": "Sustain for late; the common item most bought in long wins (57.5%)."
     },
     "heroes.wr.rating": {
-      "src": "f70d343a",
-      "text": "Good: +1.9 on dotacounterpick, 10th of 31. Costs 100 Cogs."
+      "src": "dd5c3dbe",
+      "text": "Good: +2.0 on dotacounterpick, 9th of 31. Costs 100 Cogs."
     },
     "heroes.wr.skillNote": {
       "src": "d62d58e4",
@@ -4486,12 +4586,12 @@
       "text": "For later (dotacounterpick) and the guide's pick: attacks cause a stacking bleed."
     },
     "heroes.wr.solo.souvenirs.twine.note": {
-      "src": "2236d0c4",
-      "text": "To start with (dotacounterpick): each target of [[a:windrunner_shackleshot_dc|Shackleshot]] gives +20% damage for 8s (a creep or tree counts for 10% of that)."
+      "src": "f7f40538",
+      "text": "Each target of [[a:windrunner_shackleshot_dc|Shackleshot]] gives +20% damage for 8s (a creep or tree counts for 10% of that)."
     },
     "heroes.wr.solo.why": {
-      "src": "41b45e1e",
-      "text": "Almost the same damage build: [[s:Pinça do Rei|King's Pincer]] comes in to clear the waves and [[i:Paladin Sword|Paladin Sword]] comes earlier, so you heal without depending on the team."
+      "src": "8270bd1d",
+      "text": "Almost the same damage build: [[i:Spell Prism|Spell Prism]] and [[i:Paladin Sword|Paladin Sword]] come before [[i:Watcher's Gaze|Watcher's Gaze]], so you heal without depending on the team."
     },
     "heroes.wr.souvenirs.beacon.note": {
       "src": "b79a5128",
@@ -4504,6 +4604,10 @@
     "heroes.wr.souvenirs.olympian.note": {
       "src": "a600eca7",
       "text": "The best one to start with on dotacounterpick: half of your attacks release a lightning bolt that jumps between up to 6 enemies."
+    },
+    "heroes.wr.souvenirs.pincer.note": {
+      "src": "450fd4c3",
+      "text": "To start with (dotacounterpick): debuffs poison for 6s, and poisoned enemies explode on death (400 radius). Clears waves."
     },
     "heroes.wr.souvenirs.prism.note": {
       "src": "c95a4696",
@@ -4526,8 +4630,8 @@
       "text": "For later (dotacounterpick) and the guide's pick: attacks cause a stacking bleed."
     },
     "heroes.wr.souvenirs.twine.note": {
-      "src": "2236d0c4",
-      "text": "To start with (dotacounterpick): each target of [[a:windrunner_shackleshot_dc|Shackleshot]] gives +20% damage for 8s (a creep or tree counts for 10% of that)."
+      "src": "f7f40538",
+      "text": "Each target of [[a:windrunner_shackleshot_dc|Shackleshot]] gives +20% damage for 8s (a creep or tree counts for 10% of that)."
     },
     "heroes.wr.unlock": {
       "src": "6a7b970f",
@@ -4602,36 +4706,36 @@
       "text": "The roles of each hero are my own approximation based on the guides. The win rates come from the sites cited in the footer and change with every patch."
     },
     "teams.presets.0.note": {
-      "src": "505d6753",
-      "text": "60.8%, the best team since Dec 10 (average 33.6%)"
+      "src": "4c251d85",
+      "text": "63.1%, the best team since Dec 10 (average 35.0%)"
     },
     "teams.presets.1.note": {
-      "src": "50924c05",
-      "text": "59.3%"
+      "src": "9533733e",
+      "text": "61.9%"
     },
     "teams.presets.2.note": {
-      "src": "50924c05",
-      "text": "59.3%"
+      "src": "354a356d",
+      "text": "61.2%"
     },
     "teams.presets.3.note": {
-      "src": "95cc6bf0",
-      "text": "58.9%, the best without Legion"
+      "src": "de96f716",
+      "text": "60.8%"
     },
     "teams.presets.4.note": {
-      "src": "786559dc",
-      "text": "58.7%"
+      "src": "ba39a50a",
+      "text": "60.2%, the best without Legion"
     },
     "teams.presets.5.note": {
-      "src": "af0630d1",
-      "text": "49.3%, the pair with the most wins (with the other two being average)"
+      "src": "da178e42",
+      "text": "51.1%, the pair with the most wins (with the other two being average)"
     },
     "teams.presets.6.note": {
-      "src": "07b53dab",
-      "text": "46.0%, the best pair of free heroes only"
+      "src": "f83479dd",
+      "text": "47.3%, the best pair of free heroes only"
     },
     "teams.presets.7.note": {
-      "src": "4acafdf9",
-      "text": "strong team of free heroes only; the site doesn't publish its win rate"
+      "src": "f6d401f4",
+      "text": "50.3%, the best team of free heroes only"
     },
     "teams.roles.aoe": {
       "src": "dd1ce926",
@@ -4734,16 +4838,16 @@
       "text": "Stand between the enemies and your back line and use [[a:axe_berserkers_call_dc|Berserker's Call]] in front of the group: every attack on you feeds [[a:axe_counter_helix_dc|Counter Helix]]."
     },
     "tips.bex.0.0": {
-      "src": "00d83030",
-      "text": "Look for the **[[s:Engorger's Orb|Engorger's Orb]]**: [[a:bex_howling_mass|The Howling Mass]] at level 1, and each kill inside it increases the area and duration."
+      "src": "c708ddef",
+      "text": "Look for the **[[s:Pinça do Rei|King's Pincer]]**: every debuff poisons, and a poisoned enemy explodes when it dies. It's the best one to start with."
     },
     "tips.bex.0.1": {
-      "src": "c7135380",
-      "text": "With the [[s:Engorger's Orb|Engorger's Orb]], roll [[a:bex_howling_mass|The Howling Mass]] into the group and kill what you can: each kill extends the duration."
+      "src": "6b2fc82d",
+      "text": "With the [[s:Pinça do Rei|King's Pincer]], hit the whole group with [[a:bex_cosmic_horrors|Cosmic Horrors]] and the Shriek: each poisoned enemy that dies explodes onto its neighbors."
     },
     "tips.bex.1": {
-      "src": "3dd04d22",
-      "text": "**[[s:Cajado do Descendente|Staff of the Scion]]** is the other core souvenir: an automatic [[a:skywrath_mage_arcane_bolt|Arcane Bolt]] every 1.2s."
+      "src": "896e6753",
+      "text": "**[[s:Bloated Bilesac|Bloated Bilesac]]** is the other core souvenir: [[a:bex_cosmic_horrors|Cosmic Horrors]] explode on death with the impact damage."
     },
     "tips.bex.2.0": {
       "src": "ccc6db04",
@@ -4762,10 +4866,14 @@
       "text": "Next: **[[i:Vermillion Robe|Vermillion Robe]]**."
     },
     "tips.bex.3": {
+      "src": "c7135380",
+      "text": "With the [[s:Engorger's Orb|Engorger's Orb]], roll [[a:bex_howling_mass|The Howling Mass]] into the group and kill what you can: each kill extends the duration."
+    },
+    "tips.bex.4": {
       "src": "c22e9d5e",
       "text": "Latch [[a:bex_eldritch_grasp|Eldritch Grasp]] onto a front-line ally and fill the waves with [[a:bex_cosmic_horrors|Cosmic Horrors]]."
     },
-    "tips.bex.4": {
+    "tips.bex.5": {
       "src": "1be45b80",
       "text": "Use [[a:bex_shriek|Shriek of Shuggoth]] while rolling inside [[a:bex_howling_mass|The Howling Mass]]: it becomes an area around you, no aiming needed."
     },
@@ -4844,6 +4952,10 @@
     "tips.dawn.4": {
       "src": "14d32e9d",
       "text": "While channeling [[a:dawnbreaker_solar_guardian|Solar Guardian]] you are immune to debuffs: you can use it even when surrounded."
+    },
+    "tips.dawn.5": {
+      "src": "a2ed417b",
+      "text": "[[s:Pedrinha Antiga|Old Pebble]] takes away attack speed every stage. Next time, skip it."
     },
     "tips.dazzle.0.0": {
       "src": "d081f7bd",
@@ -4966,8 +5078,8 @@
       "text": "Next: **[[i:Aghanim's Scepter|Aghanim's Scepter]]**."
     },
     "tips.gyro.3.4": {
-      "src": "2c6732f3",
-      "text": "Next: **[[i:Eye of Skadi|Eye of Skadi]]**, the item that wins the most on Gyrocopter."
+      "src": "40feb997",
+      "text": "Next: **[[i:Eye of Skadi|Eye of Skadi]]**, one of the items that win the most on Gyrocopter."
     },
     "tips.gyro.4": {
       "src": "cb30c5b2",
@@ -5066,8 +5178,8 @@
       "text": "With the [[s:Katana de Yurnero|Yurnero's Katana]], open the fight by attacking: Swift Strike gives a guaranteed crit for 2s and 0.3s of invulnerability at the end."
     },
     "tips.kez.1": {
-      "src": "0a3d9bc8",
-      "text": "**[[s:Azwraith's Spear|Azwraith's Spear]]** and **[[s:Bola de Neve de Cobalto|Snowball from Cobalt]]** are the other core ones to start with: take whichever shows up."
+      "src": "d43dfb69",
+      "text": "**[[s:Azwraith's Spear|Azwraith's Spear]]** and **[[s:Uchigatana Rossonante|Resonant Uchigatana]]** are the other core ones to start with: take whichever shows up."
     },
     "tips.kez.2.0": {
       "src": "c278b4a3",
@@ -5094,8 +5206,8 @@
       "text": "With [[s:Antigo Fiel de Kraw|Kraw's Old Faithful]], use [[a:kez_grappling_claw|Grappling Claw]] after taking damage: its strike heals 100% of the damage dealt."
     },
     "tips.kotl.0.0": {
-      "src": "351f5c46",
-      "text": "Look for the **[[s:Wizard's Staff|Wizard's Staff]]**: [[a:keeper_of_the_light_spirit_form|Spirit Form]] at level 1 and damage around you that grows with each spell. It's the only one recommended to start with."
+      "src": "51e5424b",
+      "text": "Look for the **[[s:Wizard's Staff|Wizard's Staff]]**: [[a:keeper_of_the_light_spirit_form|Spirit Form]] at level 1 and damage around you that grows with each spell. It's the best one to start with."
     },
     "tips.kotl.0.1": {
       "src": "2c4e7be1",
@@ -5166,8 +5278,8 @@
       "text": "With the Threads, stay within 600 of the carry and use [[a:largo_frogstomp|Frogstomp]] on the groups near them."
     },
     "tips.largo.1": {
-      "src": "d6fb5dcb",
-      "text": "**[[s:Totem de Nishai|Nishai Totem]]** is the other core souvenir: each ability stuns the enemies around you."
+      "src": "ce51ba3a",
+      "text": "**[[s:Swan Song Score|Swan Song Score]]** is the other core souvenir: whoever dies with pending damage from [[a:largo_croak_of_genius|Croak of Genius]] explodes around them."
     },
     "tips.largo.2": {
       "src": "412243bb",
@@ -5298,6 +5410,10 @@
       "text": "Next: **[[i:Treads of Ermacor|Treads of Ermacor]]**."
     },
     "tips.marci.3.3": {
+      "src": "b43166ed",
+      "text": "Next: **[[i:Daedalus|Daedalus]]**, crit on your punch."
+    },
+    "tips.marci.3.4": {
       "src": "725ae334",
       "text": "Next: **[[i:Satanic|Satanic]]** to survive the end of the run."
     },
@@ -5340,6 +5456,10 @@
     "tips.mars.4": {
       "src": "b74b66fe",
       "text": "Cast [[a:mars_arena_of_blood_dc|Arena Of Blood]] on the path to the enemies in the back and pin the main target to the wall with the Spear; the team hits from outside."
+    },
+    "tips.mars.5": {
+      "src": "1895fafa",
+      "text": "[[s:Alfanje do Almirante|Admiral's Cutlass]] is usually not worth it. Next time, skip it."
     },
     "tips.mirana.0.0": {
       "src": "08694c89",
@@ -5406,10 +5526,14 @@
       "text": "Next: **[[i:Ballista|Ballista]]**."
     },
     "tips.muerta.3.2": {
+      "src": "d54ae480",
+      "text": "Next: **[[i:Treads of Ermacor|Treads of Ermacor]]**."
+    },
+    "tips.muerta.3.3": {
       "src": "b5d63774",
       "text": "Next: **[[i:Paladin Sword|Paladin Sword]]** for sustain."
     },
-    "tips.muerta.3.3": {
+    "tips.muerta.3.4": {
       "src": "ec2650c1",
       "text": "Next: **[[i:Vindicator's Axe|Vindicator's Axe]]**."
     },
@@ -5562,16 +5686,16 @@
       "text": "Shoot from the back with an open escape route. Turn on [[a:sniper_take_aim_dc|Take Aim]] only with a clear line of fire."
     },
     "tips.solo.bex.0.0": {
-      "src": "00d83030",
-      "text": "Look for **[[s:Engorger's Orb|Engorger's Orb]]**: [[a:bex_howling_mass|The Howling Mass]] at level 1, and each kill inside it increases the area and duration."
+      "src": "c708ddef",
+      "text": "Look for **[[s:Pinça do Rei|King's Pincer]]**: every debuff poisons, and a poisoned enemy explodes when it dies. It's the best one to start with."
     },
     "tips.solo.bex.0.1": {
-      "src": "b8390182",
-      "text": "With [[s:Engorger's Orb|Engorger's Orb]], roll [[a:bex_howling_mass|The Howling Mass]] into the group and kill what you can: each kill extends the duration and the shield protects you."
+      "src": "6b2fc82d",
+      "text": "With [[s:Pinça do Rei|King's Pincer]], hit the whole group with [[a:bex_cosmic_horrors|Cosmic Horrors]] and the Shriek: each poisoned enemy that dies explodes onto its neighbors."
     },
     "tips.solo.bex.1": {
-      "src": "3dd04d22",
-      "text": "**[[s:Cajado do Descendente|Staff of the Scion]]** is the other core souvenir: automatic [[a:skywrath_mage_arcane_bolt|Arcane Bolt]] every 1.2s."
+      "src": "896e6753",
+      "text": "**[[s:Bloated Bilesac|Bloated Bilesac]]** is the other core souvenir: [[a:bex_cosmic_horrors|Cosmic Horrors]] explode on death with the impact damage."
     },
     "tips.solo.bex.2.0": {
       "src": "ccc6db04",
@@ -5594,12 +5718,16 @@
       "text": "Next: **[[i:Vermillion Robe|Vermillion Robe]]**."
     },
     "tips.solo.bex.3": {
+      "src": "b8390182",
+      "text": "With [[s:Engorger's Orb|Engorger's Orb]], roll [[a:bex_howling_mass|The Howling Mass]] into the group and kill what you can: each kill extends the duration and the shield protects you."
+    },
+    "tips.solo.bex.4": {
       "src": "60860ce5",
       "text": "With no ally in front, attach [[a:bex_eldritch_grasp|Eldritch Grasp]] to a [[a:bex_cosmic_horrors_unit|Cosmic Horror]] near the enemies: it counts as an ally and the tentacles pull the group to it."
     },
-    "tips.solo.bex.4": {
+    "tips.solo.bex.5": {
       "src": "1be45b80",
-      "text": "Use [[a:bex_shriek|Shriek of Shuggoth]] while rolling inside [[a:bex_howling_mass|The Howling Mass]]: it becomes an area around you, with no need to aim."
+      "text": "Use [[a:bex_shriek|Shriek of Shuggoth]] while rolling inside [[a:bex_howling_mass|The Howling Mass]]: it becomes an area around you, no aiming needed."
     },
     "tips.solo.cm.0.0": {
       "src": "06fcf8d8",
@@ -6120,54 +6248,6 @@
     "tips.solo.sniper.4": {
       "src": "7324a42a",
       "text": "Shoot from behind with an escape route open. Turn on [[a:sniper_take_aim_dc|Take Aim]] only with a clear line of fire."
-    },
-    "tips.solo.veno.0.0": {
-      "src": "93b19238",
-      "text": "Look for **[[s:Farol Keen|Keen Beacon]]**, the best souvenir to start with: every 3 spells, 2 towers drop and fire missiles."
-    },
-    "tips.solo.veno.0.1": {
-      "src": "308b2d21",
-      "text": "With [[s:Farol Keen|Keen Beacon]], use your spells as soon as they come back: every 3 drop 2 towers in the middle of the fight."
-    },
-    "tips.solo.veno.1.0": {
-      "src": "da69ebd3",
-      "text": "**[[s:Artilharia Lateral|Side Gunner]]** is the other core souvenir: an extra gunner attacks on its own with your attack every 1.5s."
-    },
-    "tips.solo.veno.1.1": {
-      "src": "175f5131",
-      "text": "Later on, **[[s:Gema da Górgona|Gorgon's Gem]]**: your mana becomes a shield against all damage and the extra Intelligence strengthens the towers."
-    },
-    "tips.solo.veno.2.0": {
-      "src": "34d47100",
-      "text": "With [[s:Tiara da Onisciência|Circlet of the Omniscience]], keep [[a:venomancer_snakekiss|Snakekiss]] on yourself: every heal becomes magic damage around you."
-    },
-    "tips.solo.veno.2.1": {
-      "src": "a88c4e0f",
-      "text": "Cast [[a:venomancer_snakekiss|Snakekiss]] on yourself: you gain attack speed and heal with each attack from you and your wards."
-    },
-    "tips.solo.veno.3.0": {
-      "src": "f3b010db",
-      "text": "First Antique: **[[i:Timeless Relic|Timeless Relic]]**, +15% spell damage and the highest win rate on him."
-    },
-    "tips.solo.veno.3.1": {
-      "src": "e5219a8e",
-      "text": "Next: **[[i:Trickster Cloak|Trickster Cloak]]**: armor, magic resistance and a 550 shield for you."
-    },
-    "tips.solo.veno.3.2": {
-      "src": "acfdf61f",
-      "text": "Next: **[[i:Force Boots|Force Boots]]**, health and cast range; the push gets you out of a tight spot."
-    },
-    "tips.solo.veno.3.3": {
-      "src": "d8c962db",
-      "text": "Next Antique: **[[i:Trident|Trident]]**."
-    },
-    "tips.solo.veno.4": {
-      "src": "477943c1",
-      "text": "Place the Plague Wards on the path the slowed enemies must follow. With [[s:Nesting Urn|Nesting Urn]], a new one within 200 of the old ones merges them all."
-    },
-    "tips.solo.veno.5": {
-      "src": "ba170bf7",
-      "text": "Careful with [[a:venomancer_noxious_plague|Noxious Plague]] on very large groups: players report it can freeze the game for everyone."
     },
     "tips.solo.wr.0.0": {
       "src": "95ccd962",
