@@ -185,6 +185,10 @@
       "src": "438de740",
       "text": "[[a:arc_warden_tempest_double_dc|Tempest Double]] — при каждой возможности (1-й уровень с [[s:Attunement Core|Attunement Core]])"
     },
+    "heroes.arc.solo.why": {
+      "src": "c2afa6bf",
+      "text": "Командный билд уже самый сильный для вас: в нём всё — урон от атак и выживание для вашего Arc Warden."
+    },
     "heroes.arc.souvenirs.attune.note": {
       "src": "c6c58091",
       "text": "[[a:arc_warden_tempest_double_dc|Tempest Double]] без штрафов, на 6 с дольше, на 1-м уровне и +1 к макс. уровню. Ни один сайт не ставит его в число лучших."
@@ -280,6 +284,10 @@
     "heroes.axe.skills.3": {
       "src": "53cc54fd",
       "text": "[[a:axe_culling_blade_dc|Culling Blade]] — при каждой возможности"
+    },
+    "heroes.axe.solo.why": {
+      "src": "ba2d3e1b",
+      "text": "Командный билд уже самый сильный для вас: провокация питает ваш [[a:axe_counter_helix_dc|Counter Helix]], а предметы — это здоровье и урон для вашего Axe."
     },
     "heroes.axe.souvenirs.backplate.note": {
       "src": "f3885829",
@@ -385,6 +393,42 @@
       "src": "35f30d36",
       "text": "[[a:bex_howling_mass|The Howling Mass]] — при каждой возможности (1-й уровень с [[s:Engorger's Orb|Engorger's Orb]])"
     },
+    "heroes.bex.solo.items.0.note": {
+      "src": "9a23eb8b",
+      "text": "Реликвия. +15% к урону от заклинаний. Первая в порядке гайда."
+    },
+    "heroes.bex.solo.items.1.note": {
+      "src": "cec7eca1",
+      "text": "Реликвия. На 20% меньше перезарядка. Винрейт 59,1% в 320 долгих забегах (база 47,4%), лучший среди предметов с большим числом забегов."
+    },
+    "heroes.bex.solo.items.2.note": {
+      "src": "88cf4b66",
+      "text": "Аура действует и на вас: 18% вампиризма заклинаниями и +10 брони. Винрейт 55,9% в 449 забегах."
+    },
+    "heroes.bex.solo.items.3.note": {
+      "src": "d04e5e35",
+      "text": "Реликвия. +250 здоровья, +5 брони, +30% сопротивления магии и щит, когда вас бьют."
+    },
+    "heroes.bex.solo.items.4.note": {
+      "src": "62628306",
+      "text": "Реликвия. Жжёт врагов рядом (75 в секунду) и блокирует урон от атак. Винрейт 63,9% (83 забега)."
+    },
+    "heroes.bex.solo.items.5.note": {
+      "src": "98e5c2a3",
+      "text": "Реликвия. Толчок на себя, чтобы сбежать, и +200 к дальности заклинаний. Винрейт 60,5% (147 забегов)."
+    },
+    "heroes.bex.solo.items.6.note": {
+      "src": "ba983480",
+      "text": "+17 брони и +60 к радиусу заклинаний; волна ранит и замедляет. Винрейт 55,4% в 424 забегах."
+    },
+    "heroes.bex.solo.items.7.note": {
+      "src": "f26647a0",
+      "text": "Винрейт 58,2% (141 забег) в долгих забегах на dotacounterpick."
+    },
+    "heroes.bex.solo.why": {
+      "src": "c48ef139",
+      "text": "Меняет [[i:Assault Cuirass|Assault Cuirass]] и [[i:Treads of Ermacor|Treads of Ermacor]] на вампиризм заклинаниями, [[i:Shiva's Guard|Shiva's Guard]] и [[i:Force Boots|Force Boots]]: больше здоровья и способов сбежать."
+    },
     "heroes.bex.souvenirs.bilesac.note": {
       "src": "4c8196cd",
       "text": "[[a:bex_cosmic_horrors|Cosmic Horrors]] взрываются при смерти (100% урона от удара, с замедлением). Чаще всего встречается в билдах игроков из гайда."
@@ -480,6 +524,82 @@
     "heroes.cm.skills.3": {
       "src": "7bc8f9a3",
       "text": "[[a:crystal_maiden_freezing_field_dc|Freezing Field]] — при каждой возможности (1-й уровень с [[s:Casaco Ártico|Arctic Coat]])"
+    },
+    "heroes.cm.solo.augments": {
+      "src": "b66e90b0",
+      "text": "Начало: регенерация и восстановление маны от [[a:crystal_maiden_brilliance_aura_dc|Arcane Aura]]. Середина: урон [[a:crystal_maiden_crystal_nova|Crystal Nova]] (от 75 до 225) и «Усилитель примочки». Конец: +15% сопротивления магии и Eldritch на урон."
+    },
+    "heroes.cm.solo.items.0.note": {
+      "src": "0dd6f235",
+      "text": "Реликвия. +15% к урону от заклинаний, здоровье и +35 к интеллекту для посоха и турелей. Винрейт 57,8%."
+    },
+    "heroes.cm.solo.items.1.note": {
+      "src": "d08d119c",
+      "text": "Здоровье, мана и вампиризм заклинаниями: держит вас в живых без лекаря. Винрейт 58,1% в 358 долгих забегах."
+    },
+    "heroes.cm.solo.items.2.note": {
+      "src": "5020e969",
+      "text": "Реликвия. 20% уменьшения перезарядки: больше заклинаний, больше турелей от [[s:Farol Keen|Keen Beacon]]. Винрейт 56,5%."
+    },
+    "heroes.cm.solo.items.3.note": {
+      "src": "af0a607b",
+      "text": "Циклон на себя, чтобы сбежать. Самый покупаемый в долгих забегах: винрейт 57,2% (566 забегов)."
+    },
+    "heroes.cm.solo.items.4.note": {
+      "src": "9ba5b30f",
+      "text": "Быстрый побег и интеллект. Лучший предмет CM в долгих забегах: винрейт 61,2% (+11,6)."
+    },
+    "heroes.cm.solo.items.5.note": {
+      "src": "c3888537",
+      "text": "Реликвия. +50 к интеллекту и +10% к урону от заклинаний. Винрейт 55,9%."
+    },
+    "heroes.cm.solo.items.6.note": {
+      "src": "4f077335",
+      "text": "Реликвия. 30% сопротивления магии, здоровье, броня и барьер, когда вас бьют. Винрейт 60,5%."
+    },
+    "heroes.cm.solo.souvenirs.beacon.note": {
+      "src": "960d3112",
+      "text": "Каждые 3 заклинания 2 турели стреляют 9 с (40 + 50% интеллекта). Урон только ваш; лучший для начала."
+    },
+    "heroes.cm.solo.souvenirs.bell.note": {
+      "src": "bbf0ee5b",
+      "text": "Каждое заклинание призывает лягушку, которая играет музыку: 30 урона вокруг, плюс урон, скорость или лечение. Часть достаётся команде."
+    },
+    "heroes.cm.solo.souvenirs.cane.note": {
+      "src": "5da02644",
+      "text": "Активируемый: заклинания стоят на 20% больше маны и наносят на 20% больше урона. Урон только ваш; выключите, если кончается мана."
+    },
+    "heroes.cm.solo.souvenirs.chausses.note": {
+      "src": "993a47a7",
+      "text": "Побег: клавиша нейтрального предмета даёт максимальную скорость и 4 с невидимости; проход сквозь врагов наносит 150 урона."
+    },
+    "heroes.cm.solo.souvenirs.coat.note": {
+      "src": "45f73140",
+      "text": "[[a:crystal_maiden_freezing_field_dc|Freezing Field]] на 1-м уровне и +1 к макс. уровню; вы целитесь на расстояние до 800 и двигаете поле издалека, не подставляясь."
+    },
+    "heroes.cm.solo.souvenirs.gorgon.note": {
+      "src": "04f69c16",
+      "text": "Базовая сила превращается в интеллект, а мана — в щит от любого урона; заклинания возвращают ману. Держит вас в живых."
+    },
+    "heroes.cm.solo.souvenirs.igloo.note": {
+      "src": "febbd41b",
+      "text": "[[a:crystal_maiden_frostbite_dc|Frostbite]] длится на 1 с дольше, и его можно применить на себя: лечит и замораживает того, кто вас бьёт. Примочки ослаблены."
+    },
+    "heroes.cm.solo.souvenirs.locket.note": {
+      "src": "f6fc9c6a",
+      "text": "[[a:crystal_maiden_crystal_nova|Crystal Nova]] с глобальной дальностью. Щит получают союзники; вам остаётся только дальность."
+    },
+    "heroes.cm.solo.souvenirs.skip.note": {
+      "src": "093d1601",
+      "text": "Ни один сайт не советует их для Crystal Maiden. Пропустите все эти."
+    },
+    "heroes.cm.solo.souvenirs.staff.note": {
+      "src": "4f7028b7",
+      "text": "Каждые 1,2 с — [[a:skywrath_mage_arcane_bolt|Arcane Bolt]] в ближайшего врага (25 + 150% интеллекта). Урон только ваш, в начале и в конце."
+    },
+    "heroes.cm.solo.why": {
+      "src": "59bbed2c",
+      "text": "Меняет [[i:Telescope|Telescope]], [[i:Force Boots|Force Boots]] и сувениры для союзников на интеллект, урон от заклинаний и [[i:Bloodstone|Bloodstone]], чтобы выживать в одиночку."
     },
     "heroes.cm.souvenirs.beacon.note": {
       "src": "633ba247",
@@ -581,6 +701,58 @@
       "src": "1d24595e",
       "text": "Ульт — при каждой возможности (1-й уровень с [[s:Pulsar Explosion|Pulsar Explosion]] или [[s:Martelo Reluzente|Gleaming Hammer]])"
     },
+    "heroes.dawn.solo.souvenirs.battery.note": {
+      "src": "f57bd2e3",
+      "text": "Лучший для начала. [[a:dawnbreaker_luminosity_dc|Luminosity]] становится активной (25 маны): на 5 с +100 к скорости атаки, каждая атака заряжена и лечит вас."
+    },
+    "heroes.dawn.solo.souvenirs.circlet.note": {
+      "src": "04ebc218",
+      "text": "Лучший на потом: ваше лечение и доп. регенерация превращаются в магический урон вокруг (75% лечения, радиус 450)."
+    },
+    "heroes.dawn.solo.souvenirs.hammer.note": {
+      "src": "dbeb03ec",
+      "text": "[[a:dawnbreaker_solar_guardian|Solar Guardian]] на 1-м уровне. [[a:dawnbreaker_celestial_hammer|Celestial Hammer]] лежит на земле 10 с с аурой [[a:dawnbreaker_solar_guardian|Solar Guardian]] (40% урона и лечения)."
+    },
+    "heroes.dawn.solo.souvenirs.pebble.note": {
+      "src": "c8758b88",
+      "text": "Обычно не стоит (dotacounterpick): +20 урона и +1 брони за зал, но −5% скорости атаки каждый зал."
+    },
+    "heroes.dawn.solo.souvenirs.pulsar.note": {
+      "src": "39e3b596",
+      "text": "[[a:dawnbreaker_solar_guardian|Solar Guardian]] на 1-м уровне и +1 уровень. При приземлении выпускает 8 небесных молотов и заполняет [[a:dawnbreaker_break_of_dawn|Break of Dawn]] на 8 с: много вашего урона."
+    },
+    "heroes.dawn.solo.souvenirs.runes.note": {
+      "src": "b2432c63",
+      "text": "Лучше ближе к концу: эффект случайной руны усиления в начале каждого зала и каждые 50 с."
+    },
+    "heroes.dawn.solo.souvenirs.saw.note": {
+      "src": "0a124f43",
+      "text": "Хорош на потом: каждое заклинание наносит вокруг 100 + 10x вашей брони чистого урона, а получая удары, вы набираете броню."
+    },
+    "heroes.dawn.solo.souvenirs.skip-solo.note": {
+      "src": "cba01b0e",
+      "text": "Пропустите все эти: ни один источник не советует их для Dawnbreaker."
+    },
+    "heroes.dawn.solo.souvenirs.slom.note": {
+      "src": "d8c84ce5",
+      "text": "Гайд упоминает для передней линии: 2 птицы пикируют с уроном в 75% вашей силы и обездвиживают на 0,8 с."
+    },
+    "heroes.dawn.solo.souvenirs.snowball.note": {
+      "src": "5fdf528e",
+      "text": "Хорош на потом: враги рядом теряют 40 скорости атаки и получают +10% физического урона; 20% шанс крита на 250%."
+    },
+    "heroes.dawn.solo.souvenirs.sunward.note": {
+      "src": "47ff7f25",
+      "text": "2-й лучший для начала (dotacounterpick). Отвечает ударами [[a:dawnbreaker_fire_wreath|Starbreaker]], а заряженная атака бьёт по площади."
+    },
+    "heroes.dawn.solo.souvenirs.veil.note": {
+      "src": "f5f060bd",
+      "text": "Для выживания: щит на 20% вашего здоровья и сильное развеивание каждые 22 с; щит взрывается вокруг, когда спадает."
+    },
+    "heroes.dawn.solo.why": {
+      "src": "982d3fe0",
+      "text": "Поднимает [[s:Sunward Armor|Sunward Armor]] выше и добавляет [[s:Bola de Neve de Cobalto|Snowball from Cobalt]] ради вашего урона; советы больше не просят беречь ульт для спасения союзников."
+    },
     "heroes.dawn.souvenirs.battery.note": {
       "src": "b7d3c2e8",
       "text": "Лучший для начала по данным dotacounterpick. [[a:dawnbreaker_luminosity_dc|Luminosity]] становится активной способностью (25 маны): на 5 с +100 к скорости атаки, и каждая атака заряжена."
@@ -681,6 +853,94 @@
       "src": "e8028d7d",
       "text": "Ульт — при каждой возможности (1-й уровень с [[s:Nothl Sigil|Nothl Sigil]])"
     },
+    "heroes.dazzle.solo.augments": {
+      "src": "f1f7e4bb",
+      "text": "Гайд не даёт порядок по этапам. [[a:dazzle_shadow_wave_dc|Shadow Wave]]: урон (от +30 до +75) или доп. уровни; [[a:dazzle_poison_touch|Poison Touch]]: урон или доп. уровни; [[a:dazzle_shallow_grave|Shallow Grave]]: перезарядка и стоимость маны, чтобы спасаться чаще."
+    },
+    "heroes.dazzle.solo.items.0.note": {
+      "src": "266b086a",
+      "text": "Реликвия. На 20% меньше перезарядка: чаще [[a:dazzle_poison_touch|Poison Touch]] и [[a:dazzle_shadow_wave_dc|Shadow Wave]]. Винрейт 63,6% в долгих забегах (в среднем у него: 51,4%)."
+    },
+    "heroes.dazzle.solo.items.1.note": {
+      "src": "0e6a0c2e",
+      "text": "Реликвия. +30 ко всем атрибутам, 15% усиления и скорость атаки: урон и здоровье для вас. Винрейт 63,7%."
+    },
+    "heroes.dazzle.solo.items.2.note": {
+      "src": "2a522790",
+      "text": "Реликвия. +10 брони и 25% сопротивления магии; активная способность даёт вам барьер на 550 и невидимость. Винрейт 63,6%."
+    },
+    "heroes.dazzle.solo.items.3.note": {
+      "src": "150c6235",
+      "text": "Реликвия. +80 урона и −8 брони цели: ваши атаки бьют сильнее. Помогает против 65 брони Cogliacci."
+    },
+    "heroes.dazzle.solo.items.4.note": {
+      "src": "faba82c3",
+      "text": "Крит в атаках: сочетается с [[s:Hexbloom Orchid|Hexbloom Orchid]] и [[s:Martelo do Paradigma|Paragon's Hammer]]. Винрейт 61,1% в долгих забегах."
+    },
+    "heroes.dazzle.solo.items.5.note": {
+      "src": "e8dd4317",
+      "text": "Дорогая реликвия на конец: +250 здоровья, 30% сопротивления магии и барьер, когда вас бьют. Винрейт 63,6%, всего в 88 забегах."
+    },
+    "heroes.dazzle.solo.skillNote": {
+      "src": "0aed5bb5",
+      "text": "Ни один источник не даёт порядок прокачки. [[a:dazzle_shadow_wave_dc|Shadow Wave]] первой, потому что она лечит вас и наносит урон; [[a:dazzle_poison_touch|Poison Touch]] питает [[s:Hexbloom Orchid|Hexbloom Orchid]]."
+    },
+    "heroes.dazzle.solo.skills.0": {
+      "src": "b532d414",
+      "text": "Сначала [[a:dazzle_shadow_wave_dc|Shadow Wave]] на максимум: она лечит и вас"
+    },
+    "heroes.dazzle.solo.skills.1": {
+      "src": "a880865e",
+      "text": "Затем [[a:dazzle_poison_touch|Poison Touch]] (с [[s:Hexbloom Orchid|Hexbloom Orchid]])"
+    },
+    "heroes.dazzle.solo.skills.2": {
+      "src": "34f3adf1",
+      "text": "В последнюю очередь [[a:dazzle_shallow_grave|Shallow Grave]]: берегите для себя"
+    },
+    "heroes.dazzle.solo.skills.3": {
+      "src": "e8028d7d",
+      "text": "Ульт — при каждой возможности (1-й уровень с [[s:Nothl Sigil|Nothl Sigil]])"
+    },
+    "heroes.dazzle.solo.souvenirs.bell.note": {
+      "src": "4dd6bdad",
+      "text": "Лучший по данным dotacounterpick. Каждое заклинание призывает лягушонка, чьи мелодии действуют и на вас: урон атаки, усиление и лечение."
+    },
+    "heroes.dazzle.solo.souvenirs.circlet.note": {
+      "src": "cd9c3aac",
+      "text": "Хорош в начале и в конце: [[a:dazzle_shadow_wave_dc|Shadow Wave]] лечит и вас, а каждое лечение превращается в магический урон вокруг (75% лечения, радиус 450)."
+    },
+    "heroes.dazzle.solo.souvenirs.cloak.note": {
+      "src": "e240bc9c",
+      "text": "Под [[a:dazzle_shallow_grave|Shallow Grave]] вы восстанавливаете 1% макс. здоровья за убийство. Слабый эффект."
+    },
+    "heroes.dazzle.solo.souvenirs.dezun.note": {
+      "src": "9d69c778",
+      "text": "Эксклюзивный: [[a:dazzle_shadow_wave_dc|Shadow Wave]] даёт барьер от физического урона тем, кого лечит (10x от стаков [[a:dazzle_innate_weave|Weave]]). В описании речь о союзнике: на вас может не действовать."
+    },
+    "heroes.dazzle.solo.souvenirs.orchid.note": {
+      "src": "6dd13881",
+      "text": "Эксклюзивный и основа вашего урона: атака по цели под [[a:dazzle_poison_touch|Poison Touch]] с шансом 25% даёт +100 урона и распространяет яд вокруг."
+    },
+    "heroes.dazzle.solo.souvenirs.paragon.note": {
+      "src": "c4ee6c3b",
+      "text": "Лучше ближе к концу: ваши атаки наносят +20% урона как чистый урон. Сочетается с [[s:Hexbloom Orchid|Hexbloom Orchid]]."
+    },
+    "heroes.dazzle.solo.souvenirs.sigil.note": {
+      "src": "d176a198",
+      "text": "[[a:dazzle_nothl_projection_dc|Nothl Projection]] на 1-м уровне и +1 уровень; душа получает +50 к скорости атаки и лечит тело на 20% урона. Ни один источник его не выделяет."
+    },
+    "heroes.dazzle.solo.souvenirs.skip-solo.note": {
+      "src": "48114758",
+      "text": "Пропустите все эти: они не делают вашего Dazzle сильнее. [[s:Fios Fundamentais|Fundamental Threads]] больше помогает союзнику, связанному с вами."
+    },
+    "heroes.dazzle.solo.souvenirs.staff.note": {
+      "src": "8c5bdf49",
+      "text": "Урон, который ни от кого не зависит: [[a:skywrath_mage_arcane_bolt|Arcane Bolt]] каждые 1,2 с в ближайшего врага (25 + 150% интеллекта). Совет гайда."
+    },
+    "heroes.dazzle.solo.why": {
+      "src": "dfc8515c",
+      "text": "Собирает Dazzle на удары: [[s:Hexbloom Orchid|Hexbloom Orchid]] и атаки по отравленным, [[i:Trident|Trident]] пораньше и [[a:dazzle_shallow_grave|Shallow Grave]] для себя."
+    },
     "heroes.dazzle.souvenirs.bell.note": {
       "src": "940a10ba",
       "text": "Лучший для начала по данным dotacounterpick. Каждое заклинание или бонус на союзника призывает лягушонка, который играет урон, скорость или лечение."
@@ -780,6 +1040,90 @@
     "heroes.ds.skills.3": {
       "src": "c825d5cd",
       "text": "Ульт — при каждой возможности (1-й уровень с [[s:Espelho de Bolso|Pocket Mirror]])"
+    },
+    "heroes.ds.solo.items.0.note": {
+      "src": "ed0c7bf2",
+      "text": "Реликвия. На 20% меньше перезарядка: больше заклинаний, больше иллюзий. Винрейт 60,1% в долгих забегах (в среднем у него: 49,7%)."
+    },
+    "heroes.ds.solo.items.1.note": {
+      "src": "9a975d57",
+      "text": "Реликвия. Сапоги со здоровьем, регенерацией и дальностью заклинаний; толкните себя, чтобы сбежать. Винрейт 58,4%."
+    },
+    "heroes.ds.solo.items.2.note": {
+      "src": "a1c0dc7d",
+      "text": "Реликвия. +35 к интеллекту и +15% к урону от заклинаний. Винрейт 62,4% в долгих забегах."
+    },
+    "heroes.ds.solo.items.3.note": {
+      "src": "f8f30a82",
+      "text": "Реликвия. Здоровье, броня, 30% сопротивления магии и барьеры для вас. Самый высокий винрейт: 62,9%."
+    },
+    "heroes.ds.solo.items.4.note": {
+      "src": "839f3f34",
+      "text": "Мана, здоровье и вампиризм заклинаниями, чтобы хватало на заклинания. Винрейт 57,6% в долгих забегах."
+    },
+    "heroes.ds.solo.items.5.note": {
+      "src": "a4730554",
+      "text": "Реликвия. +75 к интеллекту: больше урона от посоха и Arcanist's Armor. Винрейт 60,3%, забегов мало."
+    },
+    "heroes.ds.solo.items.6.note": {
+      "src": "1cb30d78",
+      "text": "Реликвия. Броня, сопротивление магии и барьер на 550, который действует на вас. Винрейт 58,3%."
+    },
+    "heroes.ds.solo.souvenirs.belt.note": {
+      "src": "225fde1f",
+      "text": "Цель под [[a:dark_seer_surge_dc|Surge]], включая вас, восстанавливает 1 здоровья за каждые 10 единиц пути. Небольшая живучесть."
+    },
+    "heroes.ds.solo.souvenirs.claws.note": {
+      "src": "c3b6a2db",
+      "text": "Хорош для начала: каждые 350 пройденного пути — урон 60% от атаки вокруг (радиус 300). Используйте [[a:dark_seer_surge_dc|Surge]] на себя."
+    },
+    "heroes.ds.solo.souvenirs.frost.note": {
+      "src": "46f5b951",
+      "text": "Выбор гайда: магический урон [[a:dark_seer_ion_shell|Ion Shell]] накапливает [[a:crystal_maiden_frostbite_dc|Frostbite]], с замедлением и уроном от вашего интеллекта."
+    },
+    "heroes.ds.solo.souvenirs.gorgon.note": {
+      "src": "c9a57881",
+      "text": "Держит вас в живых: базовая сила превращается в интеллект, а мана — в барьер от любого урона. Лучше ближе к концу."
+    },
+    "heroes.ds.solo.souvenirs.grimoire.note": {
+      "src": "d749c954",
+      "text": "Совет гайда: каждое убийство поднимает скелета на 10 с. Нет в списках dotacounterpick."
+    },
+    "heroes.ds.solo.souvenirs.kaleido.note": {
+      "src": "ef06a507",
+      "text": "Ставит [[a:dark_seer_ion_shell|Ion Shell]] на землю, с половиной длительности: больше помогает группе. В одиночку выгоднее Ion Shell на себе."
+    },
+    "heroes.ds.solo.souvenirs.knuckles.note": {
+      "src": "7bf3605c",
+      "text": "Каждый враг, притянутый [[a:dark_seer_vacuum_dc|Vacuum]], даёт +4 к интеллекту на 15 с и рассечение вашим атакам. [[a:dark_seer_vacuum_dc|Vacuum]] — последний в порядке прокачки."
+    },
+    "heroes.ds.solo.souvenirs.mirror.note": {
+      "src": "d59e84e7",
+      "text": "Лучший для начала по данным dotacounterpick. [[a:dark_seer_wall_of_replica_dc|Wall of Replica]] на 1-м уровне и +1 уровень; каждое заклинание создаёт вашу иллюзию на 12 с."
+    },
+    "heroes.ds.solo.souvenirs.runes.note": {
+      "src": "b2432c63",
+      "text": "Лучше ближе к концу: эффект случайной руны усиления в начале каждого зала и каждые 50 с."
+    },
+    "heroes.ds.solo.souvenirs.skip.note": {
+      "src": "ad728aeb",
+      "text": "Пропустите все эти: ни один источник не советует их для Dark Seer."
+    },
+    "heroes.ds.solo.souvenirs.staff.note": {
+      "src": "0013d5a2",
+      "text": "Ваш урон, ни от кого не зависящий: [[a:skywrath_mage_arcane_bolt|Arcane Bolt]] каждые 1,2 с в ближайшего врага (25 + 150% интеллекта). Для начала."
+    },
+    "heroes.ds.solo.souvenirs.storm.note": {
+      "src": "f70050f2",
+      "text": "Если за раз теряете больше 15% здоровья, враги отбрасываются и получают урон (300% интеллекта), а вы на 0,4 с неуязвимы. На конец."
+    },
+    "heroes.ds.solo.souvenirs.veil.note": {
+      "src": "90a52ece",
+      "text": "20% здоровья превращается в барьер, который обновляется каждые 22 с с сильным развеиванием; взрывается, когда спадает. Данных для Dark Seer нет."
+    },
+    "heroes.ds.solo.why": {
+      "src": "9b0ef749",
+      "text": "Меньше перезарядка и больше урона от заклинаний для вас, [[a:dark_seer_ion_shell|Ion Shell]] на себя и на призванных существ, и сувениры, которые держат вас в живых против боссов."
     },
     "heroes.ds.souvenirs.belt.note": {
       "src": "6d924b8a",
@@ -889,6 +1233,10 @@
       "src": "733b01b2",
       "text": "Ульт на 1-м уровне, если есть [[s:Rádio do Aviador|Aviator's Radio]] или [[s:Insígnia do Piloto|Wingman's Badge]]"
     },
+    "heroes.gyro.solo.why": {
+      "src": "d462a6a1",
+      "text": "Командный билд уже самый сильный для вас: сувениры и предметы — это урон, дальность и уклонение для вашего Gyrocopter."
+    },
     "heroes.gyro.souvenirs.cape.note": {
       "src": "a02fe261",
       "text": "Лучший для начала по данным dotacounterpick, хорош и в конце. Каждая атака: +6% скорости и +3% уклонения на 6 с."
@@ -993,6 +1341,14 @@
       "src": "576c6ffe",
       "text": "[[a:hoodwink_sharpshooter|Sharpshooter]] — при каждой возможности (1-й уровень с [[s:Mira da Esquila|Squirrel Scope]])"
     },
+    "heroes.hood.solo.augments": {
+      "src": "5451f9f1",
+      "text": "Начало: отскоки [[a:hoodwink_acorn_shot|Acorn Shot]]. Середина: макс. урон [[a:hoodwink_sharpshooter|Sharpshooter]] и «Соседний усилитель». Конец: «Рост» (+25% к макс. здоровью, −25 скорости); «Стеклянная пушка» — только если кто-то держит передовую."
+    },
+    "heroes.hood.solo.why": {
+      "src": "522c1316",
+      "text": "Всё в командном билде уже даёт вам урон; меняется только «Стеклянная пушка», которой нужен кто-то впереди, на «Рост» (+25% здоровья)."
+    },
     "heroes.hood.souvenirs.beacon.note": {
       "src": "2472377d",
       "text": "Каждые 3 заклинания ставит вокруг 2 турели. Выбор гайда; dotacounterpick его не выделяет."
@@ -1088,6 +1444,10 @@
     "heroes.invoker.skills.3": {
       "src": "951119e3",
       "text": "[[a:invoker_invoke|Invoke]] уже есть с начала: ульт качать не нужно"
+    },
+    "heroes.invoker.solo.why": {
+      "src": "73d32cfe",
+      "text": "Командный билд уже самый сильный для вас: сувениры и предметы — это урон, дальность и перезарядка для вашего Invoker."
     },
     "heroes.invoker.souvenirs.boots.note": {
       "src": "dd02dc42",
@@ -1197,6 +1557,10 @@
       "src": "d98f43da",
       "text": "[[a:kez_raptor_dance|Raptor Dance]] — при каждой возможности (1-й уровень с [[s:Antigo Fiel de Kraw|Kraw's Old Faithful]] или [[s:Amuleto da Marca Sombria|Shadowhawk's Charm]])"
     },
+    "heroes.kez.solo.why": {
+      "src": "c95add27",
+      "text": "Командный билд уже самый сильный для вас: в нём всё — урон и здоровье для вашего Kez."
+    },
     "heroes.kez.souvenirs.cape.note": {
       "src": "8bd0ebee",
       "text": "Каждая атака даёт скорость и уклонение. По данным dotacounterpick, хорош почти на любом герое."
@@ -1305,6 +1669,78 @@
       "src": "15fc2566",
       "text": "[[a:keeper_of_the_light_spirit_form|Spirit Form]] — при каждой возможности (1-й уровень с [[s:Wizard's Staff|Wizard's Staff]])"
     },
+    "heroes.kotl.solo.augments": {
+      "src": "2d268a4c",
+      "text": "Начало: перезарядка [[a:keeper_of_the_light_chakra_magic|Chakra Magic]] (применяйте на себя). Середина: общий урон [[a:keeper_of_the_light_illuminate|Illuminate]]. Конец: перезарядка и стоимость маны [[a:keeper_of_the_light_illuminate|Illuminate]]."
+    },
+    "heroes.kotl.solo.items.0.note": {
+      "src": "f925fbf9",
+      "text": "Реликвия. Скорость, здоровье, +200 к дальности ваших заклинаний и толчок, чтобы сбежать. Винрейт 61,1%."
+    },
+    "heroes.kotl.solo.items.1.note": {
+      "src": "932df69d",
+      "text": "Реликвия. На 20% меньше перезарядка: больше [[a:keeper_of_the_light_illuminate|Illuminate]] и сильнее [[s:Wizard's Staff|Wizard's Staff]]. Винрейт 62,9%."
+    },
+    "heroes.kotl.solo.items.2.note": {
+      "src": "23dfee55",
+      "text": "Реликвия. +10 брони, +25% сопротивления магии и барьер на 550 на вас. Самый высокий винрейт: 67,2%."
+    },
+    "heroes.kotl.solo.items.3.note": {
+      "src": "ef8713b5",
+      "text": "Реликвия. +50 к интеллекту и +10% к урону от заклинаний: больше урона от всего, что вы применяете. Винрейт 60,5%."
+    },
+    "heroes.kotl.solo.items.4.note": {
+      "src": "ac0d962b",
+      "text": "Реликвия. +35 к интеллекту, +15% к урону от заклинаний и +225 здоровья. Часто встречается в билдах с наибольшим уроном."
+    },
+    "heroes.kotl.solo.items.5.note": {
+      "src": "a2c2c6f4",
+      "text": "Реликвия. +30 ко всему, +15% к урону от заклинаний и 30% сопротивления эффектам. Винрейт 59,3%."
+    },
+    "heroes.kotl.solo.souvenirs.beacon.note": {
+      "src": "0d484827",
+      "text": "Каждые 3 заклинания 2 турели стреляют ракетами 9 с (40 + 50% интеллекта). Урон, не зависящий от команды."
+    },
+    "heroes.kotl.solo.souvenirs.beads.note": {
+      "src": "cbb94763",
+      "text": "Только позволяет [[a:keeper_of_the_light_chakra_magic|Chakra Magic]] задеть ещё одного союзника: сильнее вас не делает. В этом билде пропустите."
+    },
+    "heroes.kotl.solo.souvenirs.circlet.note": {
+      "src": "a5f53f0d",
+      "text": "Лечение превращается в урон вокруг (75% лечения). Лечение от [[a:keeper_of_the_light_illuminate|Illuminate]] идёт союзникам: в одиночку пользы меньше."
+    },
+    "heroes.kotl.solo.souvenirs.gem.note": {
+      "src": "1f24ae34",
+      "text": "Базовая сила превращается в интеллект (больше урона), а мана — в барьер, который вас защищает; заклинания возвращают ману."
+    },
+    "heroes.kotl.solo.souvenirs.magus.note": {
+      "src": "ee4f1c2b",
+      "text": "Каждое заклинание рядом даёт заряд [[a:rubick_curiosity|Curiosity]] (урон, длительность и площадь). Повышает ваш урон, но советуют его немногие источники."
+    },
+    "heroes.kotl.solo.souvenirs.saddle.note": {
+      "src": "44065f9b",
+      "text": "[[a:keeper_of_the_light_illuminate|Illuminate]] сковывает врагов способностью [[a:keeper_of_the_light_radiant_bind|Solar Bind]] на 4 с: контроль, который вас защищает. Доп. скорость получают союзники."
+    },
+    "heroes.kotl.solo.souvenirs.scion.note": {
+      "src": "d2292f87",
+      "text": "[[a:skywrath_mage_arcane_bolt|Arcane Bolt]] каждые 1,2 с в ближайшего врага (25 + 150% интеллекта). Урон в одиночку. Рекомендуется ближе к концу."
+    },
+    "heroes.kotl.solo.souvenirs.skip-solo.note": {
+      "src": "9f87ee71",
+      "text": "Пропустите все эти: первые два больше помогают союзникам, а остальные обычно того не стоят."
+    },
+    "heroes.kotl.solo.souvenirs.tibia.note": {
+      "src": "3c0c3508",
+      "text": "25% шанс мгновенно перезарядить применённое заклинание: больше [[a:keeper_of_the_light_illuminate|Illuminate]] и сильнее [[s:Wizard's Staff|Wizard's Staff]]."
+    },
+    "heroes.kotl.solo.souvenirs.wstaff.note": {
+      "src": "15419319",
+      "text": "[[a:keeper_of_the_light_spirit_form|Spirit Form]] на 1-м уровне и +1 уровень; урон вокруг вас (10 + 15% интеллекта в секунду), +50% за каждое заклинание."
+    },
+    "heroes.kotl.solo.why": {
+      "src": "980c43dd",
+      "text": "Меняет то, что помогает только союзникам ([[s:Prayer Beads|Prayer Beads]], [[i:Ristul's Devotion|Ristul's Devotion]]), на интеллект и урон от заклинаний, с [[i:Trickster Cloak|Trickster Cloak]] пораньше, чтобы выживать."
+    },
     "heroes.kotl.souvenirs.beads.note": {
       "src": "2e4275f0",
       "text": "[[a:keeper_of_the_light_chakra_magic|Chakra Magic]] действует на 1 героя больше: одно применение — на двух союзников. Гайд выделяет."
@@ -1404,6 +1840,10 @@
     "heroes.kunkka.skills.3": {
       "src": "d0e90047",
       "text": "Ульт на 1-м уровне с [[s:Leme do Capitão|Captain's Wheel]] или [[s:Barquinho|Tiny Boat]]"
+    },
+    "heroes.kunkka.solo.why": {
+      "src": "35855772",
+      "text": "Командный билд уже самый сильный для вас: Torrent, [[a:kunkka_ghostship|Ghostship]], перезарядка и вампиризм — всё для вашего Kunkka."
     },
     "heroes.kunkka.souvenirs.backplate.note": {
       "src": "da896fd4",
@@ -1513,6 +1953,94 @@
       "src": "c1a819d0",
       "text": "[[a:largo_amphibian_rhapsody|Amphibian Rhapsody]] на 1-м уровне, если есть [[s:Batida do Metrônomo|Stomping Metronome]]"
     },
+    "heroes.largo.solo.items.0.note": {
+      "src": "6be776ee",
+      "text": "Реликвия. На 20% меньше перезарядка: больше Frogstomp и больше оглушений от тотема. Винрейт 63,4% (база 52,8%)."
+    },
+    "heroes.largo.solo.items.1.note": {
+      "src": "11672abf",
+      "text": "Аура действует и на вас: 18% вампиризма заклинаниями и +10 брони. Собирают чаще всего: винрейт 60,2%."
+    },
+    "heroes.largo.solo.items.2.note": {
+      "src": "a5a7bde1",
+      "text": "Реликвия. +250 здоровья, +5 брони, +30% сопротивления магии и щит. Винрейт 70,4%, самый высокий."
+    },
+    "heroes.largo.solo.items.3.note": {
+      "src": "df34c7e0",
+      "text": "Реликвия. +15% к урону от заклинаний и +225 здоровья. Винрейт 60,8%, но забегов мало (79)."
+    },
+    "heroes.largo.solo.items.4.note": {
+      "src": "b2767e35",
+      "text": "Циклон на себя: 2,5 с неуязвимости, чтобы уйти от механик боссов. Винрейт 62,4% (194 забега)."
+    },
+    "heroes.largo.solo.items.5.note": {
+      "src": "27cfe695",
+      "text": "Реликвия. +10 брони и +25% сопротивления магии; активная способность даёт вам щит. Винрейт 63,2% (95 забегов)."
+    },
+    "heroes.largo.solo.items.6.note": {
+      "src": "f25688f7",
+      "text": "Реликвия. +40 к силе: Frogstomp сильнее с [[s:Frogling Flippers|Frogling Flippers]]. Покупайте, если останется золото."
+    },
+    "heroes.largo.solo.souvenirs.ball.note": {
+      "src": "40927f0b",
+      "text": "Духи, которые взрываются на Капитанах. Выпал из выбора dotacounterpick: запасной вариант."
+    },
+    "heroes.largo.solo.souvenirs.chasuble.note": {
+      "src": "1056844e",
+      "text": "Получили больше 200 урона за раз? Вылетает [[a:dazzle_shadow_wave_dc|Shadow Wave]], которая лечит и ранит (125). Лучше ближе к концу по данным dotacounterpick."
+    },
+    "heroes.largo.solo.souvenirs.circlet.note": {
+      "src": "bdcb6aaa",
+      "text": "Лечение превращается в магический урон вокруг (75%, радиус 450). Доп. регенерация и вампиризм тоже считаются. Лучше ближе к концу."
+    },
+    "heroes.largo.solo.souvenirs.flippers.note": {
+      "src": "e1f96e0d",
+      "text": "[[a:largo_frogstomp|Frogstomp]] получает 1% урона за каждые 2 силы. Лучший эксклюзивный для начала, по данным dotacounterpick."
+    },
+    "heroes.largo.solo.souvenirs.frostburn.note": {
+      "src": "806260ac",
+      "text": "Магический или чистый урон накладывает стаки льда: замедление и урон со временем. Лучше ближе к концу забега."
+    },
+    "heroes.largo.solo.souvenirs.gullet.note": {
+      "src": "7a12ea68",
+      "text": "Убийство цели через [[a:largo_dc_catchy_lick|Catchy Lick]] даёт постоянную силу и щит в 5x от вашей силы. Сочетается с [[s:Frogling Flippers|Frogling Flippers]]."
+    },
+    "heroes.largo.solo.souvenirs.metro.note": {
+      "src": "c3d29aaa",
+      "text": "[[a:largo_amphibian_rhapsody|Amphibian Rhapsody]] на 1-м уровне. Песни в такт выпускают Frogstomp (30% урона). После ослабления больше не лучший для начала."
+    },
+    "heroes.largo.solo.souvenirs.shop.note": {
+      "src": "dd268aa5",
+      "text": "2 бесплатные замены в лавке за зал. Гайд советует; по данным dotacounterpick, подходит почти любому герою."
+    },
+    "heroes.largo.solo.souvenirs.skip.note": {
+      "src": "dca96ab1",
+      "text": "Обычно не стоят того."
+    },
+    "heroes.largo.solo.souvenirs.staff.note": {
+      "src": "69a8d02d",
+      "text": "Каждые 1,2 с — [[a:skywrath_mage_arcane_bolt|Arcane Bolt]] в ближайшего врага (зависит от интеллекта). Лучше ближе к концу забега."
+    },
+    "heroes.largo.solo.souvenirs.swan.note": {
+      "src": "199f4265",
+      "text": "Враг, умерший с ещё не полученным уроном [[a:largo_croak_of_genius|Croak of Genius]], взрывается (50% остатка, радиус 350). 1-й выбор для начала по данным dotacounterpick."
+    },
+    "heroes.largo.solo.souvenirs.threads.note": {
+      "src": "0a8aa3f8",
+      "text": "В одиночку пропустите: лечение и доп. мана уходят связанному союзнику, а вы получаете только 8% скорости."
+    },
+    "heroes.largo.solo.souvenirs.totem.note": {
+      "src": "41aacea3",
+      "text": "Каждая способность оглушает врагов в радиусе 350 на 1,1 с и наносит 90 урона: ваш урон и защита от тех, кто подходит близко."
+    },
+    "heroes.largo.solo.souvenirs.veil.note": {
+      "src": "416d2dcd",
+      "text": "Щит на 20% здоровья и сильное развеивание каждые 22 с; щит взрывается вокруг. На dotacounterpick цифр нет."
+    },
+    "heroes.largo.solo.why": {
+      "src": "dc93a1b6",
+      "text": "Меняет [[s:Fios Fundamentais|Fundamental Threads]] и предметы для спасения союзников на перезарядку, вампиризм и [[i:Wind Waker|Wind Waker]] для себя. Применяйте [[a:largo_croak_of_genius|Croak of Genius]] на себя."
+    },
     "heroes.largo.souvenirs.ball.note": {
       "src": "40927f0b",
       "text": "Духи, которые взрываются на Капитанах. Выпал из выбора dotacounterpick: запасной вариант."
@@ -1535,7 +2063,7 @@
     },
     "heroes.largo.souvenirs.metro.note": {
       "src": "c3d29aaa",
-      "text": "[[a:largo_amphibian_rhapsody|Amphibian Rhapsody]] на 1-м уровне. Песни в такт выпускают мощные биты (30% урона). После ослабления больше не лучший для начала."
+      "text": "[[a:largo_amphibian_rhapsody|Amphibian Rhapsody]] на 1-м уровне. Песни в такт выпускают Frogstomp (30% урона). После ослабления больше не лучший для начала."
     },
     "heroes.largo.souvenirs.shop.note": {
       "src": "dd268aa5",
@@ -1632,6 +2160,114 @@
     "heroes.lc.skills.3": {
       "src": "22d1c1ae",
       "text": "Ульт — при каждой возможности (1-й уровень с [[s:Chifre de Guerra da Comandante|Commander's Warhorn]])"
+    },
+    "heroes.lc.solo.augments": {
+      "src": "d5935e4f",
+      "text": "Начало: вампиризм на [[a:legion_commander_moment_of_courage_dc|Moment of Courage]] (или доп. уровни к нему). Середина: регенерация или длительность [[a:legion_commander_press_the_attack|Press The Attack]] (радиус помогает только союзникам) и «Усилитель примочки». Конец: «Рост» (+25% к макс. здоровью)."
+    },
+    "heroes.lc.solo.items.0.note": {
+      "src": "32a220f7",
+      "text": "Реликвия. 1-я в гайде: рывок с иммунитетом к негативным эффектам; ломает ящики Cogliacci."
+    },
+    "heroes.lc.solo.items.1.note": {
+      "src": "187def90",
+      "text": "Реликвия. Вампиризм от атак и от заклинаний: держит вас в живых посреди боя."
+    },
+    "heroes.lc.solo.items.2.note": {
+      "src": "17f31d7b",
+      "text": "Реликвия. Снимает 8 брони и окаменяет в конусе (+25% физического урона). Собирают чаще всего: винрейт 65,7%."
+    },
+    "heroes.lc.solo.items.3.note": {
+      "src": "65caba4d",
+      "text": "Реликвия. +40 к силе и регенерация; сжигает тех, кто стоит под вами. Данных на dotacounterpick нет."
+    },
+    "heroes.lc.solo.items.4.note": {
+      "src": "eccc5e19",
+      "text": "Реликвия. Притягивает и наносит урон в зависимости от вашей силы. Винрейт 67,0% в конце забега (база Legion: 57,6%)."
+    },
+    "heroes.lc.solo.items.5.note": {
+      "src": "a38e9513",
+      "text": "Реликвия. Крит и замедление при следующей атаке. Винрейт 69,7% в конце забега (база 57,6%)."
+    },
+    "heroes.lc.solo.items.6.note": {
+      "src": "7e59cad9",
+      "text": "Реликвия. 20% уменьшения перезарядки: больше Overwhelming Odds и больше дуэлей. Винрейт 69,2% (база 57,6%)."
+    },
+    "heroes.lc.solo.items.7.note": {
+      "src": "55b2c188",
+      "text": "Реликвия. Вампиризм и ярость атак. Винрейт 68,0%, но матчей мало (150)."
+    },
+    "heroes.lc.solo.items.8.note": {
+      "src": "24c38a0c",
+      "text": "Реликвия. Атрибуты и здоровье или броня и атака. Винрейт 71,8% в конце забега (база 57,6%)."
+    },
+    "heroes.lc.solo.items.9.note": {
+      "src": "45eb6af7",
+      "text": "Реликвия. Аура для команды, но только на вас она даёт 30% сопротивления магии, броню и барьеры. Винрейт 73,2%. Оставьте на конец."
+    },
+    "heroes.lc.solo.souvenirs.backplate.note": {
+      "src": "f7053156",
+      "text": "С ним Legion выигрывает реже (dotacounterpick)."
+    },
+    "heroes.lc.solo.souvenirs.cape.note": {
+      "src": "7d966a39",
+      "text": "Каждая атака даёт +6% к скорости передвижения и +3% к уклонению на 6 с, без предела скорости. Лучше ближе к концу."
+    },
+    "heroes.lc.solo.souvenirs.circlet.note": {
+      "src": "77e61a0a",
+      "text": "Лечение превращается в магический урон вокруг (75% лечения, радиус 450). Гайд советует; dotacounterpick не указывает его для Legion."
+    },
+    "heroes.lc.solo.souvenirs.emblem.note": {
+      "src": "2d223545",
+      "text": "Каждые 3 с уменьшенная версия [[a:legion_commander_overwhelming_odds_dc|Overwhelming Odds]] бьёт врага в радиусе. Даёт часть её скорости атаки и барьера."
+    },
+    "heroes.lc.solo.souvenirs.gauntlet.note": {
+      "src": "d0dc33cb",
+      "text": "25% шанс, что ваша атака активирует [[a:legion_commander_moment_of_courage_dc|Moment of Courage]]. Лучший для Legion в начале и в конце, по данным dotacounterpick."
+    },
+    "heroes.lc.solo.souvenirs.helix.note": {
+      "src": "facdd28b",
+      "text": "[[a:axe_counter_helix_dc|Counter Helix]]: каждые 5 нанесённых или полученных атак — вращение с 50% урона как чистый урон. Хорош против 65 брони Cogliacci."
+    },
+    "heroes.lc.solo.souvenirs.katana.note": {
+      "src": "f68970b5",
+      "text": "Шанс крита и периодический [[a:juggernaut_swift_slash|Swiftslash]] со скоростью атаки и неуязвимостью. Лучше ближе к концу."
+    },
+    "heroes.lc.solo.souvenirs.pole.note": {
+      "src": "6970e685",
+      "text": "Блокирует физический урон от каждой атаки и иногда развеивает с вас эффекты. С Капитанов падают рыбы (дальность и блок). Хорош в начале."
+    },
+    "heroes.lc.solo.souvenirs.prowlers.note": {
+      "src": "72a76824",
+      "text": "Вы проходите сквозь существ и всегда двигаетесь на 20% быстрее, оставляя след с чистым уроном. Лучше ближе к концу забега."
+    },
+    "heroes.lc.solo.souvenirs.pyre.note": {
+      "src": "b457b56c",
+      "text": "[[a:legion_commander_press_the_attack|Press The Attack]] на вас сжигает врагов в радиусе 600 в зависимости от вашей регенерации здоровья. Сильнее с [[i:Giant's Ring|Giant's Ring]] и [[i:Paladin Sword|Paladin Sword]]."
+    },
+    "heroes.lc.solo.souvenirs.shop.note": {
+      "src": "798684ec",
+      "text": "2 бесплатные замены в лавке за зал, без роста цены. Подходит почти любому герою, по данным dotacounterpick."
+    },
+    "heroes.lc.solo.souvenirs.skip-solo.note": {
+      "src": "c2990c20",
+      "text": "Пропустите все эти: они не делают Legion сильнее."
+    },
+    "heroes.lc.solo.souvenirs.spear.note": {
+      "src": "89e6bebd",
+      "text": "Без маны: заклинания стоят здоровья (1,5x от стоимости). Каждая атака накапливает горение на 12 урона в секунду на 8 с. Хорош для начала."
+    },
+    "heroes.lc.solo.souvenirs.veil.note": {
+      "src": "8c3d5f5c",
+      "text": "Барьер на 20% вашего макс. здоровья, обновляется каждые 22 с и взрывается по врагам, когда спадает. Данных для Legion нет."
+    },
+    "heroes.lc.solo.souvenirs.warhorn.note": {
+      "src": "c2c724e6",
+      "text": "[[a:legion_commander_gladiators_unite|Gladiators, Unite!]] на 1-м уровне и +1 к макс. уровню. Призывает 3 неуязвимых солдат; урон, полученный в дуэли, остаётся навсегда."
+    },
+    "heroes.lc.solo.why": {
+      "src": "4e630b5a",
+      "text": "Применяет [[a:legion_commander_press_the_attack|Press The Attack]] на себя, добавляет [[s:Lança de Nothl|Nothl Spear]] и [[s:Capa de Zaru'Kina|Zaru'Kina Cape]] и ставит [[i:Watcher's Gaze|Watcher's Gaze]] раньше [[i:Giant's Ring|Giant's Ring]]."
     },
     "heroes.lc.souvenirs.backplate.note": {
       "src": "f7053156",
@@ -1761,6 +2397,10 @@
       "src": "4611e458",
       "text": "[[a:lina_laguna_blade|Laguna Blade]] на 1-м уровне с [[s:Raio Estilhaçado|Splintered Bolt]]"
     },
+    "heroes.lina.solo.why": {
+      "src": "54cc3a4c",
+      "text": "Командный билд уже самый сильный для вас: в нём всё — урон и здоровье для Lina."
+    },
     "heroes.lina.souvenirs.beacon.note": {
       "src": "a9b1f0e2",
       "text": "Каждые 3 заклинания ставит 2 турели, которые 9 с стреляют ракетами. Гайд советует; dotacounterpick не указывает."
@@ -1873,6 +2513,78 @@
       "src": "7dd078d4",
       "text": "С [[s:Tempest Wraps|Tempest Wraps]] или [[s:Springstep Boots|Springstep Boots]] — 1 очко в [[a:marci_unleash|Unleash]] в самом начале"
     },
+    "heroes.marci.solo.augments": {
+      "src": "e9e97d43",
+      "text": "Начало: вампиризм [[a:marci_bodyguard_dc|Bodyguard]] (от 9% до 18%). Середина: доп. урон [[a:marci_bodyguard_dc|Bodyguard]] и «Усилитель примочки» (общий щит — только если применяете на союзника). Конец: «Рост» (+25% здоровья, −25 скорости)."
+    },
+    "heroes.marci.solo.items.0.note": {
+      "src": "057e3179",
+      "text": "Реликвия. Начните с [[i:Sange|Sange]]. 20% вампиризма, чтобы бить без остановки."
+    },
+    "heroes.marci.solo.items.1.note": {
+      "src": "dd3a7d22",
+      "text": "Реликвия. Сапоги с 25% вампиризма, 20% уклонения и активным ускорением. Винрейт 63,0%."
+    },
+    "heroes.marci.solo.items.2.note": {
+      "src": "704bfb39",
+      "text": "Крит для ваших ударов. Самый покупаемый в долгих матчах (есть у 73%): винрейт 59,5% (в среднем у неё: 53,2%)."
+    },
+    "heroes.marci.solo.items.3.note": {
+      "src": "a020a50b",
+      "text": "Реликвия. Крит с замедлением, броня и дальность. Винрейт 62,7% в долгих матчах."
+    },
+    "heroes.marci.solo.items.4.note": {
+      "src": "585f6ef8",
+      "text": "Вампиризм, чтобы выдержать конец. Винрейт 60,4% в 389 долгих матчах."
+    },
+    "heroes.marci.solo.items.5.note": {
+      "src": "2f40772d",
+      "text": "Реликвия. +40 к силе и топчет врагов. Винрейт 70,0%, но матчей мало."
+    },
+    "heroes.marci.solo.items.6.note": {
+      "src": "f325e962",
+      "text": "Реликвия. +75 к основному атрибуту. Винрейт 63,6%, матчей мало."
+    },
+    "heroes.marci.solo.souvenirs.cape.note": {
+      "src": "7f5717e5",
+      "text": "Каждая атака даёт скорость и уклонение на 6 с, без предела скорости. Лучше ближе к концу забега."
+    },
+    "heroes.marci.solo.souvenirs.cutlass.note": {
+      "src": "785259e5",
+      "text": "Каждые 10 с следующая атака наносит 35 + 150% силы и рассекает по огромной площади. Запасной вариант, который предлагает гайд."
+    },
+    "heroes.marci.solo.souvenirs.porter.note": {
+      "src": "cf51f0f8",
+      "text": "[[a:marci_grapple_dc|Dispose]] хватает всех в радиусе 250 от цели и бросает, +20 урона за каждого врага. Ни один сайт не советует."
+    },
+    "heroes.marci.solo.souvenirs.prowlers.note": {
+      "src": "3e3dae31",
+      "text": "Проход сквозь существ, +20% скорости и след, наносящий урон. Лучше ближе к концу забега."
+    },
+    "heroes.marci.solo.souvenirs.sash.note": {
+      "src": "2f8a5ee5",
+      "text": "[[a:marci_bodyguard_dc|Bodyguard]] становится аурой (400) со щитом, разделённым между всеми рядом. Помогает больше команде, чем вам. Ослаблен 5.12."
+    },
+    "heroes.marci.solo.souvenirs.skip.note": {
+      "src": "22da798d",
+      "text": "Ни один сайт не советует их для Marci: пропустите."
+    },
+    "heroes.marci.solo.souvenirs.springstep.note": {
+      "src": "e9461b59",
+      "text": "С 1 очком в [[a:marci_unleash|Unleash]] приземление после [[a:marci_companion_run|Rebound]] даёт комбо ярости на 50%. Во время действия [[a:marci_unleash|Unleash]] — +3 с длительности."
+    },
+    "heroes.marci.solo.souvenirs.tachi.note": {
+      "src": "51314fa4",
+      "text": "Атаки накапливают кровотечение (4% урона в секунду, 7 с). Лучше ближе к концу забега."
+    },
+    "heroes.marci.solo.souvenirs.tempest.note": {
+      "src": "2dfd158e",
+      "text": "[[a:marci_unleash|Unleash]] на 1-м уровне и +1 к макс. уровню. Попавший импульс снимает 2 с с остальных перезарядок. Стартовый выбор dotacounterpick."
+    },
+    "heroes.marci.solo.why": {
+      "src": "2777da8b",
+      "text": "Меняет щит для команды на собственный урон и вампиризм: [[i:Slippers of the Abyss|Slippers of the Abyss]] и [[i:Daedalus|Daedalus]] пораньше, а [[a:marci_bodyguard_dc|Bodyguard]] — с расчётом на вас."
+    },
     "heroes.marci.souvenirs.cape.note": {
       "src": "7f5717e5",
       "text": "Каждая атака даёт скорость и уклонение на 6 с, без предела скорости. Лучше ближе к концу забега."
@@ -1968,6 +2680,50 @@
     "heroes.mars.skills.3": {
       "src": "685bac9b",
       "text": "[[a:mars_arena_of_blood_dc|Arena Of Blood]] — как только позволит уровень"
+    },
+    "heroes.mars.solo.souvenirs.boomstick.note": {
+      "src": "7cae81bc",
+      "text": "[[a:mars_spear_dc|Spear of Mars]] взрывается в конце пути: 150% урона в радиусе 600 и отталкивание. Каждый пронзённый Капитан взрывается."
+    },
+    "heroes.mars.solo.souvenirs.circlet.note": {
+      "src": "3b0bc373",
+      "text": "Лечение превращается в магический урон вокруг (75%, радиус 450), и регенерация тоже считается: регенерация от [[a:mars_arena_of_blood_dc|Arena Of Blood]] (от 80 до 160) становится уроном. Пик на конец."
+    },
+    "heroes.mars.solo.souvenirs.colosseum.note": {
+      "src": "9b84b7f6",
+      "text": "[[a:mars_arena_of_blood_dc|Arena Of Blood]] с 2 стенами, у каждой свои копья; внутри обеих бонусы складываются на вас. Стартовый выбор dotacounterpick."
+    },
+    "heroes.mars.solo.souvenirs.cutlass.note": {
+      "src": "fce7616f",
+      "text": "Следующая атака с 35 + 150% силы и огромным рассечением, раз в 10 с. Запасной вариант, который предлагает гайд."
+    },
+    "heroes.mars.solo.souvenirs.pole.note": {
+      "src": "d9a555bf",
+      "text": "Блокирует 20 физического урона от каждой атаки и развеивает с вас эффекты каждые 600 полученного урона. Частый выбор гайда."
+    },
+    "heroes.mars.solo.souvenirs.rebuke.note": {
+      "src": "bffca1be",
+      "text": "[[a:mars_gods_rebuke_dc|God's Rebuke]] телепортирует Mars к цели и бьёт перед ней и позади неё."
+    },
+    "heroes.mars.solo.souvenirs.saw.note": {
+      "src": "d28dca2f",
+      "text": "Каждое заклинание раскручивает лезвия: 100 + 10× брони чистого урона в радиусе 325. Получая атаки, вы набираете до 10 брони."
+    },
+    "heroes.mars.solo.souvenirs.skip.note": {
+      "src": "4a8223a6",
+      "text": "Ни один сайт не советует их для Mars: пропустите."
+    },
+    "heroes.mars.solo.souvenirs.snowball.note": {
+      "src": "5cb06450",
+      "text": "Враги в радиусе 350 замедлены и получают на 10% больше физического урона; у атак есть шанс крита. Лучше ближе к концу."
+    },
+    "heroes.mars.solo.souvenirs.standard.note": {
+      "src": "0d823541",
+      "text": "Во время [[a:mars_bulwark_dc|Bulwark]] 4 неуязвимых солдата бьют вашей атакой + 75, отталкивают и замедляют: ваш урон, пока вы держите оборону."
+    },
+    "heroes.mars.solo.why": {
+      "src": "0c584b72",
+      "text": "Добавляет [[s:Tiara da Onisciência|Circlet of the Omniscience]]: регенерация от [[a:mars_arena_of_blood_dc|Arena Of Blood]] превращается в урон вокруг вас. Предметы и так дают Mars здоровье и урон."
     },
     "heroes.mars.souvenirs.boomstick.note": {
       "src": "7cae81bc",
@@ -2065,6 +2821,50 @@
       "src": "ddb33f6e",
       "text": "[[a:mirana_solar_flare|Solar Flare]] на 1-м уровне, если есть [[s:Sunburst Quiver|Sunburst Quiver]]"
     },
+    "heroes.mirana.solo.souvenirs.beacon.note": {
+      "src": "f2a20ed3",
+      "text": "Каждые 3 заклинания выпускает 2 башни вокруг. Вариант из запаса, предложенный гайдом."
+    },
+    "heroes.mirana.solo.souvenirs.cape.note": {
+      "src": "be188c60",
+      "text": "Каждая атака даёт 6% скорости и 3% уклонения на 6 с, без предела скорости. Лучше ближе к концу забега."
+    },
+    "heroes.mirana.solo.souvenirs.fletching.note": {
+      "src": "b9109e34",
+      "text": "Убийство Капитана или босса [[a:mirana_arrow|Sacred Arrow]] даёт +4% постоянного урона стрелы (в гайде всё ещё 2%)."
+    },
+    "heroes.mirana.solo.souvenirs.glaive.note": {
+      "src": "6699a816",
+      "text": "3-й лучший выбор для старта (dotacounterpick): ваши атаки выпускают глеивы, которые прыгают 3 раза между врагами в радиусе 500."
+    },
+    "heroes.mirana.solo.souvenirs.saddle.note": {
+      "src": "fa979afe",
+      "text": "Вы неуязвимы к урону и негативным эффектам во время [[a:mirana_leap|Leap]], а после приземления получаете невидимость и 20% сопротивления магии."
+    },
+    "heroes.mirana.solo.souvenirs.sidegun.note": {
+      "src": "fbe4ca9c",
+      "text": "Дополнительный стрелок атакует вашей атакой каждые 1,5 с. Подходит для начала и конца забега."
+    },
+    "heroes.mirana.solo.souvenirs.skip-solo.note": {
+      "src": "f078d6fa",
+      "text": "Пропускайте все эти: ни один источник не рекомендует их для Mirana."
+    },
+    "heroes.mirana.solo.souvenirs.starcaller.note": {
+      "src": "69f80f80",
+      "text": "[[a:mirana_starfall_dc|Starstorm]] становится каналом на расстоянии до 800: метеор каждые 0,25 с до 4 с."
+    },
+    "heroes.mirana.solo.souvenirs.sunburst.note": {
+      "src": "a87f276a",
+      "text": "Лучший выбор для старта. [[a:mirana_solar_flare|Solar Flare]] на уровне 1 и +1 уровень: больше урона и скорости атаки для вас и половина бонуса Колчана."
+    },
+    "heroes.mirana.solo.souvenirs.tachi.note": {
+      "src": "51314fa4",
+      "text": "Атаки накапливают кровотечение (4% урона в секунду на 7 с). Лучше ближе к концу забега."
+    },
+    "heroes.mirana.solo.why": {
+      "src": "b5e9b50a",
+      "text": "Добавляет [[s:Glaive de Noiteprata|Nightsilver Glaive]], которая разбрасывает ваши атаки, и направляет советы на ваш урон; предметы и умения те же."
+    },
     "heroes.mirana.souvenirs.beacon.note": {
       "src": "f2a20ed3",
       "text": "Каждые 3 заклинания ставит вокруг 2 турели. Запасной вариант из гайда."
@@ -2156,6 +2956,10 @@
     "heroes.muerta.skills.3": {
       "src": "cf44386e",
       "text": "[[a:muerta_pierce_the_veil|Pierce the Veil]] на 1-м уровне, если есть [[s:Mortalha da Caminhante do Véu|Veilwalker's Shroud]]"
+    },
+    "heroes.muerta.solo.why": {
+      "src": "fc9b478b",
+      "text": "Командный билд уже самый сильный для вас: в нём всё — урон и здоровье для вашей Muerta."
     },
     "heroes.muerta.souvenirs.charm.note": {
       "src": "2156c984",
@@ -2261,6 +3065,86 @@
       "src": "838ba233",
       "text": "[[a:oracle_false_promise_dc|False Promise]] — при каждой возможности (1-й уровень с Manuscripts)"
     },
+    "heroes.oracle.solo.augments": {
+      "src": "258af6d4",
+      "text": "Гайд не даёт порядок по этапам. Чтобы бить сильнее: урон [[a:oracle_purifying_flames_dc|Purifying Flames]] (от 90 до 225) или доп. уровни, урон [[a:oracle_fortunes_end_dc|Fortune's End]] и перезарядка [[a:oracle_false_promise_dc|False Promise]] (больше стаков от Manuscripts)."
+    },
+    "heroes.oracle.solo.items.0.note": {
+      "src": "fd17227b",
+      "text": "Реликвия. 20% уменьшения перезарядки: больше Purifying Flames и False Promise. Начните с [[i:Quickening Charm|Quickening Charm]]. Винрейт 69,1%."
+    },
+    "heroes.oracle.solo.items.1.note": {
+      "src": "690653aa",
+      "text": "Реликвия. +30 ко всему, 15% усиления заклинаний и 30% сопротивления эффектам. Лучший винрейт у Oracle: 74,7%."
+    },
+    "heroes.oracle.solo.items.2.note": {
+      "src": "5569edf6",
+      "text": "Реликвия. Здоровье, регенерация, +200 к дальности заклинаний и толчок, чтобы сбежать. Винрейт 72,0%."
+    },
+    "heroes.oracle.solo.items.3.note": {
+      "src": "54daa688",
+      "text": "Реликвия. +10 брони, 25% сопротивления магии и барьер на 550 на вас. Винрейт 68,5%."
+    },
+    "heroes.oracle.solo.items.4.note": {
+      "src": "317e5013",
+      "text": "Самый покупаемый предмет в долгих забегах (60%): перезарядка, здоровье и мана. Винрейт 63,6%."
+    },
+    "heroes.oracle.solo.items.5.note": {
+      "src": "a6b5b07f",
+      "text": "Реликвия. Для вас: 30% сопротивления магии, здоровье и барьеры, когда вас бьют. Щит для команды — бонус. Винрейт 71,6%."
+    },
+    "heroes.oracle.solo.items.6.note": {
+      "src": "d5e87bd6",
+      "text": "Реликвия. +15% к урону от заклинаний и +35 к интеллекту (больше урона от посоха). Данных для Oracle нет."
+    },
+    "heroes.oracle.solo.items.7.note": {
+      "src": "2fce97a0",
+      "text": "Завершение: циклон на себя, чтобы уйти от сильного удара. Винрейт 64,4%."
+    },
+    "heroes.oracle.solo.souvenirs.bell.note": {
+      "src": "2abf9e96",
+      "text": "Каждое заклинание призывает лягушонка, но почти всё достаётся союзникам. Вам: 8% усиления заклинаний и немного лечения."
+    },
+    "heroes.oracle.solo.souvenirs.favor.note": {
+      "src": "e8cebdc7",
+      "text": "По данным dotacounterpick, подходит почти любому герою, если выпадет."
+    },
+    "heroes.oracle.solo.souvenirs.gem.note": {
+      "src": "6562396d",
+      "text": "Ваша мана превращается в барьер от любого урона, а заклинания возвращают ману. Держит вас в живых; данных для Oracle нет."
+    },
+    "heroes.oracle.solo.souvenirs.manuscripts.note": {
+      "src": "c3637bde",
+      "text": "[[a:oracle_false_promise_dc|False Promise]] на 1-м уровне. Применяйте на себя: когда она заканчивается, +22,5% к урону и скорости до конца зала, с накоплением."
+    },
+    "heroes.oracle.solo.souvenirs.mask.note": {
+      "src": "bf042eb6",
+      "text": "Если 0,5 с стоять без атак и заклинаний, вы лечитесь на 4% здоровья в секунду. Лечение для вас, но выводит из боя."
+    },
+    "heroes.oracle.solo.souvenirs.scion.note": {
+      "src": "308a536c",
+      "text": "[[a:skywrath_mage_arcane_bolt|Arcane Bolt]] сам по себе каждые 1,2 с в ближайшего врага (25 + 150% интеллекта). Ваш урон, ни от кого не зависящий."
+    },
+    "heroes.oracle.solo.souvenirs.skip-solo.note": {
+      "src": "85a1598f",
+      "text": "Пропустите все эти: по данным dotacounterpick, обычно не стоят того."
+    },
+    "heroes.oracle.solo.souvenirs.spark.note": {
+      "src": "f954b45d",
+      "text": "Любое другое ваше заклинание тоже применяет [[a:oracle_purifying_flames_dc|Purifying Flames]] (90% эффекта): больше вашего урона с каждым заклинанием. Второй по рекомендации гайда."
+    },
+    "heroes.oracle.solo.souvenirs.threads.note": {
+      "src": "0fc1766f",
+      "text": "[[a:oracle_fates_edict_dc|Fate's Edict]] на себя: 300% предотвращённого урона возвращается как магический урон вокруг (радиус 900). Полезен, только если вас бьют."
+    },
+    "heroes.oracle.solo.souvenirs.wheel.note": {
+      "src": "1d19b49b",
+      "text": "У [[a:oracle_fortunes_end_dc|Fortune's End]] 35% шанс крита на 400% по всем задетым: почти удваивает её средний урон. Данных о винрейте нет."
+    },
+    "heroes.oracle.solo.why": {
+      "src": "40d681a5",
+      "text": "[[a:oracle_false_promise_dc|False Promise]] на себя, чтобы копить урон, [[s:Cajado do Descendente|Staff of the Scion]] и Wheel of Fortune, чтобы бить в одиночку, и [[i:Trident|Trident]] пораньше вместо [[i:Telescope|Telescope]]."
+    },
     "heroes.oracle.souvenirs.bell.note": {
       "src": "97c1a400",
       "text": "Заклинание или бафф на союзника призывает на 10 с лягушонка, который играет мелодию каждые 2 с. Пик на середину и конец забега."
@@ -2352,6 +3236,74 @@
     "heroes.sb.skills.3": {
       "src": "40096f42",
       "text": "[[a:spirit_breaker_nether_strike_dc|Nether Strike]] при каждой возможности (1-й уровень сразу с сувениром [[s:Planeshifting Gauntlets|Planeshifting Gauntlets]])"
+    },
+    "heroes.sb.solo.items.0.note": {
+      "src": "3f30b574",
+      "text": "Реликвия. +35 к урону и силе; активная способность притягивает и ранит врагов вокруг."
+    },
+    "heroes.sb.solo.items.1.note": {
+      "src": "7ab4d5b5",
+      "text": "Реликвия. Атрибуты, урон, скорость и 30% сопротивления эффектам. Собирают чаще всего: 47,1% (в среднем 40,1%)."
+    },
+    "heroes.sb.solo.items.2.note": {
+      "src": "9b2b9d3a",
+      "text": "Реликвия. 30% сопротивления магии, здоровье, броня и барьер, когда вас бьют. Винрейт 56,7% (забегов мало)."
+    },
+    "heroes.sb.solo.items.3.note": {
+      "src": "beb96a06",
+      "text": "Циклон на себя, чтобы сбежать. Винрейт 51,1% в 348 долгих забегах (в среднем у него 40,1%)."
+    },
+    "heroes.sb.solo.items.4.note": {
+      "src": "0f4c211a",
+      "text": "Реликвия. +10 брони, 25% сопротивления магии и барьер на вас. Винрейт 52,5% (забегов мало)."
+    },
+    "heroes.sb.solo.items.5.note": {
+      "src": "aceffe6a",
+      "text": "Дорогая реликвия: здоровье, броня, уклонение и горение вокруг. Винрейт 53,7% (забегов мало)."
+    },
+    "heroes.sb.solo.souvenirs.cape.note": {
+      "src": "43d53af9",
+      "text": "Каждая атака даёт скорость и уклонение на несколько секунд, эффект суммируется. Лучше ближе к концу забега."
+    },
+    "heroes.sb.solo.souvenirs.claws.note": {
+      "src": "def5a9a6",
+      "text": "Каждые 350 единиц пути наносит 60% урона от атаки вокруг (радиус 300). Советует гайд."
+    },
+    "heroes.sb.solo.souvenirs.dice.note": {
+      "src": "dc55151f",
+      "text": "[[a:spirit_breaker_greater_bash_dc|Greater Bash]] лечит вас частью урона и может ударить ту же цель ещё раз. Ваша живучесть без лекаря."
+    },
+    "heroes.sb.solo.souvenirs.gauntlets.note": {
+      "src": "1fefc755",
+      "text": "Лучший для старта. [[a:spirit_breaker_nether_strike_dc|Nether Strike]] на 1-м уровне и +1 уровень; после удара — 6 с эфирной формы, вы атакуете и бегаете быстрее."
+    },
+    "heroes.sb.solo.souvenirs.prowlers.note": {
+      "src": "3fccb154",
+      "text": "Всегда в фазе, выше скорость, а кто наступит на ваш след, получает урон. Лучше ближе к концу забега."
+    },
+    "heroes.sb.solo.souvenirs.regalia.note": {
+      "src": "0e5e9b73",
+      "text": "Двигаясь под [[a:spirit_breaker_bulldoze|Bulldoze]], вы оставляете духовных клонов, которые бьют ослабленным [[a:spirit_breaker_greater_bash_dc|Greater Bash]] тех, кто подходит близко."
+    },
+    "heroes.sb.solo.souvenirs.runes.note": {
+      "src": "8240cd0b",
+      "text": "Руна усиления в начале каждого зала и каждые 50 с. Лучше ближе к концу забега."
+    },
+    "heroes.sb.solo.souvenirs.skip.note": {
+      "src": "85a1598f",
+      "text": "Пропустите все эти: по данным dotacounterpick, обычно они того не стоят."
+    },
+    "heroes.sb.solo.souvenirs.voodoo.note": {
+      "src": "4f4af47d",
+      "text": "При использовании ульта на 7 с появляется [[a:witch_doctor_death_ward|Death Ward]]. Запасной вариант по гайду."
+    },
+    "heroes.sb.solo.souvenirs.whistle.note": {
+      "src": "2f197336",
+      "text": "[[a:spirit_breaker_charge_of_darkness_dc|Charge of Darkness]] сама запускается снова в самого дальнего врага, до 2 раз, если хватает маны. Гайд советует его первым."
+    },
+    "heroes.sb.solo.why": {
+      "src": "d2167e51",
+      "text": "Ставит [[i:Trident|Trident]] сразу после [[i:Havoc Hammer|Havoc Hammer]] (урон, скорость и сопротивление для вас), а [[s:Heavy Dice|Heavy Dice]] — ключевым сувениром, чтобы лечиться ударами."
     },
     "heroes.sb.souvenirs.cape.note": {
       "src": "43d53af9",
@@ -2448,6 +3400,10 @@
     "heroes.snap.skills.3": {
       "src": "b8e55d94",
       "text": "[[a:snapfire_mortimer_kisses|Mortimer Kisses]] — при каждой возможности (1-й уровень с [[s:Canhão Automático|Autocannon]])"
+    },
+    "heroes.snap.solo.why": {
+      "src": "600fb3d3",
+      "text": "Командный билд уже самый сильный для вас: в нём всё — урон от атак и вампиризм для вашей Snapfire."
     },
     "heroes.snap.souvenirs.autocannon.note": {
       "src": "9b4fe355",
@@ -2552,6 +3508,42 @@
     "heroes.sniper.skills.3": {
       "src": "b020f2a6",
       "text": "[[a:sniper_assassinate_dc|Assassinate]] — при каждой возможности (1-й уровень с [[s:Mira de Treinamento|Training Scope]])"
+    },
+    "heroes.sniper.solo.items.0.note": {
+      "src": "82ee7068",
+      "text": "Реликвия. +400 к дальности. Берегите [[i:Enchanted Quiver|Enchanted Quiver]] и [[i:Dragon Lance|Dragon Lance]] для неё. Винрейт 58,3% в 856 долгих забегах."
+    },
+    "heroes.sniper.solo.items.1.note": {
+      "src": "63149b66",
+      "text": "Реликвия. +60 урона и 22% вампиризма: держит вас в живых. Винрейт 61,3%. Активная способность накладывает немоту на вас."
+    },
+    "heroes.sniper.solo.items.2.note": {
+      "src": "58e35ec2",
+      "text": "Реликвия. +60 к скорости атаки, 30% уклонения и 6 брони. Вторая в гайде."
+    },
+    "heroes.sniper.solo.items.3.note": {
+      "src": "ae942d42",
+      "text": "Реликвия. Самые популярные сапоги у Sniper в конце (21%). Винрейт 55,4% в 1 247 забегах."
+    },
+    "heroes.sniper.solo.items.4.note": {
+      "src": "2db656c0",
+      "text": "Реликвия. +45 урона и 20% вампиризма от атак. Винрейт 61,0%. Заменяет [[i:Telescope|Telescope]]."
+    },
+    "heroes.sniper.solo.items.5.note": {
+      "src": "dd675056",
+      "text": "Винрейт 56,5% в более чем 1 200 долгих забегах."
+    },
+    "heroes.sniper.solo.items.6.note": {
+      "src": "8a369b3e",
+      "text": "Побег и восстановление для вас в конце забега. Винрейт 57,8%."
+    },
+    "heroes.sniper.solo.items.7.note": {
+      "src": "614e1375",
+      "text": "Реликвия. На 20% меньше перезарядка [[a:sniper_shrapnel|Shrapnel]] и [[a:sniper_assassinate_dc|Assassinate]]. Винрейт 60,4%."
+    },
+    "heroes.sniper.solo.why": {
+      "src": "509cff40",
+      "text": "Меняет [[i:Telescope|Telescope]], который больше помогает команде, на вампиризм: [[i:Vindicator's Axe|Vindicator's Axe]] пораньше и [[i:Paladin Sword|Paladin Sword]], чтобы выживать в одиночку."
     },
     "heroes.sniper.souvenirs.ball.note": {
       "src": "5658655a",
@@ -2669,6 +3661,10 @@
       "src": "5a559272",
       "text": "Ульта ([[a:techies_land_mines|Proximity Mines]]) при каждой возможности; 1-й уровень с сувениром [[s:Artilharia Bombástica|Bombastic Ordnance]]"
     },
+    "heroes.techies.solo.why": {
+      "src": "b0677327",
+      "text": "Сборка для команды уже самая сильная для вас: в ней всё даёт урон, перезарядку и здоровье вашему Techies."
+    },
     "heroes.techies.souvenirs.beacon.note": {
       "src": "821b2a72",
       "text": "Выбор гайда: каждые 3 заклинания выпускает 2 турели вокруг вас."
@@ -2768,6 +3764,10 @@
     "heroes.timber.skills.3": {
       "src": "c9ccd24b",
       "text": "Ульта ([[a:shredder_chakram|Chakram]]) при каждой возможности; 1-й уровень с сувениром [[s:Serra Errática|Warped Saw]]"
+    },
+    "heroes.timber.solo.why": {
+      "src": "d0a28252",
+      "text": "Командный билд уже самый сильный для вас: в нём всё — урон от заклинаний, здоровье и побег для вашего Timbersaw на передовой."
     },
     "heroes.timber.souvenirs.barbed.note": {
       "src": "ce45422c",
@@ -2873,6 +3873,10 @@
       "src": "ff5bb405",
       "text": "Ульта ([[a:troll_warlord_battle_trance|Battle Trance]]) при каждой возможности; 1-й уровень с сувениром [[s:Hypnotic Salts|Hypnotic Salts]]"
     },
+    "heroes.troll.solo.why": {
+      "src": "b40a9881",
+      "text": "Командный билд уже самый сильный для вас: сувениры и предметы — это урон и здоровье для вашего Troll."
+    },
     "heroes.troll.souvenirs.gatling.note": {
       "src": "3e602558",
       "text": "Гибкий выбор гайда: +20 к скорости атаки за каждую атаку, до 10 зарядов."
@@ -2977,6 +3981,10 @@
       "src": "fa844be8",
       "text": "Ульта ([[a:ursa_enrage|Enrage]]) при каждой возможности; 1-й уровень с сувениром [[s:Rampage Paws|Rampage Paws]]"
     },
+    "heroes.ursa.solo.why": {
+      "src": "2bd43dd6",
+      "text": "Командный билд уже самый сильный для вас: в нём всё — урон и здоровье для вашего Ursa."
+    },
     "heroes.ursa.souvenirs.claws.note": {
       "src": "99d9d10f",
       "text": "[[a:ursa_earthshock|Earthshock]] накладывает заряд [[a:ursa_fury_swipes_dc|Fury Swipes]] и дополнительный магический урон, с 30% вампиризма заклинаниями."
@@ -3076,6 +4084,110 @@
     "heroes.veno.skills.3": {
       "src": "16ce7774",
       "text": "Ульта при каждой возможности (1-й уровень с сувениром [[s:Spiteblood Gland|Spiteblood Gland]])"
+    },
+    "heroes.veno.solo.items.0.note": {
+      "src": "33f13532",
+      "text": "Реликвия. +15% к урону от заклинаний и +35 к интеллекту. Самый высокий винрейт с ним: 67,4%."
+    },
+    "heroes.veno.solo.items.1.note": {
+      "src": "1788ba5a",
+      "text": "Реликвия. Для вас: +10 брони, сопротивление магии и щит на 550 с невидимостью. Винрейт 65,9%."
+    },
+    "heroes.veno.solo.items.2.note": {
+      "src": "c627fc34",
+      "text": "Реликвия. Сапоги для вас: +175 здоровья, регенерация, +200 к дальности заклинаний и толчок, чтобы сбежать."
+    },
+    "heroes.veno.solo.items.3.note": {
+      "src": "7432585f",
+      "text": "Реликвия. Атрибуты, +15% к урону от заклинаний и сопротивление эффектам. Самая покупаемая в победных забегах (59,8%)."
+    },
+    "heroes.veno.solo.items.4.note": {
+      "src": "b94e08ac",
+      "text": "Больше магического урона в ваших атаках; винрейт 61,3% с ним."
+    },
+    "heroes.veno.solo.items.5.note": {
+      "src": "d5222e8f",
+      "text": "Сильный предмет в долгих забегах: винрейт 59,1% с ним."
+    },
+    "heroes.veno.solo.items.6.note": {
+      "src": "24639a8c",
+      "text": "Реликвия. Вампиризм от атак и заклинаний, чтобы выдержать конец. Винрейт 60,0% (забегов мало)."
+    },
+    "heroes.veno.solo.skillNote": {
+      "src": "2efd5bc5",
+      "text": "Порядок с dotacounterpick ([[a:venomancer_snakekiss|Snakekiss]] первой). В одиночку бросайте Snakekiss на себя: скорость атаки и лечение с каждой вашей атакой и атакой вардов."
+    },
+    "heroes.veno.solo.skills.0": {
+      "src": "9d3fe6fe",
+      "text": "Сначала [[a:venomancer_snakekiss|Snakekiss]] до максимума (бросайте на себя)"
+    },
+    "heroes.veno.solo.skills.1": {
+      "src": "d6f23472",
+      "text": "Затем [[a:venomancer_plague_ward|Plague Ward]]"
+    },
+    "heroes.veno.solo.skills.2": {
+      "src": "58a2c8e0",
+      "text": "Последней — [[a:venomancer_venomous_gale|Venomous Gale]] (никогда не качайте её первой до максимума)"
+    },
+    "heroes.veno.solo.skills.3": {
+      "src": "16ce7774",
+      "text": "Ульт при каждой возможности (1-й уровень с [[s:Spiteblood Gland|Spiteblood Gland]])"
+    },
+    "heroes.veno.solo.souvenirs.beacon.note": {
+      "src": "9937f2db",
+      "text": "Лучший для старта. Каждые 3 заклинания падают 2 турели, которые стреляют ракетами 9 с; урон растёт с вашим интеллектом."
+    },
+    "heroes.veno.solo.souvenirs.bell.note": {
+      "src": "8a614cc9",
+      "text": "Каждое заклинание призывает лягушонка, который поёт: урон, скорость или лечение. Большая часть эффекта достаётся команде."
+    },
+    "heroes.veno.solo.souvenirs.circlet.note": {
+      "src": "a9ac9aae",
+      "text": "3-й на потом: каждое ваше лечение превращается в магический урон вокруг (75%, радиус 450). Бросайте [[a:venomancer_snakekiss|Snakekiss]] на себя."
+    },
+    "heroes.veno.solo.souvenirs.gorgon.note": {
+      "src": "7d0c2309",
+      "text": "2-й на потом: мана превращается в щит от любого урона, а ваши заклинания возвращают ману. Больше интеллекта для турелей."
+    },
+    "heroes.veno.solo.souvenirs.hellchains.note": {
+      "src": "7098ddea",
+      "text": "Выбор гайда в основной группе: враги с негативным эффектом делят между собой 15% урона, который вы наносите."
+    },
+    "heroes.veno.solo.souvenirs.locket.note": {
+      "src": "458fefe5",
+      "text": "Сделан для команды: атаки союзников по цели под [[a:venomancer_snakekiss|Snakekiss]] взрывают яд. В одиночку пользы меньше."
+    },
+    "heroes.veno.solo.souvenirs.miasma.note": {
+      "src": "8410d9ca",
+      "text": "Враг под [[a:venomancer_venomous_gale|Venomous Gale]] при смерти выпускает кольцо яда (−15% сопротивления магии). Ни один источник его не выделяет."
+    },
+    "heroes.veno.solo.souvenirs.pincer.note": {
+      "src": "96a3c392",
+      "text": "Выбор гайда в гибкой группе: отравленные враги взрываются при смерти."
+    },
+    "heroes.veno.solo.souvenirs.scion.note": {
+      "src": "ad295c61",
+      "text": "Тайный разряд каждые 1,2 с в ближайшего врага (25 + 150% интеллекта). Урон, ни от кого не зависящий."
+    },
+    "heroes.veno.solo.souvenirs.sidegun.note": {
+      "src": "54e0d3ef",
+      "text": "Хорош почти на любом герое и 1-й на потом (dotacounterpick): дополнительный стрелок атакует вашей атакой каждые 1,5 с."
+    },
+    "heroes.veno.solo.souvenirs.skip-solo.note": {
+      "src": "f4628cc2",
+      "text": "Ни один источник не советует их для Venomancer, а Old Pebble и [[s:Unicycle|Unicycle]] почти никогда не стоят того. Пропустите все эти."
+    },
+    "heroes.veno.solo.souvenirs.spite.note": {
+      "src": "f0ff42a1",
+      "text": "[[a:venomancer_noxious_plague|Noxious Plague]] на 1-м уровне и +1 уровень. Вы получаете на 20% меньше урона от тех, на ком чума, и возвращаете чуму тем, кто сильно бьёт."
+    },
+    "heroes.veno.solo.souvenirs.urn.note": {
+      "src": "431e1dc8",
+      "text": "Объединяет Plague Ward в радиусе 200 в один большой (110% их суммарного здоровья и урона) с обновлённой длительностью."
+    },
+    "heroes.veno.solo.why": {
+      "src": "21d78826",
+      "text": "Меняет сапоги с аурой и палочку для спасения союзника на урон от заклинаний и защиту для себя, а [[a:venomancer_snakekiss|Snakekiss]] применяет на себя."
     },
     "heroes.veno.souvenirs.beacon.note": {
       "src": "5385ca70",
@@ -3185,6 +4297,10 @@
       "src": "9dc3fafd",
       "text": "Ульта при каждой возможности (1-й уровень с сувениром [[s:Dimensional Blade|Dimensional Blade]] или [[s:Aether Echoes|Aether Echoes]])"
     },
+    "heroes.void.solo.why": {
+      "src": "860a7089",
+      "text": "Командный билд уже самый сильный для вас: в нём всё — урон и здоровье для Void Spirit."
+    },
     "heroes.void.souvenirs.cutlass.note": {
       "src": "f6364bf2",
       "text": "Выбор гайда в гибкой группе: каждые 10 с сильная атака с рассечением по области."
@@ -3289,6 +4405,94 @@
       "src": "a476cf22",
       "text": "Ульта при каждой возможности; с сувениром [[s:Prisma Dispersor|Scattering Prism]] используйте её на себя"
     },
+    "heroes.wr.solo.items.0.note": {
+      "src": "5afb806a",
+      "text": "Реликвия. Начните с сапог; винрейт 62,6% с ними."
+    },
+    "heroes.wr.solo.items.1.note": {
+      "src": "2c8b29cf",
+      "text": "Реликвия. Самый высокий винрейт (66,3%): атака с отталкиванием и каждые 4 с дальний выстрел, который не промахивается."
+    },
+    "heroes.wr.solo.items.2.note": {
+      "src": "d1f44624",
+      "text": "Реликвия. [[i:Kaya|Kaya]], [[i:Sange and Yasha|Sange and Yasha]] вместе; винрейт 60,6%."
+    },
+    "heroes.wr.solo.items.3.note": {
+      "src": "a3798e59",
+      "text": "Реликвия. Меньше перезарядка заклинаний; винрейт 62,0%, выше, чем у [[i:Watcher's Gaze|Watcher's Gaze]]."
+    },
+    "heroes.wr.solo.items.4.note": {
+      "src": "e9daa7fc",
+      "text": "Реликвия. Вампиризм от атак и заклинаний: без команды именно он вас лечит. Винрейт 58,4%."
+    },
+    "heroes.wr.solo.items.5.note": {
+      "src": "57906cfd",
+      "text": "Реликвия. Окаменение в конусе и +25% к получаемому физическому урону; пробивает броню Cogliacci. Винрейт 56,2%."
+    },
+    "heroes.wr.solo.items.6.note": {
+      "src": "6d277626",
+      "text": "Живучесть на конец; самый покупаемый обычный предмет в долгих победах (57,5%)."
+    },
+    "heroes.wr.solo.skills.0": {
+      "src": "a481773c",
+      "text": "Сначала [[a:windrunner_windrun_dc|Windrun]] до максимума: уклонение от всех физических атак, а с [[s:Flechetes Afiados|Bladed Fletchettes]] каждое уклонение превращается в стрелу"
+    },
+    "heroes.wr.solo.skills.1": {
+      "src": "19eae1e6",
+      "text": "Затем [[a:windrunner_powershot_dc|Powershot]]"
+    },
+    "heroes.wr.solo.skills.2": {
+      "src": "3c365e4e",
+      "text": "Последней — [[a:windrunner_shackleshot_dc|Shackleshot]]"
+    },
+    "heroes.wr.solo.skills.3": {
+      "src": "a476cf22",
+      "text": "Ульт при каждой возможности; с [[s:Prisma Dispersor|Scattering Prism]] используйте его на себя"
+    },
+    "heroes.wr.solo.souvenirs.beacon.note": {
+      "src": "b79a5128",
+      "text": "Выбор гайда в гибкой группе: каждые 3 заклинания падают 2 турели, которые стреляют ракетами."
+    },
+    "heroes.wr.solo.souvenirs.fletch.note": {
+      "src": "c57ca20e",
+      "text": "Во время [[a:windrunner_windrun_dc|Windrun]] каждая атака, от которой вы уклонились, возвращается стрелой (70% атаки); аура для команды — бонус. Для старта и на потом по dotacounterpick."
+    },
+    "heroes.wr.solo.souvenirs.olympian.note": {
+      "src": "a600eca7",
+      "text": "Лучший для старта по dotacounterpick: половина атак выпускает молнию, которая перескакивает до 6 врагов."
+    },
+    "heroes.wr.solo.souvenirs.pincer.note": {
+      "src": "450fd4c3",
+      "text": "Для старта (dotacounterpick): негативный эффект отравляет на 6 с, а отравленный враг взрывается при смерти (радиус 400). Зачищает волны."
+    },
+    "heroes.wr.solo.souvenirs.prism.note": {
+      "src": "c95a4696",
+      "text": "[[a:windrunner_focusfire_dc|Focus Fire]] на себя превращается в «Вихрь» по нескольким целям. В победных сборках с ним ульт наносил от 45% до 58% урона."
+    },
+    "heroes.wr.solo.souvenirs.sidegun.note": {
+      "src": "4b840426",
+      "text": "На потом (dotacounterpick): сам атакует вашей атакой каждые 1,5 с."
+    },
+    "heroes.wr.solo.souvenirs.sinew.note": {
+      "src": "ed5b8286",
+      "text": "[[a:windrunner_powershot_dc|Powershot]] получает постоянный урон, когда элитный враг, Капитан или босс умирает сразу после выстрела. Только для сборки через Powershot."
+    },
+    "heroes.wr.solo.souvenirs.skip.note": {
+      "src": "53b630ae",
+      "text": "Ни один источник не советует их для Windranger. Пропустите все эти."
+    },
+    "heroes.wr.solo.souvenirs.tachi.note": {
+      "src": "c59b82ea",
+      "text": "На потом (dotacounterpick) и выбор гайда: атаки вызывают накапливающееся кровотечение."
+    },
+    "heroes.wr.solo.souvenirs.twine.note": {
+      "src": "2236d0c4",
+      "text": "Для старта (dotacounterpick): каждая цель [[a:windrunner_shackleshot_dc|Shackleshot]] даёт +20% урона на 8 с (крип или дерево — 10% от этого)."
+    },
+    "heroes.wr.solo.why": {
+      "src": "41b45e1e",
+      "text": "Почти тот же билд на урон: добавляется [[s:Pinça do Rei|King's Pincer]], чтобы зачищать волны, а [[i:Paladin Sword|Paladin Sword]] идёт раньше, чтобы лечиться без помощи команды."
+    },
     "heroes.wr.souvenirs.beacon.note": {
       "src": "b79a5128",
       "text": "Выбор гайда в гибкой группе: каждые 3 заклинания падают 2 турели, которые стреляют ракетами."
@@ -3330,8 +4534,8 @@
       "text": "100 шестерён"
     },
     "meta.dataDate": {
-      "src": "f2537bda",
-      "text": "16 декабря 2026 г."
+      "src": "a71cd2a9",
+      "text": "17 декабря 2026 г."
     },
     "meta.note": {
       "src": "fc595747",
@@ -3554,7 +4758,7 @@
       "text": "Дальше: **[[i:Arcanist's Armor|Arcanist's Armor]]**, чтобы защищать команду."
     },
     "tips.bex.2.3": {
-      "src": "7bce19c6",
+      "src": "8ecec7c9",
       "text": "Дальше: **[[i:Vermillion Robe|Vermillion Robe]]**."
     },
     "tips.bex.3": {
@@ -3626,7 +4830,7 @@
       "text": "Дальше: **[[i:Vindicator's Axe|Vindicator's Axe]]**."
     },
     "tips.dawn.2.2": {
-      "src": "7bce19c6",
+      "src": "8ecec7c9",
       "text": "Дальше: **[[i:Vermillion Robe|Vermillion Robe]]**."
     },
     "tips.dawn.2.3": {
@@ -4357,6 +5561,654 @@
       "src": "7324a42a",
       "text": "Стреляйте сзади, с открытым путём отступления. Включайте [[a:sniper_take_aim_dc|Take Aim]] только при свободной линии огня."
     },
+    "tips.solo.bex.0.0": {
+      "src": "00d83030",
+      "text": "Ищите **[[s:Engorger's Orb|Engorger's Orb]]**: [[a:bex_howling_mass|The Howling Mass]] на 1-м уровне, и каждое убийство внутри неё увеличивает площадь и длительность."
+    },
+    "tips.solo.bex.0.1": {
+      "src": "b8390182",
+      "text": "С [[s:Engorger's Orb|Engorger's Orb]] закатывайте [[a:bex_howling_mass|The Howling Mass]] в группу и добивайте всё, что можете: каждое убийство продлевает действие, а щит вас защищает."
+    },
+    "tips.solo.bex.1": {
+      "src": "3dd04d22",
+      "text": "**[[s:Cajado do Descendente|Staff of the Scion]]** — второй ключевой сувенир: [[a:skywrath_mage_arcane_bolt|Arcane Bolt]] срабатывает автоматически каждые 1,2 с."
+    },
+    "tips.solo.bex.2.0": {
+      "src": "ccc6db04",
+      "text": "Первая реликвия: **[[i:Timeless Relic|Timeless Relic]]** (+15% к урону от заклинаний)."
+    },
+    "tips.solo.bex.2.1": {
+      "src": "cd5f0e17",
+      "text": "Дальше: **[[i:Spell Prism|Spell Prism]]** (на 20% меньше перезарядка)."
+    },
+    "tips.solo.bex.2.2": {
+      "src": "ef5b07f9",
+      "text": "Дальше: **[[i:Ristul's Devotion|Ristul's Devotion]]**: аура даёт вам вампиризм заклинаниями и броню, и вы лечитесь собственным уроном."
+    },
+    "tips.solo.bex.2.3": {
+      "src": "8cd4ac67",
+      "text": "Дальше: **[[i:Arcanist's Armor|Arcanist's Armor]]**: сопротивление магии и щит, чтобы выдержать боссов."
+    },
+    "tips.solo.bex.2.4": {
+      "src": "8ecec7c9",
+      "text": "Дальше: **[[i:Vermillion Robe|Vermillion Robe]]**."
+    },
+    "tips.solo.bex.3": {
+      "src": "60860ce5",
+      "text": "Без союзника впереди цепляйте [[a:bex_eldritch_grasp|Eldritch Grasp]] к [[a:bex_cosmic_horrors_unit|Cosmic Horror]] рядом с врагами: он считается союзником, и щупальца стягивают группу к нему."
+    },
+    "tips.solo.bex.4": {
+      "src": "1be45b80",
+      "text": "Применяйте [[a:bex_shriek|Shriek of Shuggoth]], катясь внутри [[a:bex_howling_mass|The Howling Mass]]: он бьёт по площади вокруг вас, целиться не нужно."
+    },
+    "tips.solo.cm.0.0": {
+      "src": "06fcf8d8",
+      "text": "Ищите **[[s:Farol Keen|Keen Beacon]]**: каждые 3 заклинания падают 2 турели, которые стреляют сами. Лучший для старта, и весь урон ваш."
+    },
+    "tips.solo.cm.0.1": {
+      "src": "aa2c1e4b",
+      "text": "С [[s:Farol Keen|Keen Beacon]] кастуйте без остановки: каждые 3 заклинания выпускают 2 турели вокруг вас."
+    },
+    "tips.solo.cm.1": {
+      "src": "baadcaed",
+      "text": "**[[s:Cajado do Descendente|Staff of the Scion]]** — второй ключевой сувенир: стреляет сам каждые 1,2 с и растёт с вашим интеллектом."
+    },
+    "tips.solo.cm.2": {
+      "src": "af60cc96",
+      "text": "С [[s:Gema da Górgona|Gorgon's Gem]] урон держит мана: не начинайте тяжёлый бой без маны и кастуйте, чтобы восполнять щит."
+    },
+    "tips.solo.cm.3.0": {
+      "src": "a21a71be",
+      "text": "Первая реликвия: **[[i:Timeless Relic|Timeless Relic]]**, ради урона от заклинаний, здоровья и интеллекта."
+    },
+    "tips.solo.cm.3.1": {
+      "src": "2c3ae737",
+      "text": "Дальше: **[[i:Bloodstone|Bloodstone]]**, чтобы лечиться собственными заклинаниями."
+    },
+    "tips.solo.cm.3.2": {
+      "src": "af354cb0",
+      "text": "Дальше: **[[i:Spell Prism|Spell Prism]]**: больше заклинаний, больше турелей от маяка."
+    },
+    "tips.solo.cm.3.3": {
+      "src": "f73fa821",
+      "text": "Дальше: **[[i:Wind Waker|Wind Waker]]**. Применяйте на себя, чтобы сбежать, когда вас окружат."
+    },
+    "tips.solo.cm.4": {
+      "src": "7877e3ce",
+      "text": "С [[s:Casaco Ártico|Arctic Coat]] ставьте [[a:crystal_maiden_freezing_field_dc|Freezing Field]] на расстоянии до 800 и двигайте поле правой кнопкой, не сходя с места."
+    },
+    "tips.solo.cm.5": {
+      "src": "47388af6",
+      "text": "Держитесь за передовой: турели и посох стреляют сами издалека."
+    },
+    "tips.solo.dawn.0.0": {
+      "src": "f177dfe8",
+      "text": "Ищите **[[s:Bateria Solar|Solar Battery]]**: [[a:dawnbreaker_luminosity_dc|Luminosity]] становится активной за 25 маны, и 5 с каждая атака заряжена и лечит вас."
+    },
+    "tips.solo.dawn.0.1": {
+      "src": "8efe85fa",
+      "text": "С [[s:Bateria Solar|Solar Battery]] активируйте [[a:dawnbreaker_luminosity_dc|Luminosity]], врываясь в группу: 5 с заряженных атак, которые вас лечат."
+    },
+    "tips.solo.dawn.1.0": {
+      "src": "ed286f2a",
+      "text": "Ищите также **[[s:Sunward Armor|Sunward Armor]]**: отвечает ударами [[a:dawnbreaker_fire_wreath|Starbreaker]], а заряженная атака [[a:dawnbreaker_luminosity_dc|Luminosity]] бьёт по площади."
+    },
+    "tips.solo.dawn.1.1": {
+      "src": "6df47c29",
+      "text": "Ближе к концу — **[[s:Tiara da Onisciência|Circlet of the Omniscience]]**: лечение от [[a:dawnbreaker_luminosity_dc|Luminosity]] и ваша регенерация превращаются в урон вокруг."
+    },
+    "tips.solo.dawn.1.2": {
+      "src": "d657f39d",
+      "text": "С [[s:Sunward Armor|Sunward Armor]] сражайтесь в центре группы: каждая атака по вам может вызвать удар [[a:dawnbreaker_fire_wreath|Starbreaker]]."
+    },
+    "tips.solo.dawn.2": {
+      "src": "0edd9eb5",
+      "text": "С [[s:Pulsar Explosion|Pulsar Explosion]] приземляйтесь с помощью [[a:dawnbreaker_solar_guardian|Solar Guardian]] в центр врагов: вокруг вылетают 8 молотов, а [[a:dawnbreaker_break_of_dawn|Break of Dawn]] заряжается 8 с."
+    },
+    "tips.solo.dawn.3.0": {
+      "src": "161ac847",
+      "text": "Первая реликвия: **[[i:Paladin Sword|Paladin Sword]]**, вампиризм, чтобы держать передовую."
+    },
+    "tips.solo.dawn.3.1": {
+      "src": "ec2650c1",
+      "text": "Дальше: **[[i:Vindicator's Axe|Vindicator's Axe]]**."
+    },
+    "tips.solo.dawn.3.2": {
+      "src": "8ecec7c9",
+      "text": "Дальше: **[[i:Vermillion Robe|Vermillion Robe]]**."
+    },
+    "tips.solo.dawn.3.3": {
+      "src": "7759b003",
+      "text": "Дальше: **[[i:Sabatons of Mordiggian|Sabatons of Mordiggian]]**, предмет с наибольшим числом записанных побед у Dawnbreaker."
+    },
+    "tips.solo.dawn.4": {
+      "src": "2b19fba0",
+      "text": "Во время канала [[a:dawnbreaker_solar_guardian|Solar Guardian]] вы невосприимчивы к негативным эффектам: используйте, когда вас окружили, и приземляйтесь, оглушая тех, кто рядом."
+    },
+    "tips.solo.dawn.5": {
+      "src": "a2ed417b",
+      "text": "[[s:Pedrinha Antiga|Old Pebble]] снимает скорость атаки каждый зал. В следующий раз пропустите."
+    },
+    "tips.solo.dazzle.0.0": {
+      "src": "d466f1b2",
+      "text": "Ищите **[[s:Hexbloom Orchid|Hexbloom Orchid]]**: это основа вашего урона. Атакуйте цели под [[a:dazzle_poison_touch|Poison Touch]], чтобы яд перескакивал на соседей."
+    },
+    "tips.solo.dazzle.0.1": {
+      "src": "30d0cb12",
+      "text": "С [[s:Hexbloom Orchid|Hexbloom Orchid]] кидайте [[a:dazzle_poison_touch|Poison Touch]] и атакуйте ту же цель: 25% шанс на +100 урона, и яд расходится в радиусе 450."
+    },
+    "tips.solo.dazzle.1": {
+      "src": "c69234fb",
+      "text": "С [[s:Tiara da Onisciência|Circlet of the Omniscience]] кидайте [[a:dazzle_shadow_wave_dc|Shadow Wave]] в гущу врагов, когда теряете здоровье: лечение на вас превращается в урон вокруг."
+    },
+    "tips.solo.dazzle.2.0": {
+      "src": "0dac221f",
+      "text": "Первая реликвия: **[[i:Spell Prism|Spell Prism]]**, чтобы чаще применять [[a:dazzle_poison_touch|Poison Touch]] и [[a:dazzle_shadow_wave_dc|Shadow Wave]]."
+    },
+    "tips.solo.dazzle.2.1": {
+      "src": "cfc22e3f",
+      "text": "Дальше: **[[i:Trident|Trident]]**: атрибуты, усиление и скорость атаки для вас."
+    },
+    "tips.solo.dazzle.2.2": {
+      "src": "b8912194",
+      "text": "Дальше: **[[i:Trickster Cloak|Trickster Cloak]]**: броня, а активная способность даёт вам барьер и невидимость."
+    },
+    "tips.solo.dazzle.2.3": {
+      "src": "6decb13f",
+      "text": "Дальше: **[[i:Watcher's Gaze|Watcher's Gaze]]**, он также помогает против брони Cogliacci."
+    },
+    "tips.solo.dazzle.3": {
+      "src": "f1dbd802",
+      "text": "Берегите [[a:dazzle_shallow_grave|Shallow Grave]] для себя: используйте, когда здоровье падает, и продолжайте бить — пока она действует, вы не умрёте."
+    },
+    "tips.solo.ds.0.0": {
+      "src": "374119ae",
+      "text": "Ищите **[[s:Espelho de Bolso|Pocket Mirror]]**: [[a:dark_seer_wall_of_replica_dc|Wall of Replica]] на 1-м уровне и ваша иллюзия за каждое заклинание."
+    },
+    "tips.solo.ds.0.1": {
+      "src": "b91f7be2",
+      "text": "С [[s:Espelho de Bolso|Pocket Mirror]] не экономьте заклинания: каждое создаёт вашу иллюзию, которая сражается 12 с."
+    },
+    "tips.solo.ds.1": {
+      "src": "3b200a25",
+      "text": "**[[s:Cajado do Descendente|Staff of the Scion]]** — второй ключевой сувенир: автоматический урон каждые 1,2 с, который растёт с вашим интеллектом."
+    },
+    "tips.solo.ds.2.0": {
+      "src": "1b2ce575",
+      "text": "Первая реликвия: **[[i:Spell Prism|Spell Prism]]**, чтобы чаще кастовать и создавать больше иллюзий."
+    },
+    "tips.solo.ds.2.1": {
+      "src": "2b783327",
+      "text": "Дальше: **[[i:Force Boots|Force Boots]]**: здоровье, регенерация и способ сбежать."
+    },
+    "tips.solo.ds.2.2": {
+      "src": "451fdb4d",
+      "text": "Дальше: **[[i:Timeless Relic|Timeless Relic]]**, +15% к урону от заклинаний."
+    },
+    "tips.solo.ds.2.3": {
+      "src": "30196ae4",
+      "text": "Дальше: **[[i:Arcanist's Armor|Arcanist's Armor]]**, чтобы выдержать боссов."
+    },
+    "tips.solo.ds.3": {
+      "src": "668d85a8",
+      "text": "В одиночку вешайте [[a:dark_seer_ion_shell|Ion Shell]] на себя и используйте [[a:dark_seer_surge_dc|Surge]] на себя, чтобы врываться в гущу врагов и выходить из неё."
+    },
+    "tips.solo.kotl.0.0": {
+      "src": "0841215c",
+      "text": "Ищите **[[s:Wizard's Staff|Wizard's Staff]]**: [[a:keeper_of_the_light_spirit_form|Spirit Form]] на 1-м уровне и урон вокруг вас, который растёт с каждым заклинанием. Это основа вашего урона."
+    },
+    "tips.solo.kotl.0.1": {
+      "src": "4803783b",
+      "text": "С [[s:Wizard's Staff|Wizard's Staff]] оставайтесь в [[a:keeper_of_the_light_spirit_form|Spirit Form]] и не прекращайте кастовать: каждое заклинание увеличивает урон и радиус на 6 с."
+    },
+    "tips.solo.kotl.1": {
+      "src": "f1508f0f",
+      "text": "Если выпадет **[[s:Farol Keen|Keen Beacon]]**, берите: турели бьют сами и растут с вашим интеллектом."
+    },
+    "tips.solo.kotl.2.0": {
+      "src": "18362933",
+      "text": "Первая реликвия: **[[i:Force Boots|Force Boots]]** (начните с сапог)."
+    },
+    "tips.solo.kotl.2.1": {
+      "src": "ff092a9e",
+      "text": "Дальше: **[[i:Spell Prism|Spell Prism]]**: меньше перезарядка, больше заклинаний и больше урона."
+    },
+    "tips.solo.kotl.2.2": {
+      "src": "ae25af2c",
+      "text": "Дальше: **[[i:Trickster Cloak|Trickster Cloak]]**: броня, сопротивление магии и барьер для вас."
+    },
+    "tips.solo.kotl.2.3": {
+      "src": "dfeda816",
+      "text": "Дальше: **[[i:Wand of the Brine|Wand of the Brine]]**: +50 к интеллекту и больше урона от заклинаний."
+    },
+    "tips.solo.kotl.3": {
+      "src": "ad6e82ca",
+      "text": "Применяйте [[a:keeper_of_the_light_chakra_magic|Chakra Magic]] на себя: возвращает ману и сокращает перезарядку ваших заклинаний."
+    },
+    "tips.solo.kotl.4": {
+      "src": "82816b2a",
+      "text": "Против Cogliacci применяйте [[a:keeper_of_the_light_illuminate|Illuminate]] в [[a:keeper_of_the_light_spirit_form|Spirit Form]] с края арены и не стойте на пути босса."
+    },
+    "tips.solo.kotl.5": {
+      "src": "52616a96",
+      "text": "[[s:Prayer Beads|Prayer Beads]] не повышают ваш урон. В следующий раз выберите [[s:Farol Keen|Keen Beacon]] или [[s:Tíbia da Sorte de Aggron|Aggron's Lucky Tibia]]."
+    },
+    "tips.solo.largo.0.0": {
+      "src": "36214c12",
+      "text": "Ищите **[[s:Swan Song Score|Swan Song Score]]**: враги, умершие с ещё не полученным уроном [[a:largo_croak_of_genius|Croak of Genius]], взрываются вокруг."
+    },
+    "tips.solo.largo.0.1": {
+      "src": "a27b1323",
+      "text": "С [[s:Swan Song Score|Swan Song Score]] применяйте [[a:largo_croak_of_genius|Croak of Genius]] на себя и бросайте [[a:largo_frogstomp|Frogstomp]] в центр группы: смерти взрываются цепочкой."
+    },
+    "tips.solo.largo.1": {
+      "src": "70cc6050",
+      "text": "**[[s:Frogling Flippers|Frogling Flippers]]** — второй ключевой сувенир: [[a:largo_frogstomp|Frogstomp]] получает 1% урона за каждые 2 силы."
+    },
+    "tips.solo.largo.2": {
+      "src": "00d7f49e",
+      "text": "**[[s:Totem de Nishai|Nishai Totem]]** — тоже ключевой: каждая способность оглушает врагов в радиусе 350 от вас."
+    },
+    "tips.solo.largo.3": {
+      "src": "f480eb26",
+      "text": "[[s:Fios Fundamentais|Fundamental Threads]] помогают почти только связанному союзнику. В одиночку при следующем выборе возьмите другой сувенир."
+    },
+    "tips.solo.largo.4.0": {
+      "src": "b0850825",
+      "text": "Первая реликвия: **[[i:Spell Prism|Spell Prism]]** (на 20% меньше перезарядка всего)."
+    },
+    "tips.solo.largo.4.1": {
+      "src": "71a79944",
+      "text": "Дальше: **[[i:Ristul's Devotion|Ristul's Devotion]]**: аура даёт и вам вампиризм заклинаниями и броню."
+    },
+    "tips.solo.largo.4.2": {
+      "src": "ca4cb207",
+      "text": "Дальше: **[[i:Arcanist's Armor|Arcanist's Armor]]**: здоровье, броня и сопротивление магии, чтобы выдержать боссов."
+    },
+    "tips.solo.largo.4.3": {
+      "src": "5e768c76",
+      "text": "Дальше: **[[i:Timeless Relic|Timeless Relic]]** (+15% к урону от заклинаний)."
+    },
+    "tips.solo.largo.4.4": {
+      "src": "f55d3dcc",
+      "text": "Дальше: **[[i:Wind Waker|Wind Waker]]**: применяйте циклон на себя против смертельных механик боссов."
+    },
+    "tips.solo.largo.5": {
+      "src": "fee041f1",
+      "text": "Применяйте [[a:largo_croak_of_genius|Croak of Genius]] на себя перед входом в бой: часть вашего урона повторяется, а на вас длительность не падает, когда вы тратите ману."
+    },
+    "tips.solo.lc.0.0": {
+      "src": "1567a483",
+      "text": "Ищите **[[s:Manopla do Corredor de Pedra|Stonehall Gauntlet]]**: лучший сувенир для Legion. Если его ещё нет, берите его у [[t:augmentSmith|Shifty]]."
+    },
+    "tips.solo.lc.0.1": {
+      "src": "808ac69f",
+      "text": "С этой перчаткой всегда держитесь на дистанции атаки: каждый удар может вызвать [[a:legion_commander_moment_of_courage_dc|Moment of Courage]]."
+    },
+    "tips.solo.lc.1.0": {
+      "src": "1b833147",
+      "text": "**[[s:Chifre de Guerra da Comandante|Commander's Warhorn]]** — второй ключевой сувенир: [[a:legion_commander_gladiators_unite|Gladiators, Unite!]] на 1-м уровне с 3 неуязвимыми солдатами."
+    },
+    "tips.solo.lc.1.1": {
+      "src": "7c53cd8a",
+      "text": "С рогом открывайте арену там, где есть адды или ящики, и ставьте её в самую плотную группу: полученный урон остаётся навсегда."
+    },
+    "tips.solo.lc.2": {
+      "src": "ca3112b3",
+      "text": "Если оба ключевых сувенира уже есть, у [[t:augmentSmith|Shifty]] берите **редкую примочку**, а не ещё один сувенир."
+    },
+    "tips.solo.lc.3.0": {
+      "src": "abaaafe7",
+      "text": "Первая реликвия: **[[i:Minotaur Horn|Minotaur Horn]]**, чтобы цепляться к врагам и ломать ящики."
+    },
+    "tips.solo.lc.3.1": {
+      "src": "6e5e548a",
+      "text": "Дальше: **[[i:Paladin Sword|Paladin Sword]]**, вампиризм атаками и заклинаниями."
+    },
+    "tips.solo.lc.3.2": {
+      "src": "2611a81f",
+      "text": "Дальше: **[[i:Watcher's Gaze|Watcher's Gaze]]**: снимает броню и пробивает 65 брони Cogliacci."
+    },
+    "tips.solo.lc.3.3": {
+      "src": "87d7da89",
+      "text": "Дальше: **[[i:Giant's Ring|Giant's Ring]]**, чтобы дольше держаться в гуще врагов."
+    },
+    "tips.solo.lc.4": {
+      "src": "9a1fe72b",
+      "text": "[[s:Proteção de Rigwarl|Rigwarl's Backplate]] снижает винрейт Legion. В следующий раз пропустите."
+    },
+    "tips.solo.lc.5": {
+      "src": "e58d6d49",
+      "text": "Применяйте [[a:legion_commander_press_the_attack|Press The Attack]] на себя, когда врываетесь в группу или после сильного удара: лечит и развеивает эффекты."
+    },
+    "tips.solo.marci.0.0": {
+      "src": "32fb82a5",
+      "text": "Ищите **[[s:Tempest Wraps|Tempest Wraps]]**: [[a:marci_unleash|Unleash]] на 1-м уровне, и каждый попавший импульс сокращает остальные перезарядки на 2 с."
+    },
+    "tips.solo.marci.0.1": {
+      "src": "d254be7d",
+      "text": "С [[s:Tempest Wraps|Tempest Wraps]] доводите каждое комбо ярости до конца: 500 скорости на 2,5 с донесут вас до следующей цели."
+    },
+    "tips.solo.marci.1": {
+      "src": "81ad6127",
+      "text": "**[[s:Springstep Boots|Springstep Boots]]** — второй ключевой сувенир: с 1 очком в [[a:marci_unleash|Unleash]] каждое приземление [[a:marci_companion_run|Rebound]] превращается в комбо ярости."
+    },
+    "tips.solo.marci.2.0": {
+      "src": "d70af303",
+      "text": "Первая реликвия: начните с **[[i:Sange|Sange]]** и соберите **[[i:Paladin Sword|Paladin Sword]]**, вампиризм, чтобы бить без остановки."
+    },
+    "tips.solo.marci.2.1": {
+      "src": "7ed4abdc",
+      "text": "Дальше: **[[i:Slippers of the Abyss|Slippers of the Abyss]]**, сапоги с вампиризмом и уклонением."
+    },
+    "tips.solo.marci.2.2": {
+      "src": "b43166ed",
+      "text": "Дальше: **[[i:Daedalus|Daedalus]]**, крит для ваших ударов."
+    },
+    "tips.solo.marci.2.3": {
+      "src": "d48fa8b6",
+      "text": "Дальше: копите золото на **[[i:Penta-Edged Sword|Penta-Edged Sword]]**."
+    },
+    "tips.solo.marci.2.4": {
+      "src": "725ae334",
+      "text": "Дальше: **[[i:Satanic|Satanic]]**, чтобы выдержать конец забега."
+    },
+    "tips.solo.marci.3": {
+      "src": "ba88206b",
+      "text": "Используйте [[a:marci_companion_run|Rebound]], чтобы приземлиться рядом с целью, которую можно продолжать бить, и заканчивайте комбо до смены цели."
+    },
+    "tips.solo.marci.4": {
+      "src": "6a96c891",
+      "text": "Вампиризм и урон от [[a:marci_bodyguard_dc|Bodyguard]] уже действуют на вас без применения. Применяйте на союзника рядом, только чтобы получить ещё и щит."
+    },
+    "tips.solo.mars.0.0": {
+      "src": "59a0905d",
+      "text": "Ищите **[[s:Coliseu|Colosseum]]**: [[a:mars_arena_of_blood_dc|Arena Of Blood]] поднимается с 2 стенами, у каждой свои копья, и бонусы суммируются."
+    },
+    "tips.solo.mars.0.1": {
+      "src": "d9d5c8ae",
+      "text": "С [[s:Coliseu|Colosseum]] сражайтесь внутри обеих стен: бьют копья обеих, а регенерация обеих складывается на вас."
+    },
+    "tips.solo.mars.1": {
+      "src": "f8d56799",
+      "text": "**[[s:Rizzrak's Saw|Rizzrak's Saw]]** — второй ключевой сувенир: каждое заклинание запускает лезвия с чистым уроном, который растёт от вашей брони."
+    },
+    "tips.solo.mars.2.0": {
+      "src": "a445e9e9",
+      "text": "**[[s:Tiara da Onisciência|Circlet of the Omniscience]]** — лучший на потом: регенерация от [[a:mars_arena_of_blood_dc|Arena Of Blood]] превращается в урон вокруг вас."
+    },
+    "tips.solo.mars.2.1": {
+      "src": "65de036c",
+      "text": "С [[i:Circlet|Circlet]] стойте в гуще врагов внутри арены: чем больше вы лечитесь, тем больше урона вокруг."
+    },
+    "tips.solo.mars.3.0": {
+      "src": "b97a2a1d",
+      "text": "Первая реликвия: **[[i:Spell Prism|Spell Prism]]** (меньше перезарядка, больше копий и больше оборотов пилы)."
+    },
+    "tips.solo.mars.3.1": {
+      "src": "711c1617",
+      "text": "Дальше: **[[i:Octarine Core|Octarine Core]]**."
+    },
+    "tips.solo.mars.3.2": {
+      "src": "8673a9ee",
+      "text": "Дальше: **[[i:Arcanist's Armor|Arcanist's Armor]]**: 30% сопротивления магии, здоровье и регенерация для вас."
+    },
+    "tips.solo.mars.4": {
+      "src": "12fa2966",
+      "text": "С [[s:Varinha Explosiva|Boomstick]] бросайте [[a:mars_spear_dc|Spear of Mars]] на всю дальность через центр группы: копьё взрывается со 150% урона."
+    },
+    "tips.solo.mars.5": {
+      "src": "e428a19c",
+      "text": "Если снаружи никто не бьёт, пригвоздите цель к стене копьём и бейте сами: у [[a:mars_gods_rebuke_dc|God's Rebuke]] крит и гарантированное попадание."
+    },
+    "tips.solo.mirana.0.0": {
+      "src": "4e3ea1c6",
+      "text": "Ищите **[[s:Sunburst Quiver|Sunburst Quiver]]**: [[a:mirana_solar_flare|Solar Flare]] на уровне 1, с большим уроном и скоростью атаки для вас."
+    },
+    "tips.solo.mirana.0.1": {
+      "src": "5ab3ac6f",
+      "text": "С [[s:Sunburst Quiver|Sunburst Quiver]] используйте [[a:mirana_solar_flare|Solar Flare]] в начале каждого боя: бонус урона растёт до максимума за 3 с."
+    },
+    "tips.solo.mirana.1.0": {
+      "src": "bcd93778",
+      "text": "**[[s:Artilharia Lateral|Side Gunner]]** - второй ключевой сувенир: дополнительный автоматический урон весь забег."
+    },
+    "tips.solo.mirana.1.1": {
+      "src": "6b0c6cfe",
+      "text": "Если выпадет, берите **[[s:Glaive de Noiteprata|Nightsilver Glaive]]**: ваши атаки прыгают между врагами и сами зачищают группы."
+    },
+    "tips.solo.mirana.2": {
+      "src": "412895c1",
+      "text": "С [[s:Flechada Enluarada|Moonlit Fletching]] придерживайте [[a:mirana_arrow|Sacred Arrow]], чтобы добивать Капитанов и боссов."
+    },
+    "tips.solo.mirana.3.0": {
+      "src": "c278b4a3",
+      "text": "Первая реликвия: **[[i:Treads of Ermacor|Treads of Ermacor]]** (начните с ботинок)."
+    },
+    "tips.solo.mirana.3.1": {
+      "src": "6a3ec55e",
+      "text": "Дальше: **[[i:Daedalus|Daedalus]]**."
+    },
+    "tips.solo.mirana.3.2": {
+      "src": "dab9ad09",
+      "text": "Дальше: **[[i:Hydra's Breath|Hydra's Breath]]**."
+    },
+    "tips.solo.mirana.3.3": {
+      "src": "725ae334",
+      "text": "Дальше: **[[i:Satanic|Satanic]]**, чтобы выдержать конец забега."
+    },
+    "tips.solo.mirana.4": {
+      "src": "e3b78f62",
+      "text": "Цельтесь [[a:mirana_arrow|Sacred Arrow]], когда путь до Капитана свободен."
+    },
+    "tips.solo.mirana.5": {
+      "src": "aeb20851",
+      "text": "Всегда держите один [[a:mirana_leap|Leap]] для побега: когда падает передовая и чтобы уйти от [[a:ringmaster_the_box|Escape Act]] (коробка) Cogliacci."
+    },
+    "tips.solo.oracle.0.0": {
+      "src": "95b977e4",
+      "text": "Ищите **[[s:False Prophet's Manuscripts|False Prophet's Manuscripts]]**: [[a:oracle_false_promise_dc|False Promise]] на 1-м уровне. Применяйте на себя и получайте урон и скорость до конца зала."
+    },
+    "tips.solo.oracle.0.1": {
+      "src": "c31874f4",
+      "text": "С этими рукописями применяйте [[a:oracle_false_promise_dc|False Promise]] на себя при каждой перезарядке: когда она заканчивается, +22,5% к урону и скорости, с накоплением до конца зала."
+    },
+    "tips.solo.oracle.1": {
+      "src": "40807ce3",
+      "text": "**[[s:Cajado do Descendente|Staff of the Scion]]** — следующий: [[a:skywrath_mage_arcane_bolt|Arcane Bolt]] сам по себе каждые 1,2 с, растёт с вашим интеллектом."
+    },
+    "tips.solo.oracle.2.0": {
+      "src": "505e01c8",
+      "text": "Первая реликвия: **[[i:Spell Prism|Spell Prism]]**. Начните с [[i:Quickening Charm|Quickening Charm]]."
+    },
+    "tips.solo.oracle.2.1": {
+      "src": "612a9f86",
+      "text": "Дальше: **[[i:Trident|Trident]]**: атрибуты, 15% усиления заклинаний и сопротивление эффектам."
+    },
+    "tips.solo.oracle.2.2": {
+      "src": "ba877f6a",
+      "text": "Дальше: **[[i:Force Boots|Force Boots]]**: здоровье, дальность заклинаний и толчок, чтобы сбежать."
+    },
+    "tips.solo.oracle.2.3": {
+      "src": "27e07525",
+      "text": "Дальше: **[[i:Trickster Cloak|Trickster Cloak]]**: броня, сопротивление магии и барьер на вас."
+    },
+    "tips.solo.oracle.2.4": {
+      "src": "d9758d94",
+      "text": "Дальше: **[[i:Octarine Core|Octarine Core]]**, ради перезарядки и маны."
+    },
+    "tips.solo.oracle.3": {
+      "src": "ba848814",
+      "text": "С [[s:A Roda da Fortuna|Wheel of Fortune]] бросайте [[a:oracle_fortunes_end_dc|Fortune's End]] в центр группы: крит на 400% действует на всех, кого она задевает."
+    },
+    "tips.solo.oracle.4": {
+      "src": "216ca042",
+      "text": "На боссах применяйте [[a:oracle_false_promise_dc|False Promise]] на себя и бросайте [[a:oracle_purifying_flames_dc|Purifying Flames]] на себя: урон откладывается на потом, а лечение усиливается."
+    },
+    "tips.solo.sb.0.0": {
+      "src": "dd177e3c",
+      "text": "Ищите **[[s:Planeshifting Gauntlets|Planeshifting Gauntlets]]**: [[a:spirit_breaker_nether_strike_dc|Nether Strike]] на 1-м уровне и 6 с эфирной формы с ускорением после каждого применения."
+    },
+    "tips.solo.sb.0.1": {
+      "src": "c436a369",
+      "text": "С этими перчатками начинайте бой с [[a:spirit_breaker_nether_strike_dc|Nether Strike]] и бейте, пока вы в эфирной форме, с повышенной скоростью атаки."
+    },
+    "tips.solo.sb.1": {
+      "src": "fb7b1c04",
+      "text": "Потом берите **[[s:Heavy Dice|Heavy Dice]]**: [[a:spirit_breaker_greater_bash_dc|Greater Bash]] лечит вас нанесённым уроном. Это держит вас на ногах без лекаря."
+    },
+    "tips.solo.sb.2.0": {
+      "src": "1c58d6b5",
+      "text": "Первая реликвия: **[[i:Havoc Hammer|Havoc Hammer]]**."
+    },
+    "tips.solo.sb.2.1": {
+      "src": "faf5638c",
+      "text": "Дальше: **[[i:Trident|Trident]]**: урон, скорость и сопротивление эффектам — всё для вас."
+    },
+    "tips.solo.sb.2.2": {
+      "src": "777c2e8e",
+      "text": "Дальше: **[[i:Arcanist's Armor|Arcanist's Armor]]**, чтобы выдержать магию боссов."
+    },
+    "tips.solo.sb.2.3": {
+      "src": "d83d24e6",
+      "text": "Дальше: **[[i:Wind Waker|Wind Waker]]**. Применяйте на себя, чтобы сбежать, когда здоровье падает."
+    },
+    "tips.solo.sb.3": {
+      "src": "de9bc239",
+      "text": "Направляйте [[a:spirit_breaker_charge_of_darkness_dc|Charge of Darkness]] во врага за группой, чтобы пробить передовую. Перед этим проверьте ману и край комнаты."
+    },
+    "tips.solo.sb.4": {
+      "src": "6393e6e5",
+      "text": "Сейчас Spirit Breaker — самый слабый герой режима: не врывайтесь далеко от группы, где враги вас окружат."
+    },
+    "tips.solo.sniper.0.0": {
+      "src": "6db6dbc6",
+      "text": "Ищите **[[s:Mira de Treinamento|Training Scope]]**: [[a:sniper_assassinate_dc|Assassinate]] на 1-м уровне, конусом, и каждый убитый Капитан навсегда делает вас сильнее. Без него Sniper гораздо слабее."
+    },
+    "tips.solo.sniper.0.1": {
+      "src": "fba8d0a9",
+      "text": "С этим прицелом ставьте Капитана перед другими врагами и добивайте [[a:sniper_assassinate_dc|Assassinate]]. Засчитывается до 5 Капитанов за зал."
+    },
+    "tips.solo.sniper.1": {
+      "src": "39669648",
+      "text": "**[[s:Capa de Zaru'Kina|Zaru'Kina Cape]]** — второй ключевой сувенир: скорость и уклонение с каждой атакой."
+    },
+    "tips.solo.sniper.2.0": {
+      "src": "ceca74e6",
+      "text": "Первая реликвия: **[[i:Ballista|Ballista]]**. Берегите [[i:Enchanted Quiver|Enchanted Quiver]] и [[i:Dragon Lance|Dragon Lance]] для неё."
+    },
+    "tips.solo.sniper.2.1": {
+      "src": "ed1c4bc4",
+      "text": "Дальше: **[[i:Vindicator's Axe|Vindicator's Axe]]**, урон и вампиризм, чтобы выживать в одиночку. Активная способность накладывает немоту на вас."
+    },
+    "tips.solo.sniper.2.2": {
+      "src": "6f276705",
+      "text": "Дальше: **[[i:Elven Tunic|Elven Tunic]]**: уклонение и броня против тех, кто подходит близко."
+    },
+    "tips.solo.sniper.2.3": {
+      "src": "d54ae480",
+      "text": "Дальше: **[[i:Treads of Ermacor|Treads of Ermacor]]**."
+    },
+    "tips.solo.sniper.2.4": {
+      "src": "05b50a81",
+      "text": "Потом: **[[i:Paladin Sword|Paladin Sword]]**, больше вампиризма."
+    },
+    "tips.solo.sniper.3": {
+      "src": "c2b45300",
+      "text": "Sniper слаб в начале: держитесь далеко позади, стреляйте издалека и не вступайте в ближний бой, пока нет [[i:Ballista|Ballista]]."
+    },
+    "tips.solo.sniper.4": {
+      "src": "7324a42a",
+      "text": "Стреляйте сзади, с открытым путём отступления. Включайте [[a:sniper_take_aim_dc|Take Aim]] только при свободной линии огня."
+    },
+    "tips.solo.veno.0.0": {
+      "src": "93b19238",
+      "text": "Ищите **[[s:Farol Keen|Keen Beacon]]**, лучший сувенир для старта: каждые 3 заклинания падают 2 турели, которые стреляют ракетами."
+    },
+    "tips.solo.veno.0.1": {
+      "src": "308b2d21",
+      "text": "С [[s:Farol Keen|Keen Beacon]] тратьте заклинания, как только они откатятся: каждые 3 выпускают 2 турели посреди боя."
+    },
+    "tips.solo.veno.1.0": {
+      "src": "da69ebd3",
+      "text": "**[[s:Artilharia Lateral|Side Gunner]]** — второй ключевой сувенир: дополнительный стрелок сам атакует вашей атакой каждые 1,5 с."
+    },
+    "tips.solo.veno.1.1": {
+      "src": "175f5131",
+      "text": "Ближе к концу — **[[s:Gema da Górgona|Gorgon's Gem]]**: ваша мана превращается в щит от любого урона, а доп. интеллект усиливает турели."
+    },
+    "tips.solo.veno.2.0": {
+      "src": "34d47100",
+      "text": "С [[s:Tiara da Onisciência|Circlet of the Omniscience]] держите [[a:venomancer_snakekiss|Snakekiss]] на себе: каждое лечение превращается в магический урон вокруг."
+    },
+    "tips.solo.veno.2.1": {
+      "src": "a88c4e0f",
+      "text": "Бросайте [[a:venomancer_snakekiss|Snakekiss]] на себя: вы получаете скорость атаки и лечитесь с каждой своей атакой и атакой своих вардов."
+    },
+    "tips.solo.veno.3.0": {
+      "src": "f3b010db",
+      "text": "Первая реликвия: **[[i:Timeless Relic|Timeless Relic]]**, +15% к урону от заклинаний и самый высокий винрейт с ним."
+    },
+    "tips.solo.veno.3.1": {
+      "src": "e5219a8e",
+      "text": "Дальше: **[[i:Trickster Cloak|Trickster Cloak]]**: броня, сопротивление магии и щит на 550 для вас."
+    },
+    "tips.solo.veno.3.2": {
+      "src": "acfdf61f",
+      "text": "Дальше: **[[i:Force Boots|Force Boots]]**, здоровье и дальность заклинаний; толчок вытащит вас из передряги."
+    },
+    "tips.solo.veno.3.3": {
+      "src": "d8c962db",
+      "text": "Следующая реликвия: **[[i:Trident|Trident]]**."
+    },
+    "tips.solo.veno.4": {
+      "src": "477943c1",
+      "text": "Ставьте Plague Ward на пути, по которому должны пройти замедленные враги. С [[s:Nesting Urn|Nesting Urn]] новый вард ближе 200 к старым сливает их все."
+    },
+    "tips.solo.veno.5": {
+      "src": "ba170bf7",
+      "text": "Осторожно с [[a:venomancer_noxious_plague|Noxious Plague]] в очень больших группах: игроки сообщают, что она может подвесить игру всем."
+    },
+    "tips.solo.wr.0.0": {
+      "src": "95ccd962",
+      "text": "Ищите **[[s:Flechetes Afiados|Bladed Fletchettes]]**: во время [[a:windrunner_windrun_dc|Windrun]] каждая атака, от которой вы уклонились, возвращается стрелой в атакующего."
+    },
+    "tips.solo.wr.0.1": {
+      "src": "e6a37459",
+      "text": "С [[s:Flechetes Afiados|Bladed Fletchettes]] включайте [[a:windrunner_windrun_dc|Windrun]], когда вас вот-вот начнут бить: вы уклоняетесь от физических атак и отвечаете стрелами."
+    },
+    "tips.solo.wr.1": {
+      "src": "5694212a",
+      "text": "**[[s:Manoplas Olímpicas|Olympian Gauntlets]]** — второй ключевой сувенир: половина атак выпускает молнию, которая перескакивает до 6 врагов."
+    },
+    "tips.solo.wr.2.0": {
+      "src": "c278b4a3",
+      "text": "Первая реликвия: **[[i:Treads of Ermacor|Treads of Ermacor]]** (начните с сапог)."
+    },
+    "tips.solo.wr.2.1": {
+      "src": "791c4a70",
+      "text": "Дальше: **[[i:Ballista|Ballista]]**, самый высокий винрейт с ней."
+    },
+    "tips.solo.wr.2.2": {
+      "src": "016ab71a",
+      "text": "Дальше: **[[i:Trident|Trident]]**."
+    },
+    "tips.solo.wr.2.3": {
+      "src": "e44960eb",
+      "text": "Дальше: **[[i:Spell Prism|Spell Prism]]**, меньше перезарядка всего."
+    },
+    "tips.solo.wr.2.4": {
+      "src": "71c513f0",
+      "text": "Дальше: **[[i:Paladin Sword|Paladin Sword]]**, чтобы лечиться самостоятельно."
+    },
+    "tips.solo.wr.3": {
+      "src": "c4d6bd09",
+      "text": "С [[s:Cordas de Mirassol|Sunbreeze Twine]] начинайте бой с [[a:windrunner_shackleshot_dc|Shackleshot]]: каждая связанная цель даёт вам +20% урона на 8 с."
+    },
+    "tips.solo.wr.4": {
+      "src": "5f4cabec",
+      "text": "С [[s:Prisma Dispersor|Scattering Prism]] меняйте дистанцию, чтобы выбирать, кто попадает в радиус. Чтобы сфокусировать Капитана, встаньте там, где в радиусе меньше крипов."
+    },
     "tips.techies.0.0": {
       "src": "22f41315",
       "text": "Ищите **[[s:Spare Coil|Spare Coil]]**: [[a:techies_reactive_tazer_dc|Reactive Tazer]] становится катушкой на земле, которая бьёт током, обезоруживает и развеивает эффекты. Лучший для старта."
@@ -4422,8 +6274,8 @@
       "text": "Дальше: **[[i:Timeless Relic|Timeless Relic]]** (+15% к урону от заклинаний)."
     },
     "tips.timber.3.3": {
-      "src": "4a664356",
-      "text": "Дальше: **[[i:Arcanist's Armor|Arcanist's Armor]]** или **[[i:Vermillion Robe|Vermillion Robe]]**, лучший винрейт в конце."
+      "src": "b5eebc0f",
+      "text": "Дальше: **[[i:Arcanist's Armor|Arcanist's Armor]]** или **[[i:Vermillion Robe|Vermillion Robe]]**: у них больше всего побед в конце."
     },
     "tips.timber.4": {
       "src": "462cb6ca",

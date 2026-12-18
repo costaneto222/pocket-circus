@@ -201,6 +201,20 @@
         "dark_carnival_relic_holy_persuasion",
         "dark_carnival_relic_goblins_greed",
         "dark_carnival_relic_gummy_vitamin"
+      ],
+      "spear": [
+        "dark_carnival_relic_berserkers_blood"
+      ],
+      "cape": [
+        "dark_carnival_relic_tailwind"
+      ],
+      "skip-solo": [
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_old_pebble",
+        "dark_carnival_relic_holy_persuasion",
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_gummy_vitamin",
+        "dark_carnival_relic_admirals_cutlass"
       ]
     },
     "arc": {
@@ -341,6 +355,9 @@
         "dark_carnival_relic_aggrons_lucky_tibia",
         "dark_carnival_relic_unicycle",
         "dark_carnival_relic_proximity_mine"
+      ],
+      "chausses": [
+        "dark_carnival_relic_shukuchi"
       ]
     },
     "ds": {
@@ -378,6 +395,12 @@
         "dark_carnival_relic_shopkeepers_favor",
         "dark_carnival_relic_goblins_greed",
         "dark_carnival_relic_unicycle"
+      ],
+      "storm": [
+        "dark_carnival_relic_stormcrafters_armor"
+      ],
+      "veil": [
+        "dark_carnival_relic_veil_of_avernus"
       ]
     },
     "dawn": {
@@ -416,6 +439,15 @@
         "dark_carnival_relic_goblins_greed",
         "dark_carnival_relic_unicycle",
         "dark_carnival_relic_gummy_vitamin"
+      ],
+      "snowball": [
+        "dark_carnival_relic_tag_team"
+      ],
+      "skip-solo": [
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_gummy_vitamin",
+        "dark_carnival_relic_proximity_mine"
       ]
     },
     "dazzle": {
@@ -447,6 +479,12 @@
         "dark_carnival_relic_shopkeepers_favor",
         "dark_carnival_relic_goblins_greed",
         "dark_carnival_relic_unicycle"
+      ],
+      "skip-solo": [
+        "dark_carnival_relic_shopkeepers_favor",
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_tether"
       ]
     },
     "gyro": {
@@ -594,6 +632,18 @@
       "skip": [
         "dark_carnival_relic_unicycle",
         "dark_carnival_relic_proximity_mine"
+      ],
+      "beacon": [
+        "dark_carnival_relic_deploy_turrets"
+      ],
+      "tibia": [
+        "dark_carnival_relic_aggrons_lucky_tibia"
+      ],
+      "skip-solo": [
+        "dark_carnival_relic_tether",
+        "dark_carnival_relic_sanctified_shroud",
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_proximity_mine"
       ]
     },
     "kez": {
@@ -714,6 +764,12 @@
         "dark_carnival_relic_unicycle",
         "dark_carnival_relic_proximity_mine",
         "dark_carnival_relic_old_pebble"
+      ],
+      "chasuble": [
+        "dark_carnival_relic_shadow_wave"
+      ],
+      "veil": [
+        "dark_carnival_relic_veil_of_avernus"
       ]
     },
     "lina": {
@@ -820,6 +876,9 @@
         "dark_carnival_relic_goblins_greed",
         "dark_carnival_relic_unicycle",
         "dark_carnival_relic_gummy_vitamin"
+      ],
+      "circlet": [
+        "dark_carnival_relic_purification"
       ]
     },
     "mirana": {
@@ -852,6 +911,16 @@
         "dark_carnival_relic_goblins_greed",
         "dark_carnival_relic_unicycle",
         "dark_carnival_relic_gummy_vitamin"
+      ],
+      "glaive": [
+        "dark_carnival_relic_moon_glaive"
+      ],
+      "skip-solo": [
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_gummy_vitamin",
+        "dark_carnival_relic_old_pebble",
+        "dark_carnival_relic_proximity_mine"
       ]
     },
     "muerta": {
@@ -915,6 +984,16 @@
         "dark_carnival_relic_shopkeepers_favor"
       ],
       "skip": [
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_admirals_cutlass",
+        "dark_carnival_relic_old_pebble",
+        "dark_carnival_relic_proximity_mine",
+        "dark_carnival_relic_holy_persuasion"
+      ],
+      "gem": [
+        "dark_carnival_relic_gorgons_gem"
+      ],
+      "skip-solo": [
         "dark_carnival_relic_unicycle",
         "dark_carnival_relic_admirals_cutlass",
         "dark_carnival_relic_old_pebble",
@@ -1221,6 +1300,15 @@
         "dark_carnival_relic_goblins_greed",
         "dark_carnival_relic_oyo_malt_draught",
         "dark_carnival_relic_unicycle"
+      ],
+      "circlet": [
+        "dark_carnival_relic_purification"
+      ],
+      "skip-solo": [
+        "dark_carnival_relic_goblins_greed",
+        "dark_carnival_relic_oyo_malt_draught",
+        "dark_carnival_relic_unicycle",
+        "dark_carnival_relic_old_pebble"
       ]
     },
     "void": {
@@ -1291,6 +1379,9 @@
         "dark_carnival_relic_goblins_greed",
         "dark_carnival_relic_holy_persuasion",
         "dark_carnival_relic_unicycle"
+      ],
+      "pincer": [
+        "dark_carnival_relic_caustic_finale"
       ]
     }
   }

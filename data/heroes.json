@@ -190,7 +190,145 @@
         "Poder",
         "Ataque"
       ],
-      "augments": "Início: roubo de vida no Momento de Coragem (ou níveis extras dele). Meio: raio do Forçar o Ataque e Amplificador de aprimoramento. Fim: Crescer (+25% de vida máxima)."
+      "augments": "Início: roubo de vida no Momento de Coragem (ou níveis extras dele). Meio: raio do Forçar o Ataque e Amplificador de aprimoramento. Fim: Crescer (+25% de vida máxima).",
+      "solo": {
+        "why": "Usa o Forçar o Ataque em você, soma Lança de Nothl e Capa de Zaru'Kina e põe o Olhar do Observador antes do Anel do Gigante.",
+        "souvenirs": [
+          {
+            "id": "gauntlet",
+            "name": "Manopla do Corredor de Pedra",
+            "tag": "n",
+            "note": "25% de chance do seu ataque ativar Momento de Coragem. A melhor da Legion no começo e no fim, segundo o dotacounterpick."
+          },
+          {
+            "id": "warhorn",
+            "name": "Chifre de Guerra da Comandante",
+            "tag": "n",
+            "note": "Gladiadores, Unidos! no nível 1 e +1 nível máximo. Invoca 3 soldados invulneráveis; o dano que você ganha no duelo é permanente."
+          },
+          {
+            "id": "spear",
+            "name": "Lança de Nothl",
+            "tag": "b",
+            "note": "Sem mana: magias custam vida (1,5x o custo). Cada ataque acumula queima de 12 de dano por segundo por 8s. Boa para começar."
+          },
+          {
+            "id": "prowlers",
+            "name": "Coturnos Espectrais",
+            "tag": "b",
+            "note": "Atravessa unidades e anda 20% mais rápido sempre, deixando um rastro de dano puro. Boa mais para o fim da run."
+          },
+          {
+            "id": "cape",
+            "name": "Capa de Zaru'Kina",
+            "tag": "b",
+            "note": "Cada ataque dá +6% de velocidade de movimento e +3% de evasão por 6s, sem limite de velocidade. Boa mais para o fim."
+          },
+          {
+            "id": "pole",
+            "name": "Vara de Pesca",
+            "tag": "b",
+            "note": "Bloqueia dano físico de cada ataque e às vezes dissipa você. Capitães soltam peixes (alcance e bloqueio). Boa no começo."
+          },
+          {
+            "id": "katana",
+            "name": "Katana de Yurnero",
+            "tag": "b",
+            "note": "Chance de crítico e um Retalho Rápido periódico com velocidade de ataque e invulnerabilidade. Boa mais para o fim."
+          },
+          {
+            "id": "emblem",
+            "name": "Emblema da Legião de Bronze",
+            "tag": "b",
+            "note": "A cada 3s, uma Desigualdade Esmagadora menor atinge um inimigo no raio. Dá parte da velocidade de ataque e da barreira dela."
+          },
+          {
+            "id": "helix",
+            "name": "Machado",
+            "tag": "b",
+            "note": "Contraespiral: a cada 5 ataques feitos ou recebidos, gira com 50% do dano como dano puro. Bom contra os 65 de armadura do Cogliacci."
+          },
+          {
+            "id": "pyre",
+            "name": "Marca de Fogo",
+            "tag": "t",
+            "note": "Forçar o Ataque em você queima inimigos a 600 conforme a sua regeneração de vida. Rende mais com Anel do Gigante e Espada Paladina."
+          },
+          {
+            "id": "veil",
+            "name": "Véu de Averno",
+            "tag": "t",
+            "note": "Barreira de 20% da sua vida máxima, renovada a cada 22s, que explode nos inimigos quando acaba. Sem dado para a Legion."
+          },
+          {
+            "id": "circlet",
+            "name": "Tiara da Onisciência",
+            "tag": "t",
+            "note": "Cura vira dano mágico em volta (75% da cura, raio 450). O guia recomenda; o dotacounterpick não lista para a Legion."
+          },
+          {
+            "id": "shop",
+            "name": "Favor do Mercador",
+            "tag": "t",
+            "note": "2 trocas grátis da loja por fase, sem subir o preço. Serve em quase todo herói, segundo o dotacounterpick."
+          },
+          {
+            "id": "backplate",
+            "name": "Proteção de Rigwarl",
+            "tag": "e",
+            "note": "A Legion ganha menos partidas com ela (dotacounterpick)."
+          },
+          {
+            "id": "skip-solo",
+            "name": "Unicycle, Pedrinha Antiga, Pingente de Aiushtha, Tônico de Midas de Razzil, Vitamina Gelatinosa, Alfanje do Almirante",
+            "tag": "e",
+            "note": "Pule todas essas: não deixam a Legion mais forte."
+          }
+        ],
+        "items": [
+          {
+            "name": "Minotaur Horn",
+            "note": "Antiguidade. 1ª do guia: investida com imunidade a efeitos negativos; quebra as caixas do Cogliacci."
+          },
+          {
+            "name": "Paladin Sword",
+            "note": "Antiguidade. Roubo de vida de ataque e de magia: te mantém viva no meio da luta."
+          },
+          {
+            "name": "Watcher's Gaze",
+            "note": "Antiguidade. Tira 8 de armadura e petrifica em cone (+25% de dano físico). A mais montada: vitória 65,7%."
+          },
+          {
+            "name": "Giant's Ring",
+            "note": "Antiguidade. +40 de Força e regeneração; queima quem fica embaixo de você. Sem dado no dotacounterpick."
+          },
+          {
+            "name": "Havoc Hammer",
+            "note": "Antiguidade. Puxa e causa dano pela sua Força. Vitória 67,0% no fim da run (base da Legion: 57,6%)."
+          },
+          {
+            "name": "Penta-Edged Sword",
+            "note": "Antiguidade. Crítico e lentidão no próximo ataque. Vitória 69,7% no fim da run (base 57,6%)."
+          },
+          {
+            "name": "Spell Prism",
+            "note": "Antiguidade. 20% de redução de recarga: mais Desigualdade e mais duelos. Vitória 69,2% (base 57,6%)."
+          },
+          {
+            "name": "Vindicator's Axe",
+            "note": "Antiguidade. Roubo de vida e fúria de ataque. Vitória 68,0%, mas com poucas partidas (150)."
+          },
+          {
+            "name": "Apex",
+            "note": "Antiguidade. Atributos e vida ou armadura e ataque. Vitória 71,8% no fim da run (base 57,6%)."
+          },
+          {
+            "name": "Arcanist's Armor",
+            "note": "Antiguidade. A aura é do time, mas só em você dá 30% de resistência mágica, armadura e barreiras. Vitória 73,2%. Deixe para o fim."
+          }
+        ],
+        "augments": "Início: roubo de vida no Momento de Coragem (ou níveis extras dele). Meio: regeneração ou duração do Forçar o Ataque (o raio só ajuda aliados) e Amplificador de aprimoramento. Fim: Crescer (+25% de vida máxima)."
+      }
     },
     "arc": {
       "name": "Arc Warden",
@@ -291,7 +429,10 @@
         "Poder",
         "Sobrevivência"
       ],
-      "augments": "Início: velocidade de ataque do Campo Magnético (+15 a +60). Meio: níveis extras do Campo Magnético. Fim: o guia não indica; recarga e raio do Campo Magnético também servem."
+      "augments": "Início: velocidade de ataque do Campo Magnético (+15 a +60). Meio: níveis extras do Campo Magnético. Fim: o guia não indica; recarga e raio do Campo Magnético também servem.",
+      "solo": {
+        "why": "A build do time já é a mais forte para você: tudo nela é dano de ataque e sobrevivência para o seu Arc Warden."
+      }
     },
     "axe": {
       "name": "Axe",
@@ -408,7 +549,10 @@
         "Recursos",
         "Poder"
       ],
-      "augments": "Início: armadura e velocidade de ataque do Grito do Furioso. Meio: dano da Contraespiral e Amplificador de aprimoramento. Fim: Crescer (+25% de vida máxima) e Eldritch de dano."
+      "augments": "Início: armadura e velocidade de ataque do Grito do Furioso. Meio: dano da Contraespiral e Amplificador de aprimoramento. Fim: Crescer (+25% de vida máxima) e Eldritch de dano.",
+      "solo": {
+        "why": "A build do time já é a mais forte para você: provocar alimenta a sua Contraespiral, e os itens são vida e dano do seu Axe."
+      }
     },
     "bex": {
       "name": "Bex & Bogg",
@@ -513,7 +657,44 @@
         "Recursos",
         "Sobrevivência"
       ],
-      "augments": "Início: impacto dos Horrores Cósmicos (dano, raio e enraizamento). Meio: dano e projéteis do Berro de Shuggoth. Fim: dano, raio, duração e barreira da Massa Uivante."
+      "augments": "Início: impacto dos Horrores Cósmicos (dano, raio e enraizamento). Meio: dano e projéteis do Berro de Shuggoth. Fim: dano, raio, duração e barreira da Massa Uivante.",
+      "solo": {
+        "why": "Troca a Couraça de Combate e os Coturnos de Ermacor por roubo de vida mágico, Proteção de Shiva e Botas de Força: mais vida e fuga.",
+        "items": [
+          {
+            "name": "Timeless Relic",
+            "note": "Antiguidade. +15% de dano de magia. Primeira da ordem do guia."
+          },
+          {
+            "name": "Spell Prism",
+            "note": "Antiguidade. 20% menos recarga. Vitória 59,1% em 320 runs longas (base 47,4%), a melhor com muitas runs."
+          },
+          {
+            "name": "Ristul's Devotion",
+            "note": "A aura vale para você: 18% de roubo de vida mágico e +10 de armadura. Vitória 55,9% em 449 runs."
+          },
+          {
+            "name": "Arcanist's Armor",
+            "note": "Antiguidade. +250 de vida, +5 de armadura, +30% de resistência mágica e escudo quando você apanha."
+          },
+          {
+            "name": "Vermillion Robe",
+            "note": "Antiguidade. Queima quem está perto (75 por segundo) e bloqueia dano de ataque. Vitória 63,9% (83 runs)."
+          },
+          {
+            "name": "Force Boots",
+            "note": "Antiguidade. Empurrão em você para fugir e +200 de alcance nas magias. Vitória 60,5% (147 runs)."
+          },
+          {
+            "name": "Shiva's Guard",
+            "note": "+17 de armadura e +60 de área nas magias; a onda fere e deixa lentos. Vitória 55,4% em 424 runs."
+          },
+          {
+            "name": "Starforge",
+            "note": "Vitória 58,2% (141 runs) nas runs longas do dotacounterpick."
+          }
+        ]
+      }
     },
     "cm": {
       "name": "Crystal Maiden",
@@ -618,7 +799,103 @@
         "Recursos",
         "Sobrevivência"
       ],
-      "augments": "Início: regeneração e recuperação de mana da Aura Arcana. Meio: raio e lentidão do Campo Congelante e Amplificador de aprimoramento. Fim: +15% de resistência mágica e Eldritch de dano."
+      "augments": "Início: regeneração e recuperação de mana da Aura Arcana. Meio: raio e lentidão do Campo Congelante e Amplificador de aprimoramento. Fim: +15% de resistência mágica e Eldritch de dano.",
+      "solo": {
+        "why": "Troca Telescópio, Botas de Força e lembranças de aliado por Inteligência, dano de magia e Pedra de Sangue para você aguentar sozinha.",
+        "souvenirs": [
+          {
+            "id": "beacon",
+            "name": "Farol Keen",
+            "tag": "n",
+            "note": "A cada 3 magias, 2 torres atiram por 9s (40 + 50% da Inteligência). Dano só seu; a melhor para começar."
+          },
+          {
+            "id": "staff",
+            "name": "Cajado do Descendente",
+            "tag": "n",
+            "note": "A cada 1,2s, Energia Arcana no inimigo mais perto (25 + 150% da Inteligência). Dano só seu, no começo e no fim."
+          },
+          {
+            "id": "gorgon",
+            "name": "Gema da Górgona",
+            "tag": "n",
+            "note": "Força base vira Inteligência e a mana vira escudo contra todo dano; magias devolvem mana. Te mantém viva."
+          },
+          {
+            "id": "chausses",
+            "name": "Loomkeeper's Chausses",
+            "tag": "b",
+            "note": "Fuga: a tecla do item neutro dá velocidade máxima e 4s invisível; passar por inimigos causa 150 de dano."
+          },
+          {
+            "id": "cane",
+            "name": "Bengala Arrepiante",
+            "tag": "b",
+            "note": "Ativável: magias custam 20% mais mana e causam 20% mais dano. Dano só seu; desligue se a mana acabar."
+          },
+          {
+            "id": "coat",
+            "name": "Casaco Ártico",
+            "tag": "b",
+            "note": "Campo Congelante no nível 1 e +1 nível máximo; você mira a até 800 e move o campo de longe, sem se expor."
+          },
+          {
+            "id": "bell",
+            "name": "Frogling Bell",
+            "tag": "b",
+            "note": "Cada magia chama um sapo que toca música: 30 de dano em volta, mais dano, velocidade ou cura. Parte é para o time."
+          },
+          {
+            "id": "locket",
+            "name": "Pingente Gélido",
+            "tag": "t",
+            "note": "Explosão Cristalina com alcance global. O escudo vai para os aliados; para você, sobra só o alcance."
+          },
+          {
+            "id": "igloo",
+            "name": "Mini Iglu",
+            "tag": "t",
+            "note": "Congelamento dura 1s a mais e pode ir em você: cura e congela quem te bate. Os aprimoramentos foram enfraquecidos."
+          },
+          {
+            "id": "skip",
+            "name": "Favor do Mercador, Tônico de Midas de Razzil, Tíbia da Sorte de Aggron, Unicycle, Botas Explosivas",
+            "tag": "e",
+            "note": "Nenhum dos sites recomenda para a Crystal Maiden. Pule todas essas."
+          }
+        ],
+        "items": [
+          {
+            "name": "Timeless Relic",
+            "note": "Antiguidade. +15% de dano de magia, vida e +35 de Inteligência para o Cajado e as torres. Vitória 57,8%."
+          },
+          {
+            "name": "Bloodstone",
+            "note": "Vida, mana e roubo de vida de magia: te mantém viva sem curandeiro. Vitória 58,1% em 358 runs longas."
+          },
+          {
+            "name": "Spell Prism",
+            "note": "Antiguidade. 20% de redução de recarga: mais magias, mais torres do Farol Keen. Vitória 56,5%."
+          },
+          {
+            "name": "Wind Waker",
+            "note": "Ciclone em você mesma para escapar. O mais comprado nas runs longas: vitória 57,2% (566 runs)."
+          },
+          {
+            "name": "Arcane Blink",
+            "note": "Fuga rápida e Inteligência. O melhor item da CM nas runs longas: vitória 61,2% (+11,6)."
+          },
+          {
+            "name": "Wand of the Brine",
+            "note": "Antiguidade. +50 de Inteligência e +10% de dano de magia. Vitória 55,9%."
+          },
+          {
+            "name": "Arcanist's Armor",
+            "note": "Antiguidade. 30% de resistência mágica, vida, armadura e barreira quando apanha. Vitória 60,5%."
+          }
+        ],
+        "augments": "Início: regeneração e recuperação de mana da Aura Arcana. Meio: dano da Explosão Cristalina (75 a 225) e Amplificador de aprimoramento. Fim: +15% de resistência mágica e Eldritch de dano."
+      }
     },
     "ds": {
       "name": "Dark Seer",
@@ -739,7 +1016,120 @@
         "Sobrevivência",
         "Recursos"
       ],
-      "augments": "Início: dano por segundo da Carapaça Iônica. Meio: raio do Vácuo e Amplificador adjacente. Fim: Amplificação arcana de Zappy (+8%) e, se compensar, Ancestral (−5 de dano)."
+      "augments": "Início: dano por segundo da Carapaça Iônica. Meio: raio do Vácuo e Amplificador adjacente. Fim: Amplificação arcana de Zappy (+8%) e, se compensar, Ancestral (−5 de dano).",
+      "solo": {
+        "why": "Mais recarga e dano de magia para você, Carapaça Iônica em você e nas suas invocações, e lembranças que te mantêm vivo contra os chefes.",
+        "souvenirs": [
+          {
+            "id": "mirror",
+            "name": "Espelho de Bolso",
+            "tag": "n",
+            "note": "A melhor para começar no dotacounterpick. Parede de Réplicas no nível 1 e +1 nível; cada magia cria uma ilusão sua por 12s."
+          },
+          {
+            "id": "staff",
+            "name": "Cajado do Descendente",
+            "tag": "n",
+            "note": "Dano seu sem depender de ninguém: Energia Arcana a cada 1,2s no inimigo mais perto (25 + 150% da Inteligência). Para começar."
+          },
+          {
+            "id": "gorgon",
+            "name": "Gema da Górgona",
+            "tag": "b",
+            "note": "Te mantém vivo: a Força base vira Inteligência e a mana vira barreira contra todo dano. Boa mais para o fim."
+          },
+          {
+            "id": "storm",
+            "name": "Armadura do Tormentador",
+            "tag": "b",
+            "note": "Levar mais de 15% da vida de uma vez empurra os inimigos, causa dano (300% da Inteligência) e te deixa invulnerável 0,4s. Para o fim."
+          },
+          {
+            "id": "claws",
+            "name": "Garras do Pisoteio",
+            "tag": "b",
+            "note": "Boa para começar: a cada 350 andados, dano de 60% do ataque em volta (raio 300). Use o Surto em você."
+          },
+          {
+            "id": "runes",
+            "name": "Reserva de Runas",
+            "tag": "b",
+            "note": "Boa mais para o fim: efeito de uma Runa de Poder aleatória no início de cada fase e a cada 50s."
+          },
+          {
+            "id": "frost",
+            "name": "Crânio da Queimadura Gelada",
+            "tag": "b",
+            "note": "Escolha do guia: o dano mágico da Carapaça Iônica acumula Congelamento, com lentidão e dano pela sua Inteligência."
+          },
+          {
+            "id": "knuckles",
+            "name": "Soqueira Quântica",
+            "tag": "t",
+            "note": "Cada inimigo puxado pelo Vácuo dá +4 de Inteligência por 15s e clivagem nos seus ataques. O Vácuo é o último na ordem."
+          },
+          {
+            "id": "veil",
+            "name": "Véu de Averno",
+            "tag": "t",
+            "note": "20% da vida vira barreira, renovada a cada 22s com dissipação forte; explode quando acaba. Sem dado para o Dark Seer."
+          },
+          {
+            "id": "kaleido",
+            "name": "Caleidoscópio de Ishkafel",
+            "tag": "t",
+            "note": "Põe a Carapaça Iônica no chão, com metade da duração: ajuda mais o grupo. Sozinho, a Carapaça em você rende mais."
+          },
+          {
+            "id": "belt",
+            "name": "Cinturão de Damathryx",
+            "tag": "t",
+            "note": "Quem está sob o Surto, você incluído, cura 1 de vida a cada 10 de distância. Sustento pequeno."
+          },
+          {
+            "id": "grimoire",
+            "name": "Grimório Esquelético",
+            "tag": "t",
+            "note": "Sugestão do guia: cada abate levanta um esqueleto por 10s. Fora das listas do dotacounterpick."
+          },
+          {
+            "id": "skip",
+            "name": "Favor do Mercador, Tônico de Midas de Razzil, Unicycle",
+            "tag": "e",
+            "note": "Pule todas essas: nenhuma fonte indica para o Dark Seer."
+          }
+        ],
+        "items": [
+          {
+            "name": "Spell Prism",
+            "note": "Antiguidade. Recarga 20% menor: mais magias, mais ilusões. Vence 60,1% nas runs longas (média dele: 49,7%)."
+          },
+          {
+            "name": "Force Boots",
+            "note": "Antiguidade. Botas com vida, regeneração e alcance de magia; empurre a si mesmo para fugir. Vence 58,4%."
+          },
+          {
+            "name": "Timeless Relic",
+            "note": "Antiguidade. +35 de Inteligência e +15% de dano de magia. Vence 62,4% nas runs longas."
+          },
+          {
+            "name": "Arcanist's Armor",
+            "note": "Antiguidade. Vida, armadura, 30% de resistência mágica e barreiras para você. A que mais vence: 62,9%."
+          },
+          {
+            "name": "Bloodstone",
+            "note": "Mana, vida e roubo de vida de magia para manter as magias. Vence 57,6% nas runs longas."
+          },
+          {
+            "name": "Apex",
+            "note": "Antiguidade. +75 de Inteligência: mais dano no Cajado e na Armadura. Vence 60,3%, com poucas runs."
+          },
+          {
+            "name": "Trickster Cloak",
+            "note": "Antiguidade. Armadura, resistência mágica e uma barreira de 550 que vale para você. Vence 58,3%."
+          }
+        ]
+      }
     },
     "dawn": {
       "name": "Dawnbreaker",
@@ -860,7 +1250,84 @@
         "Poder",
         "Ataque"
       ],
-      "augments": "O guia não dá ordem por fase. Quebra-Estrelas: dano (+40 a +100) ou raio e atordoamento. Luminosidade: cura (+4% a +16%). Guardiã Solar: cura e dano do pulso."
+      "augments": "O guia não dá ordem por fase. Quebra-Estrelas: dano (+40 a +100) ou raio e atordoamento. Luminosidade: cura (+4% a +16%). Guardiã Solar: cura e dano do pulso.",
+      "solo": {
+        "why": "Sobe a Sunward Armor e soma a Bola de Neve de Cobalto para mais dano seu; as dicas param de pedir para guardar a ult para salvar aliados.",
+        "souvenirs": [
+          {
+            "id": "battery",
+            "name": "Bateria Solar",
+            "tag": "n",
+            "note": "A melhor para começar. Luminosidade vira ativa (25 de mana): por 5s, +100 de vel. de ataque e todo ataque é carregado e te cura."
+          },
+          {
+            "id": "sunward",
+            "name": "Sunward Armor",
+            "tag": "n",
+            "note": "A 2ª melhor para começar (dotacounterpick). Revida com golpes do Quebra-Estrelas e o ataque carregado vira golpe em área."
+          },
+          {
+            "id": "circlet",
+            "name": "Tiara da Onisciência",
+            "tag": "b",
+            "note": "A melhor para mais tarde: sua cura e sua regeneração extra viram dano mágico em volta (75% da cura, raio 450)."
+          },
+          {
+            "id": "saw",
+            "name": "Rizzrak's Saw",
+            "tag": "b",
+            "note": "Boa para mais tarde: cada magia causa 100 + 10x a sua armadura como dano puro em volta, e apanhar te dá armadura."
+          },
+          {
+            "id": "snowball",
+            "name": "Bola de Neve de Cobalto",
+            "tag": "b",
+            "note": "Boa para mais tarde: inimigos perto perdem 40 de vel. de ataque e levam +10% de dano físico; 20% de chance de crítico de 250%."
+          },
+          {
+            "id": "pulsar",
+            "name": "Pulsar Explosion",
+            "tag": "b",
+            "note": "Guardiã Solar no nível 1 e +1 nível. Ao pousar, solta 8 Martelos Celestiais e enche a Alvorada por 8s: muito dano seu."
+          },
+          {
+            "id": "veil",
+            "name": "Véu de Averno",
+            "tag": "b",
+            "note": "Para sobreviver: escudo de 20% da sua vida e dissipação forte a cada 22s; o escudo explode em volta quando acaba."
+          },
+          {
+            "id": "runes",
+            "name": "Reserva de Runas",
+            "tag": "b",
+            "note": "Boa mais para o fim: efeito de uma Runa de Poder aleatória no início de cada fase e a cada 50s."
+          },
+          {
+            "id": "hammer",
+            "name": "Martelo Reluzente",
+            "tag": "t",
+            "note": "Guardiã Solar no nível 1. O Martelo Celestial fica 10s no chão com aura de Guardiã Solar (40% do dano e da cura)."
+          },
+          {
+            "id": "slom",
+            "name": "Assobio de Slom",
+            "tag": "t",
+            "note": "O guia cita para a linha de frente: 2 aves que dão rasantes com 75% da sua Força e enraízam por 0,8s."
+          },
+          {
+            "id": "pebble",
+            "name": "Pedrinha Antiga",
+            "tag": "e",
+            "note": "Geralmente não vale (dotacounterpick): +20 de dano e +1 de armadura por fase, mas −5% de vel. de ataque a cada fase."
+          },
+          {
+            "id": "skip-solo",
+            "name": "Tônico de Midas de Razzil, Unicycle, Vitamina Gelatinosa, Botas Explosivas",
+            "tag": "e",
+            "note": "Pule todas essas: nenhuma fonte indica para a Dawnbreaker."
+          }
+        ]
+      }
     },
     "dazzle": {
       "name": "Dazzle",
@@ -961,7 +1428,100 @@
         "Recursos",
         "Sobrevivência"
       ],
-      "augments": "O guia não dá ordem por fase. Onda Sombria: dano (+30 a +75) ou níveis extras (1 no raro, 2 no lendário); depois recarga e custo de mana ou alvos máximos."
+      "augments": "O guia não dá ordem por fase. Onda Sombria: dano (+30 a +75) ou níveis extras (1 no raro, 2 no lendário); depois recarga e custo de mana ou alvos máximos.",
+      "solo": {
+        "why": "Monta o Dazzle para bater: Hexbloom Orchid e ataques no veneno, Tridente cedo e a Cova Rasa guardada para você.",
+        "souvenirs": [
+          {
+            "id": "orchid",
+            "name": "Hexbloom Orchid",
+            "tag": "n",
+            "note": "Exclusiva e a base do seu dano: ataque em alvo com Toque Venenoso tem 25% de chance de +100 de dano e espalha o veneno em volta."
+          },
+          {
+            "id": "bell",
+            "name": "Frogling Bell",
+            "tag": "n",
+            "note": "A melhor do dotacounterpick. Cada magia chama um sapinho cujas músicas também valem para você: dano no ataque, amplificação e cura."
+          },
+          {
+            "id": "circlet",
+            "name": "Tiara da Onisciência",
+            "tag": "n",
+            "note": "Boa no começo e no fim: a Onda Sombria também cura você, e cada cura vira dano mágico em volta (75% da cura, raio 450)."
+          },
+          {
+            "id": "paragon",
+            "name": "Martelo do Paradigma",
+            "tag": "b",
+            "note": "Boa mais para o fim: seus ataques causam +20% do dano como dano puro. Combina com a Hexbloom Orchid."
+          },
+          {
+            "id": "staff",
+            "name": "Cajado do Descendente",
+            "tag": "b",
+            "note": "Dano que não depende de ninguém: Energia Arcana a cada 1,2s no inimigo mais perto (25 + 150% da Inteligência). Sugestão do guia."
+          },
+          {
+            "id": "sigil",
+            "name": "Nothl Sigil",
+            "tag": "t",
+            "note": "Projeção de Nothl no nível 1 e +1 nível; a alma ganha +50 de vel. de ataque e cura o corpo com 20% do dano. Nenhuma fonte a destaca."
+          },
+          {
+            "id": "dezun",
+            "name": "Dezun Charm",
+            "tag": "t",
+            "note": "Exclusiva: a Onda Sombria dá barreira física a quem cura (10x os acúmulos de Entrelaçar). O texto fala em aliado: pode não valer para você."
+          },
+          {
+            "id": "cloak",
+            "name": "Gravedigger's Cloak",
+            "tag": "t",
+            "note": "Na Cova Rasa, você cura 1% da vida máxima por abate. Efeito pequeno."
+          },
+          {
+            "id": "skip-solo",
+            "name": "Favor do Mercador, Tônico de Midas de Razzil, Unicycle, Fios Fundamentais",
+            "tag": "e",
+            "note": "Pule todas essas: não deixam o seu Dazzle mais forte. Fios Fundamentais ajuda mais o aliado ligado a você."
+          }
+        ],
+        "items": [
+          {
+            "name": "Spell Prism",
+            "note": "Antiguidade. 20% menos recarga: mais Toque Venenoso e Onda Sombria. Vence 63,6% nas runs longas (média dele: 51,4%)."
+          },
+          {
+            "name": "Trident",
+            "note": "Antiguidade. +30 em todos os atributos, 15% de amplificação e vel. de ataque: dano e vida para você. Vence 63,7%."
+          },
+          {
+            "name": "Trickster Cloak",
+            "note": "Antiguidade. +10 de armadura e 25% de resist. mágica; o ativo te dá barreira de 550 e invisibilidade. Vence 63,6%."
+          },
+          {
+            "name": "Watcher's Gaze",
+            "note": "Antiguidade. +80 de dano e −8 de armadura no alvo: seus ataques batem mais. Ajuda contra os 65 de armadura do Cogliacci."
+          },
+          {
+            "name": "Daedalus",
+            "note": "Crítico nos ataques: combina com Hexbloom Orchid e Martelo do Paradigma. Vence 61,1% nas runs longas."
+          },
+          {
+            "name": "Arcanist's Armor",
+            "note": "Antiguidade cara para o fim: +250 de vida, 30% de resist. mágica e barreira quando apanha. Vence 63,6%, em só 88 runs."
+          }
+        ],
+        "skills": [
+          "Onda Sombria no máximo primeiro: ela também cura você",
+          "Depois Toque Venenoso (com a Hexbloom Orchid)",
+          "Por último Cova Rasa: guarde para você",
+          "Ult sempre que puder (nível 1 com Nothl Sigil)"
+        ],
+        "skillNote": "Nenhuma fonte dá ordem de habilidades. Onda Sombria primeiro porque cura você e dá dano; o Toque Venenoso alimenta a Hexbloom Orchid.",
+        "augments": "O guia não dá ordem por fase. Onda Sombria: dano (+30 a +75) ou níveis extras; Toque Venenoso: dano ou níveis extras; Cova Rasa: recarga e custo de mana, para se salvar mais vezes."
+      }
     },
     "gyro": {
       "name": "Gyrocopter",
@@ -1088,7 +1648,10 @@
         "Habilidades",
         "Poder"
       ],
-      "augments": "Início: alvos adicionais do Canhão Antiaéreo. Meio: Artilharia Lateral e Atributos base do item. Fim: Canhão de Vidro (+10% de dano causado e recebido) e, se sobrar mana, Ancestral (−30 de mana)."
+      "augments": "Início: alvos adicionais do Canhão Antiaéreo. Meio: Artilharia Lateral e Atributos base do item. Fim: Canhão de Vidro (+10% de dano causado e recebido) e, se sobrar mana, Ancestral (−30 de mana).",
+      "solo": {
+        "why": "A build do time já é a mais forte para você: lembranças e itens são todos dano, alcance e esquiva para o seu Gyrocopter."
+      }
     },
     "hood": {
       "name": "Hoodwink",
@@ -1195,7 +1758,11 @@
         "Ataque",
         "Poder"
       ],
-      "augments": "Início: quiques do Disparo de Bolota. Meio: dano máximo do Tiro de Elite e Amplificador adjacente. Fim: Canhão de Vidro (+10% de dano causado e recebido)."
+      "augments": "Início: quiques do Disparo de Bolota. Meio: dano máximo do Tiro de Elite e Amplificador adjacente. Fim: Canhão de Vidro (+10% de dano causado e recebido).",
+      "solo": {
+        "why": "Tudo na build do time já é dano para você; só troca o Canhão de Vidro, que pede alguém segurando a frente, por Crescer (+25% de vida).",
+        "augments": "Início: quiques do Disparo de Bolota. Meio: dano máximo do Tiro de Elite e Amplificador adjacente. Fim: Crescer (+25% de vida máxima, −25 de velocidade); Canhão de Vidro só se alguém segurar a frente."
+      }
     },
     "invoker": {
       "name": "Invoker",
@@ -1314,7 +1881,10 @@
         "Recursos",
         "Poder"
       ],
-      "augments": "Os guias não dão prioridade por fase. O guia destaca o Meteoro do Caos: queima e distância, ou recarga e custo de mana. Também há níveis extras de Quas, Wex e Exort."
+      "augments": "Os guias não dão prioridade por fase. O guia destaca o Meteoro do Caos: queima e distância, ou recarga e custo de mana. Também há níveis extras de Quas, Wex e Exort.",
+      "solo": {
+        "why": "A build do time já é a mais forte para você: lembranças e itens são todos dano, alcance e recarga para o seu Invoker."
+      }
     },
     "kotl": {
       "name": "Keeper of the Light",
@@ -1421,7 +1991,104 @@
         "Recursos",
         "Sobrevivência"
       ],
-      "augments": "Os guias não dão prioridade por fase. O guia destaca a Magia do Chakra: níveis extras e mana devolvida."
+      "augments": "Os guias não dão prioridade por fase. O guia destaca a Magia do Chakra: níveis extras e mana devolvida.",
+      "solo": {
+        "why": "Troca o que só ajuda aliados (Prayer Beads, Devoção de Ristul) por Inteligência e dano de magia, com a Capa do Trapaceiro cedo para aguentar.",
+        "souvenirs": [
+          {
+            "id": "wstaff",
+            "name": "Wizard's Staff",
+            "tag": "n",
+            "note": "Forma Espiritual no nível 1 e +1 nível; dano em volta de você (10 + 15% da Inteligência por segundo), +50% a cada feitiço."
+          },
+          {
+            "id": "beacon",
+            "name": "Farol Keen",
+            "tag": "b",
+            "note": "A cada 3 feitiços, 2 torretas disparam mísseis por 9s (40 + 50% da Inteligência). Dano que não depende do time."
+          },
+          {
+            "id": "tibia",
+            "name": "Tíbia da Sorte de Aggron",
+            "tag": "b",
+            "note": "25% de chance de recarregar na hora o feitiço que você lançou: mais Iluminar e mais força no Wizard's Staff."
+          },
+          {
+            "id": "scion",
+            "name": "Cajado do Descendente",
+            "tag": "b",
+            "note": "Energia Arcana a cada 1,2s no inimigo mais perto (25 + 150% da Inteligência). Dano sozinho. Recomendada mais para o fim."
+          },
+          {
+            "id": "gem",
+            "name": "Gema da Górgona",
+            "tag": "b",
+            "note": "Força base vira Inteligência (mais dano) e a mana vira barreira que te protege; feitiços devolvem mana."
+          },
+          {
+            "id": "magus",
+            "name": "Cajado do Grande Mago",
+            "tag": "t",
+            "note": "Cada feitiço perto dá Curiosidade (dano, duração e área). Ajuda o seu dano, mas poucas fontes indicam."
+          },
+          {
+            "id": "circlet",
+            "name": "Tiara da Onisciência",
+            "tag": "t",
+            "note": "Cura vira dano em volta (75% da cura). A cura do Iluminar vai nos aliados: sozinho rende menos."
+          },
+          {
+            "id": "saddle",
+            "name": "Celestial Saddle",
+            "tag": "t",
+            "note": "Iluminar prende os inimigos com Vínculo Solar por 4s: controle que te protege. A velocidade extra vai para os aliados."
+          },
+          {
+            "id": "beads",
+            "name": "Prayer Beads",
+            "tag": "e",
+            "note": "Só faz a Magia do Chakra pegar um aliado a mais: não deixa você mais forte. Pule nesta build."
+          },
+          {
+            "id": "skip-solo",
+            "name": "Fios Fundamentais, Sanctified Shroud, Monociclo, Botas Explosivas",
+            "tag": "e",
+            "note": "Pule todas essas: as duas primeiras ajudam mais os aliados e as outras geralmente não valem."
+          }
+        ],
+        "items": [
+          {
+            "name": "Force Boots",
+            "note": "Antiguidade. Velocidade, vida, +200 de alcance nas suas magias e um empurrão para fugir. Vitória 61,1%."
+          },
+          {
+            "name": "Spell Prism",
+            "note": "Antiguidade. 20% menos recarga: mais Iluminar e mais força no Wizard's Staff. Vitória 62,9%."
+          },
+          {
+            "name": "Trickster Cloak",
+            "note": "Antiguidade. +10 de armadura, +25% de resistência à magia e barreira de 550 em você. A que mais vence: 67,2%."
+          },
+          {
+            "name": "Wand of the Brine",
+            "note": "Antiguidade. +50 de Inteligência e +10% de dano de magia: mais dano em tudo que você lança. Vitória 60,5%."
+          },
+          {
+            "name": "Timeless Relic",
+            "note": "Antiguidade. +35 de Inteligência, +15% de dano de magia e +225 de vida. Comum nas builds de mais dano."
+          },
+          {
+            "name": "Trident",
+            "note": "Antiguidade. +30 em tudo, +15% de dano de magia e 30% de resistência a efeitos. Vitória 59,3%."
+          }
+        ],
+        "exchange": [
+          "Habilidades",
+          "Poder",
+          "Recursos"
+        ],
+        "augments": "Início: recarga da Magia do Chakra (lance em você). Meio: dano total do Iluminar. Fim: recarga e custo de mana do Iluminar."
+      }
     },
     "kez": {
       "name": "Kez",
@@ -1550,7 +2217,10 @@
         "Poder",
         "Sobrevivência"
       ],
-      "augments": "Os guias não dão prioridade por fase. Os aprimoramentos valem para o par Katana e Sai: Corte Ecoante com Avanço Falcoado, Katana dos Kazurai com Sai dos Shodo."
+      "augments": "Os guias não dão prioridade por fase. Os aprimoramentos valem para o par Katana e Sai: Corte Ecoante com Avanço Falcoado, Katana dos Kazurai com Sai dos Shodo.",
+      "solo": {
+        "why": "A build do time já é a mais forte para você: tudo nela é dano e vida para o seu Kez."
+      }
     },
     "kunkka": {
       "name": "Kunkka",
@@ -1667,7 +2337,10 @@
         "Ataque",
         "Poder"
       ],
-      "augments": "Início: dano extra e transposição da Emissária da Maré. Meio: largura e atordoamento do Navio Fantasma, e Amplificador adjacente. Fim: Crescer (+25% de vida máxima)."
+      "augments": "Início: dano extra e transposição da Emissária da Maré. Meio: largura e atordoamento do Navio Fantasma, e Amplificador adjacente. Fim: Crescer (+25% de vida máxima).",
+      "solo": {
+        "why": "A build do time já é a mais forte para você: Torrentes, Navio Fantasma, recarga e roubo de vida são todos para o seu Kunkka."
+      }
     },
     "largo": {
       "name": "Largo",
@@ -1794,7 +2467,126 @@
         "Recursos",
         "Sobrevivência"
       ],
-      "augments": "Início: Batidão Sapoide (dano por pisão e número de pisões). Meio: Melodia Medicinal (cura) e Amplificador adjacente. Fim: resistência mágica do Zappy se o dano mágico estiver te matando."
+      "augments": "Início: Batidão Sapoide (dano por pisão e número de pisões). Meio: Melodia Medicinal (cura) e Amplificador adjacente. Fim: resistência mágica do Zappy se o dano mágico estiver te matando.",
+      "solo": {
+        "why": "Troca os Fios Fundamentais e os itens de salvar aliados por recarga, roubo de vida e o Domador Eólico para você. Lance o Coaxado Genial em si mesmo.",
+        "souvenirs": [
+          {
+            "id": "swan",
+            "name": "Swan Song Score",
+            "tag": "n",
+            "note": "Quem morre com dano pendente do Coaxado Genial explode (50% do resto, raio 350). A 1ª para começar no dotacounterpick."
+          },
+          {
+            "id": "flippers",
+            "name": "Frogling Flippers",
+            "tag": "n",
+            "note": "Batidão Sapoide ganha 1% de dano a cada 2 de Força. A melhor exclusiva para começar, diz o dotacounterpick."
+          },
+          {
+            "id": "totem",
+            "name": "Totem de Nishai",
+            "tag": "n",
+            "note": "Cada habilidade atordoa inimigos a 350 por 1,1s e causa 90 de dano: dano seu e proteção contra quem chega perto."
+          },
+          {
+            "id": "gullet",
+            "name": "Bottomless Gullet",
+            "tag": "b",
+            "note": "Matar o alvo com Linguada dá Força permanente e um escudo de 5x a sua Força. Combina com as Frogling Flippers."
+          },
+          {
+            "id": "chasuble",
+            "name": "Shadow Priest's Chasuble",
+            "tag": "b",
+            "note": "Levou mais de 200 de dano de uma vez? Sai uma Onda Sombria que cura e fere (125). Boa mais para o fim no dotacounterpick."
+          },
+          {
+            "id": "circlet",
+            "name": "Tiara da Onisciência",
+            "tag": "b",
+            "note": "Cura vira dano mágico em volta (75%, raio 450). Regeneração extra e roubo de vida também contam. Boa mais para o fim."
+          },
+          {
+            "id": "veil",
+            "name": "Véu de Averno",
+            "tag": "b",
+            "note": "Escudo de 20% da vida e dissipação forte a cada 22s; o escudo explode em volta. Sem número no dotacounterpick."
+          },
+          {
+            "id": "staff",
+            "name": "Cajado do Descendente",
+            "tag": "b",
+            "note": "A cada 1,2s, uma Energia Arcana no inimigo mais perto (escala com Inteligência). Boa mais para o fim da run."
+          },
+          {
+            "id": "frostburn",
+            "name": "Crânio da Queimadura Gelada",
+            "tag": "b",
+            "note": "Dano mágico ou puro aplica acúmulos de gelo: lentidão e dano ao longo do tempo. Boa mais para o fim da run."
+          },
+          {
+            "id": "metro",
+            "name": "Batida do Metrônomo",
+            "tag": "t",
+            "note": "Rapsódia Anfíbia no nível 1. Músicas no ritmo soltam Batidões (30% do dano). Depois do corte, não é mais a melhor para começar."
+          },
+          {
+            "id": "ball",
+            "name": "Ball of Light",
+            "tag": "t",
+            "note": "Espíritos que explodem nos Capitães. Saiu das escolhas do dotacounterpick: opção de reserva."
+          },
+          {
+            "id": "shop",
+            "name": "Favor do Mercador",
+            "tag": "t",
+            "note": "2 trocas grátis da loja por fase. O guia recomenda; o dotacounterpick diz que serve em quase todo herói."
+          },
+          {
+            "id": "threads",
+            "name": "Fios Fundamentais",
+            "tag": "e",
+            "note": "Para jogar sozinho, pule: a cura e a mana extra vão para o aliado ligado; você só ganha 8% de velocidade."
+          },
+          {
+            "id": "skip",
+            "name": "Unicycle, Botas Explosivas, Pedrinha Antiga",
+            "tag": "e",
+            "note": "Geralmente não valem a pena."
+          }
+        ],
+        "items": [
+          {
+            "name": "Spell Prism",
+            "note": "Antiguidade. 20% menos recarga: mais Batidões e mais atordoamentos do Totem. Vitória 63,4% (base 52,8%)."
+          },
+          {
+            "name": "Ristul's Devotion",
+            "note": "A aura vale para você: 18% de roubo de vida mágico e +10 de armadura. O mais montado: vitória 60,2%."
+          },
+          {
+            "name": "Arcanist's Armor",
+            "note": "Antiguidade. +250 de vida, +5 de armadura, +30% de resistência mágica e escudo. Vitória 70,4%, a maior."
+          },
+          {
+            "name": "Timeless Relic",
+            "note": "Antiguidade. +15% de dano de magia e +225 de vida. Vitória 60,8%, mas com poucas runs (79)."
+          },
+          {
+            "name": "Wind Waker",
+            "note": "Ciclone em você: 2,5s invulnerável para fugir das mecânicas dos chefes. Vitória 62,4% (194 runs)."
+          },
+          {
+            "name": "Trickster Cloak",
+            "note": "Antiguidade. +10 de armadura e +25% de resistência mágica; o ativo te dá escudo. Vitória 63,2% (95 runs)."
+          },
+          {
+            "name": "Giant's Ring",
+            "note": "Antiguidade. +40 de Força: Batidão mais forte com as Frogling Flippers. Compre se sobrar ouro."
+          }
+        ]
+      }
     },
     "lina": {
       "name": "Lina",
@@ -1931,7 +2723,10 @@
         "Poder",
         "Recursos"
       ],
-      "augments": "Início: raio e atordoamento do Impacto de Luz Solar. Meio: dano da Lâmina Laguna e Amplificador adjacente. Fim: amplificação de magia do Zappy (+8%)."
+      "augments": "Início: raio e atordoamento do Impacto de Luz Solar. Meio: dano da Lâmina Laguna e Amplificador adjacente. Fim: amplificação de magia do Zappy (+8%).",
+      "solo": {
+        "why": "A build do time já é a mais forte para você: tudo nela é dano e vida para a Lina."
+      }
     },
     "marci": {
       "name": "Marci",
@@ -2036,7 +2831,97 @@
         "Sobrevivência",
         "Poder"
       ],
-      "augments": "Início: roubo de vida do Guarda-Costas (9% a 18%). Meio: escudo compartilhado (60 a 180) e duração do Guarda-Costas, e Amplificador de aprimoramento. Fim: Crescer (+25% de vida máxima, −25 de velocidade)."
+      "augments": "Início: roubo de vida do Guarda-Costas (9% a 18%). Meio: escudo compartilhado (60 a 180) e duração do Guarda-Costas, e Amplificador de aprimoramento. Fim: Crescer (+25% de vida máxima, −25 de velocidade).",
+      "solo": {
+        "why": "Troca o escudo do time por mais dano e roubo de vida seus: Sandálias do Abismo e Dédalo cedo, e o Guarda-Costas pensado para você.",
+        "souvenirs": [
+          {
+            "id": "tempest",
+            "name": "Tempest Wraps",
+            "tag": "n",
+            "note": "Libertar no nível 1 e +1 nível máximo. Pulso que acerta tira 2s das outras recargas. É a inicial do dotacounterpick."
+          },
+          {
+            "id": "springstep",
+            "name": "Springstep Boots",
+            "tag": "n",
+            "note": "Com 1 ponto em Libertar, pousar do Rebote dá um combo de Fúria a 50%. Com Libertar ativo, +3s de duração."
+          },
+          {
+            "id": "cape",
+            "name": "Capa de Zaru'Kina",
+            "tag": "b",
+            "note": "Cada ataque dá velocidade e evasão por 6s, sem limite de velocidade. Boa mais para o fim da run."
+          },
+          {
+            "id": "tachi",
+            "name": "Tachi Áptera",
+            "tag": "b",
+            "note": "Ataques acumulam sangramento (4% do dano por segundo por 7s). Boa mais para o fim da run."
+          },
+          {
+            "id": "prowlers",
+            "name": "Coturnos Espectrais",
+            "tag": "b",
+            "note": "Atravessa unidades, +20% de velocidade e deixa um rastro que causa dano. Boa mais para o fim da run."
+          },
+          {
+            "id": "cutlass",
+            "name": "Alfanje do Almirante",
+            "tag": "t",
+            "note": "A cada 10s, o próximo ataque causa 35 + 150% da Força e corta numa área enorme. Opção da reserva sugerida pelo guia."
+          },
+          {
+            "id": "porter",
+            "name": "Porter's Gauntlets",
+            "tag": "t",
+            "note": "Dispor agarra todos a 250 do alvo e arremessa, +20 de dano por inimigo. Nenhum dos sites recomenda."
+          },
+          {
+            "id": "sash",
+            "name": "Royal Escort Sash",
+            "tag": "t",
+            "note": "O Guarda-Costas vira aura (400) com um escudo dividido entre todos perto. Ajuda mais o time do que você. Enfraquecida em 5/12."
+          },
+          {
+            "id": "skip",
+            "name": "Favor do Mercador, Tônico de Midas de Razzil, Unicycle, Vitamina Gelatinosa",
+            "tag": "e",
+            "note": "Nenhum dos sites indica estas para a Marci: pule."
+          }
+        ],
+        "items": [
+          {
+            "name": "Paladin Sword",
+            "note": "Antiguidade. Comece pela Sange. 20% de roubo de vida para socar sem parar."
+          },
+          {
+            "name": "Slippers of the Abyss",
+            "note": "Antiguidade. Botas com 25% de roubo de vida, 20% de esquiva e um ativo de velocidade. Vitória 63,0%."
+          },
+          {
+            "name": "Daedalus",
+            "note": "Crítico no seu soco. O mais comprado nas partidas longas (73% têm): vitória 59,5% (média dela: 53,2%)."
+          },
+          {
+            "name": "Penta-Edged Sword",
+            "note": "Antiguidade. Crítico com lentidão, armadura e alcance. Vitória 62,7% em partidas longas."
+          },
+          {
+            "name": "Satanic",
+            "note": "Roubo de vida para aguentar o fim. Vitória 60,4% em 389 partidas longas."
+          },
+          {
+            "name": "Giant's Ring",
+            "note": "Antiguidade. +40 de Força e pisa nos inimigos. Vitória 70,0%, mas com poucas partidas."
+          },
+          {
+            "name": "Apex",
+            "note": "Antiguidade. +75 no atributo principal. Vitória 63,6%, com poucas partidas."
+          }
+        ],
+        "augments": "Início: roubo de vida do Guarda-Costas (9% a 18%). Meio: dano extra do Guarda-Costas e Amplificador de aprimoramento (escudo compartilhado só se lançar num aliado). Fim: Crescer (+25% de vida, −25 de velocidade)."
+      }
     },
     "mars": {
       "name": "Mars",
@@ -2141,7 +3026,72 @@
         "Habilidades",
         "Poder"
       ],
-      "augments": "O guia não dá ordem por fase. Arena Sangrenta: dano e cura por abate (10% a 25% e 5% a 20%) e duração (+0,5 a +1,25s)."
+      "augments": "O guia não dá ordem por fase. Arena Sangrenta: dano e cura por abate (10% a 25% e 5% a 20%) e duração (+0,5 a +1,25s).",
+      "solo": {
+        "why": "Acrescenta a Tiara da Onisciência: a regeneração da Arena Sangrenta vira dano em volta de você. Os itens já são vida e dano para o Mars.",
+        "souvenirs": [
+          {
+            "id": "colosseum",
+            "name": "Coliseu",
+            "tag": "n",
+            "note": "Arena Sangrenta com 2 muralhas, cada uma com suas lanças; dentro das duas, os bônus se somam em você. Inicial do dotacounterpick."
+          },
+          {
+            "id": "saw",
+            "name": "Rizzrak's Saw",
+            "tag": "n",
+            "note": "Cada magia gira lâminas: 100 + 10× armadura de dano puro em 325. Ser atacado dá até 10 de armadura."
+          },
+          {
+            "id": "circlet",
+            "name": "Tiara da Onisciência",
+            "tag": "b",
+            "note": "Cura vira dano mágico em volta (75%, raio 450), e regeneração conta: a da Arena Sangrenta (80 a 160) vira dano. Pick de fim."
+          },
+          {
+            "id": "snowball",
+            "name": "Bola de Neve de Cobalto",
+            "tag": "b",
+            "note": "Inimigos a 350 ficam lentos e levam 10% a mais de dano físico; ataques com chance de crítico. Boa mais para o fim."
+          },
+          {
+            "id": "boomstick",
+            "name": "Varinha Explosiva",
+            "tag": "b",
+            "note": "A Lança de Marte explode no fim do caminho: 150% do dano em 600 e empurra. Cada Capitão espetado explode."
+          },
+          {
+            "id": "standard",
+            "name": "Legion Standard",
+            "tag": "t",
+            "note": "No Baluarte, 4 soldados invulneráveis batem com o seu ataque + 75, empurram e deixam lento: dano seu enquanto você segura."
+          },
+          {
+            "id": "rebuke",
+            "name": "Total Rebuke",
+            "tag": "t",
+            "note": "A Repreensão Divina teleporta o Mars até o alvo e bate na frente e atrás dele."
+          },
+          {
+            "id": "pole",
+            "name": "Vara de Pesca",
+            "tag": "t",
+            "note": "Bloqueia 20 de dano físico por ataque e te dissipa a cada 600 de dano levado. Escolha comum do guia."
+          },
+          {
+            "id": "cutlass",
+            "name": "Alfanje do Almirante",
+            "tag": "t",
+            "note": "Próximo ataque com 35 + 150% da Força e clivagem enorme, a cada 10s. Opção da reserva sugerida pelo guia."
+          },
+          {
+            "id": "skip",
+            "name": "Favor do Mercador, Tônico de Midas de Razzil, Unicycle, Vitamina Gelatinosa",
+            "tag": "e",
+            "note": "Nenhum dos sites indica estas para o Mars: pule."
+          }
+        ]
+      }
     },
     "mirana": {
       "name": "Mirana",
@@ -2246,7 +3196,72 @@
         "Ataque",
         "Poder"
       ],
-      "augments": "O guia não dá ordem por fase. Flecha Sagrada: dano bônus máximo (90 a 225) ou níveis extras (1 no raro, 2 no lendário). Chuva Estelar: recarga e custo de mana."
+      "augments": "O guia não dá ordem por fase. Flecha Sagrada: dano bônus máximo (90 a 225) ou níveis extras (1 no raro, 2 no lendário). Chuva Estelar: recarga e custo de mana.",
+      "solo": {
+        "why": "Soma a Glaive de Noiteprata, que espalha seus ataques, e foca as dicas no seu dano; itens e habilidades seguem iguais.",
+        "souvenirs": [
+          {
+            "id": "sunburst",
+            "name": "Sunburst Quiver",
+            "tag": "n",
+            "note": "A melhor para começar. Explosão Solar no nível 1 e +1 nível: mais dano e vel. de ataque para você e metade do bônus da Aljava."
+          },
+          {
+            "id": "sidegun",
+            "name": "Artilharia Lateral",
+            "tag": "n",
+            "note": "Um atirador extra ataca com o seu ataque a cada 1,5s. Indicada no começo e no fim da run."
+          },
+          {
+            "id": "glaive",
+            "name": "Glaive de Noiteprata",
+            "tag": "b",
+            "note": "A 3ª melhor para começar (dotacounterpick): seus ataques soltam glaives que pulam 3 vezes entre inimigos a até 500."
+          },
+          {
+            "id": "cape",
+            "name": "Capa de Zaru'Kina",
+            "tag": "b",
+            "note": "Cada ataque dá 6% de velocidade e 3% de evasão por 6s, sem limite de velocidade. Boa mais para o fim da run."
+          },
+          {
+            "id": "tachi",
+            "name": "Tachi Áptera",
+            "tag": "b",
+            "note": "Ataques acumulam sangramento (4% do dano por segundo por 7s). Boa mais para o fim da run."
+          },
+          {
+            "id": "starcaller",
+            "name": "Visão da Invoca-Estrelas",
+            "tag": "b",
+            "note": "Chuva Estelar vira canalização a até 800 de distância: um meteoro a cada 0,25s por até 4s."
+          },
+          {
+            "id": "saddle",
+            "name": "Sela do Caminho Lunar",
+            "tag": "b",
+            "note": "Você fica imune a dano e efeitos negativos durante o Salto e, ao pousar, ganha invisibilidade e 20% de resistência mágica."
+          },
+          {
+            "id": "fletching",
+            "name": "Flechada Enluarada",
+            "tag": "t",
+            "note": "Matar Capitão ou chefe com a Flecha Sagrada dá +4% de dano permanente na flecha (o guia ainda diz 2%)."
+          },
+          {
+            "id": "beacon",
+            "name": "Farol Keen",
+            "tag": "t",
+            "note": "A cada 3 magias, solta 2 torres em volta. Opção da reserva sugerida pelo guia."
+          },
+          {
+            "id": "skip-solo",
+            "name": "Tônico de Midas de Razzil, Unicycle, Vitamina Gelatinosa, Pedrinha Antiga, Botas Explosivas",
+            "tag": "e",
+            "note": "Pule todas essas: nenhuma fonte indica para a Mirana."
+          }
+        ]
+      }
     },
     "muerta": {
       "name": "Muerta",
@@ -2353,7 +3368,10 @@
         "Habilidades",
         "Poder"
       ],
-      "augments": "O guia não dá ordem por fase. Pistoleira: dano bônus (12 a 24), chance (6% a 15%) ou níveis extras."
+      "augments": "O guia não dá ordem por fase. Pistoleira: dano bônus (12 a 24), chance (6% a 15%) ou níveis extras.",
+      "solo": {
+        "why": "A build do time já é a mais forte para você: tudo nela é dano e vida para a sua Muerta."
+      }
     },
     "oracle": {
       "name": "Oracle",
@@ -2462,7 +3480,107 @@
         "Recursos",
         "Sobrevivência"
       ],
-      "augments": "O guia não dá ordem por fase. Chamas Purificantes: dano (90 a 225), cura por segundo (5 a 20), níveis extras ou recarga e custo de mana."
+      "augments": "O guia não dá ordem por fase. Chamas Purificantes: dano (90 a 225), cura por segundo (5 a 20), níveis extras ou recarga e custo de mana.",
+      "solo": {
+        "why": "Falsa Promessa em você para acumular dano, Cajado do Descendente e Roda da Fortuna para bater sozinho, e Tridente cedo no lugar do Telescópio.",
+        "souvenirs": [
+          {
+            "id": "manuscripts",
+            "name": "False Prophet's Manuscripts",
+            "tag": "n",
+            "note": "Falsa Promessa no nível 1. Lance em você: quando ela acaba, +22,5% de dano e velocidade até o fim da fase, acumulando."
+          },
+          {
+            "id": "scion",
+            "name": "Cajado do Descendente",
+            "tag": "n",
+            "note": "Energia Arcana sozinha a cada 1,2s no inimigo mais perto (25 + 150% da Inteligência). Dano seu sem depender de ninguém."
+          },
+          {
+            "id": "wheel",
+            "name": "A Roda da Fortuna",
+            "tag": "b",
+            "note": "Fim da Fortuna com 35% de chance de crítico de 400% em todos que acerta: quase dobra o dano médio dela. Sem número de vitória."
+          },
+          {
+            "id": "spark",
+            "name": "Flameweaver's Spark",
+            "tag": "b",
+            "note": "Toda outra magia sua também lança Chamas Purificantes (90% do efeito): mais dano seu a cada magia. Segunda indicada pelo guia."
+          },
+          {
+            "id": "gem",
+            "name": "Gema da Górgona",
+            "tag": "t",
+            "note": "Sua mana vira barreira contra todo dano e as magias devolvem mana. Te mantém vivo; sem número para o Oracle."
+          },
+          {
+            "id": "threads",
+            "name": "Fatespinner's Threads",
+            "tag": "t",
+            "note": "Decreto do Destino em você: 300% do dano evitado volta como dano mágico em volta (raio 900). Só rende se você apanha."
+          },
+          {
+            "id": "bell",
+            "name": "Frogling Bell",
+            "tag": "t",
+            "note": "Cada magia chama um Sapinho, mas quase tudo vai para os aliados. Em você: 8% de amplificação de magia e cura pequena."
+          },
+          {
+            "id": "mask",
+            "name": "Calming Mask",
+            "tag": "t",
+            "note": "Parado 0,5s sem atacar nem lançar, você se cura 4% da vida por segundo. Cura sua, mas te tira da luta."
+          },
+          {
+            "id": "favor",
+            "name": "Favor do Mercador",
+            "tag": "t",
+            "note": "O dotacounterpick diz que serve em quase todo herói, se aparecer."
+          },
+          {
+            "id": "skip-solo",
+            "name": "Unicycle, Alfanje do Almirante, Pedrinha Antiga, Botas Explosivas, Pingente de Aiushtha",
+            "tag": "e",
+            "note": "Pule todas essas: geralmente não valem, segundo o dotacounterpick."
+          }
+        ],
+        "items": [
+          {
+            "name": "Spell Prism",
+            "note": "Antiguidade. 20% de redução de recarga: mais Chamas e Falsas Promessas. Comece pelo Amuleto da Aceleração. Vitória 69,1%."
+          },
+          {
+            "name": "Trident",
+            "note": "Antiguidade. +30 em tudo, 15% de amplificação de magia e 30% de resistência a efeitos. Maior vitória do Oracle: 74,7%."
+          },
+          {
+            "name": "Force Boots",
+            "note": "Antiguidade. Vida, regeneração, +200 de alcance de magia e um empurrão para fugir. Vitória 72,0%."
+          },
+          {
+            "name": "Trickster Cloak",
+            "note": "Antiguidade. +10 de armadura, 25% de resistência mágica e barreira de 550 em você. Vitória 68,5%."
+          },
+          {
+            "name": "Octarine Core",
+            "note": "O item mais comprado nas runs longas (60%): recarga, vida e mana. Vitória 63,6%."
+          },
+          {
+            "name": "Arcanist's Armor",
+            "note": "Antiguidade. Para você: 30% de resistência mágica, vida e barreiras ao apanhar. O escudo do time é bônus. Vitória 71,6%."
+          },
+          {
+            "name": "Timeless Relic",
+            "note": "Antiguidade. +15% de dano de magia e +35 de Inteligência (mais dano do Cajado). Sem número para o Oracle."
+          },
+          {
+            "name": "Wind Waker",
+            "note": "Fechamento: ciclone em você para fugir do golpe forte. Vitória 64,4%."
+          }
+        ],
+        "augments": "O guia não dá ordem por fase. Para bater mais: dano das Chamas Purificantes (90 a 225) ou níveis extras, dano do Fim da Fortuna e recarga da Falsa Promessa (mais acúmulos dos Manuscripts)."
+      }
     },
     "snap": {
       "name": "Snapfire",
@@ -2569,7 +3687,10 @@
         "Ataque",
         "Poder"
       ],
-      "augments": "O guia não dá ordem por fase. Rajada Bélica: níveis extras, ataques e dano. Beijocas de Mortimer: dano por impacto (80 a 200), raio, duração da poça e mais projéteis."
+      "augments": "O guia não dá ordem por fase. Rajada Bélica: níveis extras, ataques e dano. Beijocas de Mortimer: dano por impacto (80 a 200), raio, duração da poça e mais projéteis.",
+      "solo": {
+        "why": "A build do time já é a mais forte para você: tudo nela é dano de ataque e roubo de vida para a sua Snapfire."
+      }
     },
     "sniper": {
       "name": "Sniper",
@@ -2690,7 +3811,44 @@
         "Poder",
         "Sobrevivência"
       ],
-      "augments": "Início: alcance do Melhorar Mira (ativo e passivo). Meio: dano do Assassinar (150 a 375) ou atributos base do item que carrega seu dano. Fim: Encolher (+65 de velocidade, −15% de vida máxima), só se puder perder vida."
+      "augments": "Início: alcance do Melhorar Mira (ativo e passivo). Meio: dano do Assassinar (150 a 375) ou atributos base do item que carrega seu dano. Fim: Encolher (+65 de velocidade, −15% de vida máxima), só se puder perder vida.",
+      "solo": {
+        "why": "Troca o Telescópio, que ajuda mais o time, por roubo de vida: Machado do Defensor cedo e Espada Paladina para aguentar sozinho.",
+        "items": [
+          {
+            "name": "Ballista",
+            "note": "Antiguidade. +400 de alcance. Guarde a Aljava Encantada e a Lança Dracônica para ela. Vitória 58,3% em 856 runs longas."
+          },
+          {
+            "name": "Vindicator's Axe",
+            "note": "Antiguidade. +60 de dano e 22% de roubo de vida: te mantém vivo. Vitória 61,3%. O ativo te silencia."
+          },
+          {
+            "name": "Elven Tunic",
+            "note": "Antiguidade. +60 de velocidade de ataque, 30% de esquiva e 6 de armadura. Segunda do guia."
+          },
+          {
+            "name": "Treads of Ermacor",
+            "note": "Antiguidade. As botas mais usadas pelo Sniper no fim (21%). Vitória 55,4% em 1.247 runs."
+          },
+          {
+            "name": "Paladin Sword",
+            "note": "Antiguidade. +45 de dano e 20% de roubo de vida no ataque. Vitória 61,0%. Entra no lugar do Telescópio."
+          },
+          {
+            "name": "Aghanim's Scepter",
+            "note": "Vitória 56,5% em mais de 1.200 runs longas."
+          },
+          {
+            "name": "Swift Blink",
+            "note": "Fuga e reposição para você no fim da run. Vitória 57,8%."
+          },
+          {
+            "name": "Spell Prism",
+            "note": "Antiguidade. 20% menos recarga para Estilhaços e Assassinar. Vitória 60,4%."
+          }
+        ]
+      }
     },
     "sb": {
       "name": "Spirit Breaker",
@@ -2797,7 +3955,98 @@
         "Ataque",
         "Recursos"
       ],
-      "augments": "O guia não dá ordem por fase. Investida Sombria: níveis extras e velocidade da investida (+50 a +125). Grande Pancada: dano extra contra chefes imunes (+10% a +25%)."
+      "augments": "O guia não dá ordem por fase. Investida Sombria: níveis extras e velocidade da investida (+50 a +125). Grande Pancada: dano extra contra chefes imunes (+10% a +25%).",
+      "solo": {
+        "why": "Põe o Tridente logo depois do Martelo da Destruição (dano, velocidade e resistência para você) e a Heavy Dice como núcleo, para se curar batendo.",
+        "souvenirs": [
+          {
+            "id": "gauntlets",
+            "name": "Planeshifting Gauntlets",
+            "tag": "n",
+            "note": "A melhor para começar. Golpe das Profundezas no nível 1 e +1 nível; depois dele, 6s etéreo atacando e correndo mais rápido."
+          },
+          {
+            "id": "dice",
+            "name": "Heavy Dice",
+            "tag": "n",
+            "note": "Grande Pancada te cura com parte do dano e pode bater de novo no mesmo alvo. Seu sustento sem curandeiro."
+          },
+          {
+            "id": "whistle",
+            "name": "Frenzied Whistle",
+            "tag": "b",
+            "note": "Investida Sombria se relança sozinha no inimigo mais longe, até 2 vezes, se houver mana. Primeira indicada pelo guia."
+          },
+          {
+            "id": "regalia",
+            "name": "Imperator's Regalia",
+            "tag": "b",
+            "note": "Andando com Intimidar, deixa Clones Espirituais que dão uma Grande Pancada mais fraca em quem chega perto."
+          },
+          {
+            "id": "runes",
+            "name": "Reserva de Runas",
+            "tag": "b",
+            "note": "Uma runa de poder no começo de cada fase e a cada 50s. Boa mais para o fim da run."
+          },
+          {
+            "id": "cape",
+            "name": "Capa de Zaru'Kina",
+            "tag": "b",
+            "note": "Cada ataque dá velocidade e evasão por alguns segundos, acumulando. Boa mais para o fim da run."
+          },
+          {
+            "id": "prowlers",
+            "name": "Coturnos Espectrais",
+            "tag": "b",
+            "note": "Sempre em fase, mais velocidade, e quem pisa no seu rastro leva dano. Boa mais para o fim da run."
+          },
+          {
+            "id": "claws",
+            "name": "Garras do Pisoteio",
+            "tag": "t",
+            "note": "A cada 350 andados, causa 60% do dano de ataque em volta (raio 300). Indicada pelo guia."
+          },
+          {
+            "id": "voodoo",
+            "name": "Voodoo Staff",
+            "tag": "t",
+            "note": "Usar o ult invoca uma Sentinela da Morte por 7s. Opção de reserva indicada pelo guia."
+          },
+          {
+            "id": "skip",
+            "name": "Monociclo, Alfanje do Almirante, Pedrinha Antiga, Botas Explosivas, Pingente de Aiushtha",
+            "tag": "e",
+            "note": "Pule todas essas: geralmente não valem, segundo o dotacounterpick."
+          }
+        ],
+        "items": [
+          {
+            "name": "Havoc Hammer",
+            "note": "Antiguidade. +35 de dano e de Força; o ativo puxa e fere os inimigos em volta."
+          },
+          {
+            "name": "Trident",
+            "note": "Antiguidade. Atributos, dano, velocidade e 30% de resistência a efeitos. O mais montado: 47,1% (média 40,1%)."
+          },
+          {
+            "name": "Arcanist's Armor",
+            "note": "Antiguidade. 30% de resistência mágica, vida, armadura e barreira quando apanha. Vitória 56,7% (poucas runs)."
+          },
+          {
+            "name": "Wind Waker",
+            "note": "Ciclone em você mesmo para escapar. Vitória 51,1% em 348 runs longas (média dele 40,1%)."
+          },
+          {
+            "name": "Trickster Cloak",
+            "note": "Antiguidade. +10 de armadura, 25% de resistência mágica e barreira em você. Vitória 52,5% (poucas runs)."
+          },
+          {
+            "name": "Vermillion Robe",
+            "note": "Antiguidade cara: vida, armadura, evasão e queima em volta. Vitória 53,7% (poucas runs)."
+          }
+        ]
+      }
     },
     "techies": {
       "name": "Techies",
@@ -2898,7 +4147,10 @@
         "Recursos",
         "Sobrevivência"
       ],
-      "augments": "O guia não dá ordem por fase. Taser Reativo: níveis extras e dano (a bobina usa o dano dele). Bomba Pegajosa: dano (90 a 225) e níveis extras."
+      "augments": "O guia não dá ordem por fase. Taser Reativo: níveis extras e dano (a bobina usa o dano dele). Bomba Pegajosa: dano (90 a 225) e níveis extras.",
+      "solo": {
+        "why": "A build do time já é a mais forte para você: tudo nela é dano, recarga e vida para o seu Techies."
+      }
     },
     "timber": {
       "name": "Timbersaw",
@@ -3025,7 +4277,10 @@
         "Habilidades",
         "Recursos"
       ],
-      "augments": "Início: acúmulos máximos da Armadura Reativa. Meio: dano do Chakram (de passagem e por segundo) e Amplificador de aprimoramento. Fim: Crescer (+25% de vida máxima, −25 de velocidade) e Eldritch de dano."
+      "augments": "Início: acúmulos máximos da Armadura Reativa. Meio: dano do Chakram (de passagem e por segundo) e Amplificador de aprimoramento. Fim: Crescer (+25% de vida máxima, −25 de velocidade) e Eldritch de dano.",
+      "solo": {
+        "why": "A build do time já é a mais forte para você: tudo nela é dano de magia, vida e fuga para o seu Timbersaw na linha de frente."
+      }
     },
     "troll": {
       "name": "Troll Warlord",
@@ -3144,7 +4399,10 @@
         "Sobrevivência",
         "Poder"
       ],
-      "augments": "O guia não dá ordem por fase. Fervor sempre: velocidade de ataque por acúmulo (2 a 5), níveis extras e acúmulos máximos."
+      "augments": "O guia não dá ordem por fase. Fervor sempre: velocidade de ataque por acúmulo (2 a 5), níveis extras e acúmulos máximos.",
+      "solo": {
+        "why": "A build do time já é a mais forte para você: lembranças e itens são todos dano e vida para o seu Troll."
+      }
     },
     "ursa": {
       "name": "Ursa",
@@ -3251,7 +4509,10 @@
         "Sobrevivência",
         "Poder"
       ],
-      "augments": "O guia não dá ordem por fase. Garras Furiosas sempre: tempo até zerar (1 a 2,5s, também contra chefes), dano por ataque (3 a 6) e acúmulos máximos."
+      "augments": "O guia não dá ordem por fase. Garras Furiosas sempre: tempo até zerar (1 a 2,5s, também contra chefes), dano por ataque (3 a 6) e acúmulos máximos.",
+      "solo": {
+        "why": "A build do time já é a mais forte para você: tudo nela é dano e vida para o seu Ursa."
+      }
     },
     "veno": {
       "name": "Venomancer",
@@ -3374,7 +4635,127 @@
         "Recursos",
         "Sobrevivência"
       ],
-      "augments": "Sentinela de Praga: níveis extras (raro +1, lendário +2) ou dano da sentinela (+15 a +30). O guia não separa por fase; nas builds vencedoras do site, a Picada de Cobra é a mais aprimorada."
+      "augments": "Sentinela de Praga: níveis extras (raro +1, lendário +2) ou dano da sentinela (+15 a +30). O guia não separa por fase; nas builds vencedoras do site, a Picada de Cobra é a mais aprimorada.",
+      "solo": {
+        "why": "Troca as botas de aura e a varinha de salvar aliado por dano de magia e defesa para você, e usa a Picada de Cobra em você mesmo.",
+        "souvenirs": [
+          {
+            "id": "beacon",
+            "name": "Farol Keen",
+            "tag": "n",
+            "note": "A melhor para começar. A cada 3 magias, caem 2 torres que atiram mísseis por 9s; o dano cresce com a sua Inteligência."
+          },
+          {
+            "id": "sidegun",
+            "name": "Artilharia Lateral",
+            "tag": "n",
+            "note": "Boa em quase todo herói e a 1ª para mais tarde (dotacounterpick): um atirador extra ataca com o seu ataque a cada 1,5s."
+          },
+          {
+            "id": "gorgon",
+            "name": "Gema da Górgona",
+            "tag": "b",
+            "note": "2ª para mais tarde: a mana vira escudo contra todo dano e suas magias devolvem mana. Mais Inteligência para as torres."
+          },
+          {
+            "id": "circlet",
+            "name": "Tiara da Onisciência",
+            "tag": "b",
+            "note": "3ª para mais tarde: cada cura sua vira dano mágico em volta (75%, raio 450). Jogue a Picada de Cobra em você."
+          },
+          {
+            "id": "scion",
+            "name": "Cajado do Descendente",
+            "tag": "b",
+            "note": "Um raio arcano a cada 1,2s no inimigo mais perto (25 + 150% da Inteligência). Dano que não depende de ninguém."
+          },
+          {
+            "id": "urn",
+            "name": "Nesting Urn",
+            "tag": "b",
+            "note": "Junta as Sentinelas de Praga a até 200 numa maior (110% da vida e do dano somados), com duração renovada."
+          },
+          {
+            "id": "spite",
+            "name": "Spiteblood Gland",
+            "tag": "b",
+            "note": "Praga Nociva no nível 1 e +1 nível. Você leva 20% menos dano de quem tem a praga e devolve a praga em quem bate forte."
+          },
+          {
+            "id": "locket",
+            "name": "Serpent Locket",
+            "tag": "t",
+            "note": "Feita para o time: estoura o veneno com ataques de aliados sob a Picada de Cobra. Sozinho, vale menos."
+          },
+          {
+            "id": "bell",
+            "name": "Frogling Bell",
+            "tag": "t",
+            "note": "Cada magia chama um sapinho que canta: dano, velocidade ou cura. Boa parte do efeito vai para o time."
+          },
+          {
+            "id": "miasma",
+            "name": "Miasma Fang",
+            "tag": "t",
+            "note": "Inimigo com Bola de Veneno que morre solta um anel de veneno (−15% de resistência mágica). Nenhuma fonte destaca."
+          },
+          {
+            "id": "hellchains",
+            "name": "Ultimyr Hellchains",
+            "tag": "t",
+            "note": "Escolha do guia no grupo principal: inimigos com efeito negativo dividem 15% do dano que você causa."
+          },
+          {
+            "id": "pincer",
+            "name": "Pinça do Rei",
+            "tag": "t",
+            "note": "Escolha do guia no grupo flexível: inimigos envenenados explodem ao morrer."
+          },
+          {
+            "id": "skip-solo",
+            "name": "Tônico de Midas de Razzil, Barril de Malte do Oyo, Unicycle, Pedrinha Antiga",
+            "tag": "e",
+            "note": "Nenhuma fonte indica para o Venomancer, e a Pedrinha e o Unicycle quase nunca valem. Pule todas essas."
+          }
+        ],
+        "items": [
+          {
+            "name": "Timeless Relic",
+            "note": "Antiguidade. +15% de dano de magia e +35 de Inteligência. A de maior vitória com ele: 67,4%."
+          },
+          {
+            "name": "Trickster Cloak",
+            "note": "Antiguidade. Para você: +10 de armadura, resistência mágica e escudo de 550 com invisibilidade. Vitória 65,9%."
+          },
+          {
+            "name": "Force Boots",
+            "note": "Antiguidade. Botas para você: +175 de vida, regeneração, +200 de alcance de magia e empurrão para fugir."
+          },
+          {
+            "name": "Trident",
+            "note": "Antiguidade. Atributos, +15% de dano de magia e resistência a efeitos. A mais comprada nas vitórias (59,8%)."
+          },
+          {
+            "name": "Parasma",
+            "note": "Mais dano mágico nos seus ataques; vitória 61,3% com ele."
+          },
+          {
+            "name": "Hydra's Breath",
+            "note": "Item forte nas runs longas: vitória 59,1% com ele."
+          },
+          {
+            "name": "Paladin Sword",
+            "note": "Antiguidade. Roubo de vida nos ataques e nas magias para aguentar o fim. Vitória 60,0% (poucas runs)."
+          }
+        ],
+        "skills": [
+          "Picada de Cobra no máximo primeiro (jogue em você mesmo)",
+          "Depois Sentinela de Praga",
+          "Por último Bola de Veneno (nunca no máximo primeiro)",
+          "Ult sempre que puder (nível 1 com o Spiteblood Gland)"
+        ],
+        "skillNote": "Ordem do dotacounterpick (Picada de Cobra primeiro). Sozinho, jogue a Picada em você: vel. de ataque e cura a cada ataque seu e das sentinelas."
+      }
     },
     "void": {
       "name": "Void Spirit",
@@ -3491,7 +4872,10 @@
         "Sobrevivência",
         "Poder"
       ],
-      "augments": "Projeção Astral: recarga das cargas (−8% a −20%) e custo de mana (−4% a −10%); níveis extras só no lendário (+1). O guia não separa por fase; nas builds vencedoras, Vantagem Intrínseca também aparece muito."
+      "augments": "Projeção Astral: recarga das cargas (−8% a −20%) e custo de mana (−4% a −10%); níveis extras só no lendário (+1). O guia não separa por fase; nas builds vencedoras, Vantagem Intrínseca também aparece muito.",
+      "solo": {
+        "why": "A build do time já é a mais forte para você: tudo nela é dano e vida para o Void Spirit."
+      }
     },
     "wr": {
       "name": "Windranger",
@@ -3596,7 +4980,108 @@
         "Habilidades",
         "Sobrevivência"
       ],
-      "augments": "Disparos Concentrados: duração (+2 a +8 s) e redução de dano (3% a 12%). O guia não separa por fase; nas builds vencedoras, a ult é a mais aprimorada, depois Correr nos Ventos."
+      "augments": "Disparos Concentrados: duração (+2 a +8 s) e redução de dano (3% a 12%). O guia não separa por fase; nas builds vencedoras, a ult é a mais aprimorada, depois Correr nos Ventos.",
+      "solo": {
+        "why": "Quase a mesma build de dano: entra a Pinça do Rei para limpar as ondas e a Espada Paladina vem antes, para você se curar sem depender do time.",
+        "souvenirs": [
+          {
+            "id": "fletch",
+            "name": "Flechetes Afiados",
+            "tag": "n",
+            "note": "No Correr nos Ventos, cada ataque esquivado volta como flecha (70% do ataque); a aura do time é bônus. Começo e fim no dotacounterpick."
+          },
+          {
+            "id": "olympian",
+            "name": "Manoplas Olímpicas",
+            "tag": "n",
+            "note": "A melhor para começar no dotacounterpick: metade dos ataques solta um raio que pula em até 6 inimigos."
+          },
+          {
+            "id": "twine",
+            "name": "Cordas de Mirassol",
+            "tag": "b",
+            "note": "Para começar (dotacounterpick): cada alvo das Amarras dá +20% de dano por 8s (creep ou árvore vale 10% disso)."
+          },
+          {
+            "id": "pincer",
+            "name": "Pinça do Rei",
+            "tag": "b",
+            "note": "Para começar (dotacounterpick): efeito negativo envenena por 6s, e o envenenado explode ao morrer (raio 400). Limpa ondas."
+          },
+          {
+            "id": "sidegun",
+            "name": "Artilharia Lateral",
+            "tag": "b",
+            "note": "Para mais tarde (dotacounterpick): ataca sozinha com o seu ataque a cada 1,5s."
+          },
+          {
+            "id": "tachi",
+            "name": "Tachi Áptera",
+            "tag": "b",
+            "note": "Para mais tarde (dotacounterpick) e escolha do guia: os ataques causam um sangramento que acumula."
+          },
+          {
+            "id": "prism",
+            "name": "Prisma Dispersor",
+            "tag": "b",
+            "note": "Disparos Concentrados em si mesma vira Redemoinho em vários alvos. Nas builds vencedoras com ele, a ult fez 45% a 58% do dano."
+          },
+          {
+            "id": "sinew",
+            "name": "Tendão do Beemote",
+            "tag": "t",
+            "note": "Disparo Poderoso ganha dano permanente quando Elite, Capitão ou chefe morre logo depois do tiro. Só para a build de Disparo."
+          },
+          {
+            "id": "beacon",
+            "name": "Farol Keen",
+            "tag": "t",
+            "note": "Escolha do guia no grupo flexível: a cada 3 magias, caem 2 torres que atiram mísseis."
+          },
+          {
+            "id": "skip",
+            "name": "Favor do Mercador, Tônico de Midas de Razzil, Pingente de Aiushtha, Unicycle",
+            "tag": "e",
+            "note": "Nenhuma das fontes indica para a Windranger. Pule todas essas."
+          }
+        ],
+        "items": [
+          {
+            "name": "Treads of Ermacor",
+            "note": "Antiguidade. Comece pelas botas; vitória 62,6% com elas."
+          },
+          {
+            "name": "Ballista",
+            "note": "Antiguidade. A de maior vitória (66,3%): ataque que empurra e, a cada 4s, um tiro longo que não erra."
+          },
+          {
+            "name": "Trident",
+            "note": "Antiguidade. Kaya, Sange e Yasha juntas; vitória 60,6%."
+          },
+          {
+            "name": "Spell Prism",
+            "note": "Antiguidade. Menos recarga nas magias; vitória 62,0%, acima do Olhar do Observador."
+          },
+          {
+            "name": "Paladin Sword",
+            "note": "Antiguidade. Roubo de vida de ataque e de magia: sem time, é o que te cura. Vitória 58,4%."
+          },
+          {
+            "name": "Watcher's Gaze",
+            "note": "Antiguidade. Petrifica em cone e +25% de dano físico recebido; fura a armadura do Cogliacci. Vitória 56,2%."
+          },
+          {
+            "name": "Satanic",
+            "note": "Sustento no fim; o item comum mais comprado nas vitórias longas (57,5%)."
+          }
+        ],
+        "skills": [
+          "Correr nos Ventos no máximo primeiro: esquiva todo ataque físico e, com Flechetes Afiados, cada esquiva vira flecha",
+          "Depois Disparo Poderoso",
+          "Por último Amarras",
+          "Ult sempre que puder; com Prisma Dispersor, use em si mesma"
+        ]
+      }
     }
   }
 }

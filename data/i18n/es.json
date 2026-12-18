@@ -185,6 +185,10 @@
       "src": "438de740",
       "text": "[[a:arc_warden_tempest_double_dc|Tempest Double]] siempre que puedas (nivel 1 con [[s:Attunement Core|Attunement Core]])"
     },
+    "heroes.arc.solo.why": {
+      "src": "c2afa6bf",
+      "text": "La build del equipo ya es la más fuerte para ti: todo en ella es daño de ataque y supervivencia para tu Arc Warden."
+    },
     "heroes.arc.souvenirs.attune.note": {
       "src": "c6c58091",
       "text": "[[a:arc_warden_tempest_double_dc|Tempest Double]] sin penalizaciones, 6s más, en nivel 1 y +1 nivel máximo. Ningún sitio lo pone entre los mejores."
@@ -280,6 +284,10 @@
     "heroes.axe.skills.3": {
       "src": "53cc54fd",
       "text": "[[a:axe_culling_blade_dc|Culling Blade]] siempre que puedas"
+    },
+    "heroes.axe.solo.why": {
+      "src": "ba2d3e1b",
+      "text": "La build del equipo ya es la más fuerte para ti: provocar alimenta tu [[a:axe_counter_helix_dc|Counter Helix]], y los objetos son vida y daño para tu Axe."
     },
     "heroes.axe.souvenirs.backplate.note": {
       "src": "f3885829",
@@ -385,6 +393,42 @@
       "src": "35f30d36",
       "text": "[[a:bex_howling_mass|The Howling Mass]] siempre que puedas (nivel 1 con [[s:Engorger's Orb|Engorger's Orb]])"
     },
+    "heroes.bex.solo.items.0.note": {
+      "src": "9a23eb8b",
+      "text": "Antigüedad. +15% de daño de hechizos. Primera en el orden de la guía."
+    },
+    "heroes.bex.solo.items.1.note": {
+      "src": "cec7eca1",
+      "text": "Antigüedad. 20% menos recarga. Victoria 59,1% en 320 partidas largas (base 47,4%), la mejor con muchas partidas."
+    },
+    "heroes.bex.solo.items.2.note": {
+      "src": "88cf4b66",
+      "text": "El aura vale para ti: 18% de robo de vida por hechizo y +10 de armadura. Victoria 55,9% en 449 partidas."
+    },
+    "heroes.bex.solo.items.3.note": {
+      "src": "d04e5e35",
+      "text": "Antigüedad. +250 de vida, +5 de armadura, +30% de resistencia mágica y escudo cuando recibes golpes."
+    },
+    "heroes.bex.solo.items.4.note": {
+      "src": "62628306",
+      "text": "Antigüedad. Quema a quien está cerca (75 por segundo) y bloquea daño de ataque. Victoria 63,9% (83 partidas)."
+    },
+    "heroes.bex.solo.items.5.note": {
+      "src": "98e5c2a3",
+      "text": "Antigüedad. Empujón sobre ti para escapar y +200 de alcance en los hechizos. Victoria 60,5% (147 partidas)."
+    },
+    "heroes.bex.solo.items.6.note": {
+      "src": "ba983480",
+      "text": "+17 de armadura y +60 de área en los hechizos; la onda daña y ralentiza. Victoria 55,4% en 424 partidas."
+    },
+    "heroes.bex.solo.items.7.note": {
+      "src": "f26647a0",
+      "text": "Victoria 58,2% (141 partidas) en las partidas largas de dotacounterpick."
+    },
+    "heroes.bex.solo.why": {
+      "src": "c48ef139",
+      "text": "Cambia [[i:Assault Cuirass|Assault Cuirass]] y [[i:Treads of Ermacor|Treads of Ermacor]] por robo de vida por hechizo, [[i:Shiva's Guard|Shiva's Guard]] y [[i:Force Boots|Force Boots]]: más vida y escape."
+    },
     "heroes.bex.souvenirs.bilesac.note": {
       "src": "4c8196cd",
       "text": "[[a:bex_cosmic_horrors|Cosmic Horrors]] explotan al morir (100% del daño de impacto, con ralentización). El más usado en las builds de jugadores de la guía."
@@ -480,6 +524,82 @@
     "heroes.cm.skills.3": {
       "src": "7bc8f9a3",
       "text": "[[a:crystal_maiden_freezing_field_dc|Freezing Field]] siempre que puedas (nivel 1 con [[s:Casaco Ártico|Arctic Coat]])"
+    },
+    "heroes.cm.solo.augments": {
+      "src": "b66e90b0",
+      "text": "Inicio: regeneración y recuperación de maná de [[a:crystal_maiden_brilliance_aura_dc|Arcane Aura]]. Mitad: daño de [[a:crystal_maiden_crystal_nova|Crystal Nova]] (75 a 225) y Amplificador de aumento. Final: +15% de resistencia mágica y Eldritch de daño."
+    },
+    "heroes.cm.solo.items.0.note": {
+      "src": "0dd6f235",
+      "text": "Antigüedad. +15% de daño de hechizos, vida y +35 de Inteligencia para el Bastón y las torres. Victoria 57,8%."
+    },
+    "heroes.cm.solo.items.1.note": {
+      "src": "d08d119c",
+      "text": "Vida, maná y robo de vida por hechizo: te mantiene viva sin curandero. Victoria 58,1% en 358 partidas largas."
+    },
+    "heroes.cm.solo.items.2.note": {
+      "src": "5020e969",
+      "text": "Antigüedad. 20% de reducción de recarga: más hechizos, más torres de [[s:Farol Keen|Keen Beacon]]. Victoria 56,5%."
+    },
+    "heroes.cm.solo.items.3.note": {
+      "src": "af0a607b",
+      "text": "Ciclón sobre ti misma para escapar. El más comprado en las partidas largas: victoria 57,2% (566 partidas)."
+    },
+    "heroes.cm.solo.items.4.note": {
+      "src": "9ba5b30f",
+      "text": "Escape rápido e Inteligencia. El mejor objeto de CM en las partidas largas: victoria 61,2% (+11,6)."
+    },
+    "heroes.cm.solo.items.5.note": {
+      "src": "c3888537",
+      "text": "Antigüedad. +50 de Inteligencia y +10% de daño de hechizos. Victoria 55,9%."
+    },
+    "heroes.cm.solo.items.6.note": {
+      "src": "4f077335",
+      "text": "Antigüedad. 30% de resistencia mágica, vida, armadura y barrera cuando recibes golpes. Victoria 60,5%."
+    },
+    "heroes.cm.solo.souvenirs.beacon.note": {
+      "src": "960d3112",
+      "text": "Cada 3 hechizos, 2 torres disparan durante 9s (40 + 50% de la Inteligencia). Daño solo tuyo; la mejor para empezar."
+    },
+    "heroes.cm.solo.souvenirs.bell.note": {
+      "src": "bbf0ee5b",
+      "text": "Cada hechizo llama a una rana que toca música: 30 de daño alrededor, más daño, velocidad o curación. Parte es para el equipo."
+    },
+    "heroes.cm.solo.souvenirs.cane.note": {
+      "src": "5da02644",
+      "text": "Activable: los hechizos cuestan 20% más maná y causan 20% más daño. Daño solo tuyo; apágalo si se acaba el maná."
+    },
+    "heroes.cm.solo.souvenirs.chausses.note": {
+      "src": "993a47a7",
+      "text": "Escape: la tecla del objeto neutral da velocidad máxima y 4s de invisibilidad; pasar entre enemigos causa 150 de daño."
+    },
+    "heroes.cm.solo.souvenirs.coat.note": {
+      "src": "45f73140",
+      "text": "[[a:crystal_maiden_freezing_field_dc|Freezing Field]] en nivel 1 y +1 nivel máximo; apuntas hasta a 800 y mueves el campo de lejos, sin exponerte."
+    },
+    "heroes.cm.solo.souvenirs.gorgon.note": {
+      "src": "04f69c16",
+      "text": "La Fuerza base se vuelve Inteligencia y el maná se vuelve escudo contra todo daño; los hechizos devuelven maná. Te mantiene viva."
+    },
+    "heroes.cm.solo.souvenirs.igloo.note": {
+      "src": "febbd41b",
+      "text": "[[a:crystal_maiden_frostbite_dc|Frostbite]] dura 1s más y puede ir sobre ti: cura y congela a quien te golpea. Sus aumentos fueron debilitados."
+    },
+    "heroes.cm.solo.souvenirs.locket.note": {
+      "src": "f6fc9c6a",
+      "text": "[[a:crystal_maiden_crystal_nova|Crystal Nova]] con alcance global. El escudo va a los aliados; para ti solo queda el alcance."
+    },
+    "heroes.cm.solo.souvenirs.skip.note": {
+      "src": "093d1601",
+      "text": "Ninguno de los sitios las recomienda para Crystal Maiden. Sáltate todas estas."
+    },
+    "heroes.cm.solo.souvenirs.staff.note": {
+      "src": "4f7028b7",
+      "text": "Cada 1,2s, [[a:skywrath_mage_arcane_bolt|Arcane Bolt]] al enemigo más cercano (25 + 150% de la Inteligencia). Daño solo tuyo, al inicio y al final."
+    },
+    "heroes.cm.solo.why": {
+      "src": "59bbed2c",
+      "text": "Cambia [[i:Telescope|Telescope]], [[i:Force Boots|Force Boots]] y recuerdos de aliado por Inteligencia, daño de hechizos y [[i:Bloodstone|Bloodstone]] para que aguantes sola."
     },
     "heroes.cm.souvenirs.beacon.note": {
       "src": "633ba247",
@@ -581,6 +701,58 @@
       "src": "1d24595e",
       "text": "Ulti siempre que puedas (nivel 1 con [[s:Pulsar Explosion|Pulsar Explosion]] o [[s:Martelo Reluzente|Gleaming Hammer]])"
     },
+    "heroes.dawn.solo.souvenirs.battery.note": {
+      "src": "f57bd2e3",
+      "text": "La mejor para empezar. [[a:dawnbreaker_luminosity_dc|Luminosity]] se vuelve activa (25 de maná): durante 5s, +100 de vel. de ataque y todo ataque es cargado y te cura."
+    },
+    "heroes.dawn.solo.souvenirs.circlet.note": {
+      "src": "04ebc218",
+      "text": "La mejor para más tarde: tu curación y tu regeneración extra se vuelven daño mágico alrededor (75% de la curación, radio 450)."
+    },
+    "heroes.dawn.solo.souvenirs.hammer.note": {
+      "src": "dbeb03ec",
+      "text": "[[a:dawnbreaker_solar_guardian|Solar Guardian]] en nivel 1. [[a:dawnbreaker_celestial_hammer|Celestial Hammer]] queda 10s en el suelo con aura de [[a:dawnbreaker_solar_guardian|Solar Guardian]] (40% del daño y de la curación)."
+    },
+    "heroes.dawn.solo.souvenirs.pebble.note": {
+      "src": "c8758b88",
+      "text": "Por lo general no vale la pena (dotacounterpick): +20 de daño y +1 de armadura por fase, pero −5% de vel. de ataque en cada fase."
+    },
+    "heroes.dawn.solo.souvenirs.pulsar.note": {
+      "src": "39e3b596",
+      "text": "[[a:dawnbreaker_solar_guardian|Solar Guardian]] en nivel 1 y +1 nivel. Al aterrizar, suelta 8 Martillos celestiales y llena [[a:dawnbreaker_break_of_dawn|Break of Dawn]] durante 8s: mucho daño tuyo."
+    },
+    "heroes.dawn.solo.souvenirs.runes.note": {
+      "src": "b2432c63",
+      "text": "Mejor hacia el final: efecto de una Runa de poder aleatoria al inicio de cada fase y cada 50s."
+    },
+    "heroes.dawn.solo.souvenirs.saw.note": {
+      "src": "0a124f43",
+      "text": "Buena para más tarde: cada hechizo causa 100 + 10x tu armadura como daño puro alrededor, y recibir golpes te da armadura."
+    },
+    "heroes.dawn.solo.souvenirs.skip-solo.note": {
+      "src": "cba01b0e",
+      "text": "Sáltate todas estas: ninguna fuente las indica para Dawnbreaker."
+    },
+    "heroes.dawn.solo.souvenirs.slom.note": {
+      "src": "d8c84ce5",
+      "text": "La guía la cita para la primera línea: 2 aves que hacen pasadas rasantes con el 75% de tu Fuerza y enraízan durante 0,8s."
+    },
+    "heroes.dawn.solo.souvenirs.snowball.note": {
+      "src": "5fdf528e",
+      "text": "Buena para más tarde: los enemigos cercanos pierden 40 de vel. de ataque y reciben +10% de daño físico; 20% de probabilidad de crítico de 250%."
+    },
+    "heroes.dawn.solo.souvenirs.sunward.note": {
+      "src": "47ff7f25",
+      "text": "La 2.ª mejor para empezar (dotacounterpick). Contraataca con golpes de [[a:dawnbreaker_fire_wreath|Starbreaker]] y el ataque cargado se vuelve un golpe en área."
+    },
+    "heroes.dawn.solo.souvenirs.veil.note": {
+      "src": "f5f060bd",
+      "text": "Para sobrevivir: escudo del 20% de tu vida y disipación fuerte cada 22s; el escudo explota alrededor al terminar."
+    },
+    "heroes.dawn.solo.why": {
+      "src": "982d3fe0",
+      "text": "Sube [[s:Sunward Armor|Sunward Armor]] y suma [[s:Bola de Neve de Cobalto|Snowball from Cobalt]] para más daño tuyo; los consejos dejan de pedir que guardes la ulti para salvar aliados."
+    },
     "heroes.dawn.souvenirs.battery.note": {
       "src": "b7d3c2e8",
       "text": "El mejor para empezar en dotacounterpick. [[a:dawnbreaker_luminosity_dc|Luminosity]] se vuelve activa (25 de maná): durante 5s, +100 de vel. de ataque y todo ataque está cargado."
@@ -681,6 +853,94 @@
       "src": "e8028d7d",
       "text": "Ulti siempre que puedas (nivel 1 con [[s:Nothl Sigil|Nothl Sigil]])"
     },
+    "heroes.dazzle.solo.augments": {
+      "src": "f1f7e4bb",
+      "text": "La guía no da un orden por fase. [[a:dazzle_shadow_wave_dc|Shadow Wave]]: daño (+30 a +75) o niveles extra; [[a:dazzle_poison_touch|Poison Touch]]: daño o niveles extra; [[a:dazzle_shallow_grave|Shallow Grave]]: recarga y costo de maná, para salvarte más veces."
+    },
+    "heroes.dazzle.solo.items.0.note": {
+      "src": "266b086a",
+      "text": "Antigüedad. 20% menos recarga: más [[a:dazzle_poison_touch|Poison Touch]] y [[a:dazzle_shadow_wave_dc|Shadow Wave]]. Gana 63,6% en las partidas largas (su media: 51,4%)."
+    },
+    "heroes.dazzle.solo.items.1.note": {
+      "src": "0e6a0c2e",
+      "text": "Antigüedad. +30 a todos los atributos, 15% de amplificación y vel. de ataque: daño y vida para ti. Gana 63,7%."
+    },
+    "heroes.dazzle.solo.items.2.note": {
+      "src": "2a522790",
+      "text": "Antigüedad. +10 de armadura y 25% de resist. mágica; el activo te da una barrera de 550 e invisibilidad. Gana 63,6%."
+    },
+    "heroes.dazzle.solo.items.3.note": {
+      "src": "150c6235",
+      "text": "Antigüedad. +80 de daño y −8 de armadura al objetivo: tus ataques pegan más. Ayuda contra los 65 de armadura de Cogliacci."
+    },
+    "heroes.dazzle.solo.items.4.note": {
+      "src": "faba82c3",
+      "text": "Crítico en los ataques: combina con [[s:Hexbloom Orchid|Hexbloom Orchid]] y [[s:Martelo do Paradigma|Paragon's Hammer]]. Gana 61,1% en las partidas largas."
+    },
+    "heroes.dazzle.solo.items.5.note": {
+      "src": "e8dd4317",
+      "text": "Antigüedad cara para el final: +250 de vida, 30% de resist. mágica y barrera cuando recibes golpes. Gana 63,6%, en solo 88 partidas."
+    },
+    "heroes.dazzle.solo.skillNote": {
+      "src": "0aed5bb5",
+      "text": "Ninguna fuente da un orden de habilidades. [[a:dazzle_shadow_wave_dc|Shadow Wave]] primero porque te cura y hace daño; [[a:dazzle_poison_touch|Poison Touch]] alimenta [[s:Hexbloom Orchid|Hexbloom Orchid]]."
+    },
+    "heroes.dazzle.solo.skills.0": {
+      "src": "b532d414",
+      "text": "[[a:dazzle_shadow_wave_dc|Shadow Wave]] al máximo primero: también te cura"
+    },
+    "heroes.dazzle.solo.skills.1": {
+      "src": "a880865e",
+      "text": "Luego [[a:dazzle_poison_touch|Poison Touch]] (con [[s:Hexbloom Orchid|Hexbloom Orchid]])"
+    },
+    "heroes.dazzle.solo.skills.2": {
+      "src": "34f3adf1",
+      "text": "Al final [[a:dazzle_shallow_grave|Shallow Grave]]: guárdala para ti"
+    },
+    "heroes.dazzle.solo.skills.3": {
+      "src": "e8028d7d",
+      "text": "Ulti siempre que puedas (nivel 1 con [[s:Nothl Sigil|Nothl Sigil]])"
+    },
+    "heroes.dazzle.solo.souvenirs.bell.note": {
+      "src": "4dd6bdad",
+      "text": "La mejor de dotacounterpick. Cada hechizo llama a una ranita cuyas canciones también valen para ti: daño de ataque, amplificación y curación."
+    },
+    "heroes.dazzle.solo.souvenirs.circlet.note": {
+      "src": "cd9c3aac",
+      "text": "Buena al inicio y al final: [[a:dazzle_shadow_wave_dc|Shadow Wave]] también te cura, y cada curación se vuelve daño mágico alrededor (75% de la curación, radio 450)."
+    },
+    "heroes.dazzle.solo.souvenirs.cloak.note": {
+      "src": "e240bc9c",
+      "text": "En [[a:dazzle_shallow_grave|Shallow Grave]], te curas 1% de la vida máxima por baja. Efecto pequeño."
+    },
+    "heroes.dazzle.solo.souvenirs.dezun.note": {
+      "src": "9d69c778",
+      "text": "Exclusiva: [[a:dazzle_shadow_wave_dc|Shadow Wave]] da barrera física a quien cura (10x las acumulaciones de [[a:dazzle_innate_weave|Weave]]). El texto habla de aliado: puede no valer para ti."
+    },
+    "heroes.dazzle.solo.souvenirs.orchid.note": {
+      "src": "6dd13881",
+      "text": "Exclusiva y la base de tu daño: atacar a un objetivo con [[a:dazzle_poison_touch|Poison Touch]] tiene 25% de probabilidad de +100 de daño y esparce el veneno alrededor."
+    },
+    "heroes.dazzle.solo.souvenirs.paragon.note": {
+      "src": "c4ee6c3b",
+      "text": "Mejor hacia el final: tus ataques causan +20% del daño como daño puro. Combina con [[s:Hexbloom Orchid|Hexbloom Orchid]]."
+    },
+    "heroes.dazzle.solo.souvenirs.sigil.note": {
+      "src": "d176a198",
+      "text": "[[a:dazzle_nothl_projection_dc|Nothl Projection]] en nivel 1 y +1 nivel; el alma gana +50 de vel. de ataque y cura al cuerpo con el 20% del daño. Ninguna fuente la destaca."
+    },
+    "heroes.dazzle.solo.souvenirs.skip-solo.note": {
+      "src": "48114758",
+      "text": "Sáltate todas estas: no hacen más fuerte a tu Dazzle. [[s:Fios Fundamentais|Fundamental Threads]] ayuda más al aliado vinculado a ti."
+    },
+    "heroes.dazzle.solo.souvenirs.staff.note": {
+      "src": "8c5bdf49",
+      "text": "Daño que no depende de nadie: [[a:skywrath_mage_arcane_bolt|Arcane Bolt]] cada 1,2s al enemigo más cercano (25 + 150% de la Inteligencia). Sugerencia de la guía."
+    },
+    "heroes.dazzle.solo.why": {
+      "src": "dfc8515c",
+      "text": "Arma a Dazzle para golpear: [[s:Hexbloom Orchid|Hexbloom Orchid]] y ataques sobre el veneno, [[i:Trident|Trident]] temprano y [[a:dazzle_shallow_grave|Shallow Grave]] guardada para ti."
+    },
     "heroes.dazzle.souvenirs.bell.note": {
       "src": "940a10ba",
       "text": "El mejor para empezar en dotacounterpick. Cada hechizo o bonificación en un aliado llama a un sapito que toca daño, velocidad o curación."
@@ -780,6 +1040,90 @@
     "heroes.ds.skills.3": {
       "src": "c825d5cd",
       "text": "Ulti siempre que puedas (nivel 1 con [[s:Espelho de Bolso|Pocket Mirror]])"
+    },
+    "heroes.ds.solo.items.0.note": {
+      "src": "ed0c7bf2",
+      "text": "Antigüedad. Recarga 20% menor: más hechizos, más ilusiones. Gana 60,1% en las partidas largas (su media: 49,7%)."
+    },
+    "heroes.ds.solo.items.1.note": {
+      "src": "9a975d57",
+      "text": "Antigüedad. Botas con vida, regeneración y alcance de hechizos; empújate a ti mismo para escapar. Gana 58,4%."
+    },
+    "heroes.ds.solo.items.2.note": {
+      "src": "a1c0dc7d",
+      "text": "Antigüedad. +35 de Inteligencia y +15% de daño de hechizos. Gana 62,4% en las partidas largas."
+    },
+    "heroes.ds.solo.items.3.note": {
+      "src": "f8f30a82",
+      "text": "Antigüedad. Vida, armadura, 30% de resistencia mágica y barreras para ti. La que más gana: 62,9%."
+    },
+    "heroes.ds.solo.items.4.note": {
+      "src": "839f3f34",
+      "text": "Maná, vida y robo de vida por hechizo para sostener los hechizos. Gana 57,6% en las partidas largas."
+    },
+    "heroes.ds.solo.items.5.note": {
+      "src": "a4730554",
+      "text": "Antigüedad. +75 de Inteligencia: más daño en el Bastón y en la Armadura. Gana 60,3%, con pocas partidas."
+    },
+    "heroes.ds.solo.items.6.note": {
+      "src": "1cb30d78",
+      "text": "Antigüedad. Armadura, resistencia mágica y una barrera de 550 que vale para ti. Gana 58,3%."
+    },
+    "heroes.ds.solo.souvenirs.belt.note": {
+      "src": "225fde1f",
+      "text": "Quien está bajo [[a:dark_seer_surge_dc|Surge]], tú incluido, se cura 1 de vida cada 10 de distancia. Poco sustento."
+    },
+    "heroes.ds.solo.souvenirs.claws.note": {
+      "src": "c3b6a2db",
+      "text": "Buena para empezar: cada 350 de distancia recorrida, daño del 60% del ataque alrededor (radio 300). Usa [[a:dark_seer_surge_dc|Surge]] en ti."
+    },
+    "heroes.ds.solo.souvenirs.frost.note": {
+      "src": "46f5b951",
+      "text": "Elección de la guía: el daño mágico de [[a:dark_seer_ion_shell|Ion Shell]] acumula [[a:crystal_maiden_frostbite_dc|Frostbite]], con ralentización y daño según tu Inteligencia."
+    },
+    "heroes.ds.solo.souvenirs.gorgon.note": {
+      "src": "c9a57881",
+      "text": "Te mantiene vivo: la Fuerza base se vuelve Inteligencia y el maná se vuelve barrera contra todo daño. Mejor hacia el final."
+    },
+    "heroes.ds.solo.souvenirs.grimoire.note": {
+      "src": "d749c954",
+      "text": "Sugerencia de la guía: cada baja levanta un esqueleto durante 10s. Fuera de las listas de dotacounterpick."
+    },
+    "heroes.ds.solo.souvenirs.kaleido.note": {
+      "src": "ef06a507",
+      "text": "Pone [[a:dark_seer_ion_shell|Ion Shell]] en el suelo, con la mitad de la duración: ayuda más al grupo. Si juegas solo, ponerla en ti rinde más."
+    },
+    "heroes.ds.solo.souvenirs.knuckles.note": {
+      "src": "7bf3605c",
+      "text": "Cada enemigo atraído por [[a:dark_seer_vacuum_dc|Vacuum]] da +4 de Inteligencia durante 15s y hendidura en tus ataques. [[a:dark_seer_vacuum_dc|Vacuum]] es la última en el orden."
+    },
+    "heroes.ds.solo.souvenirs.mirror.note": {
+      "src": "d59e84e7",
+      "text": "La mejor para empezar en dotacounterpick. [[a:dark_seer_wall_of_replica_dc|Wall of Replica]] en nivel 1 y +1 nivel; cada hechizo crea una ilusión tuya durante 12s."
+    },
+    "heroes.ds.solo.souvenirs.runes.note": {
+      "src": "b2432c63",
+      "text": "Mejor hacia el final: efecto de una Runa de poder aleatoria al inicio de cada fase y cada 50s."
+    },
+    "heroes.ds.solo.souvenirs.skip.note": {
+      "src": "ad728aeb",
+      "text": "Sáltate todas estas: ninguna fuente las indica para Dark Seer."
+    },
+    "heroes.ds.solo.souvenirs.staff.note": {
+      "src": "0013d5a2",
+      "text": "Daño tuyo sin depender de nadie: [[a:skywrath_mage_arcane_bolt|Arcane Bolt]] cada 1,2s al enemigo más cercano (25 + 150% de la Inteligencia). Para empezar."
+    },
+    "heroes.ds.solo.souvenirs.storm.note": {
+      "src": "f70050f2",
+      "text": "Recibir más del 15% de la vida de golpe empuja a los enemigos, causa daño (300% de la Inteligencia) y te deja invulnerable 0,4s. Para el final."
+    },
+    "heroes.ds.solo.souvenirs.veil.note": {
+      "src": "90a52ece",
+      "text": "El 20% de la vida se vuelve barrera, renovada cada 22s con disipación fuerte; explota al terminar. Sin datos para Dark Seer."
+    },
+    "heroes.ds.solo.why": {
+      "src": "9b0ef749",
+      "text": "Más reducción de recarga y daño de hechizos para ti, [[a:dark_seer_ion_shell|Ion Shell]] en ti y en tus invocaciones, y recuerdos que te mantienen vivo contra los jefes."
     },
     "heroes.ds.souvenirs.belt.note": {
       "src": "6d924b8a",
@@ -889,6 +1233,10 @@
       "src": "733b01b2",
       "text": "Ulti en nivel 1 si tienes [[s:Rádio do Aviador|Aviator's Radio]] o [[s:Insígnia do Piloto|Wingman's Badge]]"
     },
+    "heroes.gyro.solo.why": {
+      "src": "d462a6a1",
+      "text": "La build del equipo ya es la más fuerte para ti: recuerdos y objetos son todos daño, alcance y evasión para tu Gyrocopter."
+    },
     "heroes.gyro.souvenirs.cape.note": {
       "src": "a02fe261",
       "text": "El mejor para empezar en dotacounterpick y bueno también al final. Cada ataque: +6% de velocidad y +3% de evasión durante 6s."
@@ -993,6 +1341,14 @@
       "src": "576c6ffe",
       "text": "[[a:hoodwink_sharpshooter|Sharpshooter]] siempre que puedas (nivel 1 con [[s:Mira da Esquila|Squirrel Scope]])"
     },
+    "heroes.hood.solo.augments": {
+      "src": "5451f9f1",
+      "text": "Inicio: rebotes de [[a:hoodwink_acorn_shot|Acorn Shot]]. Mitad: daño máximo de [[a:hoodwink_sharpshooter|Sharpshooter]] y Amplificador adyacente. Final: Crecer (+25% de vida máxima, −25 de velocidad); Cañón de cristal solo si alguien aguanta al frente."
+    },
+    "heroes.hood.solo.why": {
+      "src": "522c1316",
+      "text": "Todo en la build del equipo ya es daño para ti; solo cambia Cañón de cristal, que pide a alguien aguantando al frente, por Crecer (+25% de vida)."
+    },
     "heroes.hood.souvenirs.beacon.note": {
       "src": "2472377d",
       "text": "Cada 3 hechizos, suelta 2 torretas alrededor. Elección de la guía; dotacounterpick no lo destaca."
@@ -1088,6 +1444,10 @@
     "heroes.invoker.skills.3": {
       "src": "951119e3",
       "text": "[[a:invoker_invoke|Invoke]] ya viene lista: no hay ulti que subir"
+    },
+    "heroes.invoker.solo.why": {
+      "src": "73d32cfe",
+      "text": "La build del equipo ya es la más fuerte para ti: recuerdos y objetos son todos daño, alcance y recarga para tu Invoker."
     },
     "heroes.invoker.souvenirs.boots.note": {
       "src": "dd02dc42",
@@ -1197,6 +1557,10 @@
       "src": "d98f43da",
       "text": "[[a:kez_raptor_dance|Raptor Dance]] siempre que puedas (nivel 1 con [[s:Antigo Fiel de Kraw|Kraw's Old Faithful]] o [[s:Amuleto da Marca Sombria|Shadowhawk's Charm]])"
     },
+    "heroes.kez.solo.why": {
+      "src": "c95add27",
+      "text": "La build del equipo ya es la más fuerte para ti: todo en ella es daño y vida para tu Kez."
+    },
     "heroes.kez.souvenirs.cape.note": {
       "src": "8bd0ebee",
       "text": "Cada ataque da velocidad y evasión. Bueno en casi todos los héroes en dotacounterpick."
@@ -1305,6 +1669,78 @@
       "src": "15fc2566",
       "text": "[[a:keeper_of_the_light_spirit_form|Spirit Form]] siempre que puedas (nivel 1 con [[s:Wizard's Staff|Wizard's Staff]])"
     },
+    "heroes.kotl.solo.augments": {
+      "src": "2d268a4c",
+      "text": "Inicio: recarga de [[a:keeper_of_the_light_chakra_magic|Chakra Magic]] (lánzala sobre ti). Mitad: daño total de [[a:keeper_of_the_light_illuminate|Illuminate]]. Final: recarga y costo de maná de [[a:keeper_of_the_light_illuminate|Illuminate]]."
+    },
+    "heroes.kotl.solo.items.0.note": {
+      "src": "f925fbf9",
+      "text": "Antigüedad. Velocidad, vida, +200 de alcance en tus hechizos y un empujón para escapar. Victoria 61,1%."
+    },
+    "heroes.kotl.solo.items.1.note": {
+      "src": "932df69d",
+      "text": "Antigüedad. 20% menos recarga: más [[a:keeper_of_the_light_illuminate|Illuminate]] y más fuerza en [[s:Wizard's Staff|Wizard's Staff]]. Victoria 62,9%."
+    },
+    "heroes.kotl.solo.items.2.note": {
+      "src": "23dfee55",
+      "text": "Antigüedad. +10 de armadura, +25% de resistencia a la magia y una barrera de 550 sobre ti. La que más gana: 67,2%."
+    },
+    "heroes.kotl.solo.items.3.note": {
+      "src": "ef8713b5",
+      "text": "Antigüedad. +50 de Inteligencia y +10% de daño de hechizos: más daño en todo lo que lanzas. Victoria 60,5%."
+    },
+    "heroes.kotl.solo.items.4.note": {
+      "src": "ac0d962b",
+      "text": "Antigüedad. +35 de Inteligencia, +15% de daño de hechizos y +225 de vida. Común en las builds de más daño."
+    },
+    "heroes.kotl.solo.items.5.note": {
+      "src": "a2c2c6f4",
+      "text": "Antigüedad. +30 a todo, +15% de daño de hechizos y 30% de resistencia a efectos. Victoria 59,3%."
+    },
+    "heroes.kotl.solo.souvenirs.beacon.note": {
+      "src": "0d484827",
+      "text": "Cada 3 hechizos, 2 torretas disparan misiles durante 9s (40 + 50% de la Inteligencia). Daño que no depende del equipo."
+    },
+    "heroes.kotl.solo.souvenirs.beads.note": {
+      "src": "cbb94763",
+      "text": "Solo hace que [[a:keeper_of_the_light_chakra_magic|Chakra Magic]] alcance a un aliado más: no te hace más fuerte. Sáltala en esta build."
+    },
+    "heroes.kotl.solo.souvenirs.circlet.note": {
+      "src": "a5f53f0d",
+      "text": "La curación se vuelve daño alrededor (75% de la curación). La curación de [[a:keeper_of_the_light_illuminate|Illuminate]] va a los aliados: jugando solo rinde menos."
+    },
+    "heroes.kotl.solo.souvenirs.gem.note": {
+      "src": "1f24ae34",
+      "text": "La Fuerza base se vuelve Inteligencia (más daño) y el maná se vuelve una barrera que te protege; los hechizos devuelven maná."
+    },
+    "heroes.kotl.solo.souvenirs.magus.note": {
+      "src": "ee4f1c2b",
+      "text": "Cada hechizo cercano da [[a:rubick_curiosity|Curiosity]] (daño, duración y área). Ayuda a tu daño, pero pocas fuentes la indican."
+    },
+    "heroes.kotl.solo.souvenirs.saddle.note": {
+      "src": "44065f9b",
+      "text": "[[a:keeper_of_the_light_illuminate|Illuminate]] inmoviliza a los enemigos con [[a:keeper_of_the_light_radiant_bind|Solar Bind]] durante 4s: control que te protege. La velocidad extra va a los aliados."
+    },
+    "heroes.kotl.solo.souvenirs.scion.note": {
+      "src": "d2292f87",
+      "text": "[[a:skywrath_mage_arcane_bolt|Arcane Bolt]] cada 1,2s al enemigo más cercano (25 + 150% de la Inteligencia). Daño por tu cuenta. Recomendada más hacia el final."
+    },
+    "heroes.kotl.solo.souvenirs.skip-solo.note": {
+      "src": "9f87ee71",
+      "text": "Sáltate todas estas: las dos primeras ayudan más a los aliados y las demás por lo general no valen la pena."
+    },
+    "heroes.kotl.solo.souvenirs.tibia.note": {
+      "src": "3c0c3508",
+      "text": "25% de probabilidad de recargar al instante el hechizo que lanzaste: más [[a:keeper_of_the_light_illuminate|Illuminate]] y más fuerza en [[s:Wizard's Staff|Wizard's Staff]]."
+    },
+    "heroes.kotl.solo.souvenirs.wstaff.note": {
+      "src": "15419319",
+      "text": "[[a:keeper_of_the_light_spirit_form|Spirit Form]] en nivel 1 y +1 nivel; daño alrededor de ti (10 + 15% de la Inteligencia por segundo), +50% con cada hechizo."
+    },
+    "heroes.kotl.solo.why": {
+      "src": "980c43dd",
+      "text": "Cambia lo que solo ayuda a aliados ([[s:Prayer Beads|Prayer Beads]], [[i:Ristul's Devotion|Ristul's Devotion]]) por Inteligencia y daño de hechizos, con [[i:Trickster Cloak|Trickster Cloak]] temprano para aguantar."
+    },
     "heroes.kotl.souvenirs.beads.note": {
       "src": "2e4275f0",
       "text": "[[a:keeper_of_the_light_chakra_magic|Chakra Magic]] alcanza 1 héroe más: un lanzamiento sirve a dos aliados. La guía lo destaca."
@@ -1404,6 +1840,10 @@
     "heroes.kunkka.skills.3": {
       "src": "d0e90047",
       "text": "Ulti en nivel 1 con [[s:Leme do Capitão|Captain's Wheel]] o [[s:Barquinho|Tiny Boat]]"
+    },
+    "heroes.kunkka.solo.why": {
+      "src": "35855772",
+      "text": "La build del equipo ya es la más fuerte para ti: Torrentes, [[a:kunkka_ghostship|Ghostship]], recarga y robo de vida son todos para tu Kunkka."
     },
     "heroes.kunkka.souvenirs.backplate.note": {
       "src": "da896fd4",
@@ -1512,6 +1952,94 @@
     "heroes.largo.skills.3": {
       "src": "c1a819d0",
       "text": "[[a:largo_amphibian_rhapsody|Amphibian Rhapsody]] en nivel 1 si tienes [[s:Batida do Metrônomo|Stomping Metronome]]"
+    },
+    "heroes.largo.solo.items.0.note": {
+      "src": "6be776ee",
+      "text": "Antigüedad. 20% menos recarga: más Golpes rítmicos y más aturdimientos del Tótem. Victoria 63,4% (base 52,8%)."
+    },
+    "heroes.largo.solo.items.1.note": {
+      "src": "11672abf",
+      "text": "El aura vale para ti: 18% de robo de vida por hechizo y +10 de armadura. El más comprado: victoria 60,2%."
+    },
+    "heroes.largo.solo.items.2.note": {
+      "src": "a5a7bde1",
+      "text": "Antigüedad. +250 de vida, +5 de armadura, +30% de resistencia mágica y escudo. Victoria 70,4%, la más alta."
+    },
+    "heroes.largo.solo.items.3.note": {
+      "src": "df34c7e0",
+      "text": "Antigüedad. +15% de daño de hechizos y +225 de vida. Victoria 60,8%, pero con pocas partidas (79)."
+    },
+    "heroes.largo.solo.items.4.note": {
+      "src": "b2767e35",
+      "text": "Ciclón sobre ti: 2,5s invulnerable para esquivar las mecánicas de los jefes. Victoria 62,4% (194 partidas)."
+    },
+    "heroes.largo.solo.items.5.note": {
+      "src": "27cfe695",
+      "text": "Antigüedad. +10 de armadura y +25% de resistencia mágica; el activo te da escudo. Victoria 63,2% (95 partidas)."
+    },
+    "heroes.largo.solo.items.6.note": {
+      "src": "f25688f7",
+      "text": "Antigüedad. +40 de Fuerza: Golpe rítmico más fuerte con [[s:Frogling Flippers|Frogling Flippers]]. Cómprala si te sobra oro."
+    },
+    "heroes.largo.solo.souvenirs.ball.note": {
+      "src": "40927f0b",
+      "text": "Espíritus que explotan en los Capitanes. Salió de las elecciones de dotacounterpick: opción de reserva."
+    },
+    "heroes.largo.solo.souvenirs.chasuble.note": {
+      "src": "1056844e",
+      "text": "¿Recibiste más de 200 de daño de golpe? Sale una [[a:dazzle_shadow_wave_dc|Shadow Wave]] que cura y daña (125). Mejor hacia el final en dotacounterpick."
+    },
+    "heroes.largo.solo.souvenirs.circlet.note": {
+      "src": "bdcb6aaa",
+      "text": "La curación se vuelve daño mágico alrededor (75%, radio 450). La regeneración extra y el robo de vida también cuentan. Mejor hacia el final."
+    },
+    "heroes.largo.solo.souvenirs.flippers.note": {
+      "src": "e1f96e0d",
+      "text": "[[a:largo_frogstomp|Frogstomp]] gana 1% de daño por cada 2 de Fuerza. La mejor exclusiva para empezar, según dotacounterpick."
+    },
+    "heroes.largo.solo.souvenirs.frostburn.note": {
+      "src": "806260ac",
+      "text": "El daño mágico o puro aplica acumulaciones de hielo: ralentización y daño con el tiempo. Mejor hacia el final de la partida."
+    },
+    "heroes.largo.solo.souvenirs.gullet.note": {
+      "src": "7a12ea68",
+      "text": "Matar al objetivo con [[a:largo_dc_catchy_lick|Catchy Lick]] da Fuerza permanente y un escudo de 5x tu Fuerza. Combina con [[s:Frogling Flippers|Frogling Flippers]]."
+    },
+    "heroes.largo.solo.souvenirs.metro.note": {
+      "src": "c3d29aaa",
+      "text": "[[a:largo_amphibian_rhapsody|Amphibian Rhapsody]] en nivel 1. Las canciones a ritmo sueltan Golpes de ritmo (30% del daño). Tras el recorte, ya no es el mejor para empezar."
+    },
+    "heroes.largo.solo.souvenirs.shop.note": {
+      "src": "dd268aa5",
+      "text": "2 renovaciones gratis de la tienda por fase. La guía la recomienda; dotacounterpick dice que sirve para casi cualquier héroe."
+    },
+    "heroes.largo.solo.souvenirs.skip.note": {
+      "src": "dca96ab1",
+      "text": "Por lo general no valen la pena."
+    },
+    "heroes.largo.solo.souvenirs.staff.note": {
+      "src": "69a8d02d",
+      "text": "Cada 1,2s, un [[a:skywrath_mage_arcane_bolt|Arcane Bolt]] al enemigo más cercano (escala con Inteligencia). Mejor hacia el final de la partida."
+    },
+    "heroes.largo.solo.souvenirs.swan.note": {
+      "src": "199f4265",
+      "text": "Quien muere con daño pendiente de [[a:largo_croak_of_genius|Croak of Genius]] explota (50% del resto, radio 350). La 1.ª para empezar en dotacounterpick."
+    },
+    "heroes.largo.solo.souvenirs.threads.note": {
+      "src": "0a8aa3f8",
+      "text": "Para jugar solo, sáltala: la curación y el maná extra van al aliado vinculado; tú solo ganas 8% de velocidad."
+    },
+    "heroes.largo.solo.souvenirs.totem.note": {
+      "src": "41aacea3",
+      "text": "Cada habilidad aturde a los enemigos a 350 durante 1,1s y causa 90 de daño: daño tuyo y protección contra quien se acerca."
+    },
+    "heroes.largo.solo.souvenirs.veil.note": {
+      "src": "416d2dcd",
+      "text": "Escudo del 20% de la vida y disipación fuerte cada 22s; el escudo explota alrededor. Sin cifras en dotacounterpick."
+    },
+    "heroes.largo.solo.why": {
+      "src": "dc93a1b6",
+      "text": "Cambia [[s:Fios Fundamentais|Fundamental Threads]] y los objetos para salvar aliados por recarga, robo de vida y [[i:Wind Waker|Wind Waker]] para ti. Lanza [[a:largo_croak_of_genius|Croak of Genius]] sobre ti mismo."
     },
     "heroes.largo.souvenirs.ball.note": {
       "src": "40927f0b",
@@ -1632,6 +2160,114 @@
     "heroes.lc.skills.3": {
       "src": "22d1c1ae",
       "text": "Ulti siempre que puedas (nivel 1 con [[s:Chifre de Guerra da Comandante|Commander's Warhorn]])"
+    },
+    "heroes.lc.solo.augments": {
+      "src": "d5935e4f",
+      "text": "Inicio: robo de vida en [[a:legion_commander_moment_of_courage_dc|Moment of Courage]] (o niveles extra de esta). Mitad: regeneración o duración de [[a:legion_commander_press_the_attack|Press The Attack]] (el radio solo ayuda a aliados) y Amplificador de aumento. Final: Crecer (+25% de vida máxima)."
+    },
+    "heroes.lc.solo.items.0.note": {
+      "src": "32a220f7",
+      "text": "Antigüedad. 1.ª de la guía: embestida con inmunidad a efectos negativos; rompe las cajas de Cogliacci."
+    },
+    "heroes.lc.solo.items.1.note": {
+      "src": "187def90",
+      "text": "Antigüedad. Robo de vida por ataque y por hechizo: te mantiene viva en medio de la pelea."
+    },
+    "heroes.lc.solo.items.2.note": {
+      "src": "17f31d7b",
+      "text": "Antigüedad. Quita 8 de armadura y petrifica en cono (+25% de daño físico). La más comprada: victoria 65,7%."
+    },
+    "heroes.lc.solo.items.3.note": {
+      "src": "65caba4d",
+      "text": "Antigüedad. +40 de Fuerza y regeneración; quema a quien quede debajo de ti. Sin datos en dotacounterpick."
+    },
+    "heroes.lc.solo.items.4.note": {
+      "src": "eccc5e19",
+      "text": "Antigüedad. Atrae y hace daño según tu Fuerza. Victoria 67,0% al final de la partida (base de Legion: 57,6%)."
+    },
+    "heroes.lc.solo.items.5.note": {
+      "src": "a38e9513",
+      "text": "Antigüedad. Crítico y ralentización en el siguiente ataque. Victoria 69,7% al final de la partida (base 57,6%)."
+    },
+    "heroes.lc.solo.items.6.note": {
+      "src": "7e59cad9",
+      "text": "Antigüedad. 20% de reducción de recarga: más Probabilidades abrumadoras y más duelos. Victoria 69,2% (base 57,6%)."
+    },
+    "heroes.lc.solo.items.7.note": {
+      "src": "55b2c188",
+      "text": "Antigüedad. Robo de vida y furia de ataque. Victoria 68,0%, pero con pocas partidas (150)."
+    },
+    "heroes.lc.solo.items.8.note": {
+      "src": "24c38a0c",
+      "text": "Antigüedad. Atributos y vida, o armadura y ataque. Victoria 71,8% al final de la partida (base 57,6%)."
+    },
+    "heroes.lc.solo.items.9.note": {
+      "src": "45eb6af7",
+      "text": "Antigüedad. El aura es de equipo, pero solo en ti ya da 30% de resistencia mágica, armadura y barreras. Victoria 73,2%. Déjala para el final."
+    },
+    "heroes.lc.solo.souvenirs.backplate.note": {
+      "src": "f7053156",
+      "text": "Legion gana menos partidas con ella (dotacounterpick)."
+    },
+    "heroes.lc.solo.souvenirs.cape.note": {
+      "src": "7d966a39",
+      "text": "Cada ataque da +6% de velocidad de movimiento y +3% de evasión durante 6s, sin límite de velocidad. Mejor hacia el final."
+    },
+    "heroes.lc.solo.souvenirs.circlet.note": {
+      "src": "77e61a0a",
+      "text": "La curación se vuelve daño mágico alrededor (75% de la curación, radio 450). La guía la recomienda; dotacounterpick no la lista para Legion."
+    },
+    "heroes.lc.solo.souvenirs.emblem.note": {
+      "src": "2d223545",
+      "text": "Cada 3s, una [[a:legion_commander_overwhelming_odds_dc|Overwhelming Odds]] menor golpea a un enemigo en el radio. Da parte de su velocidad de ataque y de su barrera."
+    },
+    "heroes.lc.solo.souvenirs.gauntlet.note": {
+      "src": "d0dc33cb",
+      "text": "25% de probabilidad de que tu ataque active [[a:legion_commander_moment_of_courage_dc|Moment of Courage]]. La mejor para Legion al inicio y al final, según dotacounterpick."
+    },
+    "heroes.lc.solo.souvenirs.helix.note": {
+      "src": "facdd28b",
+      "text": "[[a:axe_counter_helix_dc|Counter Helix]]: cada 5 ataques hechos o recibidos, giras con el 50% del daño como daño puro. Buena contra los 65 de armadura de Cogliacci."
+    },
+    "heroes.lc.solo.souvenirs.katana.note": {
+      "src": "f68970b5",
+      "text": "Probabilidad de crítico y un [[a:juggernaut_swift_slash|Swiftslash]] periódico con velocidad de ataque e invulnerabilidad. Mejor hacia el final."
+    },
+    "heroes.lc.solo.souvenirs.pole.note": {
+      "src": "6970e685",
+      "text": "Bloquea daño físico de cada ataque y a veces te disipa. Los capitanes sueltan peces (alcance y bloqueo). Buena al inicio."
+    },
+    "heroes.lc.solo.souvenirs.prowlers.note": {
+      "src": "72a76824",
+      "text": "Atraviesas unidades y te mueves 20% más rápido siempre, dejando un rastro de daño puro. Mejor hacia el final de la partida."
+    },
+    "heroes.lc.solo.souvenirs.pyre.note": {
+      "src": "b457b56c",
+      "text": "[[a:legion_commander_press_the_attack|Press The Attack]] en ti quema a los enemigos a 600 según tu regeneración de vida. Rinde más con [[i:Giant's Ring|Giant's Ring]] y [[i:Paladin Sword|Paladin Sword]]."
+    },
+    "heroes.lc.solo.souvenirs.shop.note": {
+      "src": "798684ec",
+      "text": "2 renovaciones gratis de la tienda por fase, sin subir el precio. Sirve para casi cualquier héroe, según dotacounterpick."
+    },
+    "heroes.lc.solo.souvenirs.skip-solo.note": {
+      "src": "c2990c20",
+      "text": "Sáltate todas estas: no hacen más fuerte a Legion."
+    },
+    "heroes.lc.solo.souvenirs.spear.note": {
+      "src": "89e6bebd",
+      "text": "Sin maná: los hechizos cuestan vida (1,5x el costo). Cada ataque acumula una quemadura de 12 de daño por segundo durante 8s. Buena para empezar."
+    },
+    "heroes.lc.solo.souvenirs.veil.note": {
+      "src": "8c3d5f5c",
+      "text": "Barrera del 20% de tu vida máxima, renovada cada 22s, que explota sobre los enemigos al terminar. Sin datos para Legion."
+    },
+    "heroes.lc.solo.souvenirs.warhorn.note": {
+      "src": "c2c724e6",
+      "text": "[[a:legion_commander_gladiators_unite|Gladiators, Unite!]] en nivel 1 y +1 nivel máximo. Invoca 3 soldados invulnerables; el daño que ganas en el duelo es permanente."
+    },
+    "heroes.lc.solo.why": {
+      "src": "4e630b5a",
+      "text": "Usa [[a:legion_commander_press_the_attack|Press The Attack]] en ti, suma [[s:Lança de Nothl|Nothl Spear]] y [[s:Capa de Zaru'Kina|Zaru'Kina Cape]] y pone [[i:Watcher's Gaze|Watcher's Gaze]] antes de [[i:Giant's Ring|Giant's Ring]]."
     },
     "heroes.lc.souvenirs.backplate.note": {
       "src": "f7053156",
@@ -1761,6 +2397,10 @@
       "src": "4611e458",
       "text": "[[a:lina_laguna_blade|Laguna Blade]] en nivel 1 con [[s:Raio Estilhaçado|Splintered Bolt]]"
     },
+    "heroes.lina.solo.why": {
+      "src": "54cc3a4c",
+      "text": "La build del equipo ya es la más fuerte para ti: todo en ella es daño y vida para Lina."
+    },
     "heroes.lina.souvenirs.beacon.note": {
       "src": "a9b1f0e2",
       "text": "Cada 3 hechizos, suelta 2 torretas que disparan misiles durante 9s. La guía lo recomienda; dotacounterpick no lo lista."
@@ -1873,6 +2513,78 @@
       "src": "7dd078d4",
       "text": "Con [[s:Tempest Wraps|Tempest Wraps]] o [[s:Springstep Boots|Springstep Boots]], 1 punto en [[a:marci_unleash|Unleash]] desde el inicio"
     },
+    "heroes.marci.solo.augments": {
+      "src": "e9e97d43",
+      "text": "Inicio: robo de vida de [[a:marci_bodyguard_dc|Bodyguard]] (9% a 18%). Mitad: daño extra de [[a:marci_bodyguard_dc|Bodyguard]] y Amplificador de aumento (escudo compartido solo si lo lanzas sobre un aliado). Final: Crecer (+25% de vida, −25 de velocidad)."
+    },
+    "heroes.marci.solo.items.0.note": {
+      "src": "057e3179",
+      "text": "Antigüedad. Empieza por [[i:Sange|Sange]]. 20% de robo de vida para golpear sin parar."
+    },
+    "heroes.marci.solo.items.1.note": {
+      "src": "dd3a7d22",
+      "text": "Antigüedad. Botas con 25% de robo de vida, 20% de evasión y un activo de velocidad. Victoria 63,0%."
+    },
+    "heroes.marci.solo.items.2.note": {
+      "src": "704bfb39",
+      "text": "Crítico en tu golpe. El más comprado en las partidas largas (73% lo tienen): victoria 59,5% (su media: 53,2%)."
+    },
+    "heroes.marci.solo.items.3.note": {
+      "src": "a020a50b",
+      "text": "Antigüedad. Crítico con ralentización, armadura y alcance. Victoria 62,7% en partidas largas."
+    },
+    "heroes.marci.solo.items.4.note": {
+      "src": "585f6ef8",
+      "text": "Robo de vida para aguantar el final. Victoria 60,4% en 389 partidas largas."
+    },
+    "heroes.marci.solo.items.5.note": {
+      "src": "2f40772d",
+      "text": "Antigüedad. +40 de Fuerza y pisotea a los enemigos. Victoria 70,0%, pero con pocas partidas."
+    },
+    "heroes.marci.solo.items.6.note": {
+      "src": "f325e962",
+      "text": "Antigüedad. +75 al atributo principal. Victoria 63,6%, con pocas partidas."
+    },
+    "heroes.marci.solo.souvenirs.cape.note": {
+      "src": "7f5717e5",
+      "text": "Cada ataque da velocidad y evasión durante 6s, sin límite de velocidad. Mejor hacia el final de la partida."
+    },
+    "heroes.marci.solo.souvenirs.cutlass.note": {
+      "src": "785259e5",
+      "text": "Cada 10s, el siguiente ataque causa 35 + 150% de la Fuerza y corta en un área enorme. Opción de reserva sugerida por la guía."
+    },
+    "heroes.marci.solo.souvenirs.porter.note": {
+      "src": "cf51f0f8",
+      "text": "[[a:marci_grapple_dc|Dispose]] agarra a todos a 250 del objetivo y los arroja, +20 de daño por enemigo. Ningún sitio la recomienda."
+    },
+    "heroes.marci.solo.souvenirs.prowlers.note": {
+      "src": "3e3dae31",
+      "text": "Atraviesas unidades, +20% de velocidad y dejas un rastro que causa daño. Mejor hacia el final de la partida."
+    },
+    "heroes.marci.solo.souvenirs.sash.note": {
+      "src": "2f8a5ee5",
+      "text": "[[a:marci_bodyguard_dc|Bodyguard]] se vuelve un aura (400) con un escudo repartido entre todos los cercanos. Ayuda más al equipo que a ti. Debilitada el 5/12."
+    },
+    "heroes.marci.solo.souvenirs.skip.note": {
+      "src": "22da798d",
+      "text": "Ningún sitio las indica para Marci: sáltalas."
+    },
+    "heroes.marci.solo.souvenirs.springstep.note": {
+      "src": "e9461b59",
+      "text": "Con 1 punto en [[a:marci_unleash|Unleash]], aterrizar de [[a:marci_companion_run|Rebound]] da un combo de Furia al 50%. Con [[a:marci_unleash|Unleash]] activo, +3s de duración."
+    },
+    "heroes.marci.solo.souvenirs.tachi.note": {
+      "src": "51314fa4",
+      "text": "Los ataques acumulan sangrado (4% del daño por segundo durante 7s). Mejor hacia el final de la partida."
+    },
+    "heroes.marci.solo.souvenirs.tempest.note": {
+      "src": "2dfd158e",
+      "text": "[[a:marci_unleash|Unleash]] en nivel 1 y +1 nivel máximo. Cada pulso que acierta quita 2s a las demás recargas. Es la inicial de dotacounterpick."
+    },
+    "heroes.marci.solo.why": {
+      "src": "2777da8b",
+      "text": "Cambia el escudo del equipo por más daño y robo de vida tuyos: [[i:Slippers of the Abyss|Slippers of the Abyss]] y [[i:Daedalus|Daedalus]] temprano, y [[a:marci_bodyguard_dc|Bodyguard]] pensado para ti."
+    },
     "heroes.marci.souvenirs.cape.note": {
       "src": "7f5717e5",
       "text": "Cada ataque da velocidad y evasión durante 6s, sin límite de velocidad. Mejor hacia el final de la run."
@@ -1968,6 +2680,50 @@
     "heroes.mars.skills.3": {
       "src": "685bac9b",
       "text": "[[a:mars_arena_of_blood_dc|Arena Of Blood]] siempre que el nivel lo permita"
+    },
+    "heroes.mars.solo.souvenirs.boomstick.note": {
+      "src": "7cae81bc",
+      "text": "[[a:mars_spear_dc|Spear of Mars]] explota al final del recorrido: 150% del daño en 600 y empuja. Cada Capitán ensartado explota."
+    },
+    "heroes.mars.solo.souvenirs.circlet.note": {
+      "src": "3b0bc373",
+      "text": "La curación se vuelve daño mágico alrededor (75%, radio 450), y la regeneración cuenta: la de [[a:mars_arena_of_blood_dc|Arena Of Blood]] (80 a 160) se vuelve daño. Elección para el final."
+    },
+    "heroes.mars.solo.souvenirs.colosseum.note": {
+      "src": "9b84b7f6",
+      "text": "[[a:mars_arena_of_blood_dc|Arena Of Blood]] con 2 murallas, cada una con sus lanzas; dentro de las dos, los bonos se suman en ti. Inicial de dotacounterpick."
+    },
+    "heroes.mars.solo.souvenirs.cutlass.note": {
+      "src": "fce7616f",
+      "text": "Siguiente ataque con 35 + 150% de la Fuerza y hendidura enorme, cada 10s. Opción de reserva sugerida por la guía."
+    },
+    "heroes.mars.solo.souvenirs.pole.note": {
+      "src": "d9a555bf",
+      "text": "Bloquea 20 de daño físico por ataque y te disipa cada 600 de daño recibido. Elección común de la guía."
+    },
+    "heroes.mars.solo.souvenirs.rebuke.note": {
+      "src": "bffca1be",
+      "text": "[[a:mars_gods_rebuke_dc|God's Rebuke]] teletransporta a Mars hasta el objetivo y golpea delante y detrás de él."
+    },
+    "heroes.mars.solo.souvenirs.saw.note": {
+      "src": "d28dca2f",
+      "text": "Cada hechizo hace girar cuchillas: 100 + 10× la armadura de daño puro en 325. Recibir ataques da hasta 10 de armadura."
+    },
+    "heroes.mars.solo.souvenirs.skip.note": {
+      "src": "4a8223a6",
+      "text": "Ningún sitio las indica para Mars: sáltalas."
+    },
+    "heroes.mars.solo.souvenirs.snowball.note": {
+      "src": "5cb06450",
+      "text": "Los enemigos a 350 quedan ralentizados y reciben 10% más de daño físico; ataques con probabilidad de crítico. Mejor hacia el final."
+    },
+    "heroes.mars.solo.souvenirs.standard.note": {
+      "src": "0d823541",
+      "text": "En [[a:mars_bulwark_dc|Bulwark]], 4 soldados invulnerables golpean con tu ataque + 75, empujan y ralentizan: daño tuyo mientras aguantas."
+    },
+    "heroes.mars.solo.why": {
+      "src": "0c584b72",
+      "text": "Agrega [[s:Tiara da Onisciência|Circlet of the Omniscience]]: la regeneración de [[a:mars_arena_of_blood_dc|Arena Of Blood]] se vuelve daño alrededor de ti. Los objetos ya son vida y daño para Mars."
     },
     "heroes.mars.souvenirs.boomstick.note": {
       "src": "7cae81bc",
@@ -2065,6 +2821,50 @@
       "src": "ddb33f6e",
       "text": "[[a:mirana_solar_flare|Solar Flare]] en nivel 1 si tienes [[s:Sunburst Quiver|Sunburst Quiver]]"
     },
+    "heroes.mirana.solo.souvenirs.beacon.note": {
+      "src": "f2a20ed3",
+      "text": "Cada 3 hechizos, suelta 2 torres a tu alrededor. Opción de reserva sugerida por la guía."
+    },
+    "heroes.mirana.solo.souvenirs.cape.note": {
+      "src": "be188c60",
+      "text": "Cada ataque da 6% de velocidad y 3% de evasión durante 6s, sin límite de velocidad. Mejor hacia el final de la run."
+    },
+    "heroes.mirana.solo.souvenirs.fletching.note": {
+      "src": "b9109e34",
+      "text": "Matar a un Capitán o jefe con [[a:mirana_arrow|Sacred Arrow]] da +4% de daño permanente a la flecha (la guía aún dice 2%)."
+    },
+    "heroes.mirana.solo.souvenirs.glaive.note": {
+      "src": "6699a816",
+      "text": "La 3ª mejor para empezar (dotacounterpick): tus ataques lanzan glaives que rebotan 3 veces entre enemigos a hasta 500."
+    },
+    "heroes.mirana.solo.souvenirs.saddle.note": {
+      "src": "fa979afe",
+      "text": "Eres inmune al daño y a los efectos negativos durante [[a:mirana_leap|Leap]] y, al aterrizar, ganas invisibilidad y 20% de resistencia mágica."
+    },
+    "heroes.mirana.solo.souvenirs.sidegun.note": {
+      "src": "fbe4ca9c",
+      "text": "Un tirador extra ataca con tu ataque cada 1,5s. Recomendado al inicio y al final de la run."
+    },
+    "heroes.mirana.solo.souvenirs.skip-solo.note": {
+      "src": "f078d6fa",
+      "text": "Sáltalas todas: ningún sitio las recomienda para Mirana."
+    },
+    "heroes.mirana.solo.souvenirs.starcaller.note": {
+      "src": "69f80f80",
+      "text": "[[a:mirana_starfall_dc|Starstorm]] se vuelve canalizada a hasta 800 de distancia: un meteoro cada 0,25s durante hasta 4s."
+    },
+    "heroes.mirana.solo.souvenirs.sunburst.note": {
+      "src": "a87f276a",
+      "text": "La mejor para empezar. [[a:mirana_solar_flare|Solar Flare]] en el nivel 1 y +1 nivel: más daño y vel. de ataque para ti y la mitad del bono de la Aljaba."
+    },
+    "heroes.mirana.solo.souvenirs.tachi.note": {
+      "src": "51314fa4",
+      "text": "Los ataques acumulan sangrado (4% del daño por segundo durante 7s). Mejor hacia el final de la run."
+    },
+    "heroes.mirana.solo.why": {
+      "src": "b5e9b50a",
+      "text": "Suma [[s:Glaive de Noiteprata|Nightsilver Glaive]], que reparte tus ataques, y centra los consejos en tu daño; los objetos y las habilidades siguen igual."
+    },
     "heroes.mirana.souvenirs.beacon.note": {
       "src": "f2a20ed3",
       "text": "Cada 3 hechizos, suelta 2 torretas alrededor. Opción de reserva sugerida por la guía."
@@ -2156,6 +2956,10 @@
     "heroes.muerta.skills.3": {
       "src": "cf44386e",
       "text": "[[a:muerta_pierce_the_veil|Pierce the Veil]] en nivel 1 si tienes [[s:Mortalha da Caminhante do Véu|Veilwalker's Shroud]]"
+    },
+    "heroes.muerta.solo.why": {
+      "src": "fc9b478b",
+      "text": "La build del equipo ya es la más fuerte para ti: todo en ella es daño y vida para tu Muerta."
     },
     "heroes.muerta.souvenirs.charm.note": {
       "src": "2156c984",
@@ -2261,6 +3065,86 @@
       "src": "838ba233",
       "text": "[[a:oracle_false_promise_dc|False Promise]] siempre que puedas (nivel 1 con los Manuscripts)"
     },
+    "heroes.oracle.solo.augments": {
+      "src": "258af6d4",
+      "text": "La guía no da un orden por fase. Para pegar más: daño de [[a:oracle_purifying_flames_dc|Purifying Flames]] (90 a 225) o niveles extra, daño de [[a:oracle_fortunes_end_dc|Fortune's End]] y recarga de [[a:oracle_false_promise_dc|False Promise]] (más acumulaciones de los Manuscripts)."
+    },
+    "heroes.oracle.solo.items.0.note": {
+      "src": "fd17227b",
+      "text": "Antigüedad. 20% de reducción de recarga: más Llamas y Falsas promesas. Empieza por [[i:Quickening Charm|Quickening Charm]]. Victoria 69,1%."
+    },
+    "heroes.oracle.solo.items.1.note": {
+      "src": "690653aa",
+      "text": "Antigüedad. +30 a todo, 15% de amplificación de hechizos y 30% de resistencia a efectos. La mayor victoria de Oracle: 74,7%."
+    },
+    "heroes.oracle.solo.items.2.note": {
+      "src": "5569edf6",
+      "text": "Antigüedad. Vida, regeneración, +200 de alcance de hechizos y un empujón para escapar. Victoria 72,0%."
+    },
+    "heroes.oracle.solo.items.3.note": {
+      "src": "54daa688",
+      "text": "Antigüedad. +10 de armadura, 25% de resistencia mágica y una barrera de 550 sobre ti. Victoria 68,5%."
+    },
+    "heroes.oracle.solo.items.4.note": {
+      "src": "317e5013",
+      "text": "El objeto más comprado en las partidas largas (60%): recarga, vida y maná. Victoria 63,6%."
+    },
+    "heroes.oracle.solo.items.5.note": {
+      "src": "a6b5b07f",
+      "text": "Antigüedad. Para ti: 30% de resistencia mágica, vida y barreras al recibir golpes. El escudo del equipo es un extra. Victoria 71,6%."
+    },
+    "heroes.oracle.solo.items.6.note": {
+      "src": "d5e87bd6",
+      "text": "Antigüedad. +15% de daño de hechizos y +35 de Inteligencia (más daño del Bastón). Sin cifras para Oracle."
+    },
+    "heroes.oracle.solo.items.7.note": {
+      "src": "2fce97a0",
+      "text": "Para cerrar: ciclón sobre ti para esquivar el golpe fuerte. Victoria 64,4%."
+    },
+    "heroes.oracle.solo.souvenirs.bell.note": {
+      "src": "2abf9e96",
+      "text": "Cada hechizo llama a una Ranita, pero casi todo va a los aliados. En ti: 8% de amplificación de hechizos y una curación pequeña."
+    },
+    "heroes.oracle.solo.souvenirs.favor.note": {
+      "src": "e8cebdc7",
+      "text": "dotacounterpick dice que sirve para casi cualquier héroe, si aparece."
+    },
+    "heroes.oracle.solo.souvenirs.gem.note": {
+      "src": "6562396d",
+      "text": "Tu maná se vuelve barrera contra todo daño y los hechizos devuelven maná. Te mantiene vivo; sin cifras para Oracle."
+    },
+    "heroes.oracle.solo.souvenirs.manuscripts.note": {
+      "src": "c3637bde",
+      "text": "[[a:oracle_false_promise_dc|False Promise]] en nivel 1. Lánzala sobre ti: cuando termina, +22,5% de daño y velocidad hasta el final de la fase, acumulable."
+    },
+    "heroes.oracle.solo.souvenirs.mask.note": {
+      "src": "bf042eb6",
+      "text": "Quieto 0,5s sin atacar ni lanzar, te curas 4% de la vida por segundo. Curación tuya, pero te saca de la pelea."
+    },
+    "heroes.oracle.solo.souvenirs.scion.note": {
+      "src": "308a536c",
+      "text": "[[a:skywrath_mage_arcane_bolt|Arcane Bolt]] automático cada 1,2s al enemigo más cercano (25 + 150% de la Inteligencia). Daño tuyo sin depender de nadie."
+    },
+    "heroes.oracle.solo.souvenirs.skip-solo.note": {
+      "src": "85a1598f",
+      "text": "Sáltate todas estas: por lo general no valen la pena, según dotacounterpick."
+    },
+    "heroes.oracle.solo.souvenirs.spark.note": {
+      "src": "f954b45d",
+      "text": "Cada uno de tus otros hechizos también lanza [[a:oracle_purifying_flames_dc|Purifying Flames]] (90% del efecto): más daño tuyo con cada hechizo. Segunda indicada por la guía."
+    },
+    "heroes.oracle.solo.souvenirs.threads.note": {
+      "src": "0fc1766f",
+      "text": "[[a:oracle_fates_edict_dc|Fate's Edict]] en ti: el 300% del daño evitado vuelve como daño mágico alrededor (radio 900). Solo rinde si recibes golpes."
+    },
+    "heroes.oracle.solo.souvenirs.wheel.note": {
+      "src": "1d19b49b",
+      "text": "[[a:oracle_fortunes_end_dc|Fortune's End]] con 35% de probabilidad de crítico de 400% en todos los que alcanza: casi duplica su daño medio. Sin tasa de victoria."
+    },
+    "heroes.oracle.solo.why": {
+      "src": "40d681a5",
+      "text": "[[a:oracle_false_promise_dc|False Promise]] en ti para acumular daño, [[s:Cajado do Descendente|Staff of the Scion]] y Rueda de la Fortuna para pegar solo, y [[i:Trident|Trident]] temprano en lugar de [[i:Telescope|Telescope]]."
+    },
     "heroes.oracle.souvenirs.bell.note": {
       "src": "97c1a400",
       "text": "Un hechizo o buff en un aliado invoca un Sapito durante 10s que toca una canción cada 2s. Pick de mitad y final de run."
@@ -2352,6 +3236,74 @@
     "heroes.sb.skills.3": {
       "src": "40096f42",
       "text": "[[a:spirit_breaker_nether_strike_dc|Nether Strike]] siempre que puedas (nivel 1 con [[s:Planeshifting Gauntlets|Planeshifting Gauntlets]])"
+    },
+    "heroes.sb.solo.items.0.note": {
+      "src": "3f30b574",
+      "text": "Antigüedad. +35 de daño y de Fuerza; el activo atrae y daña a los enemigos alrededor."
+    },
+    "heroes.sb.solo.items.1.note": {
+      "src": "7ab4d5b5",
+      "text": "Antigüedad. Atributos, daño, velocidad y 30% de resistencia a efectos. El más comprado: 47,1% (media 40,1%)."
+    },
+    "heroes.sb.solo.items.2.note": {
+      "src": "9b2b9d3a",
+      "text": "Antigüedad. 30% de resistencia mágica, vida, armadura y barrera cuando recibes golpes. Victoria 56,7% (pocas partidas)."
+    },
+    "heroes.sb.solo.items.3.note": {
+      "src": "beb96a06",
+      "text": "Ciclón sobre ti mismo para escapar. Victoria 51,1% en 348 partidas largas (su media 40,1%)."
+    },
+    "heroes.sb.solo.items.4.note": {
+      "src": "0f4c211a",
+      "text": "Antigüedad. +10 de armadura, 25% de resistencia mágica y barrera sobre ti. Victoria 52,5% (pocas partidas)."
+    },
+    "heroes.sb.solo.items.5.note": {
+      "src": "aceffe6a",
+      "text": "Antigüedad cara: vida, armadura, evasión y quemadura alrededor. Victoria 53,7% (pocas partidas)."
+    },
+    "heroes.sb.solo.souvenirs.cape.note": {
+      "src": "43d53af9",
+      "text": "Cada ataque da velocidad y evasión durante unos segundos, acumulable. Mejor hacia el final de la partida."
+    },
+    "heroes.sb.solo.souvenirs.claws.note": {
+      "src": "def5a9a6",
+      "text": "Cada 350 de distancia recorrida, causa el 60% del daño de ataque alrededor (radio 300). Indicada por la guía."
+    },
+    "heroes.sb.solo.souvenirs.dice.note": {
+      "src": "dc55151f",
+      "text": "[[a:spirit_breaker_greater_bash_dc|Greater Bash]] te cura con parte del daño y puede volver a golpear al mismo objetivo. Tu sustento sin curandero."
+    },
+    "heroes.sb.solo.souvenirs.gauntlets.note": {
+      "src": "1fefc755",
+      "text": "La mejor para empezar. [[a:spirit_breaker_nether_strike_dc|Nether Strike]] en nivel 1 y +1 nivel; después de él, 6s etéreo atacando y corriendo más rápido."
+    },
+    "heroes.sb.solo.souvenirs.prowlers.note": {
+      "src": "3fccb154",
+      "text": "Siempre en fase, más velocidad, y quien pisa tu rastro recibe daño. Mejor hacia el final de la partida."
+    },
+    "heroes.sb.solo.souvenirs.regalia.note": {
+      "src": "0e5e9b73",
+      "text": "Al moverte con [[a:spirit_breaker_bulldoze|Bulldoze]], dejas Clones espirituales que dan un [[a:spirit_breaker_greater_bash_dc|Greater Bash]] más débil a quien se acerca."
+    },
+    "heroes.sb.solo.souvenirs.runes.note": {
+      "src": "8240cd0b",
+      "text": "Una runa de poder al inicio de cada fase y cada 50s. Mejor hacia el final de la partida."
+    },
+    "heroes.sb.solo.souvenirs.skip.note": {
+      "src": "85a1598f",
+      "text": "Sáltate todas estas: por lo general no valen la pena, según dotacounterpick."
+    },
+    "heroes.sb.solo.souvenirs.voodoo.note": {
+      "src": "4f4af47d",
+      "text": "Usar la ulti invoca un [[a:witch_doctor_death_ward|Death Ward]] durante 7s. Opción de reserva indicada por la guía."
+    },
+    "heroes.sb.solo.souvenirs.whistle.note": {
+      "src": "2f197336",
+      "text": "[[a:spirit_breaker_charge_of_darkness_dc|Charge of Darkness]] se vuelve a lanzar sola hacia el enemigo más lejano, hasta 2 veces, si hay maná. Primera indicada por la guía."
+    },
+    "heroes.sb.solo.why": {
+      "src": "d2167e51",
+      "text": "Pone [[i:Trident|Trident]] justo después de [[i:Havoc Hammer|Havoc Hammer]] (daño, velocidad y resistencia para ti) y [[s:Heavy Dice|Heavy Dice]] como núcleo, para curarte golpeando."
     },
     "heroes.sb.souvenirs.cape.note": {
       "src": "43d53af9",
@@ -2448,6 +3400,10 @@
     "heroes.snap.skills.3": {
       "src": "b8e55d94",
       "text": "[[a:snapfire_mortimer_kisses|Mortimer Kisses]] siempre que puedas (nivel 1 con [[s:Canhão Automático|Autocannon]])"
+    },
+    "heroes.snap.solo.why": {
+      "src": "600fb3d3",
+      "text": "La build del equipo ya es la más fuerte para ti: todo en ella es daño de ataque y robo de vida para tu Snapfire."
     },
     "heroes.snap.souvenirs.autocannon.note": {
       "src": "9b4fe355",
@@ -2552,6 +3508,42 @@
     "heroes.sniper.skills.3": {
       "src": "b020f2a6",
       "text": "[[a:sniper_assassinate_dc|Assassinate]] siempre que puedas (nivel 1 con [[s:Mira de Treinamento|Training Scope]])"
+    },
+    "heroes.sniper.solo.items.0.note": {
+      "src": "82ee7068",
+      "text": "Antigüedad. +400 de alcance. Guarda [[i:Enchanted Quiver|Enchanted Quiver]] y [[i:Dragon Lance|Dragon Lance]] para ella. Victoria 58,3% en 856 partidas largas."
+    },
+    "heroes.sniper.solo.items.1.note": {
+      "src": "63149b66",
+      "text": "Antigüedad. +60 de daño y 22% de robo de vida: te mantiene vivo. Victoria 61,3%. El activo te silencia."
+    },
+    "heroes.sniper.solo.items.2.note": {
+      "src": "58e35ec2",
+      "text": "Antigüedad. +60 de velocidad de ataque, 30% de evasión y 6 de armadura. Segunda de la guía."
+    },
+    "heroes.sniper.solo.items.3.note": {
+      "src": "ae942d42",
+      "text": "Antigüedad. Las botas más usadas por Sniper al final (21%). Victoria 55,4% en 1.247 partidas."
+    },
+    "heroes.sniper.solo.items.4.note": {
+      "src": "2db656c0",
+      "text": "Antigüedad. +45 de daño y 20% de robo de vida por ataque. Victoria 61,0%. Entra en lugar de [[i:Telescope|Telescope]]."
+    },
+    "heroes.sniper.solo.items.5.note": {
+      "src": "dd675056",
+      "text": "Victoria 56,5% en más de 1.200 partidas largas."
+    },
+    "heroes.sniper.solo.items.6.note": {
+      "src": "8a369b3e",
+      "text": "Escape y recuperación para ti al final de la partida. Victoria 57,8%."
+    },
+    "heroes.sniper.solo.items.7.note": {
+      "src": "614e1375",
+      "text": "Antigüedad. 20% menos recarga para [[a:sniper_shrapnel|Shrapnel]] y [[a:sniper_assassinate_dc|Assassinate]]. Victoria 60,4%."
+    },
+    "heroes.sniper.solo.why": {
+      "src": "509cff40",
+      "text": "Cambia [[i:Telescope|Telescope]], que ayuda más al equipo, por robo de vida: [[i:Vindicator's Axe|Vindicator's Axe]] temprano y [[i:Paladin Sword|Paladin Sword]] para aguantar solo."
     },
     "heroes.sniper.souvenirs.ball.note": {
       "src": "5658655a",
@@ -2669,6 +3661,10 @@
       "src": "5a559272",
       "text": "Ulti ([[a:techies_land_mines|Proximity Mines]]) siempre que puedas; nivel 1 con [[s:Artilharia Bombástica|Bombastic Ordnance]]"
     },
+    "heroes.techies.solo.why": {
+      "src": "b0677327",
+      "text": "La build del equipo ya es la más fuerte para ti: todo en ella es daño, recarga y vida para tu Techies."
+    },
     "heroes.techies.souvenirs.beacon.note": {
       "src": "821b2a72",
       "text": "Elección de la guía: cada 3 hechizos, suelta 2 torretas a tu alrededor."
@@ -2768,6 +3764,10 @@
     "heroes.timber.skills.3": {
       "src": "c9ccd24b",
       "text": "Ulti ([[a:shredder_chakram|Chakram]]) siempre que puedas; nivel 1 con [[s:Serra Errática|Warped Saw]]"
+    },
+    "heroes.timber.solo.why": {
+      "src": "d0a28252",
+      "text": "La build del equipo ya es la más fuerte para ti: todo en ella es daño de hechizos, vida y escape para tu Timbersaw en primera línea."
     },
     "heroes.timber.souvenirs.barbed.note": {
       "src": "ce45422c",
@@ -2873,6 +3873,10 @@
       "src": "ff5bb405",
       "text": "Ulti ([[a:troll_warlord_battle_trance|Battle Trance]]) siempre que puedas; nivel 1 con [[s:Hypnotic Salts|Hypnotic Salts]]"
     },
+    "heroes.troll.solo.why": {
+      "src": "b40a9881",
+      "text": "La build del equipo ya es la más fuerte para ti: recuerdos y objetos son todos daño y vida para tu Troll."
+    },
     "heroes.troll.souvenirs.gatling.note": {
       "src": "3e602558",
       "text": "Elección flexible de la guía: +20 de velocidad de ataque por cada ataque, hasta 10 acumulaciones."
@@ -2977,6 +3981,10 @@
       "src": "fa844be8",
       "text": "Ulti ([[a:ursa_enrage|Enrage]]) siempre que puedas; nivel 1 con [[s:Rampage Paws|Rampage Paws]]"
     },
+    "heroes.ursa.solo.why": {
+      "src": "2bd43dd6",
+      "text": "La build del equipo ya es la más fuerte para ti: todo en ella es daño y vida para tu Ursa."
+    },
     "heroes.ursa.souvenirs.claws.note": {
       "src": "99d9d10f",
       "text": "[[a:ursa_earthshock|Earthshock]] aplica una acumulación de [[a:ursa_fury_swipes_dc|Fury Swipes]] y daño mágico extra, con 30% de robo de vida por hechizo."
@@ -3076,6 +4084,110 @@
     "heroes.veno.skills.3": {
       "src": "16ce7774",
       "text": "Ulti siempre que puedas (nivel 1 con [[s:Spiteblood Gland|Spiteblood Gland]])"
+    },
+    "heroes.veno.solo.items.0.note": {
+      "src": "33f13532",
+      "text": "Antigüedad. +15% de daño de hechizos y +35 de Inteligencia. La de mayor victoria con él: 67,4%."
+    },
+    "heroes.veno.solo.items.1.note": {
+      "src": "1788ba5a",
+      "text": "Antigüedad. Para ti: +10 de armadura, resistencia mágica y un escudo de 550 con invisibilidad. Victoria 65,9%."
+    },
+    "heroes.veno.solo.items.2.note": {
+      "src": "c627fc34",
+      "text": "Antigüedad. Botas para ti: +175 de vida, regeneración, +200 de alcance de hechizos y empujón para escapar."
+    },
+    "heroes.veno.solo.items.3.note": {
+      "src": "7432585f",
+      "text": "Antigüedad. Atributos, +15% de daño de hechizos y resistencia a efectos. La más comprada en las victorias (59,8%)."
+    },
+    "heroes.veno.solo.items.4.note": {
+      "src": "b94e08ac",
+      "text": "Más daño mágico en tus ataques; victoria 61,3% con él."
+    },
+    "heroes.veno.solo.items.5.note": {
+      "src": "d5222e8f",
+      "text": "Objeto fuerte en las partidas largas: victoria 59,1% con él."
+    },
+    "heroes.veno.solo.items.6.note": {
+      "src": "24639a8c",
+      "text": "Antigüedad. Robo de vida en los ataques y en los hechizos para aguantar el final. Victoria 60,0% (pocas partidas)."
+    },
+    "heroes.veno.solo.skillNote": {
+      "src": "2efd5bc5",
+      "text": "Orden de dotacounterpick ([[a:venomancer_snakekiss|Snakekiss]] primero). Si juegas solo, lánzatela a ti: vel. de ataque y curación con cada ataque tuyo y de las guardas."
+    },
+    "heroes.veno.solo.skills.0": {
+      "src": "9d3fe6fe",
+      "text": "[[a:venomancer_snakekiss|Snakekiss]] al máximo primero (lánzatela a ti mismo)"
+    },
+    "heroes.veno.solo.skills.1": {
+      "src": "d6f23472",
+      "text": "Luego [[a:venomancer_plague_ward|Plague Ward]]"
+    },
+    "heroes.veno.solo.skills.2": {
+      "src": "58a2c8e0",
+      "text": "Al final [[a:venomancer_venomous_gale|Venomous Gale]] (nunca al máximo primero)"
+    },
+    "heroes.veno.solo.skills.3": {
+      "src": "16ce7774",
+      "text": "Ulti siempre que puedas (nivel 1 con [[s:Spiteblood Gland|Spiteblood Gland]])"
+    },
+    "heroes.veno.solo.souvenirs.beacon.note": {
+      "src": "9937f2db",
+      "text": "La mejor para empezar. Cada 3 hechizos, caen 2 torres que disparan misiles durante 9s; el daño crece con tu Inteligencia."
+    },
+    "heroes.veno.solo.souvenirs.bell.note": {
+      "src": "8a614cc9",
+      "text": "Cada hechizo llama a una ranita que canta: daño, velocidad o curación. Buena parte del efecto va al equipo."
+    },
+    "heroes.veno.solo.souvenirs.circlet.note": {
+      "src": "a9ac9aae",
+      "text": "3.ª para más tarde: cada curación tuya se vuelve daño mágico alrededor (75%, radio 450). Lánzate [[a:venomancer_snakekiss|Snakekiss]] a ti."
+    },
+    "heroes.veno.solo.souvenirs.gorgon.note": {
+      "src": "7d0c2309",
+      "text": "2.ª para más tarde: el maná se vuelve escudo contra todo daño y tus hechizos devuelven maná. Más Inteligencia para las torres."
+    },
+    "heroes.veno.solo.souvenirs.hellchains.note": {
+      "src": "7098ddea",
+      "text": "Elección de la guía en el grupo principal: los enemigos con efecto negativo reparten el 15% del daño que causas."
+    },
+    "heroes.veno.solo.souvenirs.locket.note": {
+      "src": "458fefe5",
+      "text": "Hecha para el equipo: revienta el veneno con ataques de aliados bajo [[a:venomancer_snakekiss|Snakekiss]]. Jugando solo, vale menos."
+    },
+    "heroes.veno.solo.souvenirs.miasma.note": {
+      "src": "8410d9ca",
+      "text": "Un enemigo con [[a:venomancer_venomous_gale|Venomous Gale]] que muere suelta un anillo de veneno (−15% de resistencia mágica). Ninguna fuente la destaca."
+    },
+    "heroes.veno.solo.souvenirs.pincer.note": {
+      "src": "96a3c392",
+      "text": "Elección de la guía en el grupo flexible: los enemigos envenenados explotan al morir."
+    },
+    "heroes.veno.solo.souvenirs.scion.note": {
+      "src": "ad295c61",
+      "text": "Un proyectil arcano cada 1,2s al enemigo más cercano (25 + 150% de la Inteligencia). Daño que no depende de nadie."
+    },
+    "heroes.veno.solo.souvenirs.sidegun.note": {
+      "src": "54e0d3ef",
+      "text": "Buena en casi cualquier héroe y la 1.ª para más tarde (dotacounterpick): un tirador extra ataca con tu ataque cada 1,5s."
+    },
+    "heroes.veno.solo.souvenirs.skip-solo.note": {
+      "src": "f4628cc2",
+      "text": "Ninguna fuente las indica para Venomancer, y la Piedrita y [[s:Unicycle|Unicycle]] casi nunca valen la pena. Sáltate todas estas."
+    },
+    "heroes.veno.solo.souvenirs.spite.note": {
+      "src": "f0ff42a1",
+      "text": "[[a:venomancer_noxious_plague|Noxious Plague]] en nivel 1 y +1 nivel. Recibes 20% menos daño de quien tiene la plaga y le devuelves la plaga a quien te golpea fuerte."
+    },
+    "heroes.veno.solo.souvenirs.urn.note": {
+      "src": "431e1dc8",
+      "text": "Junta las Guardas de plaga a hasta 200 en una más grande (110% de la vida y del daño sumados), con duración renovada."
+    },
+    "heroes.veno.solo.why": {
+      "src": "21d78826",
+      "text": "Cambia las botas de aura y la varita para salvar aliados por daño de hechizos y defensa para ti, y usa [[a:venomancer_snakekiss|Snakekiss]] sobre ti mismo."
     },
     "heroes.veno.souvenirs.beacon.note": {
       "src": "5385ca70",
@@ -3185,6 +4297,10 @@
       "src": "9dc3fafd",
       "text": "Ulti siempre que puedas (nivel 1 con [[s:Dimensional Blade|Dimensional Blade]] o [[s:Aether Echoes|Aether Echoes]])"
     },
+    "heroes.void.solo.why": {
+      "src": "860a7089",
+      "text": "La build del equipo ya es la más fuerte para ti: todo en ella es daño y vida para Void Spirit."
+    },
     "heroes.void.souvenirs.cutlass.note": {
       "src": "f6364bf2",
       "text": "Elección de la guía en el grupo flexible: cada 10s, un ataque fuerte con corte en área."
@@ -3289,6 +4405,94 @@
       "src": "a476cf22",
       "text": "Ulti siempre que puedas; con [[s:Prisma Dispersor|Scattering Prism]], úsala en ti misma"
     },
+    "heroes.wr.solo.items.0.note": {
+      "src": "5afb806a",
+      "text": "Antigüedad. Empieza por las botas; victoria 62,6% con ellas."
+    },
+    "heroes.wr.solo.items.1.note": {
+      "src": "2c8b29cf",
+      "text": "Antigüedad. La de mayor victoria (66,3%): ataque que empuja y, cada 4s, un disparo largo que no falla."
+    },
+    "heroes.wr.solo.items.2.note": {
+      "src": "d1f44624",
+      "text": "Antigüedad. [[i:Kaya|Kaya]], [[i:Sange and Yasha|Sange and Yasha]] juntas; victoria 60,6%."
+    },
+    "heroes.wr.solo.items.3.note": {
+      "src": "a3798e59",
+      "text": "Antigüedad. Menos recarga en los hechizos; victoria 62,0%, por encima de [[i:Watcher's Gaze|Watcher's Gaze]]."
+    },
+    "heroes.wr.solo.items.4.note": {
+      "src": "e9daa7fc",
+      "text": "Antigüedad. Robo de vida por ataque y por hechizo: sin equipo, es lo que te cura. Victoria 58,4%."
+    },
+    "heroes.wr.solo.items.5.note": {
+      "src": "57906cfd",
+      "text": "Antigüedad. Petrifica en cono y +25% de daño físico recibido; atraviesa la armadura de Cogliacci. Victoria 56,2%."
+    },
+    "heroes.wr.solo.items.6.note": {
+      "src": "6d277626",
+      "text": "Sustento para el final; el objeto común más comprado en las victorias largas (57,5%)."
+    },
+    "heroes.wr.solo.skills.0": {
+      "src": "a481773c",
+      "text": "[[a:windrunner_windrun_dc|Windrun]] al máximo primero: esquiva todo ataque físico y, con [[s:Flechetes Afiados|Bladed Fletchettes]], cada esquiva se vuelve una flecha"
+    },
+    "heroes.wr.solo.skills.1": {
+      "src": "19eae1e6",
+      "text": "Luego [[a:windrunner_powershot_dc|Powershot]]"
+    },
+    "heroes.wr.solo.skills.2": {
+      "src": "3c365e4e",
+      "text": "Al final [[a:windrunner_shackleshot_dc|Shackleshot]]"
+    },
+    "heroes.wr.solo.skills.3": {
+      "src": "a476cf22",
+      "text": "Ulti siempre que puedas; con [[s:Prisma Dispersor|Scattering Prism]], úsala sobre ti misma"
+    },
+    "heroes.wr.solo.souvenirs.beacon.note": {
+      "src": "b79a5128",
+      "text": "Elección de la guía en el grupo flexible: cada 3 hechizos, caen 2 torres que disparan misiles."
+    },
+    "heroes.wr.solo.souvenirs.fletch.note": {
+      "src": "c57ca20e",
+      "text": "En [[a:windrunner_windrun_dc|Windrun]], cada ataque esquivado vuelve como flecha (70% del ataque); el aura del equipo es un extra. Inicio y final en dotacounterpick."
+    },
+    "heroes.wr.solo.souvenirs.olympian.note": {
+      "src": "a600eca7",
+      "text": "La mejor para empezar en dotacounterpick: la mitad de los ataques suelta un rayo que salta hasta 6 enemigos."
+    },
+    "heroes.wr.solo.souvenirs.pincer.note": {
+      "src": "450fd4c3",
+      "text": "Para empezar (dotacounterpick): un efecto negativo envenena durante 6s, y el envenenado explota al morir (radio 400). Limpia oleadas."
+    },
+    "heroes.wr.solo.souvenirs.prism.note": {
+      "src": "c95a4696",
+      "text": "[[a:windrunner_focusfire_dc|Focus Fire]] sobre ti misma se vuelve un Torbellino en varios objetivos. En las builds ganadoras con él, la ulti hizo del 45% al 58% del daño."
+    },
+    "heroes.wr.solo.souvenirs.sidegun.note": {
+      "src": "4b840426",
+      "text": "Para más tarde (dotacounterpick): ataca sola con tu ataque cada 1,5s."
+    },
+    "heroes.wr.solo.souvenirs.sinew.note": {
+      "src": "ed5b8286",
+      "text": "[[a:windrunner_powershot_dc|Powershot]] gana daño permanente cuando un Élite, Capitán o jefe muere justo después del disparo. Solo para la build de Disparo poderoso."
+    },
+    "heroes.wr.solo.souvenirs.skip.note": {
+      "src": "53b630ae",
+      "text": "Ninguna fuente las indica para Windranger. Sáltate todas estas."
+    },
+    "heroes.wr.solo.souvenirs.tachi.note": {
+      "src": "c59b82ea",
+      "text": "Para más tarde (dotacounterpick) y elección de la guía: los ataques causan un sangrado acumulable."
+    },
+    "heroes.wr.solo.souvenirs.twine.note": {
+      "src": "2236d0c4",
+      "text": "Para empezar (dotacounterpick): cada objetivo de [[a:windrunner_shackleshot_dc|Shackleshot]] da +20% de daño durante 8s (un creep o un árbol vale el 10% de eso)."
+    },
+    "heroes.wr.solo.why": {
+      "src": "41b45e1e",
+      "text": "Casi la misma build de daño: entra [[s:Pinça do Rei|King's Pincer]] para limpiar las oleadas y [[i:Paladin Sword|Paladin Sword]] va antes, para que te cures sin depender del equipo."
+    },
     "heroes.wr.souvenirs.beacon.note": {
       "src": "b79a5128",
       "text": "Elección de la guía en el grupo flexible: cada 3 hechizos, caen 2 torretas que disparan misiles."
@@ -3330,8 +4534,8 @@
       "text": "100 Engranajes"
     },
     "meta.dataDate": {
-      "src": "f2537bda",
-      "text": "16 de diciembre de 2026"
+      "src": "a71cd2a9",
+      "text": "17 de diciembre de 2026"
     },
     "meta.note": {
       "src": "fc595747",
@@ -3554,7 +4758,7 @@
       "text": "Siguiente: **[[i:Arcanist's Armor|Arcanist's Armor]]**, para proteger al equipo."
     },
     "tips.bex.2.3": {
-      "src": "7bce19c6",
+      "src": "8ecec7c9",
       "text": "Siguiente: **[[i:Vermillion Robe|Vermillion Robe]]**."
     },
     "tips.bex.3": {
@@ -3626,7 +4830,7 @@
       "text": "Siguiente: **[[i:Vindicator's Axe|Vindicator's Axe]]**."
     },
     "tips.dawn.2.2": {
-      "src": "7bce19c6",
+      "src": "8ecec7c9",
       "text": "Siguiente: **[[i:Vermillion Robe|Vermillion Robe]]**."
     },
     "tips.dawn.2.3": {
@@ -4357,6 +5561,654 @@
       "src": "7324a42a",
       "text": "Dispara desde atrás con una ruta de escape abierta. Activa [[a:sniper_take_aim_dc|Take Aim]] solo con línea de tiro libre."
     },
+    "tips.solo.bex.0.0": {
+      "src": "00d83030",
+      "text": "Busca **[[s:Engorger's Orb|Engorger's Orb]]**: [[a:bex_howling_mass|The Howling Mass]] en nivel 1, y cada baja dentro de ella aumenta el área y la duración."
+    },
+    "tips.solo.bex.0.1": {
+      "src": "b8390182",
+      "text": "Con [[s:Engorger's Orb|Engorger's Orb]], rueda [[a:bex_howling_mass|The Howling Mass]] hacia dentro del grupo y mata lo que puedas: cada baja alarga la duración y el escudo te protege."
+    },
+    "tips.solo.bex.1": {
+      "src": "3dd04d22",
+      "text": "**[[s:Cajado do Descendente|Staff of the Scion]]** es el otro recuerdo núcleo: [[a:skywrath_mage_arcane_bolt|Arcane Bolt]] automático cada 1,2s."
+    },
+    "tips.solo.bex.2.0": {
+      "src": "ccc6db04",
+      "text": "Primera antigüedad: **[[i:Timeless Relic|Timeless Relic]]** (+15% de daño de hechizos)."
+    },
+    "tips.solo.bex.2.1": {
+      "src": "cd5f0e17",
+      "text": "Siguiente: **[[i:Spell Prism|Spell Prism]]** (20% menos recarga)."
+    },
+    "tips.solo.bex.2.2": {
+      "src": "ef5b07f9",
+      "text": "Siguiente: **[[i:Ristul's Devotion|Ristul's Devotion]]**: el aura te da robo de vida por hechizo y armadura, y te curas con tu propio daño."
+    },
+    "tips.solo.bex.2.3": {
+      "src": "8cd4ac67",
+      "text": "Siguiente: **[[i:Arcanist's Armor|Arcanist's Armor]]**: resistencia mágica y escudo para aguantar a los jefes."
+    },
+    "tips.solo.bex.2.4": {
+      "src": "8ecec7c9",
+      "text": "Siguiente: **[[i:Vermillion Robe|Vermillion Robe]]**."
+    },
+    "tips.solo.bex.3": {
+      "src": "60860ce5",
+      "text": "Sin un aliado al frente, ata [[a:bex_eldritch_grasp|Eldritch Grasp]] a un [[a:bex_cosmic_horrors_unit|Cosmic Horror]] cerca de los enemigos: cuenta como aliado y los tentáculos atraen al grupo hacia él."
+    },
+    "tips.solo.bex.4": {
+      "src": "1be45b80",
+      "text": "Usa [[a:bex_shriek|Shriek of Shuggoth]] mientras ruedas dentro de [[a:bex_howling_mass|The Howling Mass]]: se vuelve un área alrededor de ti, sin necesidad de apuntar."
+    },
+    "tips.solo.cm.0.0": {
+      "src": "06fcf8d8",
+      "text": "Busca **[[s:Farol Keen|Keen Beacon]]**: cada 3 hechizos caen 2 torres que disparan solas. Es el mejor para empezar y el daño es todo tuyo."
+    },
+    "tips.solo.cm.0.1": {
+      "src": "aa2c1e4b",
+      "text": "Con [[s:Farol Keen|Keen Beacon]], gasta hechizos sin parar: cada 3 sueltan 2 torres alrededor de ti."
+    },
+    "tips.solo.cm.1": {
+      "src": "baadcaed",
+      "text": "**[[s:Cajado do Descendente|Staff of the Scion]]** es el otro núcleo: dispara solo cada 1,2s y crece con tu Inteligencia."
+    },
+    "tips.solo.cm.2": {
+      "src": "af60cc96",
+      "text": "Con [[s:Gema da Górgona|Gorgon's Gem]], el maná aguanta el daño: no entres en una pelea difícil sin maná y lanza hechizos para recargar el escudo."
+    },
+    "tips.solo.cm.3.0": {
+      "src": "a21a71be",
+      "text": "Primera antigüedad: **[[i:Timeless Relic|Timeless Relic]]**, para daño de hechizos, vida e Inteligencia."
+    },
+    "tips.solo.cm.3.1": {
+      "src": "2c3ae737",
+      "text": "Siguiente: **[[i:Bloodstone|Bloodstone]]**, para curarte con tus propios hechizos."
+    },
+    "tips.solo.cm.3.2": {
+      "src": "af354cb0",
+      "text": "Siguiente: **[[i:Spell Prism|Spell Prism]]**: más hechizos, más torres del Faro."
+    },
+    "tips.solo.cm.3.3": {
+      "src": "f73fa821",
+      "text": "Siguiente: **[[i:Wind Waker|Wind Waker]]**. Úsalo sobre ti para escapar cuando te rodeen."
+    },
+    "tips.solo.cm.4": {
+      "src": "7877e3ce",
+      "text": "Con [[s:Casaco Ártico|Arctic Coat]], lanza [[a:crystal_maiden_freezing_field_dc|Freezing Field]] hasta a 800 y mueve el campo con el botón derecho, sin moverte de tu lugar."
+    },
+    "tips.solo.cm.5": {
+      "src": "47388af6",
+      "text": "Quédate detrás de la primera línea: las torres y el Bastón disparan solos desde lejos."
+    },
+    "tips.solo.dawn.0.0": {
+      "src": "f177dfe8",
+      "text": "Busca **[[s:Bateria Solar|Solar Battery]]**: [[a:dawnbreaker_luminosity_dc|Luminosity]] se vuelve activa por 25 de maná y, durante 5s, todo ataque es cargado y te cura."
+    },
+    "tips.solo.dawn.0.1": {
+      "src": "8efe85fa",
+      "text": "Con [[s:Bateria Solar|Solar Battery]], activa [[a:dawnbreaker_luminosity_dc|Luminosity]] al entrar en el grupo: 5s de ataques cargados que te curan."
+    },
+    "tips.solo.dawn.1.0": {
+      "src": "ed286f2a",
+      "text": "Busca también **[[s:Sunward Armor|Sunward Armor]]**: contraataca con [[a:dawnbreaker_fire_wreath|Starbreaker]] y el ataque cargado de [[a:dawnbreaker_luminosity_dc|Luminosity]] se vuelve un golpe en área."
+    },
+    "tips.solo.dawn.1.1": {
+      "src": "6df47c29",
+      "text": "Más hacia el final, **[[s:Tiara da Onisciência|Circlet of the Omniscience]]**: la curación de [[a:dawnbreaker_luminosity_dc|Luminosity]] y tu regeneración se vuelven daño alrededor."
+    },
+    "tips.solo.dawn.1.2": {
+      "src": "d657f39d",
+      "text": "Con [[s:Sunward Armor|Sunward Armor]], pelea en medio del grupo: cada ataque que recibes puede soltar un golpe de [[a:dawnbreaker_fire_wreath|Starbreaker]]."
+    },
+    "tips.solo.dawn.2": {
+      "src": "0edd9eb5",
+      "text": "Con [[s:Pulsar Explosion|Pulsar Explosion]], aterriza [[a:dawnbreaker_solar_guardian|Solar Guardian]] en medio de los enemigos: salen 8 martillos alrededor y [[a:dawnbreaker_break_of_dawn|Break of Dawn]] se llena durante 8s."
+    },
+    "tips.solo.dawn.3.0": {
+      "src": "161ac847",
+      "text": "Primera antigüedad: **[[i:Paladin Sword|Paladin Sword]]**, robo de vida para aguantar al frente."
+    },
+    "tips.solo.dawn.3.1": {
+      "src": "ec2650c1",
+      "text": "Siguiente: **[[i:Vindicator's Axe|Vindicator's Axe]]**."
+    },
+    "tips.solo.dawn.3.2": {
+      "src": "8ecec7c9",
+      "text": "Siguiente: **[[i:Vermillion Robe|Vermillion Robe]]**."
+    },
+    "tips.solo.dawn.3.3": {
+      "src": "7759b003",
+      "text": "Siguiente: **[[i:Sabatons of Mordiggian|Sabatons of Mordiggian]]**, el objeto con más victorias registradas en Dawnbreaker."
+    },
+    "tips.solo.dawn.4": {
+      "src": "2b19fba0",
+      "text": "Durante la canalización de [[a:dawnbreaker_solar_guardian|Solar Guardian]] eres inmune a efectos negativos: úsala cuando estés rodeada y aterriza aturdiendo a quien esté cerca."
+    },
+    "tips.solo.dawn.5": {
+      "src": "a2ed417b",
+      "text": "[[s:Pedrinha Antiga|Old Pebble]] quita velocidad de ataque en cada fase. La próxima vez, sáltala."
+    },
+    "tips.solo.dazzle.0.0": {
+      "src": "d466f1b2",
+      "text": "Busca **[[s:Hexbloom Orchid|Hexbloom Orchid]]**: es la base de tu daño. Ataca a quien tenga [[a:dazzle_poison_touch|Poison Touch]] para que el veneno salte a los vecinos."
+    },
+    "tips.solo.dazzle.0.1": {
+      "src": "30d0cb12",
+      "text": "Con [[s:Hexbloom Orchid|Hexbloom Orchid]], lanza [[a:dazzle_poison_touch|Poison Touch]] y ataca al mismo objetivo: 25% de probabilidad de +100 de daño y el veneno se esparce a 450."
+    },
+    "tips.solo.dazzle.1": {
+      "src": "c69234fb",
+      "text": "Con [[s:Tiara da Onisciência|Circlet of the Omniscience]], lanza [[a:dazzle_shadow_wave_dc|Shadow Wave]] en medio de los enemigos cuando pierdas vida: la curación sobre ti se vuelve daño alrededor."
+    },
+    "tips.solo.dazzle.2.0": {
+      "src": "0dac221f",
+      "text": "Primera antigüedad: **[[i:Spell Prism|Spell Prism]]**, para usar [[a:dazzle_poison_touch|Poison Touch]] y [[a:dazzle_shadow_wave_dc|Shadow Wave]] más veces."
+    },
+    "tips.solo.dazzle.2.1": {
+      "src": "cfc22e3f",
+      "text": "Siguiente: **[[i:Trident|Trident]]**: atributos, amplificación y velocidad de ataque para ti."
+    },
+    "tips.solo.dazzle.2.2": {
+      "src": "b8912194",
+      "text": "Siguiente: **[[i:Trickster Cloak|Trickster Cloak]]**: armadura, y el activo te da barrera e invisibilidad."
+    },
+    "tips.solo.dazzle.2.3": {
+      "src": "6decb13f",
+      "text": "Siguiente: **[[i:Watcher's Gaze|Watcher's Gaze]]**, que también ayuda contra la armadura de Cogliacci."
+    },
+    "tips.solo.dazzle.3": {
+      "src": "f1dbd802",
+      "text": "Guarda [[a:dazzle_shallow_grave|Shallow Grave]] para ti: úsala cuando baje la vida y sigue golpeando, porque no mueres mientras dura."
+    },
+    "tips.solo.ds.0.0": {
+      "src": "374119ae",
+      "text": "Busca **[[s:Espelho de Bolso|Pocket Mirror]]**: [[a:dark_seer_wall_of_replica_dc|Wall of Replica]] en nivel 1 y una ilusión tuya con cada hechizo."
+    },
+    "tips.solo.ds.0.1": {
+      "src": "b91f7be2",
+      "text": "Con [[s:Espelho de Bolso|Pocket Mirror]], no ahorres hechizos: cada uno crea una ilusión tuya que pelea durante 12s."
+    },
+    "tips.solo.ds.1": {
+      "src": "3b200a25",
+      "text": "**[[s:Cajado do Descendente|Staff of the Scion]]** es el otro recuerdo núcleo: daño automático cada 1,2s que crece con tu Inteligencia."
+    },
+    "tips.solo.ds.2.0": {
+      "src": "1b2ce575",
+      "text": "Primera antigüedad: **[[i:Spell Prism|Spell Prism]]**, para lanzar más hechizos y crear más ilusiones."
+    },
+    "tips.solo.ds.2.1": {
+      "src": "2b783327",
+      "text": "Siguiente: **[[i:Force Boots|Force Boots]]**, vida, regeneración y un escape."
+    },
+    "tips.solo.ds.2.2": {
+      "src": "451fdb4d",
+      "text": "Siguiente: **[[i:Timeless Relic|Timeless Relic]]**, +15% de daño de hechizos."
+    },
+    "tips.solo.ds.2.3": {
+      "src": "30196ae4",
+      "text": "Siguiente: **[[i:Arcanist's Armor|Arcanist's Armor]]**, para aguantar a los jefes."
+    },
+    "tips.solo.ds.3": {
+      "src": "668d85a8",
+      "text": "Si juegas solo, pon [[a:dark_seer_ion_shell|Ion Shell]] sobre ti y usa [[a:dark_seer_surge_dc|Surge]] en ti para entrar y salir de entre los enemigos."
+    },
+    "tips.solo.kotl.0.0": {
+      "src": "0841215c",
+      "text": "Busca **[[s:Wizard's Staff|Wizard's Staff]]**: [[a:keeper_of_the_light_spirit_form|Spirit Form]] en nivel 1 y daño alrededor de ti que crece con cada hechizo. Es la base de tu daño."
+    },
+    "tips.solo.kotl.0.1": {
+      "src": "4803783b",
+      "text": "Con [[s:Wizard's Staff|Wizard's Staff]], quédate en [[a:keeper_of_the_light_spirit_form|Spirit Form]] y no dejes de lanzar hechizos: cada uno aumenta el daño y el radio durante 6s."
+    },
+    "tips.solo.kotl.1": {
+      "src": "f1508f0f",
+      "text": "Si aparece **[[s:Farol Keen|Keen Beacon]]**, tómalo: las torretas pegan solas y crecen con tu Inteligencia."
+    },
+    "tips.solo.kotl.2.0": {
+      "src": "18362933",
+      "text": "Primera antigüedad: **[[i:Force Boots|Force Boots]]** (empieza por las botas)."
+    },
+    "tips.solo.kotl.2.1": {
+      "src": "ff092a9e",
+      "text": "Siguiente: **[[i:Spell Prism|Spell Prism]]**: menos recarga, más hechizos y más daño."
+    },
+    "tips.solo.kotl.2.2": {
+      "src": "ae25af2c",
+      "text": "Siguiente: **[[i:Trickster Cloak|Trickster Cloak]]**: armadura, resistencia a la magia y una barrera para ti."
+    },
+    "tips.solo.kotl.2.3": {
+      "src": "dfeda816",
+      "text": "Siguiente: **[[i:Wand of the Brine|Wand of the Brine]]**: +50 de Inteligencia y más daño de hechizos."
+    },
+    "tips.solo.kotl.3": {
+      "src": "ad6e82ca",
+      "text": "Lanza [[a:keeper_of_the_light_chakra_magic|Chakra Magic]] sobre ti mismo: devuelve maná y reduce la recarga de tus hechizos."
+    },
+    "tips.solo.kotl.4": {
+      "src": "82816b2a",
+      "text": "Contra Cogliacci, lanza [[a:keeper_of_the_light_illuminate|Illuminate]] en [[a:keeper_of_the_light_spirit_form|Spirit Form]] desde el borde de la arena, sin quedarte quieto en el camino del jefe."
+    },
+    "tips.solo.kotl.5": {
+      "src": "52616a96",
+      "text": "[[s:Prayer Beads|Prayer Beads]] no aumenta tu daño. La próxima vez, prefiere [[s:Farol Keen|Keen Beacon]] o [[s:Tíbia da Sorte de Aggron|Aggron's Lucky Tibia]]."
+    },
+    "tips.solo.largo.0.0": {
+      "src": "36214c12",
+      "text": "Busca **[[s:Swan Song Score|Swan Song Score]]**: los enemigos que mueren con daño pendiente de [[a:largo_croak_of_genius|Croak of Genius]] explotan alrededor."
+    },
+    "tips.solo.largo.0.1": {
+      "src": "a27b1323",
+      "text": "Con [[s:Swan Song Score|Swan Song Score]], lanza [[a:largo_croak_of_genius|Croak of Genius]] sobre ti y lanza [[a:largo_frogstomp|Frogstomp]] en medio del grupo: las muertes explotan en cadena."
+    },
+    "tips.solo.largo.1": {
+      "src": "70cc6050",
+      "text": "**[[s:Frogling Flippers|Frogling Flippers]]** es el otro núcleo: [[a:largo_frogstomp|Frogstomp]] gana 1% de daño por cada 2 de Fuerza."
+    },
+    "tips.solo.largo.2": {
+      "src": "00d7f49e",
+      "text": "**[[s:Totem de Nishai|Nishai Totem]]** también es núcleo: cada habilidad aturde a quien esté hasta a 350 de ti."
+    },
+    "tips.solo.largo.3": {
+      "src": "f480eb26",
+      "text": "[[s:Fios Fundamentais|Fundamental Threads]] casi solo ayuda al aliado vinculado. Si juegas solo, prefiere otro recuerdo en la próxima elección."
+    },
+    "tips.solo.largo.4.0": {
+      "src": "b0850825",
+      "text": "Primera antigüedad: **[[i:Spell Prism|Spell Prism]]** (20% menos recarga en todo)."
+    },
+    "tips.solo.largo.4.1": {
+      "src": "71a79944",
+      "text": "Siguiente: **[[i:Ristul's Devotion|Ristul's Devotion]]**: el aura también te da robo de vida por hechizo y armadura."
+    },
+    "tips.solo.largo.4.2": {
+      "src": "ca4cb207",
+      "text": "Siguiente: **[[i:Arcanist's Armor|Arcanist's Armor]]**: vida, armadura y resistencia mágica para aguantar a los jefes."
+    },
+    "tips.solo.largo.4.3": {
+      "src": "5e768c76",
+      "text": "Siguiente: **[[i:Timeless Relic|Timeless Relic]]** (+15% de daño de hechizos)."
+    },
+    "tips.solo.largo.4.4": {
+      "src": "f55d3dcc",
+      "text": "Siguiente: **[[i:Wind Waker|Wind Waker]]**: usa el Ciclón sobre ti en las mecánicas letales de los jefes."
+    },
+    "tips.solo.largo.5": {
+      "src": "fee041f1",
+      "text": "Lanza [[a:largo_croak_of_genius|Croak of Genius]] sobre ti mismo antes de entrar: parte de tu daño se repite y, sobre ti, la duración no baja al gastar maná."
+    },
+    "tips.solo.lc.0.0": {
+      "src": "1567a483",
+      "text": "Busca **[[s:Manopla do Corredor de Pedra|Stonehall Gauntlet]]**: el mejor recuerdo de Legion. En [[t:augmentSmith|Shifty]], si todavía no lo tienes, tómalo."
+    },
+    "tips.solo.lc.0.1": {
+      "src": "808ac69f",
+      "text": "Con el Guantelete, quédate siempre al alcance de ataque: cada golpe puede activar [[a:legion_commander_moment_of_courage_dc|Moment of Courage]]."
+    },
+    "tips.solo.lc.1.0": {
+      "src": "1b833147",
+      "text": "**[[s:Chifre de Guerra da Comandante|Commander's Warhorn]]** es el otro recuerdo núcleo: [[a:legion_commander_gladiators_unite|Gladiators, Unite!]] en nivel 1 con 3 soldados invulnerables."
+    },
+    "tips.solo.lc.1.1": {
+      "src": "7c53cd8a",
+      "text": "Con el Cuerno, abre la arena donde haya adds o cajas y lánzala sobre el grupo más denso: el daño ganado es permanente."
+    },
+    "tips.solo.lc.2": {
+      "src": "ca3112b3",
+      "text": "Con los dos recuerdos núcleo, en [[t:augmentSmith|Shifty]] toma el **aumento raro** en vez de otro recuerdo."
+    },
+    "tips.solo.lc.3.0": {
+      "src": "abaaafe7",
+      "text": "Primera antigüedad: **[[i:Minotaur Horn|Minotaur Horn]]**, para pegarte a los enemigos y romper las cajas."
+    },
+    "tips.solo.lc.3.1": {
+      "src": "6e5e548a",
+      "text": "Siguiente: **[[i:Paladin Sword|Paladin Sword]]**, robo de vida por ataque y por hechizo."
+    },
+    "tips.solo.lc.3.2": {
+      "src": "2611a81f",
+      "text": "Siguiente: **[[i:Watcher's Gaze|Watcher's Gaze]]**: quita armadura y atraviesa los 65 de armadura de Cogliacci."
+    },
+    "tips.solo.lc.3.3": {
+      "src": "87d7da89",
+      "text": "Siguiente: **[[i:Giant's Ring|Giant's Ring]]**, para aguantar más tiempo en medio de los enemigos."
+    },
+    "tips.solo.lc.4": {
+      "src": "9a1fe72b",
+      "text": "[[s:Proteção de Rigwarl|Rigwarl's Backplate]] reduce la victoria de Legion. La próxima vez, sáltala."
+    },
+    "tips.solo.lc.5": {
+      "src": "e58d6d49",
+      "text": "Usa [[a:legion_commander_press_the_attack|Press The Attack]] sobre ti misma al entrar en el grupo o después de un golpe grande: cura y disipa efectos."
+    },
+    "tips.solo.marci.0.0": {
+      "src": "32fb82a5",
+      "text": "Busca **[[s:Tempest Wraps|Tempest Wraps]]**: [[a:marci_unleash|Unleash]] en nivel 1, y cada pulso que acierta quita 2s a las demás recargas."
+    },
+    "tips.solo.marci.0.1": {
+      "src": "d254be7d",
+      "text": "Con [[s:Tempest Wraps|Tempest Wraps]], termina cada combo de Furia: los 500 de velocidad durante 2,5s te llevan al siguiente objetivo."
+    },
+    "tips.solo.marci.1": {
+      "src": "81ad6127",
+      "text": "**[[s:Springstep Boots|Springstep Boots]]** es el otro recuerdo núcleo: con 1 punto en [[a:marci_unleash|Unleash]], cada aterrizaje de [[a:marci_companion_run|Rebound]] se vuelve un combo de Furia."
+    },
+    "tips.solo.marci.2.0": {
+      "src": "d70af303",
+      "text": "Primera antigüedad: empieza por **[[i:Sange|Sange]]** y completa **[[i:Paladin Sword|Paladin Sword]]**, robo de vida para golpear sin parar."
+    },
+    "tips.solo.marci.2.1": {
+      "src": "7ed4abdc",
+      "text": "Siguiente: **[[i:Slippers of the Abyss|Slippers of the Abyss]]**, botas con robo de vida y evasión."
+    },
+    "tips.solo.marci.2.2": {
+      "src": "b43166ed",
+      "text": "Siguiente: **[[i:Daedalus|Daedalus]]**, crítico en tu golpe."
+    },
+    "tips.solo.marci.2.3": {
+      "src": "d48fa8b6",
+      "text": "Siguiente: guarda oro para **[[i:Penta-Edged Sword|Penta-Edged Sword]]**."
+    },
+    "tips.solo.marci.2.4": {
+      "src": "725ae334",
+      "text": "Siguiente: **[[i:Satanic|Satanic]]** para aguantar el final de la partida."
+    },
+    "tips.solo.marci.3": {
+      "src": "ba88206b",
+      "text": "Usa [[a:marci_companion_run|Rebound]] para aterrizar junto a un objetivo al que puedas seguir golpeando, y termina el combo antes de cambiar de objetivo."
+    },
+    "tips.solo.marci.4": {
+      "src": "6a96c891",
+      "text": "El robo de vida y el daño de [[a:marci_bodyguard_dc|Bodyguard]] ya valen para ti sin lanzarlo. Lánzalo sobre un aliado cercano solo para ganar también el escudo."
+    },
+    "tips.solo.mars.0.0": {
+      "src": "59a0905d",
+      "text": "Busca **[[s:Coliseu|Colosseum]]**: [[a:mars_arena_of_blood_dc|Arena Of Blood]] se levanta con 2 murallas, cada una con sus lanzas, y los bonos se suman."
+    },
+    "tips.solo.mars.0.1": {
+      "src": "d9d5c8ae",
+      "text": "Con [[s:Coliseu|Colosseum]], pelea dentro de las dos murallas: las lanzas de ambas golpean y la regeneración de ambas se suma en ti."
+    },
+    "tips.solo.mars.1": {
+      "src": "f8d56799",
+      "text": "**[[s:Rizzrak's Saw|Rizzrak's Saw]]** es el otro recuerdo núcleo: cada hechizo hace girar cuchillas de daño puro que crecen con tu armadura."
+    },
+    "tips.solo.mars.2.0": {
+      "src": "a445e9e9",
+      "text": "**[[s:Tiara da Onisciência|Circlet of the Omniscience]]** es el mejor para después: la regeneración de [[a:mars_arena_of_blood_dc|Arena Of Blood]] se vuelve daño alrededor de ti."
+    },
+    "tips.solo.mars.2.1": {
+      "src": "65de036c",
+      "text": "Con [[i:Circlet|Circlet]], quédate en medio de los enemigos dentro de la Arena: cuanto más te curas, más daño sale alrededor."
+    },
+    "tips.solo.mars.3.0": {
+      "src": "b97a2a1d",
+      "text": "Primera antigüedad: **[[i:Spell Prism|Spell Prism]]** (menos recarga, más Lanzas y más giros de la sierra)."
+    },
+    "tips.solo.mars.3.1": {
+      "src": "711c1617",
+      "text": "Siguiente: **[[i:Octarine Core|Octarine Core]]**."
+    },
+    "tips.solo.mars.3.2": {
+      "src": "8673a9ee",
+      "text": "Siguiente: **[[i:Arcanist's Armor|Arcanist's Armor]]**: 30% de resistencia mágica, vida y regeneración para ti."
+    },
+    "tips.solo.mars.4": {
+      "src": "12fa2966",
+      "text": "Con [[s:Varinha Explosiva|Boomstick]], suelta [[a:mars_spear_dc|Spear of Mars]] hasta el final del alcance en medio del grupo: explota con el 150% del daño."
+    },
+    "tips.solo.mars.5": {
+      "src": "e428a19c",
+      "text": "Sin nadie que pegue desde fuera, clava al objetivo en la muralla con la Lanza y pégale tú: [[a:mars_gods_rebuke_dc|God's Rebuke]] tiene crítico y acierto garantizado."
+    },
+    "tips.solo.mirana.0.0": {
+      "src": "4e3ea1c6",
+      "text": "Busca el **[[s:Sunburst Quiver|Sunburst Quiver]]**: [[a:mirana_solar_flare|Solar Flare]] en el nivel 1, con más daño y velocidad de ataque para ti."
+    },
+    "tips.solo.mirana.0.1": {
+      "src": "5ab3ac6f",
+      "text": "Con el [[s:Sunburst Quiver|Sunburst Quiver]], usa [[a:mirana_solar_flare|Solar Flare]] al inicio de cada pelea: el bono de daño crece hasta el máximo en 3s."
+    },
+    "tips.solo.mirana.1.0": {
+      "src": "bcd93778",
+      "text": "**[[s:Artilharia Lateral|Side Gunner]]** es el otro recuerdo núcleo: daño extra automático toda la run."
+    },
+    "tips.solo.mirana.1.1": {
+      "src": "6b0c6cfe",
+      "text": "Si aparece, **[[s:Glaive de Noiteprata|Nightsilver Glaive]]**: tus ataques rebotan entre los enemigos y limpian grupos solos."
+    },
+    "tips.solo.mirana.2": {
+      "src": "412895c1",
+      "text": "Con [[s:Flechada Enluarada|Moonlit Fletching]], mantén [[a:mirana_arrow|Sacred Arrow]] para rematar Capitanes y jefes."
+    },
+    "tips.solo.mirana.3.0": {
+      "src": "c278b4a3",
+      "text": "Primera antigüedad: **[[i:Treads of Ermacor|Treads of Ermacor]]** (empieza por las botas)."
+    },
+    "tips.solo.mirana.3.1": {
+      "src": "6a3ec55e",
+      "text": "Siguiente: **[[i:Daedalus|Daedalus]]**."
+    },
+    "tips.solo.mirana.3.2": {
+      "src": "dab9ad09",
+      "text": "Siguiente: **[[i:Hydra's Breath|Hydra's Breath]]**."
+    },
+    "tips.solo.mirana.3.3": {
+      "src": "725ae334",
+      "text": "Siguiente: **[[i:Satanic|Satanic]]** para aguantar el final de la run."
+    },
+    "tips.solo.mirana.4": {
+      "src": "e3b78f62",
+      "text": "Apunta [[a:mirana_arrow|Sacred Arrow]] con el camino libre hasta el Capitán."
+    },
+    "tips.solo.mirana.5": {
+      "src": "aeb20851",
+      "text": "Guarda siempre un [[a:mirana_leap|Leap]] para huir: cuando caiga la primera línea y para escapar de [[a:ringmaster_the_box|Escape Act]] (la caja) de Cogliacci."
+    },
+    "tips.solo.oracle.0.0": {
+      "src": "95b977e4",
+      "text": "Busca **[[s:False Prophet's Manuscripts|False Prophet's Manuscripts]]**: [[a:oracle_false_promise_dc|False Promise]] en nivel 1. Lánzala sobre ti mismo y gana daño y velocidad hasta el final de la fase."
+    },
+    "tips.solo.oracle.0.1": {
+      "src": "c31874f4",
+      "text": "Con los Manuscripts, lanza [[a:oracle_false_promise_dc|False Promise]] sobre ti en cada recarga: cuando termina, +22,5% de daño y velocidad, acumulable hasta el final de la fase."
+    },
+    "tips.solo.oracle.1": {
+      "src": "40807ce3",
+      "text": "**[[s:Cajado do Descendente|Staff of the Scion]]** es el siguiente: [[a:skywrath_mage_arcane_bolt|Arcane Bolt]] automático cada 1,2s, que crece con tu Inteligencia."
+    },
+    "tips.solo.oracle.2.0": {
+      "src": "505e01c8",
+      "text": "Primera antigüedad: **[[i:Spell Prism|Spell Prism]]**. Empieza por [[i:Quickening Charm|Quickening Charm]]."
+    },
+    "tips.solo.oracle.2.1": {
+      "src": "612a9f86",
+      "text": "Siguiente: **[[i:Trident|Trident]]**: atributos, 15% de amplificación de hechizos y resistencia a efectos."
+    },
+    "tips.solo.oracle.2.2": {
+      "src": "ba877f6a",
+      "text": "Siguiente: **[[i:Force Boots|Force Boots]]**: vida, alcance de hechizos y un empujón para escapar."
+    },
+    "tips.solo.oracle.2.3": {
+      "src": "27e07525",
+      "text": "Siguiente: **[[i:Trickster Cloak|Trickster Cloak]]**: armadura, resistencia mágica y una barrera sobre ti."
+    },
+    "tips.solo.oracle.2.4": {
+      "src": "d9758d94",
+      "text": "Siguiente: **[[i:Octarine Core|Octarine Core]]**, para recarga y maná."
+    },
+    "tips.solo.oracle.3": {
+      "src": "ba848814",
+      "text": "Con [[s:A Roda da Fortuna|Wheel of Fortune]], suelta [[a:oracle_fortunes_end_dc|Fortune's End]] en medio del grupo: el crítico de 400% vale para todos los que alcanza."
+    },
+    "tips.solo.oracle.4": {
+      "src": "216ca042",
+      "text": "Contra los jefes, usa [[a:oracle_false_promise_dc|False Promise]] sobre ti y lanza [[a:oracle_purifying_flames_dc|Purifying Flames]] sobre ti mismo: el daño queda para el final y la curación llega amplificada."
+    },
+    "tips.solo.sb.0.0": {
+      "src": "dd177e3c",
+      "text": "Busca **[[s:Planeshifting Gauntlets|Planeshifting Gauntlets]]**: [[a:spirit_breaker_nether_strike_dc|Nether Strike]] en nivel 1 y 6s etéreo, más rápido, después de cada uso."
+    },
+    "tips.solo.sb.0.1": {
+      "src": "c436a369",
+      "text": "Con los Gauntlets, abre la pelea con [[a:spirit_breaker_nether_strike_dc|Nether Strike]] y golpea mientras estés etéreo, con más velocidad de ataque."
+    },
+    "tips.solo.sb.1": {
+      "src": "fb7b1c04",
+      "text": "Después, toma **[[s:Heavy Dice|Heavy Dice]]**: [[a:spirit_breaker_greater_bash_dc|Greater Bash]] te cura con el daño que causa. Es lo que te mantiene en pie sin curandero."
+    },
+    "tips.solo.sb.2.0": {
+      "src": "1c58d6b5",
+      "text": "Primera antigüedad: **[[i:Havoc Hammer|Havoc Hammer]]**."
+    },
+    "tips.solo.sb.2.1": {
+      "src": "faf5638c",
+      "text": "Siguiente: **[[i:Trident|Trident]]**: daño, velocidad y resistencia a efectos, todo para ti."
+    },
+    "tips.solo.sb.2.2": {
+      "src": "777c2e8e",
+      "text": "Siguiente: **[[i:Arcanist's Armor|Arcanist's Armor]]**, para aguantar la magia de los jefes."
+    },
+    "tips.solo.sb.2.3": {
+      "src": "d83d24e6",
+      "text": "Siguiente: **[[i:Wind Waker|Wind Waker]]**. Úsalo sobre ti para escapar cuando baje la vida."
+    },
+    "tips.solo.sb.3": {
+      "src": "de9bc239",
+      "text": "Apunta [[a:spirit_breaker_charge_of_darkness_dc|Charge of Darkness]] a un enemigo detrás del grupo para atravesar la primera línea. Antes, revisa el maná y el borde de la sala."
+    },
+    "tips.solo.sb.4": {
+      "src": "6393e6e5",
+      "text": "Spirit Breaker es el héroe más débil del modo ahora: no cargues lejos del grupo, donde los enemigos te rodean."
+    },
+    "tips.solo.sniper.0.0": {
+      "src": "6db6dbc6",
+      "text": "Busca **[[s:Mira de Treinamento|Training Scope]]**: [[a:sniper_assassinate_dc|Assassinate]] en nivel 1, en cono, y cada Capitán muerto te hace más fuerte para siempre. Sin ella, Sniper rinde mucho menos."
+    },
+    "tips.solo.sniper.0.1": {
+      "src": "fba8d0a9",
+      "text": "Con la Mira, pon al Capitán delante de otros enemigos y remata con [[a:sniper_assassinate_dc|Assassinate]]. Cuenta hasta 5 Capitanes por fase."
+    },
+    "tips.solo.sniper.1": {
+      "src": "39669648",
+      "text": "**[[s:Capa de Zaru'Kina|Zaru'Kina Cape]]** es el otro recuerdo núcleo: velocidad y evasión con cada ataque."
+    },
+    "tips.solo.sniper.2.0": {
+      "src": "ceca74e6",
+      "text": "Primera antigüedad: **[[i:Ballista|Ballista]]**. Guarda [[i:Enchanted Quiver|Enchanted Quiver]] y [[i:Dragon Lance|Dragon Lance]] para ella."
+    },
+    "tips.solo.sniper.2.1": {
+      "src": "ed1c4bc4",
+      "text": "Siguiente: **[[i:Vindicator's Axe|Vindicator's Axe]]**, daño y robo de vida para aguantar solo. El activo te silencia."
+    },
+    "tips.solo.sniper.2.2": {
+      "src": "6f276705",
+      "text": "Siguiente: **[[i:Elven Tunic|Elven Tunic]]**: evasión y armadura contra quien se acerca."
+    },
+    "tips.solo.sniper.2.3": {
+      "src": "d54ae480",
+      "text": "Siguiente: **[[i:Treads of Ermacor|Treads of Ermacor]]**."
+    },
+    "tips.solo.sniper.2.4": {
+      "src": "05b50a81",
+      "text": "Después: **[[i:Paladin Sword|Paladin Sword]]**, más robo de vida."
+    },
+    "tips.solo.sniper.3": {
+      "src": "c2b45300",
+      "text": "Sniper es débil al inicio: quédate bien atrás, dispara de lejos y no intercambies golpes de cerca hasta tener [[i:Ballista|Ballista]]."
+    },
+    "tips.solo.sniper.4": {
+      "src": "7324a42a",
+      "text": "Dispara desde atrás con una ruta de escape abierta. Activa [[a:sniper_take_aim_dc|Take Aim]] solo con línea de tiro libre."
+    },
+    "tips.solo.veno.0.0": {
+      "src": "93b19238",
+      "text": "Busca **[[s:Farol Keen|Keen Beacon]]**, el mejor recuerdo para empezar: cada 3 hechizos caen 2 torres que disparan misiles."
+    },
+    "tips.solo.veno.0.1": {
+      "src": "308b2d21",
+      "text": "Con [[s:Farol Keen|Keen Beacon]], gasta los hechizos en cuanto vuelvan: cada 3 sueltan 2 torres en medio de la pelea."
+    },
+    "tips.solo.veno.1.0": {
+      "src": "da69ebd3",
+      "text": "**[[s:Artilharia Lateral|Side Gunner]]** es el otro recuerdo núcleo: un tirador extra ataca solo con tu ataque cada 1,5s."
+    },
+    "tips.solo.veno.1.1": {
+      "src": "175f5131",
+      "text": "Más hacia el final, **[[s:Gema da Górgona|Gorgon's Gem]]**: tu maná se vuelve escudo contra todo daño y la Inteligencia extra fortalece las torres."
+    },
+    "tips.solo.veno.2.0": {
+      "src": "34d47100",
+      "text": "Con [[s:Tiara da Onisciência|Circlet of the Omniscience]], mantén [[a:venomancer_snakekiss|Snakekiss]] sobre ti: cada curación se vuelve daño mágico alrededor."
+    },
+    "tips.solo.veno.2.1": {
+      "src": "a88c4e0f",
+      "text": "Lánzate [[a:venomancer_snakekiss|Snakekiss]] a ti mismo: ganas velocidad de ataque y te curas con cada ataque tuyo y de tus guardas."
+    },
+    "tips.solo.veno.3.0": {
+      "src": "f3b010db",
+      "text": "Primera antigüedad: **[[i:Timeless Relic|Timeless Relic]]**, +15% de daño de hechizos y la de mayor victoria con él."
+    },
+    "tips.solo.veno.3.1": {
+      "src": "e5219a8e",
+      "text": "Siguiente: **[[i:Trickster Cloak|Trickster Cloak]]**: armadura, resistencia mágica y un escudo de 550 para ti."
+    },
+    "tips.solo.veno.3.2": {
+      "src": "acfdf61f",
+      "text": "Siguientes: **[[i:Force Boots|Force Boots]]**, vida y alcance de hechizos; el empujón te saca de apuros."
+    },
+    "tips.solo.veno.3.3": {
+      "src": "d8c962db",
+      "text": "Siguiente antigüedad: **[[i:Trident|Trident]]**."
+    },
+    "tips.solo.veno.4": {
+      "src": "477943c1",
+      "text": "Pon las Guardas de plaga en el camino que los enemigos ralentizados tienen que seguir. Con [[s:Nesting Urn|Nesting Urn]], la nueva a menos de 200 de las anteriores las fusiona todas."
+    },
+    "tips.solo.veno.5": {
+      "src": "ba170bf7",
+      "text": "Cuidado con [[a:venomancer_noxious_plague|Noxious Plague]] en grupos muy grandes: jugadores reportan que puede congelar el juego para todos."
+    },
+    "tips.solo.wr.0.0": {
+      "src": "95ccd962",
+      "text": "Busca **[[s:Flechetes Afiados|Bladed Fletchettes]]**: en [[a:windrunner_windrun_dc|Windrun]], cada ataque que esquivas vuelve como flecha al atacante."
+    },
+    "tips.solo.wr.0.1": {
+      "src": "e6a37459",
+      "text": "Con [[s:Flechetes Afiados|Bladed Fletchettes]], activa [[a:windrunner_windrun_dc|Windrun]] cuando vayas a recibir golpes: esquivas los ataques físicos y respondes con flechas."
+    },
+    "tips.solo.wr.1": {
+      "src": "5694212a",
+      "text": "**[[s:Manoplas Olímpicas|Olympian Gauntlets]]** es el otro recuerdo núcleo: la mitad de los ataques suelta un rayo que salta hasta 6 enemigos."
+    },
+    "tips.solo.wr.2.0": {
+      "src": "c278b4a3",
+      "text": "Primera antigüedad: **[[i:Treads of Ermacor|Treads of Ermacor]]** (empieza por las botas)."
+    },
+    "tips.solo.wr.2.1": {
+      "src": "791c4a70",
+      "text": "Siguiente: **[[i:Ballista|Ballista]]**, la de mayor victoria con ella."
+    },
+    "tips.solo.wr.2.2": {
+      "src": "016ab71a",
+      "text": "Siguiente: **[[i:Trident|Trident]]**."
+    },
+    "tips.solo.wr.2.3": {
+      "src": "e44960eb",
+      "text": "Siguiente: **[[i:Spell Prism|Spell Prism]]**, menos recarga en todo."
+    },
+    "tips.solo.wr.2.4": {
+      "src": "71c513f0",
+      "text": "Siguiente: **[[i:Paladin Sword|Paladin Sword]]**, para curarte sola."
+    },
+    "tips.solo.wr.3": {
+      "src": "c4d6bd09",
+      "text": "Con [[s:Cordas de Mirassol|Sunbreeze Twine]], abre la pelea con [[a:windrunner_shackleshot_dc|Shackleshot]]: cada objetivo atrapado te da +20% de daño durante 8s."
+    },
+    "tips.solo.wr.4": {
+      "src": "5f4cabec",
+      "text": "Con [[s:Prisma Dispersor|Scattering Prism]], varía la distancia para elegir quién entra en el radio. Para concentrarte en un Capitán, quédate donde haya menos creeps al alcance."
+    },
     "tips.techies.0.0": {
       "src": "22f41315",
       "text": "Busca **[[s:Spare Coil|Spare Coil]]**: [[a:techies_reactive_tazer_dc|Reactive Tazer]] se convierte en una bobina en el suelo que electrocuta, desarma y disipa. Es el mejor para empezar."
@@ -4422,7 +6274,7 @@
       "text": "Siguiente: **[[i:Timeless Relic|Timeless Relic]]** (+15% de daño de hechizos)."
     },
     "tips.timber.3.3": {
-      "src": "4a664356",
+      "src": "b5eebc0f",
       "text": "Siguiente: **[[i:Arcanist's Armor|Arcanist's Armor]]** o **[[i:Vermillion Robe|Vermillion Robe]]**, los que más ganan al final."
     },
     "tips.timber.4": {

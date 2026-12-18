@@ -1,5 +1,4 @@
 {
-  "_doc": "Dicas de 'O que fazer agora'. Cada entrada é uma dica ou um grupo 'firstOf' (vale só a primeira que casar). Condições em 'when' (todas precisam valer): have/lack = lembranças marcadas/não marcadas (id); bag/noBag = itens na mochila/fora dela (nome em inglês); stageMin/stageMax = ato (1 a 3, 4 = Cogliacci); extrasMin = lembranças não núcleo marcadas. 'warn' destaca; 'warnFromStage' destaca só a partir do ato. 'mark' cria o botão 'Peguei' para a lembrança. **texto** fica em negrito; {extras} vira a contagem.",
   "heroes": {
     "lc": [
       {
@@ -308,7 +307,7 @@
                 "Vermillion Robe"
               ]
             },
-            "text": "Próximo: **Vermillion Robe**."
+            "text": "Próximo: **Túnica Carmesim**."
           }
         ]
       },
@@ -522,7 +521,7 @@
                 "Vermillion Robe"
               ]
             },
-            "text": "Próximo: **Vermillion Robe**."
+            "text": "Próximo: **Túnica Carmesim**."
           },
           {
             "when": {
@@ -1969,7 +1968,7 @@
                 "Vermillion Robe"
               ]
             },
-            "text": "Próximo: **Proteção do Arcanista** ou **Vermillion Robe**, as que mais ganham no fim."
+            "text": "Próximo: **Proteção do Arcanista** ou **Túnica Carmesim**, as que mais ganham no fim."
           }
         ]
       },
@@ -2372,6 +2371,1365 @@
       }
     ]
   },
+  "solo": {
+    "lc": [
+      {
+        "firstOf": [
+          {
+            "when": {
+              "lack": [
+                "gauntlet"
+              ]
+            },
+            "text": "Procure a **Manopla do Corredor de Pedra**: a melhor lembrança da Legion. No Sigilo, se ainda não tiver, pegue-a.",
+            "warn": true,
+            "mark": "gauntlet"
+          },
+          {
+            "text": "Com a Manopla, fique sempre ao alcance de ataque: cada golpe pode ativar Momento de Coragem."
+          }
+        ]
+      },
+      {
+        "firstOf": [
+          {
+            "when": {
+              "lack": [
+                "warhorn"
+              ]
+            },
+            "text": "**Chifre de Guerra da Comandante** é a outra lembrança núcleo: Gladiadores, Unidos! no nível 1 com 3 soldados invulneráveis.",
+            "mark": "warhorn"
+          },
+          {
+            "text": "Com o Chifre, abra a arena onde houver adds ou caixas e jogue no grupo mais denso: o dano ganho é permanente."
+          }
+        ]
+      },
+      {
+        "when": {
+          "have": [
+            "gauntlet",
+            "warhorn"
+          ],
+          "stageMax": 2
+        },
+        "text": "Com as duas lembranças núcleo, no Sigilo pegue o **aprimoramento raro** em vez de outra lembrança."
+      },
+      {
+        "firstOf": [
+          {
+            "when": {
+              "noBag": [
+                "Minotaur Horn"
+              ]
+            },
+            "text": "Primeira antiguidade: **Chifre de Minotauro**, para grudar nos inimigos e quebrar as caixas."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Paladin Sword"
+              ]
+            },
+            "text": "Próximo: **Espada Paladina**, roubo de vida de ataque e de magia."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Watcher's Gaze"
+              ]
+            },
+            "text": "Próximo: **Olhar do Observador**: tira armadura e fura os 65 de armadura do Cogliacci."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Giant's Ring"
+              ]
+            },
+            "text": "Próximo: **Anel do Gigante**, para aguentar mais tempo no meio dos inimigos."
+          }
+        ]
+      },
+      {
+        "when": {
+          "have": [
+            "backplate"
+          ]
+        },
+        "text": "A Proteção de Rigwarl reduz a vitória da Legion. Na próxima, pule.",
+        "warn": true
+      },
+      {
+        "text": "Use Forçar o Ataque em você mesma ao entrar no grupo ou depois de um golpe grande: cura e dissipa efeitos."
+      }
+    ],
+    "bex": [
+      {
+        "firstOf": [
+          {
+            "when": {
+              "lack": [
+                "orb"
+              ]
+            },
+            "text": "Procure o **Engorger's Orb**: Massa Uivante no nível 1, e cada abate dentro dela aumenta a área e a duração.",
+            "warn": true,
+            "mark": "orb"
+          },
+          {
+            "text": "Com o Engorger's Orb, role a Massa Uivante para dentro do grupo e mate o que puder: cada abate estica a duração e o escudo te protege."
+          }
+        ]
+      },
+      {
+        "when": {
+          "lack": [
+            "staff"
+          ]
+        },
+        "text": "**Cajado do Descendente** é a outra lembrança núcleo: Energia Arcana automática a cada 1,2s.",
+        "mark": "staff"
+      },
+      {
+        "firstOf": [
+          {
+            "when": {
+              "noBag": [
+                "Timeless Relic"
+              ]
+            },
+            "text": "Primeira antiguidade: **Timeless Relic** (+15% de dano de magia)."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Spell Prism"
+              ]
+            },
+            "text": "Próximo: **Prisma Enfeitiçado** (20% menos recarga)."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Ristul's Devotion"
+              ]
+            },
+            "text": "Próximo: **Devoção de Ristul**: a aura te dá roubo de vida mágico e armadura, e você se cura com o próprio dano."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Arcanist's Armor"
+              ]
+            },
+            "text": "Próximo: **Proteção do Arcanista**: resistência mágica e escudo para aguentar os chefes."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Vermillion Robe"
+              ]
+            },
+            "text": "Próximo: **Túnica Carmesim**."
+          }
+        ]
+      },
+      {
+        "text": "Sem aliado na frente, prenda o Aperto Ancestral num Horror Cósmico perto dos inimigos: ele conta como aliado e os tentáculos puxam o grupo para ele."
+      },
+      {
+        "text": "Use o Berro de Shuggoth rolando dentro da Massa Uivante: ele vira uma área em volta de você, sem precisar mirar."
+      }
+    ],
+    "cm": [
+      {
+        "firstOf": [
+          {
+            "when": {
+              "lack": [
+                "beacon"
+              ]
+            },
+            "text": "Procure o **Farol Keen**: a cada 3 magias caem 2 torres que atiram sozinhas. É a melhor para começar e o dano é todo seu.",
+            "warn": true,
+            "mark": "beacon"
+          },
+          {
+            "text": "Com o Farol Keen, gaste magias sem parar: cada 3 soltam 2 torres em volta de você."
+          }
+        ]
+      },
+      {
+        "when": {
+          "lack": [
+            "staff"
+          ]
+        },
+        "text": "**Cajado do Descendente** é o outro núcleo: atira sozinho a cada 1,2s e cresce com a sua Inteligência.",
+        "mark": "staff"
+      },
+      {
+        "when": {
+          "have": [
+            "gorgon"
+          ]
+        },
+        "text": "Com a Gema da Górgona, a mana segura o dano: não entre numa luta difícil sem mana e lance magias para recarregar o escudo."
+      },
+      {
+        "firstOf": [
+          {
+            "when": {
+              "noBag": [
+                "Timeless Relic"
+              ]
+            },
+            "text": "Primeira antiguidade: **Timeless Relic**, para dano de magia, vida e Inteligência."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Bloodstone"
+              ]
+            },
+            "text": "Próximo: **Pedra de Sangue**, para se curar com as próprias magias."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Spell Prism"
+              ]
+            },
+            "text": "Próximo: **Prisma Enfeitiçado**: mais magias, mais torres do Farol."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Wind Waker"
+              ]
+            },
+            "text": "Próximo: **Domador Eólico**. Use em você para escapar quando te cercarem."
+          }
+        ]
+      },
+      {
+        "when": {
+          "have": [
+            "coat"
+          ]
+        },
+        "text": "Com o Casaco Ártico, lance o Campo Congelante a até 800 e mova o campo com o botão direito, sem sair do lugar."
+      },
+      {
+        "text": "Fique atrás da linha de frente: as torres e o Cajado atiram sozinhos de longe."
+      }
+    ],
+    "ds": [
+      {
+        "firstOf": [
+          {
+            "when": {
+              "lack": [
+                "mirror"
+              ]
+            },
+            "text": "Procure o **Espelho de Bolso**: Parede de Réplicas no nível 1 e uma ilusão sua a cada magia.",
+            "warn": true,
+            "mark": "mirror"
+          },
+          {
+            "text": "Com o Espelho de Bolso, não economize magias: cada uma cria uma ilusão sua que luta por 12s."
+          }
+        ]
+      },
+      {
+        "when": {
+          "lack": [
+            "staff"
+          ]
+        },
+        "text": "**Cajado do Descendente** é a outra lembrança núcleo: dano automático a cada 1,2s que cresce com a sua Inteligência.",
+        "mark": "staff"
+      },
+      {
+        "firstOf": [
+          {
+            "when": {
+              "noBag": [
+                "Spell Prism"
+              ]
+            },
+            "text": "Primeira antiguidade: **Prisma Enfeitiçado**, para lançar mais magias e criar mais ilusões."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Force Boots"
+              ]
+            },
+            "text": "Próximo: **Botas de Força**, vida, regeneração e uma fuga."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Timeless Relic"
+              ]
+            },
+            "text": "Próximo: **Timeless Relic**, +15% de dano de magia."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Arcanist's Armor"
+              ]
+            },
+            "text": "Próximo: **Proteção do Arcanista**, para aguentar os chefes."
+          }
+        ]
+      },
+      {
+        "text": "Sozinho, ponha a Carapaça Iônica em você e use o Surto em você para entrar e sair do meio dos inimigos."
+      }
+    ],
+    "dawn": [
+      {
+        "firstOf": [
+          {
+            "when": {
+              "lack": [
+                "battery"
+              ]
+            },
+            "text": "Procure a **Bateria Solar**: a Luminosidade vira ativa por 25 de mana e, por 5s, todo ataque é carregado e te cura.",
+            "warn": true,
+            "mark": "battery"
+          },
+          {
+            "text": "Com a Bateria Solar, ative a Luminosidade ao entrar no grupo: 5s de ataques carregados que te curam."
+          }
+        ]
+      },
+      {
+        "firstOf": [
+          {
+            "when": {
+              "lack": [
+                "sunward"
+              ]
+            },
+            "text": "Procure também a **Sunward Armor**: revida com o Quebra-Estrelas e o ataque carregado da Luminosidade vira golpe em área.",
+            "mark": "sunward"
+          },
+          {
+            "when": {
+              "lack": [
+                "circlet"
+              ],
+              "stageMin": 2
+            },
+            "text": "Mais para o fim, **Tiara da Onisciência**: a cura da Luminosidade e a sua regeneração viram dano em volta.",
+            "mark": "circlet"
+          },
+          {
+            "text": "Com a Sunward Armor, lute no meio do grupo: cada ataque que você leva pode soltar um golpe do Quebra-Estrelas."
+          }
+        ]
+      },
+      {
+        "when": {
+          "have": [
+            "pulsar"
+          ]
+        },
+        "text": "Com Pulsar Explosion, pouse a Guardiã Solar no meio dos inimigos: 8 martelos saem em volta e a Alvorada enche por 8s."
+      },
+      {
+        "firstOf": [
+          {
+            "when": {
+              "noBag": [
+                "Paladin Sword"
+              ]
+            },
+            "text": "Primeira antiguidade: **Espada Paladina**, roubo de vida para segurar a frente."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Vindicator's Axe"
+              ]
+            },
+            "text": "Próximo: **Machado do Defensor**."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Vermillion Robe"
+              ]
+            },
+            "text": "Próximo: **Túnica Carmesim**."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Sabatons of Mordiggian"
+              ]
+            },
+            "text": "Próximo: **Escarpes de Mordiggian**, o item com mais vitórias registradas na Dawnbreaker."
+          }
+        ]
+      },
+      {
+        "text": "Na canalização da Guardiã Solar você fica imune a efeitos negativos: use-a quando estiver cercada e pouse atordoando quem estiver perto."
+      },
+      {
+        "when": {
+          "have": [
+            "pebble"
+          ]
+        },
+        "text": "A Pedrinha Antiga tira velocidade de ataque a cada fase. Na próxima, pule.",
+        "warn": true
+      }
+    ],
+    "dazzle": [
+      {
+        "firstOf": [
+          {
+            "when": {
+              "lack": [
+                "orchid"
+              ]
+            },
+            "text": "Procure a **Hexbloom Orchid**: é a base do seu dano. Ataque quem está com Toque Venenoso para o veneno pular para os vizinhos.",
+            "warn": true,
+            "mark": "orchid"
+          },
+          {
+            "text": "Com a Hexbloom Orchid, jogue o Toque Venenoso e ataque o mesmo alvo: 25% de chance de +100 de dano e o veneno se espalha a 450."
+          }
+        ]
+      },
+      {
+        "when": {
+          "have": [
+            "circlet"
+          ]
+        },
+        "text": "Com a Tiara da Onisciência, jogue a Onda Sombria no meio dos inimigos quando perder vida: a cura em você vira dano em volta."
+      },
+      {
+        "firstOf": [
+          {
+            "when": {
+              "noBag": [
+                "Spell Prism"
+              ]
+            },
+            "text": "Primeira antiguidade: **Prisma Enfeitiçado**, para usar Toque Venenoso e Onda Sombria mais vezes."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Trident"
+              ]
+            },
+            "text": "Próximo: **Tridente**: atributos, amplificação e velocidade de ataque para você."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Trickster Cloak"
+              ]
+            },
+            "text": "Próximo: **Capa do Trapaceiro**: armadura, e o ativo te dá barreira e invisibilidade."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Watcher's Gaze"
+              ]
+            },
+            "text": "Próximo: **Olhar do Observador**, que também ajuda contra a armadura do Cogliacci."
+          }
+        ]
+      },
+      {
+        "text": "Guarde a Cova Rasa para você: use quando a vida cair e continue batendo, porque você não morre enquanto ela dura."
+      }
+    ],
+    "kotl": [
+      {
+        "firstOf": [
+          {
+            "when": {
+              "lack": [
+                "wstaff"
+              ]
+            },
+            "text": "Procure o **Wizard's Staff**: Forma Espiritual no nível 1 e dano em volta de você que cresce a cada feitiço. É a base do seu dano.",
+            "warn": true,
+            "mark": "wstaff"
+          },
+          {
+            "text": "Com o Wizard's Staff, fique na Forma Espiritual e não pare de lançar feitiços: cada um aumenta o dano e o raio por 6s."
+          }
+        ]
+      },
+      {
+        "when": {
+          "lack": [
+            "beacon"
+          ]
+        },
+        "text": "Se aparecer o **Farol Keen**, pegue: as torretas batem sozinhas e crescem com a sua Inteligência.",
+        "mark": "beacon"
+      },
+      {
+        "firstOf": [
+          {
+            "when": {
+              "noBag": [
+                "Force Boots"
+              ]
+            },
+            "text": "Primeira antiguidade: **Botas de Força** (comece pelas botas)."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Spell Prism"
+              ]
+            },
+            "text": "Próximo: **Prisma Enfeitiçado**: menos recarga, mais feitiços e mais dano."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Trickster Cloak"
+              ]
+            },
+            "text": "Próximo: **Capa do Trapaceiro**: armadura, resistência à magia e uma barreira para você."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Wand of the Brine"
+              ]
+            },
+            "text": "Próximo: **Varinha de Salmoura**: +50 de Inteligência e mais dano de magia."
+          }
+        ]
+      },
+      {
+        "text": "Lance a Magia do Chakra em você mesmo: devolve mana e corta a recarga dos seus feitiços."
+      },
+      {
+        "text": "Contra o Cogliacci, lance o Iluminar na Forma Espiritual da borda da arena, sem ficar parado no caminho do chefe."
+      },
+      {
+        "when": {
+          "have": [
+            "beads"
+          ]
+        },
+        "text": "As Prayer Beads não aumentam o seu dano. Na próxima, prefira o Farol Keen ou a Tíbia da Sorte de Aggron.",
+        "warn": true
+      }
+    ],
+    "largo": [
+      {
+        "firstOf": [
+          {
+            "when": {
+              "lack": [
+                "swan"
+              ]
+            },
+            "text": "Procure o **Swan Song Score**: inimigos que morrem com dano pendente do Coaxado Genial explodem em volta.",
+            "warn": true,
+            "mark": "swan"
+          },
+          {
+            "text": "Com o Swan Song Score, lance o Coaxado Genial em você e jogue o Batidão Sapoide no meio do grupo: as mortes explodem em cadeia."
+          }
+        ]
+      },
+      {
+        "when": {
+          "lack": [
+            "flippers"
+          ]
+        },
+        "text": "**Frogling Flippers** é a outra núcleo: o Batidão Sapoide ganha 1% de dano a cada 2 de Força.",
+        "mark": "flippers"
+      },
+      {
+        "when": {
+          "lack": [
+            "totem"
+          ]
+        },
+        "text": "**Totem de Nishai** também é núcleo: cada habilidade atordoa quem está a até 350 de você.",
+        "mark": "totem"
+      },
+      {
+        "when": {
+          "have": [
+            "threads"
+          ]
+        },
+        "text": "Os Fios Fundamentais quase só ajudam o aliado ligado. Jogando sozinho, prefira outra lembrança na próxima escolha.",
+        "warn": true
+      },
+      {
+        "firstOf": [
+          {
+            "when": {
+              "noBag": [
+                "Spell Prism"
+              ]
+            },
+            "text": "Primeira antiguidade: **Prisma Enfeitiçado** (20% menos recarga em tudo)."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Ristul's Devotion"
+              ]
+            },
+            "text": "Próximo: **Devoção de Ristul**: a aura também te dá roubo de vida mágico e armadura."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Arcanist's Armor"
+              ]
+            },
+            "text": "Próximo: **Proteção do Arcanista**: vida, armadura e resistência mágica para aguentar os chefes."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Timeless Relic"
+              ]
+            },
+            "text": "Próximo: **Timeless Relic** (+15% de dano de magia)."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Wind Waker"
+              ]
+            },
+            "text": "Próximo: **Domador Eólico**: use o Ciclone em você nas mecânicas letais dos chefes."
+          }
+        ]
+      },
+      {
+        "text": "Lance o Coaxado Genial em você mesmo antes de entrar: parte do seu dano se repete e, em você, a duração não cai ao gastar mana."
+      }
+    ],
+    "marci": [
+      {
+        "firstOf": [
+          {
+            "when": {
+              "lack": [
+                "tempest"
+              ]
+            },
+            "text": "Procure as **Tempest Wraps**: Libertar no nível 1, e cada pulso que acerta corta 2s das outras recargas.",
+            "warn": true,
+            "mark": "tempest"
+          },
+          {
+            "text": "Com as Tempest Wraps, termine cada combo de Fúria: os 500 de velocidade por 2,5s levam você ao próximo alvo."
+          }
+        ]
+      },
+      {
+        "when": {
+          "lack": [
+            "springstep"
+          ]
+        },
+        "text": "**Springstep Boots** é a outra lembrança núcleo: com 1 ponto em Libertar, cada pouso do Rebote vira um combo de Fúria.",
+        "mark": "springstep"
+      },
+      {
+        "firstOf": [
+          {
+            "when": {
+              "noBag": [
+                "Paladin Sword"
+              ]
+            },
+            "text": "Primeira antiguidade: comece pela **Sange** e feche a **Espada Paladina**, roubo de vida para socar sem parar."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Slippers of the Abyss"
+              ]
+            },
+            "text": "Próximo: **Sandálias do Abismo**, botas com roubo de vida e esquiva."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Daedalus"
+              ]
+            },
+            "text": "Próximo: **Dédalo**, crítico no seu soco."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Penta-Edged Sword"
+              ]
+            },
+            "text": "Próximo: guarde ouro para a **Espada Pentalaminada**."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Satanic"
+              ]
+            },
+            "text": "Próximo: **Satânico** para aguentar o fim da run."
+          }
+        ]
+      },
+      {
+        "text": "Use o Rebote para pousar ao lado de um alvo que dá para seguir socando, e termine o combo antes de trocar de alvo."
+      },
+      {
+        "text": "O roubo de vida e o dano do Guarda-Costas já valem para você sem lançar. Lance num aliado perto só para ganhar também o escudo."
+      }
+    ],
+    "mars": [
+      {
+        "firstOf": [
+          {
+            "when": {
+              "lack": [
+                "colosseum"
+              ]
+            },
+            "text": "Procure o **Coliseu**: a Arena Sangrenta sobe com 2 muralhas, cada uma com suas lanças, e os bônus se somam.",
+            "warn": true,
+            "mark": "colosseum"
+          },
+          {
+            "text": "Com o Coliseu, lute dentro das duas muralhas: as lanças das duas batem e a regeneração das duas se soma em você."
+          }
+        ]
+      },
+      {
+        "when": {
+          "lack": [
+            "saw"
+          ]
+        },
+        "text": "**Rizzrak's Saw** é a outra lembrança núcleo: cada magia gira lâminas de dano puro que crescem com a sua armadura.",
+        "mark": "saw"
+      },
+      {
+        "firstOf": [
+          {
+            "when": {
+              "have": [
+                "colosseum"
+              ],
+              "lack": [
+                "circlet"
+              ]
+            },
+            "text": "**Tiara da Onisciência** é a melhor para depois: a regeneração da Arena Sangrenta vira dano em volta de você.",
+            "mark": "circlet"
+          },
+          {
+            "when": {
+              "have": [
+                "circlet"
+              ]
+            },
+            "text": "Com a Tiara, fique no meio dos inimigos dentro da Arena: quanto mais você se cura, mais dano sai em volta."
+          }
+        ]
+      },
+      {
+        "firstOf": [
+          {
+            "when": {
+              "noBag": [
+                "Spell Prism"
+              ]
+            },
+            "text": "Primeira antiguidade: **Prisma Enfeitiçado** (menos recarga, mais Lanças e mais giros da serra)."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Octarine Core"
+              ]
+            },
+            "text": "Próximo: **Núcleo Octarina**."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Arcanist's Armor"
+              ]
+            },
+            "text": "Próximo: **Proteção do Arcanista**: 30% de resistência mágica, vida e regeneração para você."
+          }
+        ]
+      },
+      {
+        "when": {
+          "have": [
+            "boomstick"
+          ]
+        },
+        "text": "Com a Varinha Explosiva, solte a Lança de Marte até o fim do alcance no meio do grupo: ela explode com 150% do dano."
+      },
+      {
+        "text": "Sem ninguém batendo de fora, prenda o alvo na muralha com a Lança e bata você: a Repreensão Divina tem crítico e acerto garantido."
+      }
+    ],
+    "mirana": [
+      {
+        "firstOf": [
+          {
+            "when": {
+              "lack": [
+                "sunburst"
+              ]
+            },
+            "text": "Procure o **Sunburst Quiver**: Explosão Solar no nível 1, com mais dano e velocidade de ataque para você.",
+            "warn": true,
+            "mark": "sunburst"
+          },
+          {
+            "text": "Com o Sunburst Quiver, use a Explosão Solar no começo de cada luta: o bônus de dano cresce até o máximo em 3s."
+          }
+        ]
+      },
+      {
+        "firstOf": [
+          {
+            "when": {
+              "lack": [
+                "sidegun"
+              ]
+            },
+            "text": "**Artilharia Lateral** é a outra lembrança núcleo: dano extra automático a run toda.",
+            "mark": "sidegun"
+          },
+          {
+            "when": {
+              "lack": [
+                "glaive"
+              ],
+              "stageMax": 1
+            },
+            "text": "Se aparecer, **Glaive de Noiteprata**: seus ataques pulam entre os inimigos e limpam grupos sozinhos.",
+            "mark": "glaive"
+          }
+        ]
+      },
+      {
+        "when": {
+          "have": [
+            "fletching"
+          ]
+        },
+        "text": "Com a Flechada Enluarada, segure a Flecha Sagrada para finalizar Capitães e chefes."
+      },
+      {
+        "firstOf": [
+          {
+            "when": {
+              "noBag": [
+                "Treads of Ermacor"
+              ]
+            },
+            "text": "Primeira antiguidade: **Coturnos de Ermacor** (comece pelas botas)."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Daedalus"
+              ]
+            },
+            "text": "Próximo: **Dédalo**."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Hydra's Breath"
+              ]
+            },
+            "text": "Próximo: **Sopro da Hidra**."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Satanic"
+              ]
+            },
+            "text": "Próximo: **Satânico** para aguentar o fim da run."
+          }
+        ]
+      },
+      {
+        "text": "Mire a Flecha Sagrada com o caminho livre até o Capitão."
+      },
+      {
+        "text": "Guarde sempre um Salto para fugir: quando a frente cair e para escapar do Escapismo (a caixa) do Cogliacci.",
+        "warnFromStage": 4
+      }
+    ],
+    "oracle": [
+      {
+        "firstOf": [
+          {
+            "when": {
+              "lack": [
+                "manuscripts"
+              ]
+            },
+            "text": "Procure os **False Prophet's Manuscripts**: Falsa Promessa no nível 1. Lance em você mesmo e ganhe dano e velocidade até o fim da fase.",
+            "warn": true,
+            "mark": "manuscripts"
+          },
+          {
+            "text": "Com os Manuscripts, lance a Falsa Promessa em você a cada recarga: quando ela acaba, +22,5% de dano e velocidade, acumulando até o fim da fase."
+          }
+        ]
+      },
+      {
+        "when": {
+          "have": [
+            "manuscripts"
+          ],
+          "lack": [
+            "scion"
+          ]
+        },
+        "text": "**Cajado do Descendente** é a próxima: Energia Arcana sozinha a cada 1,2s, que cresce com a sua Inteligência.",
+        "mark": "scion"
+      },
+      {
+        "firstOf": [
+          {
+            "when": {
+              "noBag": [
+                "Spell Prism"
+              ]
+            },
+            "text": "Primeira antiguidade: **Prisma Enfeitiçado**. Comece pelo Amuleto da Aceleração."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Trident"
+              ]
+            },
+            "text": "Próxima: **Tridente**: atributos, 15% de amplificação de magia e resistência a efeitos."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Force Boots"
+              ]
+            },
+            "text": "Próximo: **Botas de Força**: vida, alcance de magia e um empurrão para fugir."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Trickster Cloak"
+              ]
+            },
+            "text": "Próximo: **Capa do Trapaceiro**: armadura, resistência mágica e uma barreira em você."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Octarine Core"
+              ]
+            },
+            "text": "Próximo: **Núcleo Octarina**, para recarga e mana."
+          }
+        ]
+      },
+      {
+        "when": {
+          "have": [
+            "wheel"
+          ]
+        },
+        "text": "Com A Roda da Fortuna, solte o Fim da Fortuna no meio do grupo: o crítico de 400% vale para todos que ele acerta."
+      },
+      {
+        "when": {
+          "stageMin": 3
+        },
+        "text": "Nos chefes, use a Falsa Promessa em você e lance as Chamas Purificantes em você mesmo: o dano fica para o fim e a cura vem amplificada."
+      }
+    ],
+    "sniper": [
+      {
+        "firstOf": [
+          {
+            "when": {
+              "lack": [
+                "scope"
+              ]
+            },
+            "text": "Procure a **Mira de Treinamento**: Assassinar no nível 1, em cone, e cada Capitão morto te deixa mais forte para sempre. Sem ela o Sniper rende bem menos.",
+            "warn": true,
+            "mark": "scope"
+          },
+          {
+            "text": "Com a Mira, ponha o Capitão na frente de outros inimigos e finalize com Assassinar. Conta até 5 Capitães por fase."
+          }
+        ]
+      },
+      {
+        "when": {
+          "lack": [
+            "cape"
+          ]
+        },
+        "text": "**Capa de Zaru'Kina** é a outra lembrança núcleo: velocidade e esquiva a cada ataque.",
+        "mark": "cape"
+      },
+      {
+        "firstOf": [
+          {
+            "when": {
+              "noBag": [
+                "Ballista"
+              ]
+            },
+            "text": "Primeira antiguidade: **Balista**. Guarde a Aljava Encantada e a Lança Dracônica para ela."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Vindicator's Axe"
+              ]
+            },
+            "text": "Próximo: **Machado do Defensor**, dano e roubo de vida para aguentar sozinho. O ativo te silencia."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Elven Tunic"
+              ]
+            },
+            "text": "Próximo: **Túnica Élfica**: esquiva e armadura contra quem chega perto."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Treads of Ermacor"
+              ]
+            },
+            "text": "Próximo: **Coturnos de Ermacor**."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Paladin Sword"
+              ]
+            },
+            "text": "Depois: **Espada Paladina**, mais roubo de vida."
+          }
+        ]
+      },
+      {
+        "when": {
+          "stageMax": 1
+        },
+        "text": "O Sniper é fraco no começo: fique bem atrás, atire de longe e não troque golpes de perto até ter a Balista."
+      },
+      {
+        "text": "Atire de trás com uma rota de fuga aberta. Ligue o Melhorar Mira só com linha de tiro livre."
+      }
+    ],
+    "sb": [
+      {
+        "firstOf": [
+          {
+            "when": {
+              "lack": [
+                "gauntlets"
+              ]
+            },
+            "text": "Procure as **Planeshifting Gauntlets**: Golpe das Profundezas no nível 1 e 6s etéreo, mais rápido, depois de cada uso.",
+            "warn": true,
+            "mark": "gauntlets"
+          },
+          {
+            "text": "Com as Gauntlets, abra a luta com o Golpe das Profundezas e bata enquanto estiver etéreo, com mais velocidade de ataque."
+          }
+        ]
+      },
+      {
+        "when": {
+          "have": [
+            "gauntlets"
+          ],
+          "lack": [
+            "dice"
+          ]
+        },
+        "text": "Depois, pegue **Heavy Dice**: a Grande Pancada te cura com o dano que causa. É o que te mantém de pé sem curandeiro.",
+        "mark": "dice"
+      },
+      {
+        "firstOf": [
+          {
+            "when": {
+              "noBag": [
+                "Havoc Hammer"
+              ]
+            },
+            "text": "Primeira antiguidade: **Martelo da Destruição**."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Trident"
+              ]
+            },
+            "text": "Próximo: **Tridente**: dano, velocidade e resistência a efeitos, tudo para você."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Arcanist's Armor"
+              ]
+            },
+            "text": "Próximo: **Proteção do Arcanista**, para aguentar a magia dos chefes."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Wind Waker"
+              ]
+            },
+            "text": "Próximo: **Domador Eólico**. Use em você para escapar quando a vida cair."
+          }
+        ]
+      },
+      {
+        "text": "Mire a Investida Sombria num inimigo atrás do grupo para atravessar a linha de frente. Antes, confira a mana e a borda da sala."
+      },
+      {
+        "when": {
+          "stageMax": 1
+        },
+        "text": "O Spirit Breaker é o herói mais fraco do modo agora: não invista longe do grupo, onde os inimigos te cercam.",
+        "warn": true
+      }
+    ],
+    "veno": [
+      {
+        "firstOf": [
+          {
+            "when": {
+              "lack": [
+                "beacon"
+              ]
+            },
+            "text": "Procure o **Farol Keen**, a melhor lembrança para começar: a cada 3 magias caem 2 torres que atiram mísseis.",
+            "warn": true,
+            "mark": "beacon"
+          },
+          {
+            "text": "Com o Farol Keen, gaste as magias assim que voltarem: cada 3 soltam 2 torres no meio da luta."
+          }
+        ]
+      },
+      {
+        "firstOf": [
+          {
+            "when": {
+              "lack": [
+                "sidegun"
+              ]
+            },
+            "text": "**Artilharia Lateral** é a outra lembrança núcleo: um atirador extra ataca sozinho com o seu ataque a cada 1,5s.",
+            "mark": "sidegun"
+          },
+          {
+            "when": {
+              "lack": [
+                "gorgon"
+              ],
+              "stageMin": 2
+            },
+            "text": "Mais para o fim, **Gema da Górgona**: sua mana vira escudo contra todo dano e a Inteligência extra fortalece as torres.",
+            "mark": "gorgon"
+          }
+        ]
+      },
+      {
+        "firstOf": [
+          {
+            "when": {
+              "have": [
+                "circlet"
+              ]
+            },
+            "text": "Com a Tiara da Onisciência, mantenha a Picada de Cobra em você: cada cura vira dano mágico em volta."
+          },
+          {
+            "text": "Jogue a Picada de Cobra em você mesmo: ganha velocidade de ataque e se cura a cada ataque seu e das suas sentinelas."
+          }
+        ]
+      },
+      {
+        "firstOf": [
+          {
+            "when": {
+              "noBag": [
+                "Timeless Relic"
+              ]
+            },
+            "text": "Primeira antiguidade: **Timeless Relic**, +15% de dano de magia e a de maior vitória com ele."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Trickster Cloak"
+              ]
+            },
+            "text": "Próxima: **Capa do Trapaceiro**: armadura, resistência mágica e escudo de 550 para você."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Force Boots"
+              ]
+            },
+            "text": "Próximas: **Botas de Força**, vida e alcance de magia; o empurrão te tira do aperto."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Trident"
+              ]
+            },
+            "text": "Próxima antiguidade: **Tridente**."
+          }
+        ]
+      },
+      {
+        "text": "Ponha as Sentinelas de Praga no caminho que os inimigos lentos precisam seguir. Com o Nesting Urn, a nova a menos de 200 das antigas funde todas."
+      },
+      {
+        "text": "Cuidado com a Praga Nociva em grupos muito grandes: jogadores relatam que ela pode travar o jogo para todos."
+      }
+    ],
+    "wr": [
+      {
+        "firstOf": [
+          {
+            "when": {
+              "lack": [
+                "fletch"
+              ]
+            },
+            "text": "Procure os **Flechetes Afiados**: no Correr nos Ventos, cada ataque que você esquiva volta como flecha no atacante.",
+            "warn": true,
+            "mark": "fletch"
+          },
+          {
+            "text": "Com os Flechetes Afiados, ligue Correr nos Ventos quando for apanhar: você esquiva os ataques físicos e revida com flechas."
+          }
+        ]
+      },
+      {
+        "when": {
+          "lack": [
+            "olympian"
+          ]
+        },
+        "text": "**Manoplas Olímpicas** é a outra lembrança núcleo: metade dos ataques solta um raio que pula em até 6 inimigos.",
+        "mark": "olympian"
+      },
+      {
+        "firstOf": [
+          {
+            "when": {
+              "noBag": [
+                "Treads of Ermacor"
+              ]
+            },
+            "text": "Primeira antiguidade: **Coturnos de Ermacor** (comece pelas botas)."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Ballista"
+              ]
+            },
+            "text": "Próxima: **Balista**, a de maior vitória com ela."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Trident"
+              ]
+            },
+            "text": "Próxima: **Tridente**."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Spell Prism"
+              ]
+            },
+            "text": "Próxima: **Prisma Enfeitiçado**, menos recarga em tudo."
+          },
+          {
+            "when": {
+              "noBag": [
+                "Paladin Sword"
+              ]
+            },
+            "text": "Próxima: **Espada Paladina**, para se curar sozinha."
+          }
+        ]
+      },
+      {
+        "when": {
+          "have": [
+            "twine"
+          ]
+        },
+        "text": "Com as Cordas de Mirassol, abra a luta com as Amarras: cada alvo preso te dá +20% de dano por 8s."
+      },
+      {
+        "when": {
+          "have": [
+            "prism"
+          ]
+        },
+        "text": "Com o Prisma Dispersor, varie a distância para escolher quem entra no raio. Para focar um Capitão, fique onde há menos creeps ao alcance."
+      }
+    ]
+  },
+  "_doc": "Dicas de 'O que fazer agora'. Cada entrada é uma dica ou um grupo 'firstOf' (vale só a primeira que casar). Condições em 'when' (todas precisam valer): have/lack = lembranças marcadas/não marcadas (id); bag/noBag = itens na mochila/fora dela (nome em inglês); stageMin/stageMax = ato (1 a 3, 4 = Cogliacci); extrasMin = lembranças não núcleo marcadas. 'warn' destaca; 'warnFromStage' destaca só a partir do ato. 'mark' cria o botão 'Peguei' para a lembrança. **texto** fica em negrito; {extras} vira a contagem.",
   "general": [
     {
       "when": {

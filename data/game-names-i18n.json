@@ -298,7 +298,7 @@
     "Enchanted Quiver": {
       "en": "Enchanted Quiver",
       "pt-BR": "Aljava Encantada",
-      "es-ES": "Carcaj Encantado",
+      "es-ES": "Carcaj Encantado",
       "es-419": "Carcaj Encantado",
       "ru": "Enchanted Quiver"
     },
@@ -431,7 +431,7 @@
     "Keen Optic": {
       "en": "Keen Optic",
       "pt-BR": "Visor Keen",
-      "es-ES": "Óptica Ingeniosa",
+      "es-ES": "Óptica Ingeniosa",
       "es-419": "Óptica Ingeniosa",
       "ru": "Keen Optic"
     },
@@ -955,7 +955,7 @@
     },
     "Vermillion Robe": {
       "en": "Vermillion Robe",
-      "pt-BR": "Vermillion Robe",
+      "pt-BR": "Túnica Carmesim",
       "es-ES": "Túnica Bermellón",
       "es-419": "Túnica Bermellón",
       "ru": "Vermillion Robe"
@@ -1056,14 +1056,14 @@
     "arc_warden_magnetic_field_dc": {
       "en": "Magnetic Field",
       "pt-BR": "Campo Magnético",
-      "es-ES": "Campo Magnético",
+      "es-ES": "Campo Magnético",
       "es-419": "Campo Magnético",
       "ru": "Magnetic Field"
     },
     "arc_warden_spark_wraith_dc": {
       "en": "Spark Wraith",
       "pt-BR": "Espectro Elétrico",
-      "es-ES": "Espectro Centelleante",
+      "es-ES": "Espectro Centelleante",
       "es-419": "Espectro Centelleante",
       "ru": "Spark Wraith"
     },
@@ -1091,7 +1091,7 @@
     "axe_counter_helix_dc": {
       "en": "Counter Helix",
       "pt-BR": "Contraespiral",
-      "es-ES": "Contraataque Espiral",
+      "es-ES": "Contraataque Espiral",
       "es-419": "Contraataque Espiral",
       "ru": "Counter Helix"
     },
@@ -1147,7 +1147,7 @@
     "crystal_maiden_freezing_field_dc": {
       "en": "Freezing Field",
       "pt-BR": "Campo Congelante",
-      "es-ES": "Campo Congelante",
+      "es-ES": "Campo Congelante",
       "es-419": "Campo Congelante",
       "ru": "Freezing Field"
     },
@@ -1259,7 +1259,7 @@
     "gyrocopter_homing_missile_dc": {
       "en": "Homing Missile",
       "pt-BR": "Míssil Teleguiado",
-      "es-ES": "Misil Buscador",
+      "es-ES": "Misil Buscador",
       "es-419": "Misil Buscador",
       "ru": "Homing Missile"
     },
@@ -1448,7 +1448,7 @@
     "largo_dc_catchy_lick": {
       "en": "Catchy Lick",
       "pt-BR": "Linguada",
-      "es-ES": "Lametón Pegajoso",
+      "es-ES": "Lametón Pegajoso",
       "es-419": "Lamida Pegajosa",
       "ru": "Catchy Lick"
     },
@@ -1462,7 +1462,7 @@
     "legion_commander_gladiators_unite": {
       "en": "Gladiators, Unite!",
       "pt-BR": "Gladiadores, Unidos!",
-      "es-ES": "Gladiators, Unite!",
+      "es-ES": "¡Gladiadores, Uníos!",
       "es-419": "¡Gladiadores, uníos!",
       "ru": "Gladiators, Unite!"
     },
@@ -1476,7 +1476,7 @@
     "legion_commander_overwhelming_odds_dc": {
       "en": "Overwhelming Odds",
       "pt-BR": "Desigualdade Esmagadora",
-      "es-ES": "Probabilidades Adversas",
+      "es-ES": "Probabilidades Adversas",
       "es-419": "Probabilidades Adversas",
       "ru": "Overwhelming Odds"
     },
@@ -1490,7 +1490,7 @@
     "lina_dragon_slave_dc": {
       "en": "Dragon Slave",
       "pt-BR": "Dragão Escravo",
-      "es-ES": "Esclavo Dracónico",
+      "es-ES": "Esclavo Dracónico",
       "es-419": "Esclavo Dracónico",
       "ru": "Dragon Slave"
     },
@@ -1560,7 +1560,7 @@
     "mars_gods_rebuke_dc": {
       "en": "God's Rebuke",
       "pt-BR": "Repreensão Divina",
-      "es-ES": "Reprimenda Divina",
+      "es-ES": "Reprimenda Divina",
       "es-419": "Reprimenda Divina",
       "ru": "God's Rebuke"
     },
@@ -1595,7 +1595,7 @@
     "mirana_starfall_dc": {
       "en": "Starstorm",
       "pt-BR": "Chuva Estelar",
-      "es-ES": "Tormenta Estelar",
+      "es-ES": "Tormenta Estelar",
       "es-419": "Tormenta Estelar",
       "ru": "Starstorm"
     },
@@ -1630,7 +1630,7 @@
     "oracle_false_promise_dc": {
       "en": "False Promise",
       "pt-BR": "Falsa Promessa",
-      "es-ES": "Falsa Promesa",
+      "es-ES": "Falsa Promesa",
       "es-419": "Falsa Promesa",
       "ru": "False Promise"
     },
@@ -1651,7 +1651,7 @@
     "oracle_purifying_flames_dc": {
       "en": "Purifying Flames",
       "pt-BR": "Chamas Purificantes",
-      "es-ES": "Llamas Purificadoras",
+      "es-ES": "Llamas Purificadoras",
       "es-419": "Llamas Purificadoras",
       "ru": "Purifying Flames"
     },
@@ -1665,21 +1665,21 @@
     "shredder_reactive_armor_dc": {
       "en": "Reactive Armor",
       "pt-BR": "Armadura Reativa",
-      "es-ES": "Armadura Reactiva",
+      "es-ES": "Armadura Reactiva",
       "es-419": "Armadura Reactiva",
       "ru": "Reactive Armor"
     },
     "shredder_timber_chain_dc": {
       "en": "Timber Chain",
       "pt-BR": "Corrente Arbórea",
-      "es-ES": "Cadena Maderera",
+      "es-ES": "Cadena Maderera",
       "es-419": "Cadena Maderera",
       "ru": "Timber Chain"
     },
     "shredder_whirling_death_dc": {
       "en": "Whirling Death",
       "pt-BR": "Vórtice Mortal",
-      "es-ES": "Muerte Radial",
+      "es-ES": "Muerte Radial",
       "es-419": "Muerte Radial",
       "ru": "Whirling Death"
     },
@@ -1777,7 +1777,7 @@
     "techies_reactive_tazer_dc": {
       "en": "Reactive Tazer",
       "pt-BR": "Taser Reativo",
-      "es-ES": "Táser Reactivo",
+      "es-ES": "Táser Reactivo",
       "es-419": "Táser Reactivo",
       "ru": "Reactive Tazer"
     },
@@ -1847,7 +1847,7 @@
     "ursa_fury_swipes_dc": {
       "en": "Fury Swipes",
       "pt-BR": "Garras Furiosas",
-      "es-ES": "Arañazos Furiosos",
+      "es-ES": "Arañazos Furiosos",
       "es-419": "Arañazos Furiosos",
       "ru": "Fury Swipes"
     },
@@ -1889,7 +1889,7 @@
     "void_spirit_aether_remnant_dc": {
       "en": "Aether Remnant",
       "pt-BR": "Resquício Etéreo",
-      "es-ES": "Remanente Etéreo",
+      "es-ES": "Remanente Etéreo",
       "es-419": "Remanente Etéreo",
       "ru": "Aether Remnant"
     },
@@ -1910,7 +1910,7 @@
     "void_spirit_resonant_pulse_dc": {
       "en": "Resonant Pulse",
       "pt-BR": "Pulso Ressonante",
-      "es-ES": "Pulso Resonante",
+      "es-ES": "Pulso Resonante",
       "es-419": "Pulso Resonante",
       "ru": "Resonant Pulse"
     },
@@ -1924,14 +1924,14 @@
     "windrunner_powershot_dc": {
       "en": "Powershot",
       "pt-BR": "Disparo Poderoso",
-      "es-ES": "Disparo Potenciado",
+      "es-ES": "Disparo Potenciado",
       "es-419": "Disparo Potenciado",
       "ru": "Powershot"
     },
     "windrunner_shackleshot_dc": {
       "en": "Shackleshot",
       "pt-BR": "Amarras",
-      "es-ES": "Disparo Encadenador",
+      "es-ES": "Disparo Encadenador",
       "es-419": "Disparo Encadenador",
       "ru": "Shackleshot"
     },
@@ -2187,7 +2187,7 @@
     "Aether Echoes": {
       "en": "Aether Echoes",
       "pt-BR": "Aether Echoes",
-      "es-ES": "Aether Echoes",
+      "es-ES": "Ecos Etéreos",
       "es-419": "Ecos Etéreos",
       "ru": "Aether Echoes"
     },
@@ -2222,7 +2222,7 @@
     "Amuleto do Regressor": {
       "en": "Revenant Charm",
       "pt-BR": "Amuleto do Regressor",
-      "es-ES": "Revenant Charm",
+      "es-ES": "Amuleto del Renacido",
       "es-419": "Amuleto de Renacido",
       "ru": "Revenant Charm"
     },
@@ -2243,7 +2243,7 @@
     "Artilharia Bombástica": {
       "en": "Bombastic Ordnance",
       "pt-BR": "Artilharia Bombástica",
-      "es-ES": "Bombastic Ordnance",
+      "es-ES": "Artillería Bombástica",
       "es-419": "Artillería Bombástica",
       "ru": "Bombastic Ordnance"
     },
@@ -2306,7 +2306,7 @@
     "Barril de Escopeta": {
       "en": "Sawed-off Barrel",
       "pt-BR": "Barril de Escopeta",
-      "es-ES": "Sawed-off Barrel",
+      "es-ES": "Cañón Recortado",
       "es-419": "Cañón Recortado",
       "ru": "Sawed-off Barrel"
     },
@@ -2320,14 +2320,14 @@
     "Bateria Solar": {
       "en": "Solar Battery",
       "pt-BR": "Bateria Solar",
-      "es-ES": "Solar Battery",
+      "es-ES": "Batería Solar",
       "es-419": "Batería Solar",
       "ru": "Solar Battery"
     },
     "Batida do Metrônomo": {
       "en": "Stomping Metronome",
       "pt-BR": "Batida do Metrônomo",
-      "es-ES": "Stomping Metronome",
+      "es-ES": "Metrónomo Pisoteador",
       "es-419": "Metrónomo Atronador",
       "ru": "Stomping Metronome"
     },
@@ -2355,28 +2355,28 @@
     "Blastfire Wraith": {
       "en": "Blastfire Wraith",
       "pt-BR": "Blastfire Wraith",
-      "es-ES": "Blastfire Wraith",
+      "es-ES": "Espectro Explosivo",
       "es-419": "Espectro Explosivo",
       "ru": "Blastfire Wraith"
     },
     "Bloated Bilesac": {
       "en": "Bloated Bilesac",
       "pt-BR": "Bloated Bilesac",
-      "es-ES": "Bloated Bilesac",
+      "es-ES": "Vesícula Hinchada",
       "es-419": "Vesícula Inflamada",
       "ru": "Bloated Bilesac"
     },
     "Bloody Banner": {
       "en": "Bloody Banner",
       "pt-BR": "Bloody Banner",
-      "es-ES": "Bloody Banner",
+      "es-ES": "Estandarte Sangriento",
       "es-419": "Estandarte Sangriento",
       "ru": "Bloody Banner"
     },
     "Bloody Stew": {
       "en": "Bloody Stew",
       "pt-BR": "Bloody Stew",
-      "es-ES": "Bloody Stew",
+      "es-ES": "Estofado Sangriento",
       "es-419": "Guiso de Sangre",
       "ru": "Bloody Stew"
     },
@@ -2439,7 +2439,7 @@
     "Canhão Automático": {
       "en": "Autocannon",
       "pt-BR": "Canhão Automático",
-      "es-ES": "Autocannon",
+      "es-ES": "Cañón Automático",
       "es-419": "Cañón Automático",
       "ru": "Autocannon"
     },
@@ -2467,7 +2467,7 @@
     "Celestial Saddle": {
       "en": "Celestial Saddle",
       "pt-BR": "Celestial Saddle",
-      "es-ES": "Celestial Saddle",
+      "es-ES": "Montura Celestial",
       "es-419": "Montura Celestial",
       "ru": "Celestial Saddle"
     },
@@ -2509,7 +2509,7 @@
     "Coliseu": {
       "en": "Colosseum",
       "pt-BR": "Coliseu",
-      "es-ES": "Colosseum",
+      "es-ES": "Coliseo",
       "es-419": "Coliseo",
       "ru": "Colosseum"
     },
@@ -2565,7 +2565,7 @@
     "Curse Whistle": {
       "en": "Curse Whistle",
       "pt-BR": "Curse Whistle",
-      "es-ES": "Curse Whistle",
+      "es-ES": "Silbato Maldito",
       "es-419": "Silbato Maldito",
       "ru": "Curse Whistle"
     },
@@ -2586,14 +2586,14 @@
     "Dimensional Blade": {
       "en": "Dimensional Blade",
       "pt-BR": "Dimensional Blade",
-      "es-ES": "Dimensional Blade",
+      "es-ES": "Hoja Dimensional",
       "es-419": "Hoja Dimensional",
       "ru": "Dimensional Blade"
     },
     "Dirty Claws": {
       "en": "Dirty Claws",
       "pt-BR": "Dirty Claws",
-      "es-ES": "Dirty Claws",
+      "es-ES": "Garras Sucias",
       "es-419": "Garras Sucias",
       "ru": "Dirty Claws"
     },
@@ -2607,7 +2607,7 @@
     "Double Bubble": {
       "en": "Double Bubble",
       "pt-BR": "Double Bubble",
-      "es-ES": "Double Bubble",
+      "es-ES": "Doble Burbuja",
       "es-419": "Doble Burbuja",
       "ru": "Double Bubble"
     },
@@ -2628,7 +2628,7 @@
     "Engorger's Orb": {
       "en": "Engorger's Orb",
       "pt-BR": "Engorger's Orb",
-      "es-ES": "Engorger's Orb",
+      "es-ES": "Orbe del Glotón",
       "es-419": "Orbe del Glotón",
       "ru": "Engorger's Orb"
     },
@@ -2677,7 +2677,7 @@
     "Fertile Wraps": {
       "en": "Fertile Wraps",
       "pt-BR": "Fertile Wraps",
-      "es-ES": "Fertile Wraps",
+      "es-ES": "Envolturas Fértiles",
       "es-419": "Envolturas Fértiles",
       "ru": "Fertile Wraps"
     },
@@ -2691,7 +2691,7 @@
     "Flak Bombs": {
       "en": "Flak Bombs",
       "pt-BR": "Flak Bombs",
-      "es-ES": "Flak Bombs",
+      "es-ES": "Bombas Antiaéreas",
       "es-419": "Bombas Antiaéreas",
       "ru": "Flak Bombs"
     },
@@ -2733,7 +2733,7 @@
     "Frenzied Whistle": {
       "en": "Frenzied Whistle",
       "pt-BR": "Frenzied Whistle",
-      "es-ES": "Frenzied Whistle",
+      "es-ES": "Silbato Frenético",
       "es-419": "Silbato Frenético",
       "ru": "Frenzied Whistle"
     },
@@ -2803,7 +2803,7 @@
     "Heavy Dice": {
       "en": "Heavy Dice",
       "pt-BR": "Heavy Dice",
-      "es-ES": "Heavy Dice",
+      "es-ES": "Dados Pesados",
       "es-419": "Dados Pesados",
       "ru": "Heavy Dice"
     },
@@ -2817,7 +2817,7 @@
     "Hypnotic Salts": {
       "en": "Hypnotic Salts",
       "pt-BR": "Hypnotic Salts",
-      "es-ES": "Hypnotic Salts",
+      "es-ES": "Sales Hipnóticas",
       "es-419": "Sales Hipnóticas",
       "ru": "Hypnotic Salts"
     },
@@ -2852,7 +2852,7 @@
     "Legion Standard": {
       "en": "Legion Standard",
       "pt-BR": "Legion Standard",
-      "es-ES": "Legion Standard",
+      "es-ES": "Estandarte de la Legión",
       "es-419": "Estandarte de la Legión",
       "ru": "Legion Standard"
     },
@@ -2908,7 +2908,7 @@
     "Martelo Reluzente": {
       "en": "Gleaming Hammer",
       "pt-BR": "Martelo Reluzente",
-      "es-ES": "Gleaming Hammer",
+      "es-ES": "Martillo Reluciente",
       "es-419": "Martillo Reluciente",
       "ru": "Gleaming Hammer"
     },
@@ -2929,7 +2929,7 @@
     "Medic Spring": {
       "en": "Medic Spring",
       "pt-BR": "Medic Spring",
-      "es-ES": "Medic Spring",
+      "es-ES": "Muelle Médico",
       "es-419": "Muelle Médico",
       "ru": "Medic Spring"
     },
@@ -3055,7 +3055,7 @@
     "Planeshifting Gauntlets": {
       "en": "Planeshifting Gauntlets",
       "pt-BR": "Planeshifting Gauntlets",
-      "es-ES": "Planeshifting Gauntlets",
+      "es-ES": "Guanteletes Cambiaplanos",
       "es-419": "Guanteletes de Cambio Planar",
       "ru": "Planeshifting Gauntlets"
     },
@@ -3097,7 +3097,7 @@
     "Pulsar Explosion": {
       "en": "Pulsar Explosion",
       "pt-BR": "Pulsar Explosion",
-      "es-ES": "Pulsar Explosion",
+      "es-ES": "Explosión de Púlsar",
       "es-419": "Explosión de Púlsar",
       "ru": "Pulsar Explosion"
     },
@@ -3111,7 +3111,7 @@
     "Raging Rotor": {
       "en": "Raging Rotor",
       "pt-BR": "Raging Rotor",
-      "es-ES": "Raging Rotor",
+      "es-ES": "Rotor Furioso",
       "es-419": "Rotor Furioso",
       "ru": "Raging Rotor"
     },
@@ -3153,7 +3153,7 @@
     "Reverberating Gloves": {
       "en": "Reverberating Gloves",
       "pt-BR": "Reverberating Gloves",
-      "es-ES": "Reverberating Gloves",
+      "es-ES": "Guantes Reverberantes",
       "es-419": "Guantes Reverberantes",
       "ru": "Reverberating Gloves"
     },
@@ -3209,7 +3209,7 @@
     "Sanctified Shroud": {
       "en": "Sanctified Shroud",
       "pt-BR": "Sanctified Shroud",
-      "es-ES": "Sanctified Shroud",
+      "es-ES": "Sudario Santificado",
       "es-419": "Sudario Santificado",
       "ru": "Sanctified Shroud"
     },
@@ -3230,7 +3230,7 @@
     "Serra Errática": {
       "en": "Warped Saw",
       "pt-BR": "Serra Errática",
-      "es-ES": "Warped Saw",
+      "es-ES": "Sierra Torcida",
       "es-419": "Sierra Torcida",
       "ru": "Warped Saw"
     },
@@ -3244,7 +3244,7 @@
     "Sharp Shredders": {
       "en": "Sharp Shredders",
       "pt-BR": "Sharp Shredders",
-      "es-ES": "Sharp Shredders",
+      "es-ES": "Desgarradoras Afiladas",
       "es-419": "Desgarradoras Afiladas",
       "ru": "Sharp Shredders"
     },
@@ -3293,7 +3293,7 @@
     "Sugarsnaps": {
       "en": "Sugarsnaps",
       "pt-BR": "Sugarsnaps",
-      "es-ES": "Sugarsnaps",
+      "es-ES": "Galletas Azucaradas",
       "es-419": "Azucaritas",
       "ru": "Sugarsnaps"
     },
@@ -3307,7 +3307,7 @@
     "Sunward Armor": {
       "en": "Sunward Armor",
       "pt-BR": "Sunward Armor",
-      "es-ES": "Sunward Armor",
+      "es-ES": "Armadura del Alba",
       "es-419": "Armadura del Alba",
       "ru": "Sunward Armor"
     },
@@ -3363,7 +3363,7 @@
     "Total Rebuke": {
       "en": "Total Rebuke",
       "pt-BR": "Total Rebuke",
-      "es-ES": "Total Rebuke",
+      "es-ES": "Reprimenda Total",
       "es-419": "Reprimenda Total",
       "ru": "Total Rebuke"
     },
@@ -3426,7 +3426,7 @@
     "Varinha Explosiva": {
       "en": "Boomstick",
       "pt-BR": "Varinha Explosiva",
-      "es-ES": "Boomstick",
+      "es-ES": "Lanza Explosiva",
       "es-419": "Lanza Explosiva",
       "ru": "Boomstick"
     },
