@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import i18nJson from '../../data/game-names-i18n.json';
-import { DATA } from '../../src/shared/data';
+import { allSouvenirs, DATA } from '../../src/shared/data';
 
 type Lang = 'en' | 'pt-BR' | 'es-ES' | 'es-419' | 'ru';
 type Names = Record<Lang, string>;
@@ -66,9 +66,9 @@ test('o pt-BR é o mesmo que o app já mostra (data/game-names.json)', () => {
 test('toda lembrança das dicas e todo chefe de data/bosses.json têm nome nas 5 línguas', () => {
   const missing: string[] = [];
   for (const id of heroes.order) {
-    for (const s of heroes.heroes[id]?.souvenirs ?? []) {
-      // "skip" lista várias lembranças separadas por vírgula.
-      const parts = s.id === 'skip' ? s.name.split(/\s*,\s*/) : [s.name];
+    for (const s of allSouvenirs(id)) {
+      // A linha "pule estas" ("skip", "skip-solo") lista várias lembranças separadas por vírgula.
+      const parts = /^skip(-|$)/.test(s.id) ? s.name.split(/\s*,\s*/) : [s.name];
       for (const name of parts) if (!i18n.souvenirs[name] && !SOUVENIR_ALLOWLIST.has(name)) missing.push(`${id}: ${name}`);
     }
   }

@@ -15,18 +15,39 @@ export interface TargetItem {
   note: string;
 }
 
-export interface HeroData {
-  name: string;
-  short: string;
-  rating: string;
+/**
+ * Qual build o painel segue: "Forte sozinho" (o que deixa o próprio herói mais forte, sem contar com o
+ * time) ou "Para o time" (a dos números de vitória, que conta com um time que aproveita).
+ */
+export type BuildKind = 'solo' | 'team';
+
+/** As partes de uma build. */
+export interface BuildData {
   souvenirs: Souvenir[];
   items: TargetItem[];
   skills: string[];
   skillNote: string;
   exchange: string[];
   augments: string;
+}
+
+/**
+ * Build "Forte sozinho": só as partes que mudam em relação à do time (parte ausente = igual). A mesma
+ * lembrança tem o mesmo id nas duas builds (o progresso salvo usa o id).
+ */
+export interface SoloBuild extends Partial<BuildData> {
+  /** O que muda e por quê, numa frase (aparece embaixo da escolha da build). */
+  why: string;
+}
+
+/** Herói: a build do time fica no próprio herói; a "Forte sozinho" em `solo`. */
+export interface HeroData extends BuildData {
+  name: string;
+  short: string;
+  rating: string;
   /** Como o herói é liberado no modo ("Grátis" ou o caminho até ele). */
   unlock: string;
+  solo?: SoloBuild;
 }
 
 export interface HeroesFile {
@@ -136,6 +157,8 @@ export type TipEntry = Tip | TipGroup;
 
 export interface TipsFile {
   heroes: Record<string, TipEntry[]>;
+  /** Dicas da build "Forte sozinho" (herói sem elas usa as do time: a build dele muda pouco). */
+  solo?: Record<string, TipEntry[]>;
   general: TipEntry[];
 }
 
@@ -163,6 +186,8 @@ export interface HeroRun {
 export interface AppState {
   v: 1;
   hero: string;
+  /** Build que o painel segue (vale para todos os heróis). */
+  build: BuildKind;
   runs: Record<string, HeroRun>;
   /** Quatro posições; 'none' = vazio. */
   team: string[];
@@ -199,16 +224,22 @@ export interface IconsFile {
   souvenirs: Record<string, Record<string, string[]>>;
 }
 
+/** Ordem de habilidades de uma build. */
+export interface SkillPlan {
+  order: string[];
+  /** A ult a subir. Herói sem ult de pontos (como o Invoker) não tem. */
+  ult?: string;
+  /** Habilidade que o jogo manda com outro nome e sobe junto (o par Sai de cada Katana do Kez). */
+  same?: Record<string, string>;
+}
+
 /** Ordem de habilidades por herói (data/skills.json, escrito à mão a partir das dicas). */
 export interface SkillsFile {
   heroes: Record<
     string,
-    {
-      order: string[];
-      /** A ult a subir. Herói sem ult de pontos (como o Invoker) não tem. */
-      ult?: string;
-      /** Habilidade que o jogo manda com outro nome e sobe junto (o par Sai de cada Katana do Kez). */
-      same?: Record<string, string>;
+    SkillPlan & {
+      /** Ordem da build "Forte sozinho", quando é outra (o par `same` vale para as duas). */
+      solo?: { order: string[]; ult?: string };
     }
   >;
 }

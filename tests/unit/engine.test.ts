@@ -75,17 +75,17 @@ test('adicionar item montado tira as partes da mochila', () => {
 
 test('itens mais próximos: começados primeiro (menos ouro faltando), depois a ordem da build', () => {
   const build = DATA.heroes.heroes.lc!.items.map((i) => i.name);
-  assert.deepEqual(nearest(itemRows('lc', {})).map((r) => r.name), build.slice(0, 3), 'sem nada, a ordem da build');
+  assert.deepEqual(nearest(itemRows('lc', 'team', {})).map((r) => r.name), build.slice(0, 3), 'sem nada, a ordem da build');
   // Com um Sange na mochila, os itens da build que usam Sange já começaram: vêm antes, do que falta
   // menos para o que falta mais; o resto segue a ordem da build.
-  const rows = itemRows('lc', { Sange: 1 });
+  const rows = itemRows('lc', 'team', { Sange: 1 });
   const started = rows.filter((r) => !r.done && r.pct > 0).sort((a, b) => a.missing - b.missing);
   const fresh = rows.filter((r) => !r.done && r.pct === 0).sort((a, b) => a.index - b.index);
   assert.ok(started.length >= 2, 'a build da Legion usa Sange em mais de um item');
   for (const r of started) assert.equal(r.missing, DATA.recipes[r.name]!.cost - DATA.recipes.Sange!.cost, r.name);
   assert.deepEqual(nearest(rows).map((r) => r.name), [...started, ...fresh].slice(0, 3).map((r) => r.name));
   const first = build[0]!;
-  const done = itemRows('lc', { [first]: 1 });
+  const done = itemRows('lc', 'team', { [first]: 1 });
   assert.equal(done[0]?.done, true);
   assert.equal(done[0]?.pct, 100);
   assert.ok(!nearest(done).some((r) => r.name === first));
@@ -108,7 +108,7 @@ test('árvore marca o que já está na mochila', () => {
 test('dicas: todo herói começa pedindo uma lembrança núcleo, com o botão "Peguei", e o primeiro item da build', () => {
   for (const id of DATA.heroes.order) {
     const hero = DATA.heroes.heroes[id]!;
-    const tips = evalTips(id, run());
+    const tips = evalTips(id, 'team', run());
     const core = hero.souvenirs.find((s) => s.id === tips[0]?.mark);
     assert.ok(core?.tag === 'n', `${id}: a primeira dica pede uma lembrança núcleo`);
     assert.equal(tips[0]?.warn, true, `${id}: em destaque`);
@@ -120,7 +120,7 @@ test('dicas: todo herói começa pedindo uma lembrança núcleo, com o botão "P
 
 test('dicas: mudam com lembranças, mochila e ato', () => {
   const lc = DATA.heroes.heroes.lc!;
-  const tips = evalTips('lc', run({ have: { warhorn: true, gauntlet: true }, inv: { [lc.items[0]!.name]: 1 }, stage: 2 }));
+  const tips = evalTips('lc', 'team', run({ have: { warhorn: true, gauntlet: true }, inv: { [lc.items[0]!.name]: 1 }, stage: 2 }));
   assert.match(tips[0]?.text ?? '', /^Com a Manopla/, 'com a lembrança, a dica vira como usar');
   assert.ok(!tips.some((t) => t.mark), 'nada para marcar');
   assert.ok(tips.some((t) => t.text.includes(`**${pt(lc.items[1]!.name)}**`)), 'pede o item seguinte da build');
@@ -128,20 +128,20 @@ test('dicas: mudam com lembranças, mochila e ato', () => {
   assert.ok(tips.some((t) => t.text.includes('aprimoramento raro')));
   assert.ok(!tips.some((t) => t.text.startsWith('Ato 1:')));
 
-  const cog = evalTips('mirana', run({ stage: 4 }));
+  const cog = evalTips('mirana', 'team', run({ stage: 4 }));
   const jump = cog.find((t) => t.text.startsWith('Guarde sempre um Salto'));
   assert.equal(jump?.warn, true);
-  assert.equal(evalTips('mirana', run({ stage: 2 })).find((t) => t.text.startsWith('Guarde sempre'))?.warn, false);
+  assert.equal(evalTips('mirana', 'team', run({ stage: 2 })).find((t) => t.text.startsWith('Guarde sempre'))?.warn, false);
   assert.ok(cog.some((t) => t.text.startsWith('Cogliacci:') && t.warn));
 });
 
 test('dicas: avisa quando há duas ou mais lembranças extras antes do Ato 3', () => {
-  const two = evalTips('lc', run({ have: { emblem: true }, extra: ['Outra'], stage: 2 }));
+  const two = evalTips('lc', 'team', run({ have: { emblem: true }, extra: ['Outra'], stage: 2 }));
   assert.ok(two.some((t) => t.text.startsWith('Você tem 2 lembranças extras') && t.warn));
-  const act3 = evalTips('lc', run({ have: { emblem: true }, extra: ['Outra'], stage: 3 }));
+  const act3 = evalTips('lc', 'team', run({ have: { emblem: true }, extra: ['Outra'], stage: 3 }));
   assert.ok(!act3.some((t) => t.text.includes('lembranças extras')));
   // Lembrança núcleo não conta como extra.
-  const core = evalTips('lc', run({ have: { warhorn: true, gauntlet: true }, stage: 1 }));
+  const core = evalTips('lc', 'team', run({ have: { warhorn: true, gauntlet: true }, stage: 1 }));
   assert.ok(!core.some((t) => t.text.includes('lembranças extras')));
 });
 
@@ -180,7 +180,7 @@ test('composição: conta papéis do time', () => {
 
 test('busca aceita português, inglês, sem acento e sem apóstrofo', () => {
   assert.equal(normalize("Túnica Élfica d'Água"), 'tunica elfica dagua');
-  const first = (q: string, hero = 'lc') => search(q, hero, run())[0];
+  const first = (q: string, hero = 'lc') => search(q, hero, 'team', run())[0];
   assert.equal(first('tunica elf')?.key, 'Elven Tunic');
   assert.equal(first('elven')?.key, 'Elven Tunic');
   assert.equal(first('BALISTA')?.key, 'Ballista');
@@ -192,11 +192,11 @@ test('busca aceita português, inglês, sem acento e sem apóstrofo', () => {
   assert.equal(horn?.kind, 'souvenir');
   assert.equal(horn?.key, 'warhorn');
   // Lembrança de outro herói não aparece.
-  assert.ok(!search('plataforma de foguete', 'lc', run()).some((h) => h.kind === 'souvenir'));
-  assert.equal(search('plataforma de foguete', 'gyro', run())[0]?.key, 'rig');
-  assert.deepEqual(search('   ', 'lc', run()), []);
-  assert.ok(search('a', 'lc', run()).length <= 6);
-  assert.equal(search('sange', 'lc', run({ inv: { Sange: 1 } }))[0]?.owned, true);
+  assert.ok(!search('plataforma de foguete', 'lc', 'team', run()).some((h) => h.kind === 'souvenir'));
+  assert.equal(search('plataforma de foguete', 'gyro', 'team', run())[0]?.key, 'rig');
+  assert.deepEqual(search('   ', 'lc', 'team', run()), []);
+  assert.ok(search('a', 'lc', 'team', run()).length <= 6);
+  assert.equal(search('sange', 'lc', 'team', run({ inv: { Sange: 1 } }))[0]?.owned, true);
 });
 
 test('achar item pelo nome exato', () => {
@@ -209,7 +209,7 @@ test('achar item pelo nome exato', () => {
 
 test('fila da build: na ordem do guia, prontos saem da fila', () => {
   const build = DATA.heroes.heroes.lc!.items.map((i) => i.name);
-  const { done, queue } = buildQueue(itemRows('lc', { [build[0]!]: 1 }));
+  const { done, queue } = buildQueue(itemRows('lc', 'team', { [build[0]!]: 1 }));
   assert.deepEqual(done.map((r) => r.name), [build[0]]);
   assert.equal(queue[0]?.name, build[1], 'o da vez é o seguinte da lista');
   assert.deepEqual(
@@ -224,7 +224,7 @@ test('fixar: os fixados passam à frente da build, na ordem em que foram fixados
   const r = run();
   assert.equal(togglePin(r, build[3]!, 10), 'pinned');
   assert.equal(togglePin(r, build[1]!, 10), 'pinned');
-  const { queue } = buildQueue(queueRows('lc', r));
+  const { queue } = buildQueue(queueRows('lc', 'team', r));
   assert.deepEqual(queue.slice(0, 3).map((x) => x.name), [build[3], build[1], build[0]]);
   assert.deepEqual(queue.slice(0, 3).map((x) => x.pin), [0, 1, undefined]);
   assert.equal(queue.length, build.length, 'item da build fixado não aparece duas vezes');
@@ -233,16 +233,16 @@ test('fixar: os fixados passam à frente da build, na ordem em que foram fixados
   assert.deepEqual(r.pins, [build[1]]);
   assert.equal(togglePin(r, build[1]!, 10), 'unpinned');
   assert.equal(r.pins, undefined, 'sem fixados, o campo some');
-  assert.deepEqual(buildQueue(queueRows('lc', r)).queue.map((x) => x.name), build);
+  assert.deepEqual(buildQueue(queueRows('lc', 'team', r)).queue.map((x) => x.name), build);
 });
 
 test('fixar item de fora da build: entra na fila sem lugar na build e sai sozinho quando fica pronto', () => {
   const build = DATA.heroes.heroes.lc!.items.map((i) => i.name);
   const outside = Object.keys(DATA_RECIPES).find((n) => !build.includes(n) && DATA_RECIPES[n]!.components?.length)!;
   const r = run();
-  assert.equal(queueRows('lc', r).length, build.length, 'sem fixar, só a build');
+  assert.equal(queueRows('lc', 'team', r).length, build.length, 'sem fixar, só a build');
   togglePin(r, outside, 10);
-  const rows = queueRows('lc', r);
+  const rows = queueRows('lc', 'team', r);
   assert.equal(rows.length, build.length + 1);
   assert.deepEqual({ name: rows.at(-1)!.name, extra: rows.at(-1)!.extra, pin: rows.at(-1)!.pin }, { name: outside, extra: true, pin: 0 });
   assert.equal(rows.filter((x) => x.extra).length, 1);
@@ -253,7 +253,7 @@ test('fixar item de fora da build: entra na fila sem lugar na build e sai sozinh
   addItem(r.inv, outside);
   assert.equal(settlePins(r), true);
   assert.equal(r.pins, undefined);
-  assert.equal(queueRows('lc', r).length, build.length, 'pronto, sai da fila');
+  assert.equal(queueRows('lc', 'team', r).length, build.length, 'pronto, sai da fila');
   removeItem(r.inv, outside);
   assert.equal(r.pins, undefined, 'tirar da mochila não fixa de novo');
 });

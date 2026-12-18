@@ -43,18 +43,27 @@ export function collectTexts(d: TextSources): TextSlot[] {
     if (Array.isArray(owner)) owner.forEach((_, i) => field(`${key}.${i}`, owner, i));
   };
 
-  // heroes.json: avaliação, liberação, ordem de habilidades, aprimoramentos, notas de lembranças e itens.
+  // heroes.json: avaliação, liberação, ordem de habilidades, aprimoramentos, notas de lembranças e itens,
+  // da build do time (no herói) e da "Forte sozinho" (em `solo`, só o que muda, mais o porquê).
   const heroes = isObj(d.heroes) ? d.heroes : {};
   if (isObj(heroes.tags)) for (const k of Object.keys(heroes.tags)) field(`heroes.tags.${k}`, heroes.tags, k);
+  const build = (base: string, b: Obj): void => {
+    for (const k of ['skillNote', 'augments']) field(`${base}.${k}`, b, k);
+    list(`${base}.skills`, b.skills);
+    if (Array.isArray(b.souvenirs)) {
+      for (const s of b.souvenirs) if (isObj(s) && typeof s.id === 'string') field(`${base}.souvenirs.${s.id}.note`, s, 'note');
+    }
+    if (Array.isArray(b.items)) b.items.forEach((it, i) => field(`${base}.items.${i}.note`, it, 'note'));
+  };
   for (const [id, h] of Object.entries(isObj(heroes.heroes) ? heroes.heroes : {})) {
     if (!isObj(h)) continue;
     const base = `heroes.${id}`;
-    for (const k of ['rating', 'unlock', 'skillNote', 'augments']) field(`${base}.${k}`, h, k);
-    list(`${base}.skills`, h.skills);
-    if (Array.isArray(h.souvenirs)) {
-      for (const s of h.souvenirs) if (isObj(s) && typeof s.id === 'string') field(`${base}.souvenirs.${s.id}.note`, s, 'note');
+    for (const k of ['rating', 'unlock']) field(`${base}.${k}`, h, k);
+    build(base, h);
+    if (isObj(h.solo)) {
+      field(`${base}.solo.why`, h.solo, 'why');
+      build(`${base}.solo`, h.solo);
     }
-    if (Array.isArray(h.items)) h.items.forEach((it, i) => field(`${base}.items.${i}.note`, it, 'note'));
   }
 
   // tips.json: cada dica, inclusive dentro dos grupos "firstOf".
@@ -68,6 +77,7 @@ export function collectTexts(d: TextSources): TextSlot[] {
     });
   };
   for (const [id, entries] of Object.entries(isObj(tips.heroes) ? tips.heroes : {})) tipList(`tips.${id}`, entries);
+  for (const [id, entries] of Object.entries(isObj(tips.solo) ? tips.solo : {})) tipList(`tips.solo.${id}`, entries);
   tipList('tips.general', tips.general);
 
   // teams.json: regra, nota, papéis e notas das composições testadas.

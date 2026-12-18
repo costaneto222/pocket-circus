@@ -87,14 +87,20 @@ export function applyDataLang(lang: Lang, names: NameLang): void {
     const t = table?.texts[slot.key];
     slot.set(t && t.src === textHash(pt) ? resolveNames(t.text) : pt);
   }
-  // Nomes das lembranças de cada herói: o nome oficial na língua do jogador.
+  // Nomes das lembranças de cada herói, nas duas builds: o nome oficial na língua do jogador.
   for (const [id, hero] of Object.entries(DATA.heroes.heroes)) {
-    for (const s of hero.souvenirs ?? []) {
-      const key = `heroes.${id}.souvenirs.${s.id}.name`;
-      if (!souvenirNames.has(key)) souvenirNames.set(key, s.name);
-      // Uma linha pode juntar várias lembranças ("pule estas": "Monociclo, Pedrinha Antiga, ...").
-      const ptName = souvenirNames.get(key) ?? s.name;
-      s.name = ptName.split(/\s*,\s*/).map((n) => gameName.souvenir(n)).join(', ');
+    const lists = [
+      { base: `heroes.${id}`, list: hero.souvenirs ?? [] },
+      { base: `heroes.${id}.solo`, list: hero.solo?.souvenirs ?? [] },
+    ];
+    for (const { base, list } of lists) {
+      for (const s of list) {
+        const key = `${base}.souvenirs.${s.id}.name`;
+        if (!souvenirNames.has(key)) souvenirNames.set(key, s.name);
+        // Uma linha pode juntar várias lembranças ("pule estas": "Monociclo, Pedrinha Antiga, ...").
+        const ptName = souvenirNames.get(key) ?? s.name;
+        s.name = ptName.split(/\s*,\s*/).map((n) => gameName.souvenir(n)).join(', ');
+      }
     }
   }
 }

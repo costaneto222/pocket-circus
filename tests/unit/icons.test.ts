@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { DATA } from '../../src/shared/data';
+import { allSouvenirs, DATA } from '../../src/shared/data';
 
 const dir = join(process.cwd(), 'assets', 'items');
 const { icons, recipes, heroes } = DATA;
@@ -20,11 +20,11 @@ test('todo item do painel tem ícone, e a receita também', () => {
   assert.ok(icons.recipe, 'sem o ícone da receita');
 });
 
-test('toda lembrança das dicas tem ícone (a linha "pule estas", um por lembrança)', () => {
+test('toda lembrança das duas builds tem ícone (a linha "pule estas", um por lembrança)', () => {
   for (const id of heroes.order) {
-    for (const s of heroes.heroes[id]!.souvenirs) {
+    for (const s of allSouvenirs(id)) {
       const files = icons.souvenirs[id]?.[s.id] ?? [];
-      const expected = s.id === 'skip' ? s.name.split(/\s*,\s*/).length : 1;
+      const expected = /^skip(-|$)/.test(s.id) ? s.name.split(/\s*,\s*/).length : 1;
       assert.equal(files.length, expected, `${id}: "${s.name}" com ${files.length} ícone(s)`);
     }
   }

@@ -141,6 +141,7 @@ test('próxima habilidade da Legion segue a ordem do guia e a ult quando o níve
       },
       DATA.skills,
       DATA.gameNames,
+      'team',
     );
   assert.equal(at(1, [0, 0, 0, 0])?.key, 'legion_commander_overwhelming_odds_dc');
   assert.equal(at(5, [4, 0, 0, 0])?.key, 'legion_commander_moment_of_courage_dc');
@@ -155,14 +156,14 @@ test('próxima habilidade da Legion segue a ordem do guia e a ult quando o níve
   assert.equal(at(3, [2, 0, 0, 1])?.key, 'legion_commander_moment_of_courage_dc', 'ult no nível 1 pelo Warhorn: a próxima só no 12');
   assert.equal(at(12, [4, 4, 4, 1])?.key, 'legion_commander_gladiators_unite');
   assert.equal(at(2, [1, 1, 1, 0]), undefined, 'nada que dê para subir agora');
-  assert.equal(nextSkill('lc', { level: 3 }, DATA.skills, DATA.gameNames), undefined, 'sem habilidades no pacote, nada');
+  assert.equal(nextSkill('lc', { level: 3 }, DATA.skills, DATA.gameNames, 'team'), undefined, 'sem habilidades no pacote, nada');
   // Na partida gravada, cada pacote com as habilidades do herói dá uma sugestão com nome em
   // português. (No minijogo do monociclo, entre o chefe 1 e o ato 2, o herói troca de habilidades.)
   const own = (i: GameInfo): boolean => Boolean(i.abilities?.some((a) => a.key === 'legion_commander_gladiators_unite'));
   assert.ok(infos.some((i) => i.abilities?.some((a) => a.key.startsWith('unicycle_race_'))), 'o minijogo aparece');
   let advised = 0;
   for (const info of infos.filter((i) => own(i) && i.phase === 'play')) {
-    const next = nextSkill('lc', info, DATA.skills, DATA.gameNames);
+    const next = nextSkill('lc', info, DATA.skills, DATA.gameNames, 'team');
     if (!next) continue;
     advised++;
     assert.doesNotMatch(next.name, /_/, 'nome legível');
@@ -186,6 +187,7 @@ test('Invoker não tem ult de pontos: a próxima habilidade é sempre uma das tr
       },
       DATA.skills,
       DATA.gameNames,
+      'team',
     );
   assert.equal(at(1, [0, 0, 0])?.key, plan.order[0]);
   assert.equal(at(6, [0, 0, 0])?.ult, false, 'no nível 6 não aparece ult');
@@ -199,7 +201,7 @@ test('Kez na forma Sai: o jogo manda o nome do Sai e o painel conta o par da Kat
   const keys = [...plan.order, plan.ult];
   assert.deepEqual(keys.map((k) => Boolean(saiOf[k])), keys.map(() => true), 'cada Katana tem o seu Sai');
   const stance = (sai: boolean, levels: number[], level: number) =>
-    nextSkill('kez', { level, abilities: keys.map((k, i) => ({ key: sai ? saiOf[k]! : k, level: levels[i]! })) }, DATA.skills, DATA.gameNames);
+    nextSkill('kez', { level, abilities: keys.map((k, i) => ({ key: sai ? saiOf[k]! : k, level: levels[i]! })) }, DATA.skills, DATA.gameNames, 'team');
   for (const sai of [false, true]) {
     assert.equal(stance(sai, [0, 0, 0, 0], 1)?.key, plan.order[0], sai ? 'forma Sai' : 'forma Katana');
     assert.equal(stance(sai, [2, 1, 1, 0], 6)?.key, plan.ult, 'no nível 6, a ult');

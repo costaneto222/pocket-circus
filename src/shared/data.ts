@@ -14,6 +14,8 @@ import icons from '../../data/icons.json';
 import type {
   ActsFile,
   BossesFile,
+  BuildData,
+  BuildKind,
   GameNamesFile,
   HeroesFile,
   IconsFile,
@@ -21,9 +23,12 @@ import type {
   PerksFile,
   PtBrFile,
   Recipes,
+  SkillPlan,
   SkillsFile,
+  Souvenir,
   Stage,
   TeamsFile,
+  TipEntry,
   TipsFile,
   TreeFile,
 } from './types';
@@ -50,6 +55,64 @@ export const DATA = {
 
 /** Momentos da run (o texto de cada um está nos textos da tela, em `stages`). */
 export const STAGES: readonly Stage[] = [1, 2, 3, 4];
+
+/** As builds, na ordem dos botões. "Forte sozinho" é a que o painel mostra de início. */
+export const BUILDS: readonly BuildKind[] = ['solo', 'team'];
+
+export function isBuildKind(v: unknown): v is BuildKind {
+  return v === 'solo' || v === 'team';
+}
+
+export interface Build extends BuildData {
+  kind: BuildKind;
+  /** O que a build "Forte sozinho" muda (vazio na do time). */
+  why: string;
+  /** A build "Forte sozinho" deste herói é igual à do time. */
+  same: boolean;
+}
+
+/**
+ * A build do herói que o painel segue. A "Forte sozinho" guarda só o que muda: cada parte que ela não tem
+ * vem da do time. Lê DATA na hora (a troca de língua mexe nos textos no lugar).
+ */
+export function heroBuild(heroId: string, kind: BuildKind): Build | undefined {
+  const hero = DATA.heroes.heroes[heroId];
+  if (!hero) return undefined;
+  const team: BuildData = {
+    souvenirs: hero.souvenirs,
+    items: hero.items,
+    skills: hero.skills,
+    skillNote: hero.skillNote,
+    exchange: hero.exchange,
+    augments: hero.augments,
+  };
+  const solo = kind === 'solo' ? hero.solo : undefined;
+  if (!solo) return { ...team, kind, why: '', same: true };
+  const { why, ...parts } = solo;
+  const changed = Object.values(parts).some((v) => v !== undefined);
+  return { ...team, ...parts, kind, why, same: !changed && !DATA.tips.solo?.[heroId] && !DATA.skills.heroes[heroId]?.solo };
+}
+
+/** Todas as lembranças do herói nas duas builds (a mesma lembrança tem o mesmo id nas duas). */
+export function allSouvenirs(heroId: string): Souvenir[] {
+  const hero = DATA.heroes.heroes[heroId];
+  if (!hero) return [];
+  const ids = new Set(hero.souvenirs.map((s) => s.id));
+  return [...hero.souvenirs, ...(hero.solo?.souvenirs ?? []).filter((s) => !ids.has(s.id))];
+}
+
+/** Dicas da build: a "Forte sozinho" sem dicas próprias usa as do time (a build dela muda pouco). */
+export function heroTips(heroId: string, kind: BuildKind): TipEntry[] {
+  return (kind === 'solo' ? DATA.tips.solo?.[heroId] : undefined) ?? DATA.tips.heroes[heroId] ?? [];
+}
+
+/** Ordem de habilidades da build (o par `same` do Kez vale para as duas). */
+export function heroSkills(heroId: string, kind: BuildKind): SkillPlan | undefined {
+  const plan = DATA.skills.heroes[heroId];
+  if (!plan) return undefined;
+  const { solo, ...team } = plan;
+  return kind === 'solo' && solo ? { ...team, ...solo } : team;
+}
 
 let itemNamer: ((en: string, ptName: string) => string) | null = null;
 

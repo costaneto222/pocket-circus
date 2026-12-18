@@ -34,7 +34,7 @@ test('árvore do jogo: 8 linhas de 8 nós, 146 pontos, limite de 80 e textos nas
 
 test('cada herói prioriza 3 linhas diferentes que existem na árvore', () => {
   for (const id of DATA.heroes.order) {
-    const rows = heroTreeRows(id);
+    const rows = heroTreeRows(id, 'team');
     assert.equal(rows.length, 3, `${id}: ${DATA.heroes.heroes[id]?.exchange.join(', ')}`);
     assert.equal(new Set(rows).size, 3, id);
   }
@@ -42,7 +42,7 @@ test('cada herói prioriza 3 linhas diferentes que existem na árvore', () => {
 
 test('a ordem de compra passa por cada nó uma vez, sempre depois do anterior da linha', () => {
   for (const id of DATA.heroes.order) {
-    const order = treeOrder(id);
+    const order = treeOrder(id, 'team');
     assert.equal(order.length, 64, id);
     const seen: Record<string, number> = {};
     for (const s of order) {
@@ -55,7 +55,7 @@ test('a ordem de compra passa por cada nó uma vez, sempre depois do anterior da
 test('sugestão válida para todo herói e todo número de pontos, sem sobrar ponto', () => {
   for (const id of DATA.heroes.order) {
     for (let p = 0; p <= maxPerkPoints(); p++) {
-      const plan = treePlan(id, p);
+      const plan = treePlan(id, 'team', p);
       const used = Object.entries(plan.counts).reduce((s, [row, n]) => s + rowCost(row, n), 0);
       assert.equal(plan.used, used, `${id} ${p}`);
       assert.equal(plan.used, p, `${id} com ${p} pontos deixou ${p - plan.used} parado`);
@@ -63,7 +63,7 @@ test('sugestão válida para todo herói e todo número de pontos, sem sobrar po
         assert.ok(plan.next.points > p && plan.next.points <= maxPerkPoints(), `${id} ${p}`);
         assert.ok(plan.next.step.cost >= 3);
         // A meta aparece na sugestão quando o jogador chega aos pontos dela.
-        assert.ok(treePlan(id, plan.next.points).counts[plan.next.step.row]! > plan.next.step.index, `${id} ${p}`);
+        assert.ok(treePlan(id, 'team', plan.next.points).counts[plan.next.step.row]! > plan.next.step.index, `${id} ${p}`);
       }
     }
   }
@@ -71,19 +71,19 @@ test('sugestão válida para todo herói e todo número de pontos, sem sobrar po
 
 test('marcos dos guias: ❤ Adicional com 6, "antes do Bobo da Corte" com 15, linha da função com 40', () => {
   for (const id of DATA.heroes.order) {
-    assert.equal(treePlan(id, 6).counts.resources, 4, `${id}: ❤ Adicional com 6 pontos`);
-    const at15 = treePlan(id, 15).counts;
+    assert.equal(treePlan(id, 'team', 6).counts.resources, 4, `${id}: ❤ Adicional com 6 pontos`);
+    const at15 = treePlan(id, 'team', 15).counts;
     assert.deepEqual(
       { resources: at15.resources, power: at15.power, survival: at15.survival, shop: at15.shop },
       { resources: 4, power: 4, survival: 2, shop: 1 },
       id,
     );
-    const main = heroTreeRows(id)[0]!;
-    assert.equal(treePlan(id, 40).counts[main], 8, `${id}: ${main} completa com 40 pontos`);
+    const main = heroTreeRows(id, 'team')[0]!;
+    assert.equal(treePlan(id, 'team', 40).counts[main], 8, `${id}: ${main} completa com 40 pontos`);
   }
-  assert.deepEqual(treePlan('largo', 0).next, { step: { row: 'resources', index: 3, cost: 3 }, points: 6 });
+  assert.deepEqual(treePlan('largo', 'team', 0).next, { step: { row: 'resources', index: 3, cost: 3 }, points: 6 });
   assert.equal(perkCost(6), 150);
-  assert.equal(treePlan('lc', 40).counts.survival, 8);
-  assert.equal(treePlan('gyro', 40).counts.attack, 8);
-  assert.equal(treePlan('largo', 40).counts.spells, 8);
+  assert.equal(treePlan('lc', 'team', 40).counts.survival, 8);
+  assert.equal(treePlan('gyro', 'team', 40).counts.attack, 8);
+  assert.equal(treePlan('largo', 'team', 40).counts.spells, 8);
 });

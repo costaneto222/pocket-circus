@@ -3,7 +3,7 @@
  * pacote já limpo e devolve só o que o painel usa, com os nomes do painel. Também o
  * palpite de ato pelo lugar do mapa e a próxima habilidade a subir.
  */
-import type { ActsFile, GameInfo, GameNamesFile, GamePhase, SkillsFile, Stage } from './types';
+import type { ActsFile, BuildKind, GameInfo, GameNamesFile, GamePhase, SkillsFile, Stage } from './types';
 
 function isObject(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -188,7 +188,7 @@ export interface SkillAdvice {
 }
 
 /**
- * Próxima habilidade a subir, pela ordem recomendada: a ult quando o nível do herói já
+ * Próxima habilidade a subir, pela ordem recomendada da build: a ult quando o nível do herói já
  * permite, senão a primeira da ordem que ainda não está no máximo.
  */
 export function nextSkill(
@@ -196,8 +196,11 @@ export function nextSkill(
   info: Pick<GameInfo, 'abilities' | 'level'>,
   skills: SkillsFile,
   names: GameNamesFile,
+  kind: BuildKind,
 ): SkillAdvice | undefined {
-  const plan = skills.heroes[heroId];
+  const base = skills.heroes[heroId];
+  // A build "Forte sozinho" pode ter outra ordem; o par de nomes (Kez) vale para as duas.
+  const plan = base && kind === 'solo' && base.solo ? { ...base, ...base.solo } : base;
   if (!plan || !info.abilities || info.level === undefined) return undefined;
   const heroLevel = info.level;
   const same = plan.same ?? {};

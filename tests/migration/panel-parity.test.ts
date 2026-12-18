@@ -179,7 +179,7 @@ test('motor: "mais perto de concluir" na mesma ordem do painel', () => {
         .sort((a, b) => Number(b.p > 0) - Number(a.p > 0) || (a.p > 0 ? a.m - b.m : a.i - b.i))
         .slice(0, 3)
         .map((x) => [x.n, x.m, x.p]);
-      const mine = nearest(itemRows(hero, inv)).map((r) => [r.name, r.missing, r.pct]);
+      const mine = nearest(itemRows(hero, 'team', inv)).map((r) => [r.name, r.missing, r.pct]);
       assert.deepEqual(mine, legacy, `${hero} com ${JSON.stringify(inv)}`);
     }
   }
@@ -193,7 +193,7 @@ function closure(name: string): string[] {
 test('dicas "O que fazer agora" idênticas ao painel (estados aleatórios)', () => {
   const rand = rng(424242);
   const toHtml = (hero: string, run: HeroRun) =>
-    evalTips(hero, run)
+    evalTips(hero, 'team', run)
       .map((t) => `<li${t.warn ? ' class="warn"' : ''}>${t.text.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</li>`)
       .join('');
 

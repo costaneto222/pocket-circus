@@ -2,7 +2,7 @@
  * Estado salvo do app. `sanitizeState` aceita qualquer coisa (arquivo antigo,
  * corrompido ou mexido à mão) e devolve sempre um estado válido.
  */
-import { DATA } from './data';
+import { allSouvenirs, DATA, isBuildKind } from './data';
 import type { AppState, HeroRun, Inv, Stage } from './types';
 
 export const LIMITS = {
@@ -28,6 +28,8 @@ export function defaultState(): AppState {
   return {
     v: 1,
     hero: DATA.heroes.order.includes('lc') ? 'lc' : (DATA.heroes.order[0] ?? 'lc'),
+    // O painel começa na build "Forte sozinho" (decisão do Costa, 17/12/2026).
+    build: 'solo',
     runs,
     team: [...DATA.teams.defaultTeam],
     points: 0,
@@ -55,10 +57,9 @@ function int(v: unknown, min: number, max: number, fallback: number): number {
 export function sanitizeRun(heroId: string, raw: unknown): HeroRun {
   const run = emptyRun();
   if (!isObject(raw)) return run;
-  const hero = DATA.heroes.heroes[heroId];
-
-  if (isObject(raw.have) && hero) {
-    for (const s of hero.souvenirs) if (raw.have[s.id] === true) run.have[s.id] = true;
+  // Lembranças das duas builds: a marcada numa continua marcada ao trocar de build.
+  if (isObject(raw.have)) {
+    for (const s of allSouvenirs(heroId)) if (raw.have[s.id] === true) run.have[s.id] = true;
   }
 
   if (Array.isArray(raw.extra)) {
@@ -102,6 +103,8 @@ export function sanitizeState(raw: unknown): AppState {
   if (!isObject(raw)) return state;
 
   if (typeof raw.hero === 'string' && DATA.heroes.order.includes(raw.hero)) state.hero = raw.hero;
+  // Quem usava antes da escolha existir também passa a ver a build "Forte sozinho".
+  if (isBuildKind(raw.build)) state.build = raw.build;
 
   if (isObject(raw.runs)) {
     for (const id of DATA.heroes.order) state.runs[id] = sanitizeRun(id, raw.runs[id]);

@@ -2,8 +2,8 @@
  * Regras do painel, sem tela: receitas, mochila, itens mais próximos, dicas,
  * Engrenagens, composição e busca. Tudo função pura sobre os dados de data/.
  */
-import { DATA, pt } from './data';
-import type { HeroRun, Inv, Tip, TipCondition, TipEntry } from './types';
+import { allSouvenirs, DATA, heroBuild, heroTips, pt } from './data';
+import type { BuildKind, HeroRun, Inv, Tip, TipCondition, TipEntry } from './types';
 import { ptBR, type UiText } from './ui-text/pt-BR';
 
 const R = DATA.recipes;
@@ -106,18 +106,18 @@ function itemRow(name: string, note: string, index: number, inv: Inv): ItemRow {
 }
 
 /** Situação de cada item-alvo do herói, na ordem da build. */
-export function itemRows(heroId: string, inv: Inv): ItemRow[] {
-  const hero = DATA.heroes.heroes[heroId];
-  if (!hero) return [];
-  return hero.items.map((item, index) => itemRow(item.name, item.note, index, inv));
+export function itemRows(heroId: string, kind: BuildKind, inv: Inv): ItemRow[] {
+  const build = heroBuild(heroId, kind);
+  if (!build) return [];
+  return build.items.map((item, index) => itemRow(item.name, item.note, index, inv));
 }
 
 /**
  * Linhas da fila: a build do herói, marcando os fixados, e depois os itens fixados de fora da build
  * (só enquanto estão fixados).
  */
-export function queueRows(heroId: string, run: Pick<HeroRun, 'inv' | 'pins'>): ItemRow[] {
-  const rows = itemRows(heroId, run.inv);
+export function queueRows(heroId: string, kind: BuildKind, run: Pick<HeroRun, 'inv' | 'pins'>): ItemRow[] {
+  const rows = itemRows(heroId, kind, run.inv);
   const pins = (run.pins ?? []).filter((name) => R[name]);
   const inBuild = new Set(rows.map((r) => r.name));
   for (const name of pins) {
@@ -280,11 +280,15 @@ export function buildTree(name: string, inv: Inv): TreeNode {
   return node;
 }
 
-/** Lembranças marcadas que não são núcleo, mais as anotadas à mão. */
-export function extrasCount(heroId: string, run: HeroRun): number {
-  const hero = DATA.heroes.heroes[heroId];
-  if (!hero) return run.extra.length;
-  return hero.souvenirs.filter((s) => run.have[s.id] && s.tag !== 'n').length + run.extra.length;
+/**
+ * Lembranças marcadas que não são núcleo da build, mais as anotadas à mão. A marcada que só existe na outra
+ * build também conta: ela ocupa um espaço como qualquer outra.
+ */
+export function extrasCount(heroId: string, kind: BuildKind, run: HeroRun): number {
+  const build = heroBuild(heroId, kind);
+  if (!build) return run.extra.length;
+  const core = new Set(build.souvenirs.filter((s) => s.tag === 'n').map((s) => s.id));
+  return allSouvenirs(heroId).filter((s) => run.have[s.id] && !core.has(s.id)).length + run.extra.length;
 }
 
 function matches(cond: TipCondition | undefined, run: HeroRun, extras: number): boolean {
@@ -322,11 +326,11 @@ function resolveTips(entries: TipEntry[], run: HeroRun, extras: number, out: Tip
   }
 }
 
-/** Lista "O que fazer agora" para o herói e a run. */
-export function evalTips(heroId: string, run: HeroRun): TipOut[] {
-  const extras = extrasCount(heroId, run);
+/** Lista "O que fazer agora" para o herói, a build e a run. */
+export function evalTips(heroId: string, kind: BuildKind, run: HeroRun): TipOut[] {
+  const extras = extrasCount(heroId, kind, run);
   const out: TipOut[] = [];
-  resolveTips(DATA.tips.heroes[heroId] ?? [], run, extras, out);
+  resolveTips(heroTips(heroId, kind), run, extras, out);
   resolveTips(DATA.tips.general, run, extras, out);
   return out;
 }
@@ -364,15 +368,15 @@ export interface TreeStep {
   cost: number;
 }
 
-/** As três linhas que o herói prioriza, como ids da árvore (data/heroes.json guarda o nome em português). */
-export function heroTreeRows(heroId: string): string[] {
+/** As três linhas que a build prioriza, como ids da árvore (data/heroes.json guarda o nome em português). */
+export function heroTreeRows(heroId: string, kind: BuildKind): string[] {
   const byName = new Map(DATA.tree.rows.map((r) => [r.names['pt-BR'], r.id]));
-  return (DATA.heroes.heroes[heroId]?.exchange ?? []).flatMap((name) => byName.get(name) ?? []);
+  return (heroBuild(heroId, kind)?.exchange ?? []).flatMap((name) => byName.get(name) ?? []);
 }
 
 /** Ordem em que o herói deve comprar os 64 nós (cada nó depois do anterior da mesma linha). */
-export function treeOrder(heroId: string): TreeStep[] {
-  const mine = heroTreeRows(heroId);
+export function treeOrder(heroId: string, kind: BuildKind): TreeStep[] {
+  const mine = heroTreeRows(heroId, kind);
   const rows = new Map(DATA.tree.rows.map((r) => [r.id, r]));
   const done: Record<string, number> = {};
   const out: TreeStep[] = [];
@@ -404,8 +408,8 @@ export interface TreePlan {
  * Como a árvore deve estar com `points` pontos: segue a ordem do herói; quando um nó não cabe, a linha
  * para ali e os pontos que sobram vão para nós mais baratos das linhas seguintes.
  */
-export function treePlan(heroId: string, points: number): TreePlan {
-  const order = treeOrder(heroId);
+export function treePlan(heroId: string, kind: BuildKind, points: number): TreePlan {
+  const order = treeOrder(heroId, kind);
   const counts: Record<string, number> = Object.fromEntries(DATA.tree.rows.map((r) => [r.id, 0]));
   const stopped = new Set<string>();
   let used = 0;
@@ -478,15 +482,18 @@ function rank(query: string, candidates: string[]): number {
   return best;
 }
 
-/** Busca itens (nome em português ou inglês) e lembranças do herói. */
-export function search(query: string, heroId: string, run: HeroRun, limit = 6, text: UiText = ptBR): SearchHit[] {
+/** Busca itens (nome em português ou inglês) e lembranças do herói (as da build primeiro). */
+export function search(query: string, heroId: string, kind: BuildKind, run: HeroRun, limit = 6, text: UiText = ptBR): SearchHit[] {
   const q = normalize(query);
   if (!q) return [];
   const hits: { hit: SearchHit; score: number; order: number }[] = [];
   let order = 0;
 
-  const hero = DATA.heroes.heroes[heroId];
-  for (const s of hero?.souvenirs ?? []) {
+  // A busca acha as lembranças das duas builds; a etiqueta é a da build escolhida.
+  const build = heroBuild(heroId, kind);
+  const inBuild = new Set(build?.souvenirs.map((s) => s.id));
+  const souvenirs = [...(build?.souvenirs ?? []), ...allSouvenirs(heroId).filter((s) => !inBuild.has(s.id))];
+  for (const s of souvenirs) {
     const score = rank(q, [normalize(s.name)]);
     if (score) {
       hits.push({
