@@ -67,6 +67,12 @@ async function launch(dir: string): Promise<Running> {
   const running: Running = { app, proc: app.process(), page, errors };
   opened.push(running);
   await page.waitForSelector('#tips li', { timeout: 20_000 });
+  // A página pinta antes de a janela aparecer (ready-to-show): sem esperar, o primeiro teste às vezes via a
+  // janela ainda escondida. Quem precisar dela escondida confere depois; aqui a espera só não passa de 5s.
+  for (let i = 0; i < 50; i++) {
+    if (await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]?.isVisible() ?? false)) break;
+    await sleep(100);
+  }
   return running;
 }
 
