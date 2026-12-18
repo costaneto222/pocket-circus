@@ -68,7 +68,7 @@ Aí: `npm run mode -- acts --write` junta os pontos das partidas guardadas em `d
 ponto é o que o painel mostrava, então só vale para partida em que o Costa corrigiu os erros). Partida com o
 mapa novo e sem correções: refaça os pontos pelo relógio, como na nota do `acts.json`.
 
-## 4. Builds dos heróis (herói novo, mudança de balanço, "as builds estão velhas")
+## 4. Builds do time (herói novo, mudança de balanço, "as builds estão velhas")
 Os dados de cada herói (lembranças com etiqueta, fila da build, ordem de habilidades, Troca Estranha,
 aprimoramentos, dicas, papel e parceiros) vêm de duas fontes, lidas por ajudantes em paralelo:
 dotacounterpick (números de milhões de partidas, vale quando as fontes discordam) e midwaymadness.org (guia por
@@ -85,6 +85,21 @@ herói). Endereços e regras: `hero-research.md`, nesta pasta.
 5. `npm run mode -- write` (acrescenta as receitas que faltam e liga os nomes do jogo aos heróis), depois
    `npm run mode -- check` (deve sair com 0) e os testes do passo 5.
 6. Leia o que os ajudantes marcaram em `conflicts` e `unsure`: o que for decisão de conteúdo vai para o Costa.
+
+## 4b. Build "Forte sozinho" (sempre que refizer as builds do time)
+Cada herói tem duas builds: a do time (passo 4) e a "Forte sozinho" (`solo` em `heroes.json`, `tips.json` e
+`skills.json`), que deixa o herói do jogador o mais forte possível em dano e sobrevivência, sem contar com o
+time. O painel abre nela. Ela guarda **só o que muda** em relação à do time, então refazer a do time pede refazer
+esta (o `merge` mantém a `solo` antiga, que pode ficar desatualizada).
+1. Use a mesma pasta do passo 4 (o `ref` já escreveu `ref/mode-items.json`, o que cada item do modo faz, tirado
+   dos arquivos do jogo) com uma pasta `research` vazia.
+2. Copie `solo-research.md` e `hero-research.md` para a pasta trocando `WORK` pelo caminho dela e dispare
+   ajudantes em paralelo (3 a 4 heróis cada). Herói que já joga para si sai com `"same": true`.
+3. `npm run heroes -- solo "<pasta>" --dry` confere item fora da loja, lembrança desconhecida, id trocado (a mesma
+   lembrança mantém o id da build do time; a linha "pule estas" com outra lista vira `skip-solo`) e dica que
+   cita o que não está na build. Sem `--dry` grava; ele também mostra, por herói, o que mudou.
+4. `npm run mode -- write` (receitas e ícones dos itens e lembranças novos), traduções (passo 5) e
+   `tests/unit/builds.test.ts`.
 
 ## 5. Traduções (en, es, ru)
 Os textos dos dados (dicas, notas dos heróis, chefes, composição, Troca Estranha) têm tradução em

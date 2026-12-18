@@ -64,6 +64,10 @@ switches mode and closes the app.
   from the game.
 - **Act** (Acts 1, 2, 3 or Cogliacci): with auto-fill it changes by itself (it is a guess; tap the right act if
   it is wrong).
+- **Two builds per hero**: **Solo power** (the default) makes your own hero as strong as possible in damage and
+  survival, without counting on the team; **Team play** is the build from the win rates, which counts on teammates
+  who make use of auras and support. One line under the switch says what changes for that hero. The queue, tips,
+  skill order and Strange Exchange follow the build you pick.
 - **What to do now**: tips change with the act, the souvenirs you marked and the items in your bag. Urgent ones
   in red. With game data, the first tip is your **next skill point**.
 - **Build queue**: items in order, starting with the current one, how much gold is missing and what you **can

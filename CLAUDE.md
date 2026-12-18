@@ -21,11 +21,13 @@ outro programa.
   integração está instalada (o app lê `gsi.json`, nunca cria; quem cria é o instalador, se o jogador aceitar) e com "Preencher sozinho" (ligado por padrão) ou
   "Gravar o que o jogo envia" (desligado por padrão) ligado. Nunca liga para fora. O texto do chat nunca é
   guardado. O teste de segurança descreve e trava essa exceção.
-- Estado (0.9.0): **preenchimento automático pronto** (herói, ouro, itens, ato por palpite, partida nova,
+- Estado (0.10.0): **preenchimento automático pronto** (herói, ouro, itens, ato por palpite, partida nova,
   próxima habilidade, fila da build e "dá para comprar agora"), **os 31 heróis do modo** com build, dicas e
   parceiros (pesquisa de 16/12/2026), o app **em 4 línguas** (pt-BR, en, es, ru; segue o Windows ou o menu
-  "Idioma"), **o ícone do jogo ao lado de cada item e lembrança** e **itens fixados no topo da fila** (também
-  de fora da build, pela busca; saem sozinhos quando ficam prontos). Decisões em `docs/kickoff-fase-3.md` e `docs/kickoff-fase-4.md`.
+  "Idioma"), **o ícone do jogo ao lado de cada item e lembrança**, **itens fixados no topo da fila** (também
+  de fora da build, pela busca; saem sozinhos quando ficam prontos) e **duas builds por herói**: "Forte
+  sozinho" (dano e sobrevivência do próprio herói, sem contar com o time; o app abre nela, decisão do Costa em
+  17/12/2026) e "Para o time" (a dos números de vitória). Decisões em `docs/kickoff-fase-3.md` e `docs/kickoff-fase-4.md`.
 - Links que o app abre no navegador: as fontes dos dados (`meta.json`) e a página de doações (`DONATE_URL` em
   `src/main/main.ts`, 4 endereços fixos). O teste de segurança trava os dois.
 - O instalador (`build/installer.nsh`) acha o Dota pelo Steam e **pergunta** se instala a integração (mostra o
@@ -45,6 +47,11 @@ outro programa.
   `assets/items/` vai com cada item e lembrança) e `mode-source.json` são gerados
   por `npm run mode -- write`, que também acrescenta a
   `recipes.json` os itens que as builds usam (custo = peças + receita). `acts.json`: pontos do palpite de ato.
+- Duas builds: a do time fica no herói (`heroes.json`); a "Forte sozinho" em `solo` do herói, **só com o que
+  muda** (parte ausente = a do time) e o porquê (`why`), mais `tips.json` `solo` e `skills.json` `solo` do herói.
+  `heroBuild` (`src/shared/data.ts`) junta as duas; tudo no motor recebe a build (`state.build`). A mesma
+  lembrança tem o mesmo id nas duas (a linha "pule estas" diferente vira `skip-solo`). Pesquisa e junção:
+  `npm run heroes -- solo <pasta>` (passo 4b da skill `dota-patch-update`, `solo-research.md`).
   `recipes.json` segue o jogo onde o modo difere do painel original (Broquel e Anel de Basílio sem receita).
 - Planejador da Troca Estranha (aba do modo completo): `treePlan` em `engine.ts` segue a ordem de compra de
   `perks.json` (`plan`: ❤ Adicional, Poder, Sobrevivência e Loja, depois as 3 linhas do herói em `heroes.json`
@@ -65,8 +72,9 @@ outro programa.
   (`scripts/mode/kv3.mjs` + `tree.mjs`). Os ícones saem das texturas do jogo (`scripts/mode/vtex.mjs` +
   `icons.mjs`) para `assets/items/*.png`: arte da Valve, fora da licença MIT (`assets/items/NOTICE.md`); o app
   só mostra os PNGs embutidos. Patch novo: skill `dota-patch-update`.
-- `scripts/hero-data.mjs`: `npm run heroes -- ref | merge <pasta>`, o material e a junção da pesquisa das
-  builds (roteiro e instruções dos ajudantes na skill `dota-patch-update`, `hero-research.md`).
+- `scripts/hero-data.mjs`: `npm run heroes -- ref | merge | solo <pasta>`, o material e a junção da pesquisa
+  das builds (roteiro e instruções dos ajudantes na skill `dota-patch-update`, `hero-research.md` e
+  `solo-research.md`).
 - `tests/fixtures/legacy-data/`: heróis, dicas e times como saíram do painel original, só para o teste de
   migração provar que o motor faz as mesmas contas.
 - `tests/fixtures/circo-run.json`: a partida real de 16/12/2026, reduzida (sem chat, nomes nem IDs).

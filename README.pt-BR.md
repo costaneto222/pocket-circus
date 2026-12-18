@@ -65,6 +65,10 @@ esconde, troca o modo e fecha o app.
   o herói vem do jogo.
 - **Ato** (Ato 1, 2, 3 ou Cogliacci): com o preenchimento automático, muda sozinho (é um palpite; toque no ato
   certo se errar).
+- **Duas builds por herói**: **Forte sozinho** (a que abre) deixa o seu herói o mais forte possível em dano e
+  sobrevivência, sem contar com o time; **Para o time** é a build dos números de vitória, que conta com um time que
+  aproveita auras e ajudas. Uma linha embaixo da escolha diz o que muda naquele herói. A fila, as dicas, a ordem
+  de habilidades e a Troca Estranha seguem a build escolhida.
 - **O que fazer agora**: as dicas mudam conforme o ato, as lembranças marcadas e os itens da mochila. Em
   vermelho, o que é urgente. A primeira dica, com os dados do jogo, é o **próximo ponto de habilidade**.
 - **Fila da build**: os itens na ordem, começando pelo da vez, com quanto ouro falta e o que **dá para comprar

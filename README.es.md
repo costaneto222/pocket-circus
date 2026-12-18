@@ -68,6 +68,10 @@ muestra, oculta, cambia de modo y cierra la app.
   autocompletado, el héroe llega desde el juego.
 - **Acto** (Actos 1, 2, 3 o Cogliacci): con el autocompletado cambia solo (es una estimación; toca el acto correcto
   si se equivoca).
+- **Dos builds por héroe**: **Fuerte solo** (la que se abre) hace a tu héroe lo más fuerte posible en daño y
+  supervivencia, sin contar con el equipo; **Para el equipo** es la build de las tasas de victoria, que cuenta con
+  un equipo que aprovecha auras y ayudas. Una línea debajo de la elección dice qué cambia en ese héroe. La cola, los
+  consejos, el orden de habilidades y el Intercambio extraño siguen la build elegida.
 - **Qué hacer ahora**: los consejos cambian según el acto, los recuerdos que marcaste y los objetos de tu
   inventario. Los urgentes, en rojo. Con los datos del juego, el primer consejo es tu **próximo punto de habilidad**.
 - **Cola de la build**: los objetos en orden, empezando por el actual, cuánto oro falta y lo que **puedes comprar
