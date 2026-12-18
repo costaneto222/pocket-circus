@@ -298,6 +298,8 @@ export interface UiSettings {
   nameLang: NameLang;
   /** Atalhos globais, com o texto no idioma da tela. */
   shortcuts: ShortcutStatus[];
+  /** Aviso de versão nova: o dia em que o app foi montado e se o aviso está na vez (src/shared/update.ts). */
+  update: { builtOn: string; due: boolean };
 }
 
 /**
@@ -356,6 +358,10 @@ export interface CircoApi {
   /** Troca o idioma da tela ('auto' segue o Windows). */
   setLang(lang: LangChoice): void;
   dismissTip(): void;
+  /** Abre no navegador a página com a versão mais nova. */
+  openReleases(): void;
+  /** "Depois" no aviso de versão nova: some por alguns dias. */
+  updateLater(): void;
   hide(): void;
   quit(): void;
   openSource(index: number): void;

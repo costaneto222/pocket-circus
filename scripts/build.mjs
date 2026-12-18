@@ -10,11 +10,18 @@ const out = join(root, 'dist');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'renderer', 'fonts'), { recursive: true });
 
+// O dia da montagem vai dentro do app: é dele que sai o aviso "pode haver versão nova" (src/shared/update.ts).
+// CIRCO_BUILT_ON ("AAAA-MM-DD") fixa outro dia.
+const two = (n) => String(n).padStart(2, '0');
+const now = new Date();
+const builtOn = process.env.CIRCO_BUILT_ON ?? `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+if (!/^\d{4}-\d{2}-\d{2}$/.test(builtOn)) throw new Error(`CIRCO_BUILT_ON inválido: ${builtOn} (use AAAA-MM-DD)`);
+
 const common = { bundle: true, logLevel: 'warning', legalComments: 'none', absWorkingDir: root };
 const node = { ...common, platform: 'node', format: 'cjs', target: 'node22', external: ['electron'] };
 
 await Promise.all([
-  build({ ...node, entryPoints: ['src/main/main.ts'], outfile: 'dist/main.js' }),
+  build({ ...node, entryPoints: ['src/main/main.ts'], outfile: 'dist/main.js', define: { __BUILT_ON__: JSON.stringify(builtOn) } }),
   build({ ...node, entryPoints: ['src/preload/preload.ts'], outfile: 'dist/preload.js' }),
   build({
     ...common,

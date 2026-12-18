@@ -360,6 +360,9 @@ span.chip,span.nd{cursor:default}
 .bc.final .w{color:#ffe3e7}
 
 .foot{flex:none;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+/* Aviso de versão nova: barra na base do modo completo, fora da rolagem. */
+.update{flex:none;margin:0 10px 10px;padding:4px 6px 4px 12px;border:1.5px solid var(--teal);border-radius:10px;background:var(--solid);font-size:13px;font-weight:600}
+.update .link{min-height:28px}
 .link{min-height:32px;padding:0 4px;border:0;background:transparent;color:var(--teal);font-weight:600;text-decoration:underline}
 
 /* ---------- aviso com desfazer ---------- */
@@ -386,6 +389,7 @@ span.chip,span.nd{cursor:default}
 .app[data-mode=compact] .tips{gap:6px}
 .app[data-mode=compact] .tabs,
 .app[data-mode=compact] .foot,
+.app[data-mode=compact] .update,
 .app[data-mode=compact] .view:not(#v-run),
 .app[data-mode=compact] #run-title,
 .app[data-mode=compact] #rating,

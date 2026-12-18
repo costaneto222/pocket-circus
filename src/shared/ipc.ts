@@ -14,6 +14,8 @@ export const IPC = {
   quit: 'app:quit',
   openSource: 'open:source',
   openDonate: 'open:donate',
+  openReleases: 'open:releases',
+  updateLater: 'update:later',
   dragStart: 'drag:start',
   dragMove: 'drag:move',
   dragEnd: 'drag:end',

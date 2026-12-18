@@ -241,6 +241,13 @@ export const es: UiText = {
       `${others}. Datos del ${date}; revísalos después de cada parche. Versión ${version}.`,
   },
 
+  update: {
+    text: (version: string, date: string) =>
+      `Esta versión (${version}) es del ${date}. Sale una versión nueva cuando cambian el modo o las builds: mira si ya hay una.`,
+    open: 'Ver versiones',
+    later: 'Después',
+  },
+
   live: {
     missing: 'La conexión con Dota no está instalada en esta PC.',
     busy: 'Otro programa está usando el mismo puerto. Lo vuelvo a intentar solo.',
@@ -283,6 +290,7 @@ export const es: UiText = {
     keepFocus: 'No quitarle el foco al juego',
     recenter: 'Traer la ventana de vuelta a la pantalla',
     help: 'Ayuda y atajos',
+    updates: 'Buscar versión nueva',
     quit: 'Salir',
   },
 

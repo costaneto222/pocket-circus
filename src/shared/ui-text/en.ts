@@ -242,6 +242,13 @@ export const en: UiText = {
       `${others}. Data from ${date}; check again after each patch. Version ${version}.`,
   },
 
+  update: {
+    text: (version: string, date: string) =>
+      `This version (${version}) is from ${date}. New versions come out when the mode or the builds change: see if there is one.`,
+    open: 'See versions',
+    later: 'Later',
+  },
+
   live: {
     missing: 'The Dota integration is not installed on this PC.',
     busy: "Another program is using the same port. I'll keep trying on my own.",
@@ -284,6 +291,7 @@ export const en: UiText = {
     keepFocus: "Don't take focus from the game",
     recenter: 'Bring the window back on screen',
     help: 'Help and shortcuts',
+    updates: 'Check for a new version',
     quit: 'Quit',
   },
 

@@ -280,6 +280,14 @@ export const ptBR = {
       `${others}. Dados de ${date}; confira depois de cada patch. Versão ${version}.`,
   },
 
+  /** Aviso de versão nova no rodapé do modo completo (o app não vai à internet: só lembra de conferir). */
+  update: {
+    text: (version: string, date: string) =>
+      `Esta versão (${version}) é de ${date}. Sai versão nova quando o modo ou as builds mudam: veja se já tem uma.`,
+    open: 'Ver versões',
+    later: 'Depois',
+  },
+
   /** O que o Dota envia: linhas do menu e faixa do topo. */
   live: {
     missing: 'A ligação com o Dota não está instalada neste PC.',
@@ -328,6 +336,7 @@ export const ptBR = {
     keepFocus: 'Não tirar o foco do jogo',
     recenter: 'Trazer a janela de volta para a tela',
     help: 'Ajuda e atalhos',
+    updates: 'Procurar versão nova',
     quit: 'Sair',
   },
 

@@ -32,6 +32,7 @@ import { isLangChoice, nameLang, pickLang, type Lang, type LangChoice, type Name
 import { IPC } from '../shared/ipc';
 import { sanitizeState } from '../shared/state';
 import { uiText, type UiText } from '../shared/ui-text';
+import { isDay, localDay, updateDue } from '../shared/update';
 import type {
   AppState,
   BootInfo,
@@ -143,6 +144,26 @@ const DONATE_URL: Record<Lang, string> = {
   ru: 'https://costaneto222.github.io/pocket-circus/ru/#donate',
 };
 
+/**
+ * Página com a versão mais nova do app (o aviso "pode haver versão nova" e o item da bandeja abrem esta).
+ * Endereço fixo: o app só a abre no navegador e nunca consulta a rede (tests/unit/safety.test.ts confere).
+ */
+const RELEASES_URL = 'https://github.com/costaneto222/pocket-circus/releases/latest';
+
+/** Dia em que este app foi montado (scripts/build.mjs). */
+declare const __BUILT_ON__: string;
+const BUILT_ON = typeof __BUILT_ON__ === 'string' ? __BUILT_ON__ : '';
+
+/** Hoje, no relógio do PC. Só os testes automáticos fingem outro dia (CIRCO_TEST_TODAY). */
+function today(): string {
+  const fake = process.env.CIRCO_TEST === '1' ? process.env.CIRCO_TEST_TODAY : undefined;
+  return isDay(fake) ? fake : localDay(new Date());
+}
+
+function openReleases(): void {
+  void shell.openExternal(RELEASES_URL);
+}
+
 /** Idioma da tela e variante dos nomes do jogo: a escolha do menu ou, no automático, as línguas do Windows. */
 function language(): { ui: Lang; names: NameLang } {
   if (!systemLocales) {
@@ -174,6 +195,7 @@ function uiSettings(): UiSettings {
     uiLang: lang.ui,
     nameLang: lang.names,
     shortcuts: shortcutStatus(),
+    update: { builtOn: BUILT_ON, due: updateDue(BUILT_ON, today(), settings.updateLaterOn) },
   };
 }
 
@@ -523,6 +545,7 @@ function trayTemplate(): Electron.MenuItemConstructorOptions[] {
     { type: 'separator' },
     { label: t.recenter, click: recenter },
     { label: t.help, click: showHelp },
+    { label: t.updates, click: openReleases },
     { type: 'separator' },
     { label: t.quit, click: quit },
   ];
@@ -622,6 +645,12 @@ function registerIpc(): void {
     if (source && source.url.startsWith('https://')) void shell.openExternal(source.url);
   });
   on(IPC.openDonate, () => void shell.openExternal(DONATE_URL[language().ui]));
+  on(IPC.openReleases, openReleases);
+  on(IPC.updateLater, () => {
+    settings.updateLaterOn = today();
+    saveSettings();
+    pushSettings();
+  });
   on(IPC.keyboard, (value) => {
     if (value === true) acquireKeyboard();
     else releaseKeyboard();

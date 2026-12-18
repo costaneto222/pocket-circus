@@ -934,6 +934,21 @@ function applyUi(): void {
   for (const id of FOLDS) $<HTMLDetailsElement>(id).open = full || Boolean(foldOpen[id]);
   $('b-mode').title = full ? t.bar.toCompact : t.bar.toFull;
   renderLangMenu();
+
+  // Aviso de versão nova: só lembra de conferir; o app não pergunta a ninguém se saiu versão.
+  const update = ui.update;
+  $('update').hidden = !update?.due;
+  if (update?.due) $('update-text').textContent = t.update.text(boot.version, dayText(update.builtOn));
+}
+
+/** Um dia "AAAA-MM-DD" escrito na língua da tela (em russo, com números: o "г." da data longa brigaria com o ponto). */
+function dayText(day: string): string {
+  const [y, m, d] = day.split('-').map(Number);
+  if (!y || !m || !d) return day;
+  const style: Intl.DateTimeFormatOptions =
+    ui.uiLang === 'ru' ? { day: '2-digit', month: '2-digit', year: 'numeric' } : { day: 'numeric', month: 'long', year: 'numeric' };
+  const locale = ui.uiLang === 'en' ? 'en-GB' : ui.uiLang;
+  return new Intl.DateTimeFormat(locale, { ...style, timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d)));
 }
 
 type Tone = '' | 'live' | 'bad';
@@ -1345,6 +1360,11 @@ const actions: Record<string, (d: DOMStringMap) => void> = {
     setMenu(false);
     api.openDonate();
   },
+  releases: () => {
+    setMenu(false);
+    api.openReleases();
+  },
+  'update-later': () => api.updateLater(),
   quit: () => api.quit(),
 };
 

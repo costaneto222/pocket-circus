@@ -1,5 +1,6 @@
 /** Configurações da janela (posição, tamanho, opacidade, modo) e contas de enquadramento na tela. */
 import { isLangChoice, type LangChoice } from '../shared/i18n';
+import { isDay } from '../shared/update';
 import type { Mode, ResizeEdge } from '../shared/types';
 
 export interface Rect {
@@ -28,6 +29,8 @@ export interface Settings {
   gsiProbe: boolean;
   /** Idioma da tela: 'auto' segue o Windows. */
   lang: LangChoice;
+  /** Dia ("AAAA-MM-DD") do último "Depois" no aviso de versão nova (src/shared/update.ts). */
+  updateLaterOn?: string;
 }
 
 export const OPACITY = { min: 0.3, max: 1 };
@@ -92,6 +95,7 @@ export function sanitizeSettings(raw: unknown): Settings {
   // em arquivo começa desligada: o preenchimento não precisa dela.
   if (raw.v === 2 && typeof raw.gsiProbe === 'boolean') s.gsiProbe = raw.gsiProbe;
   if (isLangChoice(raw.lang)) s.lang = raw.lang;
+  if (isDay(raw.updateLaterOn)) s.updateLaterOn = raw.updateLaterOn;
   return s;
 }
 

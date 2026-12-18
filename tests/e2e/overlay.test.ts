@@ -50,11 +50,11 @@ function newDataDir(): string {
   return mkdtempSync(join(tmpdir(), 'circo-e2e-'));
 }
 
-async function launch(dir: string): Promise<Running> {
+async function launch(dir: string, env: Record<string, string> = {}): Promise<Running> {
   const app = await electron.launch({
     args: ['.'],
     cwd: root,
-    env: { ...process.env, CIRCO_USER_DATA: dir, CIRCO_TEST: '1' },
+    env: { ...process.env, CIRCO_USER_DATA: dir, CIRCO_TEST: '1', ...env },
   });
   const page = await app.firstWindow({ timeout: 30_000 });
   // Sem isto, um clique em algo que não existe esperaria para sempre.
@@ -186,8 +186,8 @@ describe('uso normal, da primeira abertura até reabrir', () => {
       module: 'undefined',
       api: [
         'boot', 'dismissTip', 'dragEnd', 'dragMove', 'dragStart', 'hide', 'keyboard', 'onGame', 'onProbe', 'onSettings', 'onShowHelp',
-        'openDonate', 'openSource', 'quit', 'resizeEnd', 'resizeMove', 'resizeStart', 'saveState', 'setClickThrough', 'setKeepGameFocus', 'setLang',
-        'setLive', 'setMode', 'setOpacity', 'setProbe',
+        'openDonate', 'openReleases', 'openSource', 'quit', 'resizeEnd', 'resizeMove', 'resizeStart', 'saveState', 'setClickThrough', 'setKeepGameFocus',
+        'setLang', 'setLive', 'setMode', 'setOpacity', 'setProbe', 'updateLater',
       ],
     });
 
@@ -641,6 +641,107 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     assert.equal((await view(run.page)).bag.length, 1);
     assert.equal(await run.page.getAttribute('#near .nr.cur', 'data-item'), LC_BUILD[2], 'o fixado continua o da vez');
     assert.deepEqual(run.errors, [], 'sem erros na página');
+  });
+});
+
+describe('aviso de versão nova (sem internet)', () => {
+  const dir = newDataDir();
+  let run: Running | undefined;
+
+  after(async () => {
+    await close(run);
+    rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+  });
+
+  /** O dia "AAAA-MM-DD" `days` dias depois de `day`. */
+  const plus = (day: string, days: number): string => {
+    const [y, m, d] = day.split('-').map(Number) as [number, number, number];
+    return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
+  };
+  /** Põe o painel no modo pedido (o modo fica gravado de uma abertura para a outra). */
+  const toMode = async (page: Page, mode: 'compact' | 'full'): Promise<void> => {
+    if ((await page.evaluate(() => document.getElementById('app')!.dataset.mode)) === mode) return;
+    await page.click('#b-mode');
+    await page.waitForFunction((m) => document.getElementById('app')!.dataset.mode === m, mode);
+  };
+  const updateShown = (page: Page): Promise<boolean> =>
+    page.evaluate(() => getComputedStyle(document.getElementById('update')!).display !== 'none');
+  const shownInFull = async (page: Page): Promise<boolean> => {
+    await toMode(page, 'full');
+    return updateShown(page);
+  };
+  const builtOn = async (page: Page): Promise<string> =>
+    page.evaluate(async () => (await (window as unknown as { circo: { boot(): Promise<{ settings: { update: { builtOn: string } } }> } }).circo.boot()).settings.update.builtOn);
+
+  test('versão nova de poucos dias: sem aviso; a bandeja tem "Procurar versão nova"', async () => {
+    run = await launch(dir);
+    const day = await builtOn(run.page);
+    assert.match(day, /^\d{4}-\d{2}-\d{2}$/, 'o dia da montagem vai dentro do app');
+    assert.equal(await shownInFull(run.page), false);
+    const labels = await run.app.evaluate(() =>
+      (globalThis as unknown as { __circoTest: { menu: () => { label?: string }[] } }).__circoTest.menu().map((m) => m.label),
+    );
+    assert.ok(labels.includes('Procurar versão nova'), JSON.stringify(labels));
+    await close(run);
+
+    // 3 dias depois ainda não; 4 dias depois aparece.
+    run = await launch(dir, { CIRCO_TEST_TODAY: plus(day, 3) });
+    assert.equal(await shownInFull(run.page), false, '3 dias: ainda não');
+    await close(run);
+  });
+
+  test('passados 4 dias, o modo completo avisa, o compacto não; "Depois" some por 4 dias e "Ver versões" abre a página no navegador', async () => {
+    const probe = await launch(dir);
+    const day = await builtOn(probe.page);
+    await close(probe);
+
+    run = await launch(dir, { CIRCO_TEST_TODAY: plus(day, 4) });
+    const page = run.page;
+    await toMode(page, 'compact');
+    assert.equal(await updateShown(page), false, 'no modo compacto o aviso não aparece');
+    assert.equal(await shownInFull(page), true, 'no modo completo aparece');
+    const text = (await page.textContent('#update')) ?? '';
+    const version = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version as string;
+    assert.match(text, new RegExp(`Esta versão \\(${version.replace(/\./g, '\\.')}\\) é de \\d{1,2} de \\p{L}+ de \\d{4}`, 'u'));
+    assert.match(text, /Ver versões/);
+
+    // "Ver versões": o navegador do teste é um gravador (nada abre de verdade).
+    const stubbed = await run.app.evaluate(({ shell }) => {
+      const g = globalThis as unknown as { __opened: string[] };
+      g.__opened = [];
+      try {
+        shell.openExternal = async (url: string) => {
+          g.__opened.push(url);
+        };
+      } catch {
+        return false;
+      }
+      return shell.openExternal.toString().includes('__opened');
+    });
+    if (stubbed) {
+      await page.click('#update [data-act="releases"]');
+      await sleep(300);
+      const opened = await run.app.evaluate(() => (globalThis as unknown as { __opened: string[] }).__opened);
+      assert.deepEqual(opened, ['https://github.com/costaneto222/pocket-circus/releases/latest']);
+    }
+
+    await page.click('#update [data-act="update-later"]');
+    await page.waitForFunction(() => document.getElementById('update')!.hidden);
+    // A gravação espera um instante para juntar mudanças: confere até 5s.
+    let saved: { updateLaterOn?: string } = {};
+    for (let i = 0; i < 50 && saved.updateLaterOn === undefined; i++) {
+      await sleep(100);
+      if (existsSync(join(dir, 'window.json'))) saved = JSON.parse(readFileSync(join(dir, 'window.json'), 'utf8')) as typeof saved;
+    }
+    assert.equal(saved.updateLaterOn, plus(day, 4), '"Depois" fica guardado');
+    await close(run);
+
+    run = await launch(dir, { CIRCO_TEST_TODAY: plus(day, 7) });
+    assert.equal(await shownInFull(run.page), false, '3 dias depois do "Depois": ainda escondido');
+    await close(run);
+
+    run = await launch(dir, { CIRCO_TEST_TODAY: plus(day, 8) });
+    assert.equal(await shownInFull(run.page), true, '4 dias depois do "Depois": volta');
   });
 });
 
