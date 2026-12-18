@@ -7,9 +7,14 @@
 //   npm run heroes -- merge <pasta> [--dry]
 //       Junta <pasta>/research/<id>.json e <pasta>/research/_meta.json em data/heroes.json,
 //       data/tips.json, data/skills.json e data/teams.json. Com --dry só confere.
+//   npm run heroes -- solo <pasta> [--dry]
+//       Junta a pesquisa da build "Forte sozinho" (<pasta>/research/<id>.json) em `solo` de cada herói
+//       (data/heroes.json), em tips.json (`solo`) e em skills.json (`solo` do herói). Guarda só o que muda
+//       em relação à build do time. Com --dry só confere.
 //
 // O roteiro da pesquisa (o que cada ajudante lê, escreve e confere) está em
-// .claude/skills/dota-patch-update/hero-research.md. Nada aqui grava na pasta do jogo.
+// .claude/skills/dota-patch-update/hero-research.md (build do time) e solo-research.md ("Forte sozinho").
+// Nada aqui grava na pasta do jogo.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { extractMode } from './mode/extract.mjs';
@@ -29,9 +34,12 @@ function fail(message) {
   process.exit(1);
 }
 
-if (!['ref', 'merge'].includes(command) || !folder) {
-  fail('Uso: npm run heroes -- ref <pasta> [--dota "<pasta do Dota 2>"]  ou  npm run heroes -- merge <pasta> [--dry]');
+if (!['ref', 'merge', 'solo'].includes(command) || !folder) {
+  fail('Uso: npm run heroes -- ref <pasta> [--dota "<pasta do Dota 2>"]  ou  npm run heroes -- merge|solo <pasta> [--dry]');
 }
+
+/** A linha "pule estas" junta várias lembranças separadas por vírgula ("skip"; na "Forte sozinho", "skip-solo"). */
+const isSkip = (id) => /^skip(-|$)/.test(id);
 const work = resolve(folder);
 
 /** Id curto de cada herói: o que os dados já usam; herói novo ganha um a partir do nome interno. */
@@ -85,7 +93,43 @@ function writeRef() {
     .map((i) => ({ en: i.en, ptBr: i.ptBr, cost: i.totalCost ?? i.cost, antique: i.antique || undefined, components: i.recipe && !i.recipe.disabledInMode ? i.recipe.components.map((c) => byName.get(c)?.en ?? c) : undefined }))
     .sort((a, b) => a.en.localeCompare(b.en));
   writeFileSync(join(out, 'items.json'), lines(shop));
-  console.log(`Escrevi ${out}: ${ids.length} heróis, ${shop.length} itens da loja, ${d.souvenirs.length} lembranças.`);
+  const info = modeItemInfo(modeDir, d.items, shop);
+  writeFileSync(join(out, 'mode-items.json'), JSON.stringify(info, null, 1));
+  console.log(`Escrevi ${out}: ${ids.length} heróis, ${shop.length} itens da loja (${info.length} do modo com descrição), ${d.souvenirs.length} lembranças.`);
+}
+
+/**
+ * O que cada item próprio do modo faz, para a pesquisa separar o que fortalece o herói do que só ajuda
+ * aliado: as linhas do texto em inglês do jogo e os números (AbilityValues) do arquivo de itens do modo.
+ */
+function modeItemInfo(modeDir, items, shop) {
+  const read = (rel) => (existsSync(join(modeDir, rel)) ? readFileSync(join(modeDir, rel), 'utf8') : '');
+  const loc = read('resource/addon_english.txt').split(/\r?\n/);
+  const kv = read('scripts/npc/npc_items_custom.txt');
+  const byEn = new Map(items.filter((i) => i.purchasable && !i.neutral && !i.obsolete).map((i) => [i.en, i]));
+  const values = (name) => {
+    const at = kv.search(new RegExp(`^\\s*"${name}"\\s*$`, 'm'));
+    if (at < 0) return null;
+    const start = kv.indexOf('{', at);
+    let depth = 0;
+    let end = start;
+    for (; end < kv.length; end++) {
+      if (kv[end] === '{') depth++;
+      else if (kv[end] === '}' && --depth === 0) break;
+    }
+    const body = kv.slice(start, end + 1);
+    const v = body.indexOf('"AbilityValues"');
+    return (v >= 0 ? body.slice(v) : body).replace(/\t+/g, ' ').replace(/\r/g, '').replace(/\n\s*\n/g, '\n').slice(0, 1800);
+  };
+  const out = [];
+  for (const s of shop) {
+    const i = byEn.get(s.en);
+    if (!i || !(i.antique || i.modeDefines)) continue;
+    const key = `"dota_tooltip_ability_${i.name}`.toLowerCase();
+    const tooltip = loc.filter((l) => l.toLowerCase().includes(key)).map((l) => l.trim().replace(/\s{2,}/g, ' '));
+    out.push({ en: s.en, ptBr: s.ptBr, cost: s.cost, antique: !!s.antique, internal: i.name, tooltip, values: values(i.name) });
+  }
+  return out;
 }
 
 /**
@@ -139,7 +183,7 @@ function merge(dry) {
     const h = r.hero;
     for (const it of h.items) if (!shop.has(it.name)) problems.push(`${id}: item fora da loja do modo "${it.name}"`);
     for (const s of h.souvenirs) {
-      for (const p of s.id === 'skip' ? s.name.split(/\s*,\s*/) : [s.name]) if (!souvNames.has(p)) problems.push(`${id}: lembrança desconhecida "${p}"`);
+      for (const p of isSkip(s.id) ? s.name.split(/\s*,\s*/) : [s.name]) if (!souvNames.has(p)) problems.push(`${id}: lembrança desconhecida "${p}"`);
     }
     const unlock = meta.unlock?.[id] ?? heroes.heroes[id]?.unlock;
     if (!unlock) problems.push(`${id}: sem "unlock" no _meta.json (ficou "Grátis")`);
@@ -154,12 +198,15 @@ function merge(dry) {
       skillNote: h.skillNote,
       exchange: h.exchange,
       augments: h.augments,
+      // A build "Forte sozinho" vem de outra pesquisa (npm run heroes -- solo): fica como estava.
+      ...(heroes.heroes[id]?.solo ? { solo: heroes.heroes[id].solo } : {}),
     };
     out.tips.heroes[id] = r.tips;
     if (r.skills?.order?.length) {
       // O par de outro nome (Kez) é escrito à mão em skills.json e fica de uma junção para a outra.
       const same = skills.heroes[id]?.same;
-      out.skills.heroes[id] = { order: r.skills.order, ...(r.skills.ult ? { ult: r.skills.ult } : {}), ...(same ? { same } : {}) };
+      const solo = skills.heroes[id]?.solo;
+      out.skills.heroes[id] = { order: r.skills.order, ...(r.skills.ult ? { ult: r.skills.ult } : {}), ...(same ? { same } : {}), ...(solo ? { solo } : {}) };
       if (!r.skills.ult) problems.push(`${id}: sem ult de pontos (confira se é o caso do herói)`);
     } else problems.push(`${id}: sem ordem de habilidades`);
     const partners = (r.team?.partners ?? []).filter((p) => p.id !== id && order.includes(p.id)).slice(0, 3).map(({ id: pid, winRate }) => ({ id: pid, winRate }));
@@ -180,5 +227,146 @@ function merge(dry) {
   console.log('Gravei data/heroes.json, tips.json, skills.json e teams.json. Agora: npm run mode -- write, npm test.');
 }
 
+/** Linhas da Troca Estranha, como heroes.json escreve (nome em português do jogo). */
+const EXCHANGE = ['Loja', 'Recursos', 'Poder', 'Descontos', 'Sorte', 'Sobrevivência', 'Ataque', 'Habilidades'];
+const BUILD_FIELDS = ['souvenirs', 'items', 'skills', 'skillNote', 'exchange', 'augments'];
+
+/**
+ * Build "Forte sozinho": junta a pesquisa (um arquivo por herói, formato em solo-research.md) guardando só
+ * as partes que mudam. A mesma lembrança mantém o id da build do time; a linha "pule estas" com outra
+ * lista vira "skip-solo" (cada id tem um ícone só).
+ */
+function mergeSolo(dry) {
+  const research = join(work, 'research');
+  const ref = join(work, 'ref');
+  const shop = new Set(readJson(join(ref, 'items.json')).map((i) => i.en));
+  const souvNames = new Set(readJson(join(ref, 'souvenirs.json')).flatMap((s) => [s.en, s.ptBr, ...(s.aliases ?? []).flatMap((a) => [a.en, a.ptBr])]).filter(Boolean));
+  const heroes = readJson(dataFile('heroes.json'));
+  const tips = readJson(dataFile('tips.json'));
+  const skills = readJson(dataFile('skills.json'));
+  const problems = [];
+  const report = [];
+  const soloTips = {};
+  for (const id of heroes.order) {
+    const team = heroes.heroes[id];
+    const f = join(research, `${id}.json`);
+    if (!existsSync(f)) {
+      problems.push(`${id}: sem pesquisa da build "Forte sozinho" (ficou o que havia)`);
+      if (tips.solo?.[id]) soloTips[id] = tips.solo[id];
+      continue;
+    }
+    const r = readJson(f);
+    const say = (m) => problems.push(`${id}: ${m}`);
+    if (typeof r.why !== 'string' || !r.why.trim()) say('sem "why"');
+    const solo = { why: (r.why ?? '').trim() };
+    const h = r.same ? {} : (r.hero ?? {});
+    for (const k of Object.keys(h)) if (!BUILD_FIELDS.includes(k)) say(`campo desconhecido em "hero": ${k}`);
+
+    // Lembranças: mesmo id = mesma lembrança; id novo não pode ser de outra lembrança do time.
+    let souvenirs = h.souvenirs;
+    let skipRenamed = false;
+    if (souvenirs) {
+      const teamById = new Map(team.souvenirs.map((s) => [s.id, s]));
+      const teamByName = new Map(team.souvenirs.filter((s) => !isSkip(s.id)).map((s) => [s.name, s.id]));
+      const seen = new Set();
+      souvenirs = souvenirs.map((s) => ({ id: s.id, name: s.name, tag: s.tag, note: s.note }));
+      for (const s of souvenirs) {
+        if (!/^[a-z0-9-]+$/.test(s.id ?? '')) say(`lembrança com id inválido "${s.id}"`);
+        if (!['n', 'b', 't', 'e'].includes(s.tag)) say(`lembrança "${s.name}" com etiqueta "${s.tag}"`);
+        if (!s.note?.trim()) say(`lembrança "${s.name}" sem nota`);
+        for (const p of isSkip(s.id) ? s.name.split(/\s*,\s*/) : [s.name]) if (!souvNames.has(p)) say(`lembrança desconhecida "${p}"`);
+        if (isSkip(s.id)) {
+          if (teamById.get('skip')?.name !== s.name) {
+            s.id = 'skip-solo';
+            skipRenamed = true;
+          }
+        } else {
+          const same = teamById.get(s.id);
+          if (same && same.name !== s.name) say(`id "${s.id}" é "${same.name}" na build do time, mas "${s.name}" aqui`);
+          const byName = teamByName.get(s.name);
+          if (byName && byName !== s.id) say(`"${s.name}" tem o id "${byName}" na build do time, mas "${s.id}" aqui`);
+        }
+        if (seen.has(s.id)) say(`id repetido "${s.id}"`);
+        seen.add(s.id);
+      }
+    }
+    const items = h.items?.map(({ name: n, note }) => ({ name: n, note }));
+    for (const it of items ?? []) {
+      if (!shop.has(it.name)) say(`item fora da loja do modo "${it.name}"`);
+      if (!it.note?.trim()) say(`item "${it.name}" sem nota`);
+    }
+    if (h.exchange && (h.exchange.length !== 3 || h.exchange.some((x) => !EXCHANGE.includes(x)) || new Set(h.exchange).size !== 3)) {
+      say(`Troca Estranha inválida: ${JSON.stringify(h.exchange)}`);
+    }
+    const parts = { souvenirs, items, skills: h.skills, skillNote: h.skillNote, exchange: h.exchange, augments: h.augments };
+    const changed = [];
+    for (const k of BUILD_FIELDS) {
+      if (parts[k] === undefined) continue;
+      // Igual à do time: não guarda (a parte vem da build do time).
+      if (JSON.stringify(parts[k]) === JSON.stringify(team[k])) continue;
+      solo[k] = parts[k];
+      changed.push(k);
+    }
+
+    // Dicas: as da pesquisa, se mudou lembrança ou item; senão ficam as do time.
+    const buildSouv = new Set((solo.souvenirs ?? team.souvenirs).map((s) => s.id));
+    const buildItems = new Set((solo.items ?? team.items).map((i) => i.name));
+    if (!r.same && r.tips?.length) {
+      const fix = (ids) => ids?.map((x) => (skipRenamed && x === 'skip' ? 'skip-solo' : x));
+      const visit = (entries) =>
+        entries.map((e) => {
+          if (e.firstOf) return { firstOf: visit(e.firstOf) };
+          const out = { ...e };
+          if (e.when) out.when = { ...e.when, ...(e.when.have ? { have: fix(e.when.have) } : {}), ...(e.when.lack ? { lack: fix(e.when.lack) } : {}) };
+          if (e.mark) out.mark = fix([e.mark])[0];
+          const w = out.when ?? {};
+          for (const x of [...(w.have ?? []), ...(w.lack ?? []), ...(out.mark ? [out.mark] : [])]) if (!buildSouv.has(x)) say(`dica cita a lembrança "${x}", que não está na build`);
+          for (const x of [...(w.bag ?? []), ...(w.noBag ?? [])]) if (!buildItems.has(x)) say(`dica cita o item "${x}", que não está na build`);
+          if (!out.text?.trim()) say('dica sem texto');
+          return out;
+        });
+      soloTips[id] = visit(r.tips);
+      if (!changed.includes('souvenirs') && !changed.includes('items')) changed.push('tips');
+    } else if (changed.includes('souvenirs') || changed.includes('items')) {
+      // Sem dicas próprias, valem as do time: elas precisam caber na build nova.
+      const check = (entries) => {
+        for (const e of entries ?? []) {
+          if (e.firstOf) check(e.firstOf);
+          const w = e.when ?? {};
+          for (const x of [...(w.have ?? []), ...(w.lack ?? []), ...(e.mark ? [e.mark] : [])]) if (!buildSouv.has(x)) say(`sem dicas próprias, e a dica do time cita a lembrança "${x}", que saiu da build`);
+          for (const x of [...(w.bag ?? []), ...(w.noBag ?? [])]) if (!buildItems.has(x)) say(`sem dicas próprias, e a dica do time cita o item "${x}", que saiu da build`);
+        }
+      };
+      check(tips.heroes[id]);
+    }
+
+    // Ordem de habilidades: só quando muda.
+    const plan = skills.heroes[id];
+    if (plan) delete plan.solo;
+    if (!r.same && r.skills?.order?.length && plan) {
+      const known = new Set(readJson(join(ref, 'heroes', `${id}.json`)).abilities.filter((a) => a.learnable).map((a) => a.internal));
+      for (const k of [...r.skills.order, r.skills.ult].filter(Boolean)) if (!known.has(k)) say(`habilidade "${k}" não existe ou não é de pontos`);
+      const next = { order: r.skills.order, ...(r.skills.ult ? { ult: r.skills.ult } : {}) };
+      if (JSON.stringify(next.order) !== JSON.stringify(plan.order) || next.ult !== plan.ult) {
+        plan.solo = next;
+        changed.push('ordem');
+      }
+    }
+    team.solo = solo;
+    report.push(`${id}: ${changed.length ? changed.join(', ') : 'igual à do time'}`);
+  }
+  console.log(report.join('\n'));
+  console.log(problems.length ? `Conferir:\n- ${problems.join('\n- ')}` : 'Nada a conferir.');
+  if (dry) return;
+  // tips.json: "solo" depois de "heroes", antes de "general".
+  const outTips = { heroes: tips.heroes, solo: soloTips, ...Object.fromEntries(Object.entries(tips).filter(([k]) => !['heroes', 'solo'].includes(k))) };
+  const write = (f, v) => writeFileSync(dataFile(f), `${JSON.stringify(v, null, 2)}\n`);
+  write('heroes.json', heroes);
+  write('tips.json', outTips);
+  write('skills.json', skills);
+  console.log('Gravei data/heroes.json, tips.json e skills.json. Agora: npm run mode -- write, npm test.');
+}
+
 if (command === 'ref') writeRef();
+else if (command === 'solo') mergeSolo(rest.includes('--dry'));
 else merge(rest.includes('--dry'));

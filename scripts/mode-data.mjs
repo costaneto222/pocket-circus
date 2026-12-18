@@ -94,6 +94,14 @@ const skills = readJson(join(dataDir, 'skills.json'));
 const tipsData = readJson(join(dataDir, 'tips.json'));
 const recipesFile = join(dataDir, 'recipes.json');
 
+/** A linha "pule estas" junta várias lembranças separadas por vírgula ("skip"; na "Forte sozinho", "skip-solo"). */
+const isSkip = (id) => /^skip(-|$)/.test(id);
+/** Lembranças do herói nas duas builds (a mesma lembrança tem o mesmo id nas duas). */
+const heroSouvenirs = (h) => {
+  const ids = new Set((h.souvenirs ?? []).map((s) => s.id));
+  return [...(h.souvenirs ?? []), ...(h.solo?.souvenirs ?? []).filter((s) => !ids.has(s.id))];
+};
+
 /* --------------------------------------------------------- tabela a partir do modo */
 
 /** Entre itens com o mesmo nome em inglês, qual é o do modo (o que a loja vende). */
@@ -110,7 +118,10 @@ function itemScore(i) {
 /** Nomes de item (em inglês) que as builds e as dicas usam. */
 function usedItems() {
   const used = new Set();
-  for (const id of heroesData.order) for (const t of heroesData.heroes[id].items ?? []) used.add(t.name);
+  for (const id of heroesData.order) {
+    const h = heroesData.heroes[id];
+    for (const t of [...(h.items ?? []), ...(h.solo?.items ?? [])]) used.add(t.name);
+  }
   const visit = (entries) => {
     for (const e of entries ?? []) {
       if (e.firstOf) visit(e.firstOf);
@@ -118,6 +129,7 @@ function usedItems() {
     }
   };
   for (const entries of Object.values(tipsData.heroes ?? {})) visit(entries);
+  for (const entries of Object.values(tipsData.solo ?? {})) visit(entries);
   visit(tipsData.general);
   return used;
 }
@@ -417,12 +429,12 @@ function souvenirFindings(mode) {
   const lines = [];
   for (const id of heroesData.order) {
     const seen = new Map();
-    for (const s of heroesData.heroes[id].souvenirs ?? []) {
-      const parts = s.id === 'skip' ? s.name.split(/\s*,\s*/) : [s.name];
+    for (const s of heroSouvenirs(heroesData.heroes[id])) {
+      const parts = isSkip(s.id) ? s.name.split(/\s*,\s*/) : [s.name];
       for (const p of parts) {
         const hits = [...find(p)];
         if (!hits.length) lines.push(`${id}: "${p}" não existe no modo (nome mudou ou saiu?)`);
-        else if (s.id !== 'skip') {
+        else if (!isSkip(s.id)) {
           if (seen.has(hits[0])) lines.push(`${id}: "${seen.get(hits[0])}" e "${p}" são a mesma lembrança no jogo`);
           else seen.set(hits[0], p);
         }
@@ -475,7 +487,8 @@ function skillFindings(names) {
       continue;
     }
     const pairs = plan.same ?? {};
-    for (const key of [...plan.order, plan.ult, ...Object.keys(pairs)].filter(Boolean)) if (!names.abilities[key]) lines.push(`${id}: "${key}" não existe mais no modo`);
+    const soloKeys = plan.solo ? [...plan.solo.order, plan.solo.ult] : [];
+    for (const key of [...plan.order, plan.ult, ...soloKeys, ...Object.keys(pairs)].filter(Boolean)) if (!names.abilities[key]) lines.push(`${id}: "${key}" não existe mais no modo`);
     const hero = Object.keys(names.heroes).find((h) => names.heroes[h].id === id);
     const prefix = hero?.replace(/^npc_dota_hero_/, '');
     const learnable = Object.entries(names.abilities)

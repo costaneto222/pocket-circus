@@ -68,8 +68,11 @@ export function buildIcons({ mode, chosen, recipes, heroesData, findSouvenir, im
   const souvenirs = {};
   for (const id of heroesData.order) {
     const out = {};
-    for (const s of heroesData.heroes[id].souvenirs ?? []) {
-      const parts = s.id === 'skip' ? s.name.split(/\s*,\s*/) : [s.name];
+    // As duas builds: a mesma lembrança tem o mesmo id; a linha "pule estas" da "Forte sozinho" é "skip-solo".
+    const h = heroesData.heroes[id];
+    const ids = new Set((h.souvenirs ?? []).map((s) => s.id));
+    for (const s of [...(h.souvenirs ?? []), ...(h.solo?.souvenirs ?? []).filter((x) => !ids.has(x.id))]) {
+      const parts = /^skip(-|$)/.test(s.id) ? s.name.split(/\s*,\s*/) : [s.name];
       const list = [];
       for (const part of parts) {
         const relic = [...findSouvenir(part)].sort()[0];
