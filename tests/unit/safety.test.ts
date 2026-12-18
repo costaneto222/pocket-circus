@@ -159,11 +159,16 @@ test('exceção aprovada: só escuta, só neste PC, só com a integração insta
   }
 });
 
-test('o app só abre, no navegador do usuário, uma fonte de dados em https ou a página de doações do projeto', () => {
+test('o app só abre, no navegador do usuário, uma fonte de dados em https, a página de doações ou a de versões do projeto', () => {
   const all = codeFiles.map((f) => stripComments(read(f))).join('\n');
-  assert.equal(all.match(/openExternal/g)?.length, 2, 'openExternal aparece duas vezes só');
+  assert.equal(all.match(/openExternal/g)?.length, 3, 'openExternal aparece três vezes só');
   assert.match(all, /source\.url\.startsWith\(["']https:\/\/["']\)\)\s*void\s+shell\.openExternal\(source\.url\)/);
   assert.match(all, /void\s+shell\.openExternal\(DONATE_URL\[language\(\)\.ui\]\)/);
+  // Aviso de versão nova (aprovado pelo Costa em 17/12/2026): o app não consulta a rede, só abre no navegador
+  // a lista de versões do repositório do projeto, um endereço fixo.
+  assert.match(all, /void\s+shell\.openExternal\(RELEASES_URL\)/);
+  const releases = read(join(root, 'src', 'main', 'main.ts')).match(/const RELEASES_URL = (['"])([^'"]*)\1;/)?.[2];
+  assert.equal(releases, 'https://github.com/costaneto222/pocket-circus/releases/latest');
   assert.doesNotMatch(all, /shell\.(openPath|showItemInFolder|trashItem|writeShortcutLink)/);
   const meta = JSON.parse(read(join(root, 'data', 'meta.json'))) as { sources: { url: string }[] };
   for (const s of meta.sources) assert.ok(s.url.startsWith('https://'), s.url);
