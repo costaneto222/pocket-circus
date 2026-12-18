@@ -1,10 +1,12 @@
 // Tradução dos textos dos dados (dicas, notas dos heróis, chefes, composição, Troca Estranha) para en, es e ru.
 // A interface do app tem o próprio dicionário (src/shared/ui-text); aqui ficam só os textos de data/*.json.
 //
-//   npm run i18n -- export <pasta>   escreve <pasta>/<língua>.todo.json com o que falta traduzir (ou ficou velho)
-//                                    e <pasta>/glossary.<língua>.json com os termos do jogo naquela língua
-//   npm run i18n -- import <pasta>   lê <pasta>/<língua>.done.json ({ chave: tradução }), confere e grava
-//                                    data/i18n/<língua>.json
+//   npm run i18n -- export <pasta>   escreve <pasta>/<língua>.todo.json com o que falta traduzir (ou ficou velho;
+//                                    "previous" = a tradução antiga da mesma chave, para reaproveitar o texto),
+//                                    <pasta>/<língua>.reused.json com o que já tem tradução de um texto idêntico
+//                                    noutra chave, e <pasta>/glossary.<língua>.json com os termos do jogo
+//   npm run i18n -- import <pasta>   lê <pasta>/<língua>.reused.json e <língua>.done.json ({ chave: tradução }),
+//                                    confere e grava data/i18n/<língua>.json, sem as chaves que saíram dos dados
 //   npm run i18n -- check            diz o que falta, o que ficou velho e o que está errado (sai com 1 se houver)
 //
 // Nomes do jogo dentro do texto viram marcas [[tipo:chave|English]] na exportação (i = item, a = habilidade,
@@ -141,8 +143,20 @@ if (command === 'export') {
   const tree = readJson(join(dataDir, 'tree.json'));
   for (const lang of LANGS) {
     const { missing, stale } = status(lang);
-    const todo = [...missing, ...stale].map((key) => ({ key, pt: source.get(key).pt, source: source.get(key).marked }));
+    const table = loadTable(lang).texts ?? {};
+    // Texto idêntico (mesma soma) já traduzido noutra chave: vale a mesma tradução, sem ajudante.
+    const byHash = new Map();
+    for (const [key, t] of Object.entries(table)) if (source.get(key)?.hash === t.src && !byHash.has(t.src)) byHash.set(t.src, t.text);
+    const reused = {};
+    const todo = [];
+    for (const key of [...missing, ...stale]) {
+      const s = source.get(key);
+      const same = byHash.get(s.hash);
+      if (same !== undefined && problemsOf(s.marked, same).length === 0) reused[key] = same;
+      else todo.push({ key, pt: s.pt, source: s.marked, ...(table[key] ? { previous: table[key].text } : {}) });
+    }
     writeJson(join(dir, `${lang}.todo.json`), todo);
+    writeJson(join(dir, `${lang}.reused.json`), reused);
     const g = GLOSSARY_LANG[lang];
     // Dois termos com o mesmo nome em português (o jogo chama de "Aprimoramentos" tanto os aprimoramentos
     // dos itens quanto a árvore) entram os dois, com o id entre parênteses e o termo em inglês para desfazer
@@ -165,7 +179,9 @@ if (command === 'export') {
       upgradeNodes: Object.fromEntries(tree.rows.flatMap((r) => r.nodes.map((n) => [n.names['pt-BR'], n.names[g === 'es-419' ? 'es-419' : g]]))),
       heroes: pick(i18n.heroes),
     });
-    console.log(`${lang}: ${todo.length} texto(s) para traduzir (${missing.length} novos, ${stale.length} mudaram)`);
+    console.log(
+      `${lang}: ${todo.length} texto(s) para traduzir e ${Object.keys(reused).length} reaproveitado(s) de texto idêntico (${missing.length} novos, ${stale.length} mudaram)`,
+    );
   }
 } else if (command === 'import') {
   if (!dirArg) throw new Error('Uso: npm run i18n -- import <pasta>');
@@ -173,8 +189,9 @@ if (command === 'export') {
   let bad = 0;
   for (const lang of LANGS) {
     const file = join(dir, `${lang}.done.json`);
-    if (!existsSync(file)) continue;
-    const done = readJson(file);
+    const reusedFile = join(dir, `${lang}.reused.json`);
+    if (!existsSync(file) && !existsSync(reusedFile)) continue;
+    const done = { ...(existsSync(reusedFile) ? readJson(reusedFile) : {}), ...(existsSync(file) ? readJson(file) : {}) };
     const table = loadTable(lang);
     table.texts ??= {};
     let ok = 0;
@@ -187,6 +204,10 @@ if (command === 'export') {
       table.texts[key] = { src: s.hash, text };
       ok++;
     }
+    // Chave que saiu dos dados (lembrança trocada, item que saiu da build) sai da tabela também.
+    const gone = Object.keys(table.texts).filter((k) => !source.has(k));
+    for (const k of gone) delete table.texts[k];
+    if (gone.length) console.log(`${lang}: ${gone.length} tradução(ões) de texto que saiu dos dados removida(s)`);
     mkdirSync(join(dataDir, 'i18n'), { recursive: true });
     const sorted = Object.fromEntries(Object.keys(table.texts).sort().map((k) => [k, table.texts[k]]));
     writeJson(tableFile(lang), {
