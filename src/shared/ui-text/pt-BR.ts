@@ -92,6 +92,17 @@ export const ptBR = {
     stageGuess: 'Ato pelo lugar do mapa (palpite). Errou? Toque no certo.',
   },
 
+  /** Escolha da build, embaixo do herói. */
+  build: {
+    aria: 'Build',
+    solo: 'Forte sozinho',
+    team: 'Para o time',
+    soloTitle: 'Itens e lembranças que deixam o seu herói o mais forte possível, sem contar com o time.',
+    teamTitle: 'A build dos números de vitória: conta com um time que aproveita auras e ajudas.',
+    /** Herói sem build "Forte sozinho" nos dados (herói novo): fica a do time. */
+    soloMissing: 'Este herói ainda não tem build própria para jogar sozinho: esta é a do time.',
+  },
+
   /** Botões de ato (o 4 é o chefe final). */
   stages: { 1: 'Ato 1', 2: 'Ato 2', 3: 'Ato 3', 4: 'Cogliacci' },
 
@@ -199,6 +210,8 @@ export const ptBR = {
     remove: (name: string) => `Remover ${name}`,
     byYou: 'Anotado por você',
     extraTag: 'Extra',
+    /** Lembrança marcada que só existe na outra build. */
+    otherBuild: 'Marcada na outra build',
     marked: (n: number) => `${n} ${plural(n, 'marcada', 'marcadas')}`,
     limit: 'Limite de lembranças anotadas atingido.',
   },

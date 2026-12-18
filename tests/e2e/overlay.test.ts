@@ -14,7 +14,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, describe, test } from 'node:test';
 import { _electron as electron, type ElectronApplication, type Page } from 'playwright-core';
-import { DATA, pt } from '../../src/shared/data';
+import { DATA, heroBuild, pt } from '../../src/shared/data';
 import { buyNow, shopLabel } from '../../src/shared/engine';
 import { pickLang } from '../../src/shared/i18n';
 
@@ -26,7 +26,9 @@ function firstPiece(item: string): string {
   const parts = DATA.recipes[item]?.components;
   return parts?.length ? firstPiece(parts[0]!) : item;
 }
-const LC_BUILD = DATA.heroes.heroes.lc!.items.map((i) => i.name);
+/** A build que o app abre: a "Forte sozinho". */
+const LC_BUILD = heroBuild('lc', 'solo')!.items.map((i) => i.name);
+const LC_TEAM = heroBuild('lc', 'team')!.items.map((i) => i.name);
 /** Uma peça do primeiro item da build do Legion (o mais perto com a bolsa vazia). */
 const LC_PIECE = firstPiece(LC_BUILD[0]!);
 
@@ -311,6 +313,29 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     await page.fill('#gold', '');
   });
 
+  test('"Forte sozinho" vem marcado; "Para o time" troca a fila, as dicas e a linha que explica a build', async () => {
+    const page = run.page;
+    const pressed = () => page.$$eval('#builds .segb', (els) => els.map((e) => [e.textContent, e.getAttribute('aria-pressed')]));
+    const current = () => page.getAttribute('#near .nr.cur', 'data-item');
+    assert.deepEqual(await pressed(), [['Forte sozinho', 'true'], ['Para o time', 'false']]);
+    assert.equal(await page.textContent('#build-note'), DATA.heroes.heroes.lc!.solo!.why, 'embaixo, o que a build muda');
+    // Um herói em que as duas builds começam por itens diferentes.
+    const id = DATA.heroes.order.find((h) => heroBuild(h, 'solo')!.items[0]!.name !== heroBuild(h, 'team')!.items[0]!.name)!;
+    await pickHero(page, id);
+    assert.equal(await current(), heroBuild(id, 'solo')!.items[0]!.name);
+    const soloTips = (await view(page)).tips;
+    await page.click('#builds [data-id="team"]');
+    assert.deepEqual(await pressed(), [['Forte sozinho', 'false'], ['Para o time', 'true']]);
+    assert.equal(await current(), heroBuild(id, 'team')!.items[0]!.name, 'a fila segue a build do time');
+    assert.match((await page.textContent('#build-note')) ?? '', /números de vitória/);
+    if (DATA.tips.solo?.[id]) assert.notDeepEqual((await view(page)).tips, soloTips, 'as dicas seguem a build');
+    await page.click('#builds [data-id="solo"]');
+    assert.equal(await current(), heroBuild(id, 'solo')!.items[0]!.name);
+    await pickHero(page, 'lc');
+    assert.equal(await current(), LC_BUILD[0]);
+    assert.ok(LC_TEAM.length > 0);
+  });
+
   test('a busca aceita nome em português ou inglês, Enter adiciona, e o que falta diminui', async () => {
     const page = run.page;
     const missing = async (): Promise<number> =>
@@ -569,6 +594,7 @@ describe('uso normal, da primeira abertura até reabrir', () => {
   });
 
   test('sair pelo menu grava tudo e, ao reabrir, o painel volta igual', async () => {
+    await run.page.click('#builds [data-id="team"]');
     const boundsBefore = (await windowInfo(run.app)).bounds;
     const proc = run.proc;
     const exited = new Promise<void>((r) => proc.once('exit', () => r()));
@@ -579,9 +605,11 @@ describe('uso normal, da primeira abertura até reabrir', () => {
 
     const saved = JSON.parse(readFileSync(join(dir, 'state.json'), 'utf8')) as {
       hero: string;
+      build: string;
       runs: Record<string, { gold: number; stage: number; inv: Record<string, number>; have: Record<string, boolean>; pins?: string[] }>;
     };
     assert.equal(saved.hero, 'gyro');
+    assert.equal(saved.build, 'team', 'a build escolhida fica gravada');
     assert.deepEqual({ gold: saved.runs.gyro?.gold, stage: saved.runs.gyro?.stage }, { gold: 2750, stage: 3 });
     assert.equal(saved.runs.lc?.gold, 1234);
     assert.deepEqual(saved.runs.lc?.inv, { [LC_PIECE]: 1 });
@@ -601,6 +629,8 @@ describe('uso normal, da primeira abertura até reabrir', () => {
       { hero: 'gyro', stage: '3', gold: '2750', help: false, opacity: '0.55', mode: 'compact', through: false },
     );
     assert.deepEqual((await windowInfo(run.app)).bounds, boundsBefore);
+    assert.equal(await run.page.getAttribute('#builds [aria-pressed="true"]', 'data-id'), 'team', 'reabre na build escolhida');
+    await run.page.click('#builds [data-id="solo"]');
     await pickHero(run.page, 'lc');
     assert.equal((await view(run.page)).bag.length, 1);
     assert.equal(await run.page.getAttribute('#near .nr.cur', 'data-item'), LC_BUILD[2], 'o fixado continua o da vez');
@@ -963,7 +993,7 @@ describe('o que o jogo envia: preencher sozinho (ligado) e gravar em arquivo (de
     assert.equal(v.hero, 'axe');
     assert.match((await page.textContent('#hero-btn')) ?? '', /Axe.*do jogo/);
     assert.match((await page.textContent('#tips li.skill')) ?? '', /Próximo ponto de habilidade: (Contraespiral|Fome de Batalha|Grito do Furioso|Lâmina de Abate)/);
-    assert.match((await page.textContent('#near')) ?? '', /Chifre de Minotauro/, 'a fila é a build do Axe');
+    assert.ok(((await page.textContent('#near')) ?? '').includes(pt(heroBuild('axe', 'solo')!.items[0]!.name)), 'a fila é a build do Axe');
     assert.deepEqual(run.errors, []);
     await close(run);
     run = undefined;

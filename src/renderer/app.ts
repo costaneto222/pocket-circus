@@ -1,5 +1,6 @@
 /** Tela do overlay: modo compacto e modo completo sobre o mesmo estado. */
-import { DATA, STAGES, fmt as formatNumber, pt } from '../shared/data';
+import { allSouvenirs, BUILDS, DATA, heroBuild, isBuildKind, STAGES, fmt as formatNumber, pt } from '../shared/data';
+import type { Build } from '../shared/data';
 import {
   addItem,
   buildQueue,
@@ -115,6 +116,10 @@ const drawn: Record<string, string> = {};
 
 const run = (): HeroRun => currentRun(state);
 const hero = (): HeroData => DATA.heroes.heroes[state.hero] as HeroData;
+/** A build que o painel segue para o herói atual ("Forte sozinho" ou "Para o time"). */
+const build = (): Build => heroBuild(state.hero, state.build) as Build;
+/** A lembrança é do herói (de qualquer uma das builds). */
+const isSouvenir = (id: string | undefined): id is string => Boolean(id) && allSouvenirs(state.hero).some((s) => s.id === id);
 const input = (id: string): HTMLInputElement => $<HTMLInputElement>(id);
 
 /** Ícone do item (nome em inglês do painel), para reconhecer pelo desenho, como na loja do jogo. */
@@ -211,6 +216,25 @@ function renderPick(): void {
       }),
     ]),
   );
+  const b = build();
+  $('builds').replaceChildren(
+    ...BUILDS.map((kind) =>
+      h(
+        'button',
+        {
+          type: 'button',
+          class: 'segb',
+          'data-act': 'build',
+          'data-id': kind,
+          'aria-pressed': String(state.build === kind),
+          title: kind === 'solo' ? t.build.soloTitle : t.build.teamTitle,
+        },
+        t.build[kind],
+      ),
+    ),
+  );
+  // Embaixo da escolha: o que a "Forte sozinho" muda neste herói, ou do que a do time depende.
+  $('build-note').textContent = b.kind === 'team' ? t.build.teamTitle : b.why || t.build.soloMissing;
   const r = run();
   $('stages').replaceChildren(
     ...STAGES.map((s) =>
@@ -244,14 +268,14 @@ function renderTabs(): void {
 /** Próxima habilidade a subir, pelo que o jogo envia (só com dados do jogo chegando). */
 function skillTip(): TipOut | undefined {
   if (!liveRun() || !game) return undefined;
-  const next = nextSkill(state.hero, game, DATA.skills, DATA.gameNames);
+  const next = nextSkill(state.hero, game, DATA.skills, DATA.gameNames, state.build);
   if (!next) return undefined;
   return { text: t.tips.nextSkill(gameName.ability(next.key, next.name), next.ult, next.level, next.max), warn: false };
 }
 
 function renderTips(): void {
   const skill = skillTip();
-  const all: TipOut[] = [...(skill ? [skill] : []), ...evalTips(state.hero, run())];
+  const all: TipOut[] = [...(skill ? [skill] : []), ...evalTips(state.hero, state.build, run())];
   let shown = all;
   if (ui.mode === 'compact' && !tipsExpanded && all.length > TIP_LIMIT) {
     // Avisos (em destaque) sempre aparecem; o resto entra na ordem até completar o limite.
@@ -464,7 +488,7 @@ function renderHits(): void {
   const r = run();
   const fromGame = liveItems();
   const pins = r.pins ?? [];
-  const rows = search(query, state.hero, r, 6, t).map((hit, i) => {
+  const rows = search(query, state.hero, state.build, r, 6, t).map((hit, i) => {
     const main = (status: string): HTMLElement =>
       h(
         'button',
@@ -487,7 +511,10 @@ function renderHits(): void {
 
 function renderSouvenirs(): void {
   const r = run();
-  const d = hero();
+  const d = build();
+  const inBuild = new Set(d.souvenirs.map((s) => s.id));
+  // Marcada numa build e ausente da outra: continua à vista (ocupa espaço e dá para desmarcar).
+  const other = allSouvenirs(state.hero).filter((s) => r.have[s.id] && !inBuild.has(s.id));
   $('souv').replaceChildren(
     ...d.souvenirs.map((s) => {
       const on = Boolean(r.have[s.id]);
@@ -509,6 +536,15 @@ function renderSouvenirs(): void {
     }),
   );
   $('extra').replaceChildren(
+    ...other.map((s) =>
+      h(
+        'div',
+        { class: 'it have' },
+        h('button', { type: 'button', class: 'ck', 'data-act': 'souv', 'data-id': s.id, 'aria-pressed': 'true', 'aria-label': t.souvenirs.remove(s.name) }, '✓'),
+        h('div', null, souvenirIcon(state.hero, s.id, 'ico souv-ico'), h('b', null, s.name), h('small', null, t.souvenirs.otherBuild)),
+        h('span', { class: `tag t-${s.tag}` }, DATA.heroes.tags[s.tag]),
+      ),
+    ),
     ...r.extra.map((name, i) =>
       h(
         'div',
@@ -519,7 +555,7 @@ function renderSouvenirs(): void {
       ),
     ),
   );
-  const marked = d.souvenirs.filter((s) => r.have[s.id]).length + r.extra.length;
+  const marked = allSouvenirs(state.hero).filter((s) => r.have[s.id]).length + r.extra.length;
   $('souv-count').textContent = marked ? t.souvenirs.marked(marked) : '';
 }
 
@@ -598,9 +634,10 @@ function renderTree(rows: ItemRow[]): void {
 }
 
 function renderInfo(): void {
-  const d = hero();
-  $('run-title').textContent = t.run.title(d.name);
-  $('rating').textContent = d.rating;
+  const d = build();
+  const who = hero();
+  $('run-title').textContent = t.run.title(who.name);
+  $('rating').textContent = who.rating;
   const partners = (DATA.teams.heroes[state.hero]?.partners ?? []).map((p) => DATA.teams.heroes[p.id]?.name ?? p.id);
   const with_ = $('partners');
   with_.hidden = partners.length === 0;
@@ -613,18 +650,18 @@ function renderInfo(): void {
 
 function renderRun(): void {
   const r = run();
-  const rows = queueRows(state.hero, r);
+  const rows = queueRows(state.hero, state.build, r);
   // A árvore mostra só a build; os fixados de fora da build ficam na fila.
-  const build = rows.filter((x) => !x.extra);
+  const target = rows.filter((x) => !x.extra);
   const items = liveItems();
   const skill = skillTip()?.text;
-  part('tips', [state.hero, r.have, r.extra, r.inv, r.stage, tipsExpanded, ui.mode, skill], renderTips);
-  part('near', [state.hero, r.inv, r.gold, r.pins, nearChoice, ui.mode, items], () => renderNear(rows));
+  part('tips', [state.hero, state.build, r.have, r.extra, r.inv, r.stage, tipsExpanded, ui.mode, skill], renderTips);
+  part('near', [state.hero, state.build, r.inv, r.gold, r.pins, nearChoice, ui.mode, items], () => renderNear(rows));
   part('bag', [r.inv, items], renderBag);
-  part('hits', [query, state.hero, r.inv, r.have, r.pins, items], renderHits);
-  part('souv', [state.hero, r.have, r.extra], renderSouvenirs);
-  part('tree', [state.hero, r.inv, r.pins, items], () => renderTree(build));
-  part('info', [state.hero], renderInfo);
+  part('hits', [query, state.hero, state.build, r.inv, r.have, r.pins, items], renderHits);
+  part('souv', [state.hero, state.build, r.have, r.extra], renderSouvenirs);
+  part('tree', [state.hero, state.build, r.inv, r.pins, items], () => renderTree(target));
+  part('info', [state.hero, state.build], renderInfo);
   const gold = input('gold');
   const fromGame = liveGold();
   gold.readOnly = fromGame;
@@ -701,11 +738,11 @@ function renderPerks(): void {
 
   const heroId = state.hero;
   const hero = DATA.heroes.heroes[heroId];
-  const mine = heroTreeRows(heroId);
-  const plan = treePlan(heroId, points);
+  const mine = heroTreeRows(heroId, state.build);
+  const plan = treePlan(heroId, state.build, points);
   const rowName = (id: string): string => gt(DATA.tree.rows.find((r) => r.id === id)?.names ?? ({} as GameText));
   $('tree-hero').replaceChildren(
-    ...rich(t.perks.suggestion(hero?.name ?? heroId, mine.map((id, i) => `${t.common.ordinal(i + 1)} ${rowName(id)}`).join(', '))),
+    ...rich(t.perks.suggestion(`${hero?.name ?? heroId} (${t.build[state.build]})`, mine.map((id, i) => `${t.common.ordinal(i + 1)} ${rowName(id)}`).join(', '))),
   );
 
   $('tree').replaceChildren(
@@ -871,7 +908,7 @@ function renderGame(): void {
     return;
   }
   const r = run();
-  part('pick', [state.hero, r.stage, r.stageAuto, liveRun(), ui.mode, heroMenu], renderPick);
+  part('pick', [state.hero, state.build, r.stage, r.stageAuto, liveRun(), ui.mode, heroMenu], renderPick);
   renderRun();
   renderLive();
 }
@@ -1117,7 +1154,7 @@ function applyHit(kind: string | undefined, key: string | undefined): void {
     if (!DATA.recipes[key]) return;
     addItem(r.inv, key);
   }
-  else if (kind === 'souvenir' && hero().souvenirs.some((s) => s.id === key)) {
+  else if (kind === 'souvenir' && isSouvenir(key)) {
     if (r.have[key]) delete r.have[key];
     else r.have[key] = true;
   } else return;
@@ -1172,6 +1209,13 @@ const actions: Record<string, (d: DOMStringMap) => void> = {
     switchHero(d.id);
     commit();
   },
+  build: (d) => {
+    if (!isBuildKind(d.id) || d.id === state.build) return;
+    state.build = d.id;
+    // A fila é outra: o cartão aberto volta a ser o item da vez.
+    nearChoice = undefined;
+    commit();
+  },
   stage: (d) => {
     const stage = Number(d.id);
     if (stage >= 1 && stage <= 4) {
@@ -1190,13 +1234,13 @@ const actions: Record<string, (d: DOMStringMap) => void> = {
     $('scroll').scrollTop = 0;
   },
   mark: (d) => {
-    if (d.id && hero().souvenirs.some((s) => s.id === d.id)) {
+    if (isSouvenir(d.id)) {
       run().have[d.id] = true;
       commit();
     }
   },
   souv: (d) => {
-    if (!d.id || !hero().souvenirs.some((s) => s.id === d.id)) return;
+    if (!isSouvenir(d.id)) return;
     const r = run();
     if (r.have[d.id]) delete r.have[d.id];
     else r.have[d.id] = true;
@@ -1220,7 +1264,7 @@ const actions: Record<string, (d: DOMStringMap) => void> = {
   },
   'near-toggle': (d) => {
     nearChoice = d.name && d.name !== nearOpenNow ? d.name : null;
-    renderNear(queueRows(state.hero, run()));
+    renderNear(queueRows(state.hero, state.build, run()));
   },
   hit: (d) => applyHit(d.kind, d.key),
   pin: (d) => {

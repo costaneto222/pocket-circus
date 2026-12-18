@@ -81,6 +81,15 @@ export const en: UiText = {
     stageGuess: 'Act guessed from your spot on the map. Wrong? Click the right one.',
   },
 
+  build: {
+    aria: 'Build',
+    solo: 'Solo power',
+    team: 'Team play',
+    soloTitle: 'Items and souvenirs that make your own hero as strong as possible, without counting on the team.',
+    teamTitle: 'The build from the win rates: it counts on a team that makes use of auras and support.',
+    soloMissing: 'This hero has no solo build yet: this is the team build.',
+  },
+
   stages: { 1: 'Act 1', 2: 'Act 2', 3: 'Act 3', 4: 'Cogliacci' },
 
   tabs: {
@@ -172,6 +181,7 @@ export const en: UiText = {
     remove: (name: string) => `Remove ${name}`,
     byYou: 'Added by you',
     extraTag: 'Extra',
+    otherBuild: 'Marked in the other build',
     marked: (n: number) => `${n} marked`,
     limit: 'Limit of added souvenirs reached.',
   },

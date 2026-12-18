@@ -185,6 +185,7 @@ span.chip,span.nd{cursor:default}
 .segb:disabled:hover{background:var(--soft)}
 .segb.guess[aria-pressed=true]{border-style:dashed;border-color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
 .stage-note{font-size:13px;color:var(--teal);font-weight:600;line-height:1.35}
+.build-note{font-size:13px;color:var(--mut);line-height:1.35}
 .tips li.skill{color:var(--teal);font-weight:600}
 .tips li.skill b{color:#fff}
 
@@ -423,5 +424,10 @@ span.chip,span.nd{cursor:default}
 .app[data-mode=full] .fold>summary::after{display:none}
 .app[data-mode=full] .near{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start}
 .app[data-mode=full] .pick{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+/* Herói e atos na primeira linha; a escolha da build e o que ela muda na segunda. */
+.app[data-mode=full] .pick>.seg:first-child{grid-area:1/1}
+.app[data-mode=full] #stages{grid-area:1/2}
+.app[data-mode=full] #builds{grid-area:2/1}
+.app[data-mode=full] #build-note{grid-area:2/2;align-self:center}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.toast::after{animation:none}}

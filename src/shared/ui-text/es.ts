@@ -79,6 +79,15 @@ export const es: UiText = {
     stageGuess: 'Acto según el lugar del mapa (estimado). ¿Está mal? Toca el correcto.',
   },
 
+  build: {
+    aria: 'Build',
+    solo: 'Fuerte solo',
+    team: 'Para el equipo',
+    soloTitle: 'Objetos y recuerdos que hacen a tu héroe lo más fuerte posible, sin contar con el equipo.',
+    teamTitle: 'La build de las tasas de victoria: cuenta con un equipo que aprovecha auras y ayudas.',
+    soloMissing: 'Este héroe todavía no tiene build para jugar solo: esta es la del equipo.',
+  },
+
   stages: { 1: 'Acto 1', 2: 'Acto 2', 3: 'Acto 3', 4: 'Cogliacci' },
 
   tabs: {
@@ -170,6 +179,7 @@ export const es: UiText = {
     remove: (name: string) => `Quitar ${name}`,
     byYou: 'Anotado por ti',
     extraTag: 'Extra',
+    otherBuild: 'Marcado en la otra build',
     marked: (n: number) => `${n} ${plural(n, 'marcado', 'marcados')}`,
     limit: 'Llegaste al límite de Recuerdos anotados.',
   },
