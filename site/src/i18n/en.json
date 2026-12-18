@@ -22,7 +22,7 @@
   "what.title": "What it shows",
   "what.items": [
     "**What to do now:** tips that change with your hero, the act, the souvenirs you picked and the items in your bag. Urgent ones in red.",
-    "**Your build, in order:** the next item to buy, how much gold is missing, and what you can buy right now with the gold you have.",
+    "**Your build, in order:** the next item to buy, how much gold is missing, and what you can buy right now with the gold you have. Pick **Solo power**, which makes your own hero as strong as possible without counting on the team, or **Team play**.",
     "**Next skill point**, following the build for your hero.",
     "**Team composition:** the best partners for your hero.",
     "**Upgrade tree for your hero:** say how many points you have and it lights up how the between-runs tree should look, with the next goal. Plus a bosses cheat sheet.",
@@ -210,6 +210,7 @@
     "**The red bar.** Drag it to move the panel. On the right: the gear (options), the arrows (full mode) and the line (hide).",
     "**The status line** says what is coming from the game. In a match: **From the game:** your hero, gold and items. If it says something else, see [Problems and fixes](#problems).",
     "**Hero and act.** With auto-fill, your hero is picked for you. The act buttons (**Act 1**, **Act 2**, **Act 3**, **Cogliacci**) change as you move on the map. It is a guess: if it is wrong, click the right one.",
+    "**Solo power or Team play.** Right under the hero: **Solo power** (the panel opens on it) makes your hero as strong as possible in damage and survival, without counting on the team; **Team play** is the build from the win rates, which counts on teammates who make use of auras and support. The line underneath says what changes for your hero, and the queue, tips and Strange Exchange follow the one you pick.",
     "**The search field** finds any item or souvenir (more on it below).",
     "**What to do now:** short tips for your hero, the act and what you already have. Urgent ones are red. With auto-fill, the first tip is your next skill point. A tip that sends you after a souvenir has a **Got it** button: click it once you have that souvenir, and the tips move on."
   ],

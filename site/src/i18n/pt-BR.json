@@ -22,7 +22,7 @@
   "what.title": "O que ele mostra",
   "what.items": [
     "**O que fazer agora:** dicas que mudam com o herói, o ato, as lembranças que você pegou e os itens da mochila. As urgentes em vermelho.",
-    "**A build, na ordem:** o próximo item, quanto ouro falta e o que dá para comprar agora com o ouro que você tem.",
+    "**A build, na ordem:** o próximo item, quanto ouro falta e o que dá para comprar agora com o ouro que você tem. Escolha **Forte sozinho**, que deixa o seu herói o mais forte possível sem contar com o time, ou **Para o time**.",
     "**Próximo ponto de habilidade**, seguindo a build do seu herói.",
     "**Composição do time:** os melhores parceiros para o seu herói.",
     "**Árvore de melhorias do seu herói:** diga quantos pontos você tem e ele acende como a Troca Estranha deve ficar, com a próxima meta. E a cola dos chefes.",
@@ -210,6 +210,7 @@
     "**A faixa vermelha.** Arraste para mudar o painel de lugar. À direita: a engrenagem (opções), as setas (modo completo) e o traço (esconder).",
     "**A linha de estado** diz o que está vindo do jogo. Na partida: **Do jogo:** o seu herói, ouro e itens. Se aparecer outra coisa, veja [Problemas e soluções](#problems).",
     "**Herói e ato.** Com o preenchimento automático, o herói é escolhido para você. Os botões de ato (**Ato 1**, **Ato 2**, **Ato 3**, **Cogliacci**) mudam conforme você anda pelo mapa. É um palpite: se errar, toque no certo.",
+    "**Forte sozinho ou Para o time.** Logo abaixo do herói: **Forte sozinho** (o painel abre nela) deixa o seu herói o mais forte possível em dano e sobrevivência, sem contar com o time; **Para o time** é a build dos números de vitória, que conta com um time que aproveita auras e ajudas. A linha embaixo diz o que muda no seu herói, e a fila, as dicas e a Troca Estranha seguem a escolhida.",
     "**O campo de busca** acha qualquer item ou lembrança (mais sobre ele abaixo).",
     "**O que fazer agora:** dicas curtas para o seu herói, o ato e o que você já tem. As urgentes ficam em vermelho. Com o preenchimento automático, a primeira dica é o próximo ponto de habilidade. Uma dica que manda buscar uma lembrança tem o botão **Peguei**: clique quando estiver com ela, e as dicas seguem em frente."
   ],

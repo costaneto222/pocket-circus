@@ -22,7 +22,7 @@
   "what.title": "Qué muestra",
   "what.items": [
     "**Qué hacer ahora:** consejos que cambian según tu héroe, el acto, los recuerdos que elegiste y los objetos de tu inventario. Los urgentes, en rojo.",
-    "**Tu build, en orden:** el siguiente objeto que debes comprar, cuánto oro te falta y lo que puedes comprar ahora mismo con el oro que tienes.",
+    "**Tu build, en orden:** el siguiente objeto que debes comprar, cuánto oro te falta y lo que puedes comprar ahora mismo con el oro que tienes. Elige **Fuerte solo**, que hace a tu héroe lo más fuerte posible sin contar con el equipo, o **Para el equipo**.",
     "**Próximo punto de habilidad**, siguiendo la build de tu héroe.",
     "**Composición del equipo:** los mejores compañeros para tu héroe.",
     "**Árbol de mejoras para tu héroe:** dile cuántos puntos tienes y te muestra cómo debería quedar el árbol entre partidas, con la siguiente meta. Y una guía rápida de los jefes.",
@@ -210,6 +210,7 @@
     "**La barra roja.** Arrástrala para mover el panel. A la derecha: el engranaje (opciones), las flechas (modo completo) y la raya (ocultar).",
     "**La línea de estado** dice qué está llegando del juego. En la partida: **Del juego:** tu héroe, oro y objetos. Si dice otra cosa, mira [Problemas y soluciones](#problems).",
     "**Héroe y acto.** Con el autocompletado, el héroe se elige solo. Los botones de acto (**Acto 1**, **Acto 2**, **Acto 3**, **Cogliacci**) cambian a medida que te mueves por el mapa. Es una estimación: si está mal, toca el correcto.",
+    "**Fuerte solo o Para el equipo.** Justo debajo del héroe: **Fuerte solo** (el panel se abre en ella) hace a tu héroe lo más fuerte posible en daño y supervivencia, sin contar con el equipo; **Para el equipo** es la build de las tasas de victoria, que cuenta con un equipo que aprovecha auras y ayudas. La línea de abajo dice qué cambia en tu héroe, y la cola, los consejos y el Intercambio extraño siguen la que elijas.",
     "**El campo de búsqueda** encuentra cualquier objeto o Recuerdo (más abajo te explicamos).",
     "**Qué hacer ahora:** consejos cortos para tu héroe, el acto y lo que ya tienes. Los urgentes van en rojo. Con el autocompletado, el primer consejo es tu próximo punto de habilidad. Un consejo que te manda a buscar un Recuerdo tiene el botón **Lo tengo**: haz clic cuando lo tengas, y los consejos avanzan."
   ],
