@@ -4917,6 +4917,254 @@
       "src": "dc5a4088",
       "text": "Quédate detrás de la primera línea y lanza los hechizos desde allí."
     },
+    "tips.damage.arc.aoe": {
+      "src": "4f5d721d",
+      "text": "Con [[s:Blastfire Wraith|Blastfire Wraith]], ataca al centro del grupo: cada 3 ataques sale un **[[a:arc_warden_spark_wraith_dc|Spark Wraith]]**. Toma su aumento de radio; **[[a:arc_warden_tempest_double_dc|Tempest Double]]** limpia otro grupo."
+    },
+    "tips.damage.arc.boss": {
+      "src": "c6a9d0de",
+      "text": "Quédate quieto en **[[a:arc_warden_magnetic_field_dc|Magnetic Field]]** con **[[a:arc_warden_tempest_double_dc|Tempest Double]]** golpeando también. Contra Cogliacci, la magia rinde más: **[[i:Ballista|Ballista]]** y los espectros de [[s:Blastfire Wraith|Blastfire Wraith]] ignoran la armadura."
+    },
+    "tips.damage.axe.aoe": {
+      "src": "a0c9ed8d",
+      "text": "Atrae la oleada con **[[i:Havoc Hammer|Havoc Hammer]]** y grita enseguida: todos te golpean y hacen girar **[[a:axe_counter_helix_dc|Counter Helix]]**. Toma aumentos de radio de **[[a:axe_berserkers_call_dc|Berserker's Call]]** y del giro."
+    },
+    "tips.damage.axe.boss": {
+      "src": "2fdbff8b",
+      "text": "Tanquea al jefe: cada golpe suyo hace girar **[[a:axe_counter_helix_dc|Counter Helix]]**, que atraviesa la armadura de Cogliacci. Con [[s:Raging Rotor|Raging Rotor]], gira con el maná; **[[i:Timeless Relic|Timeless Relic]]** da +15% de daño al giro."
+    },
+    "tips.damage.bex.aoe": {
+      "src": "a4046676",
+      "text": "Lanza **[[a:bex_cosmic_horrors|Cosmic Horrors]]** al centro de la oleada y toma su aumento de impacto y radio. Con **[[i:Shiva's Guard|Shiva's Guard]]** (+60 de área), **[[a:bex_shriek|Shriek of Shuggoth]]** alcanza a más enemigos."
+    },
+    "tips.damage.bex.boss": {
+      "src": "e1e1370b",
+      "text": "Mantén **[[a:bex_howling_mass|The Howling Mass]]** y **[[a:bex_shriek|Shriek of Shuggoth]]** sobre el jefe: contra Cogliacci, la magia rinde cerca de 3x el ataque. **[[i:Timeless Relic|Timeless Relic]]** y **[[i:Spell Prism|Spell Prism]]** primero."
+    },
+    "tips.damage.cm.aoe": {
+      "src": "97d50df5",
+      "text": "Abre la oleada con **[[a:crystal_maiden_crystal_nova|Crystal Nova]]** y canaliza **[[a:crystal_maiden_freezing_field_dc|Freezing Field]]** hasta el final. Toma el aumento de daño y de explosiones del campo; el de daño de la Nova da +100 a +250."
+    },
+    "tips.damage.cm.boss": {
+      "src": "d6394477",
+      "text": "Débil contra jefes: ponle **[[a:crystal_maiden_frostbite_dc|Frostbite]]** en cada recarga (toma el aumento de daño) y quédate cerca para que **[[s:Cajado do Descendente|Staff of the Scion]]** y las torres de **[[s:Farol Keen|Keen Beacon]]** lo alcancen."
+    },
+    "tips.damage.dawn.aoe": {
+      "src": "5d04e523",
+      "text": "Toma aumentos de radio y daño de **[[a:dawnbreaker_fire_wreath|Starbreaker]]**. Con **[[s:Sunward Armor|Sunward Armor]]**, el golpe de **[[a:dawnbreaker_luminosity_dc|Luminosity]]** se vuelve un aplastamiento en área; **[[i:Vermillion Robe|Vermillion Robe]]** quema todo a 650."
+    },
+    "tips.damage.dawn.boss": {
+      "src": "9325ead4",
+      "text": "Con **[[s:Bateria Solar|Solar Battery]]**, activa **[[a:dawnbreaker_luminosity_dc|Luminosity]]** pegada al jefe: 5s de ataques críticos. **[[i:Watcher's Gaze|Watcher's Gaze]]** (victoria 63,9%) le quita 8 de armadura al jefe para el equipo."
+    },
+    "tips.damage.dazzle.aoe": {
+      "src": "7a306f9f",
+      "text": "En el modo, **[[a:dazzle_poison_touch|Poison Touch]]** alcanza hasta 24 objetivos: abre la oleada con él. Toma sus aumentos de objetivos y daño, y el de objetivos de **[[a:dazzle_shadow_wave_dc|Shadow Wave]]**, que salta entre los aliados."
+    },
+    "tips.damage.dazzle.boss": {
+      "src": "f7b94f44",
+      "text": "Débil contra jefes: deja que **[[a:dazzle_poison_touch|Poison Touch]]** y **[[a:dazzle_shadow_wave_dc|Shadow Wave]]** golpeen al jefe; cada impacto le quita armadura. Con **[[i:Watcher's Gaze|Watcher's Gaze]]** (victoria 71,4%), el equipo pega más."
+    },
+    "tips.damage.ds.aoe": {
+      "src": "b8791a50",
+      "text": "Toma aumentos de daño y radio de **[[a:dark_seer_ion_shell|Ion Shell]]** y de radio de **[[a:dark_seer_vacuum_dc|Vacuum]]**. Con **[[s:Crânio da Queimadura Gelada|Frostburn Skull]]**, cada pulso del escudo congela y quema a todos alrededor."
+    },
+    "tips.damage.ds.boss": {
+      "src": "4502cdbd",
+      "text": "Débil contra jefes: mantén **[[a:dark_seer_ion_shell|Ion Shell]]** en quien golpea pegado a él. **[[s:Cajado do Descendente|Staff of the Scion]]** y **[[i:Timeless Relic|Timeless Relic]]** suman daño mágico, que ignora los 65 de armadura de Cogliacci."
+    },
+    "tips.damage.gyro.aoe": {
+      "src": "1d263293",
+      "text": "Activa **[[a:gyrocopter_flak_cannon|Flak Cannon]]** en medio de la oleada y toma sus aumentos de objetivos y de ataques. Con **[[s:Rastro de Napalm|Napalm Array]]**, la primera ráfaga deja fuego en el suelo durante 4s."
+    },
+    "tips.damage.gyro.boss": {
+      "src": "1d536c30",
+      "text": "Activa **[[a:gyrocopter_rocket_barrage_dc|Rocket Barrage]]** pegado al jefe: sin otros objetivos, todos los cohetes le dan a él. Mantén **[[a:gyrocopter_homing_missile_dc|Homing Missile]]** sobre él: hasta +10% de daño recibido durante 5s."
+    },
+    "tips.damage.hood.aoe": {
+      "src": "48c8bce2",
+      "text": "Sube **[[a:hoodwink_acorn_shot|Acorn Shot]]** primero: en el modo rebota de 5 a 8 veces. Con **[[s:Dispersor de Sementes|Seed Repeater]]** y **[[i:Hydra's Breath|Hydra's Breath]]** (30% de probabilidad de disparo extra en hasta 3 objetivos), cada ataque barre la oleada."
+    },
+    "tips.damage.hood.boss": {
+      "src": "0e53301e",
+      "text": "Contra jefes, pega desde lejos con **[[i:Ballista|Ballista]]** (victoria 68,4%) y **[[i:Watcher's Gaze|Watcher's Gaze]]** (−8 de armadura). Contra Cogliacci la magia rinde 3x: carga **[[a:hoodwink_sharpshooter|Sharpshooter]]** los 3s completos."
+    },
+    "tips.damage.invoker.aoe": {
+      "src": "be63acf1",
+      "text": "Empieza por **[[s:Gaster's Focusing Lens|Gaster's Focusing Lens]]**: con [[a:invoker_alacrity|Alacrity]], cada ataque llega 700 más allá del objetivo. Toma aumentos de daño y distancia de [[a:invoker_chaos_meteor|Chaos Meteor]] y suéltalo sobre la oleada agrupada."
+    },
+    "tips.damage.invoker.boss": {
+      "src": "490ab217",
+      "text": "**[[a:invoker_exort|Exort]]** al máximo, **[[i:Timeless Relic|Timeless Relic]]** (victoria 68,1%, la más alta) y **[[i:Spell Prism|Spell Prism]]**. Contra el jefe, [[a:invoker_sun_strike|Sun Strike]] y [[a:invoker_chaos_meteor|Chaos Meteor]] en cada recarga: contra Cogliacci, la magia rinde 3x."
+    },
+    "tips.damage.kez.aoe": {
+      "src": "4c65a837",
+      "text": "En medio de la oleada, **[[a:kez_echo_slash|Echo Slash]]** y **[[a:kez_raptor_dance|Raptor Dance]]** (radio 425; toma el aumento de radio) golpean a todos. Con **[[s:Uchigatana Rossonante|Resonant Uchigatana]]**, el corte también hace eco hacia atrás."
+    },
+    "tips.damage.kez.boss": {
+      "src": "2405c55a",
+      "text": "Pégate al jefe y usa **[[a:kez_raptor_dance|Raptor Dance]]** en cada recarga (aumento de golpes): hace daño según la vida máxima del objetivo. **[[i:Watcher's Gaze|Watcher's Gaze]]** le quita 8 de armadura."
+    },
+    "tips.damage.kotl.aoe": {
+      "src": "1fdb6ff5",
+      "text": "Apunta **[[a:keeper_of_the_light_illuminate|Illuminate]]** a lo largo de la fila, con aumentos de daño total y alcance. **[[s:Wizard's Staff|Wizard's Staff]]** y **[[s:Farol Keen|Keen Beacon]]** juntos: el aura y las torretas alcanzan a todo el grupo."
+    },
+    "tips.damage.kotl.boss": {
+      "src": "936b16f5",
+      "text": "Contra el jefe, lanza hechizos sin parar: cada 3, **[[s:Farol Keen|Keen Beacon]]** pone 2 torretas a golpearlo durante 9s. Sin él, dale **[[a:keeper_of_the_light_chakra_magic|Chakra Magic]]** al aliado que más le pega al jefe."
+    },
+    "tips.damage.kunkka.aoe": {
+      "src": "84b0cf5e",
+      "text": "Toma aumentos de radio y daño de **[[a:kunkka_torrent|Torrent]]** y de alcance del cleave de **[[a:kunkka_tidebringer|Tidebringer]]**. Guarda **[[a:kunkka_ghostship|Ghostship]]** para cuando se junte la oleada entera."
+    },
+    "tips.damage.kunkka.boss": {
+      "src": "1af07f02",
+      "text": "Lanza **[[a:kunkka_ghostship|Ghostship]]** encima del jefe: con **[[s:Leme do Capitão|Captain's Wheel]]**, caen Torrentes a su alrededor durante 3s. **[[i:Timeless Relic|Timeless Relic]]** y **[[i:Spell Prism|Spell Prism]]**: la magia rinde 3x contra Cogliacci."
+    },
+    "tips.damage.largo.aoe": {
+      "src": "10cb8d3e",
+      "text": "Apunta **[[a:largo_frogstomp|Frogstomp]]** donde se junta la oleada (aumentos de pisotones y daño). Con **[[s:Tiara da Onisciência|Circlet of the Omniscience]]**, toca [[a:largo_song_good_vibrations|Island Elixir]] en el centro: el 75% de la curación se vuelve daño."
+    },
+    "tips.damage.largo.boss": {
+      "src": "8068ecac",
+      "text": "Lanza **[[a:largo_croak_of_genius|Croak of Genius]]** sobre el aliado que más le pega al jefe (o sobre ti): hasta el 45% del daño se repite. Lanza **[[a:largo_frogstomp|Frogstomp]]** al jefe en cada recarga, desde lejos."
+    },
+    "tips.damage.lc.aoe": {
+      "src": "80cc568c",
+      "text": "Usa **[[a:legion_commander_overwhelming_odds_dc|Overwhelming Odds]]** en medio de la oleada: cada enemigo alcanzado suma daño. Antes, junta al grupo con **[[i:Havoc Hammer|Havoc Hammer]]**. Toma el aumento de daño por unidad."
+    },
+    "tips.damage.lc.boss": {
+      "src": "f3ec1947",
+      "text": "Golpea al jefe sin parar y toma el aumento de daño de **[[a:legion_commander_moment_of_courage_dc|Moment of Courage]]**. **[[i:Watcher's Gaze|Watcher's Gaze]]** (-8 de armadura) conviene contra los jefes de acto; contra Cogliacci, el recuerdo **[[s:Machado|Axe]]** (daño puro)."
+    },
+    "tips.damage.lina.aoe": {
+      "src": "cc4c1398",
+      "text": "Abre con **[[a:lina_light_strike_array|Light Strike Array]]** y pasa **[[a:lina_dragon_slave_dc|Dragon Slave]]** por los aturdidos. Toma aumentos de radio del primero y de ancho del segundo; **[[s:Núcleo do Brilho Intenso|Brightest Core]]** suelta 5 bolas de fuego."
+    },
+    "tips.damage.lina.boss": {
+      "src": "3d312862",
+      "text": "Apunta **[[a:lina_laguna_blade|Laguna Blade]]** al jefe en cada recarga: **[[i:Khanda|Khanda]]** le suma 150 + 60% de tu ataque y **[[i:Spell Prism|Spell Prism]]** hace que vuelva antes. Toma el aumento de daño de Laguna."
+    },
+    "tips.damage.marci.aoe": {
+      "src": "0cf6e195",
+      "text": "Limpiar no es su fuerte: cae con **[[a:marci_companion_run|Rebound]]** en medio del grupo y suelta **[[a:marci_unleash|Unleash]]** ahí; cada combo cierra con un pulso alrededor. El aumento de radio y daño del pulso ayuda."
+    },
+    "tips.damage.marci.boss": {
+      "src": "1ec1ef34",
+      "text": "Pégate al jefe y gasta todas las cargas de **[[a:marci_unleash|Unleash]]** sin cambiar de objetivo; **[[i:Daedalus|Daedalus]]** y **[[i:Penta-Edged Sword|Penta-Edged Sword]]** dan el crítico. Con **[[s:Tempest Wraps|Tempest Wraps]]**, cada pulso adelanta las recargas."
+    },
+    "tips.damage.mars.aoe": {
+      "src": "aaf2bc2b",
+      "text": "Lanza **[[a:mars_spear_dc|Spear of Mars]]** a la fila y toma el aumento de ancho; con **[[s:Varinha Explosiva|Boomstick]]**, explota al final. **[[i:Havoc Hammer|Havoc Hammer]]** atrae al resto hacia **[[i:Vermillion Robe|Vermillion Robe]]**."
+    },
+    "tips.damage.mars.boss": {
+      "src": "949c1d52",
+      "text": "Pégate al jefe: con **[[s:Rizzrak's Saw|Rizzrak's Saw]]**, cada hechizo gira 100 + 10× tu armadura en daño puro, que atraviesa la armadura de Cogliacci. **[[a:mars_gods_rebuke_dc|God's Rebuke]]** tiene bonificación contra jefes."
+    },
+    "tips.damage.mirana.aoe": {
+      "src": "e47b9bd4",
+      "text": "Salta con **[[a:mirana_leap|Leap]]** al medio del grupo y suelta **[[a:mirana_starfall_dc|Starstorm]]** (radio 675); toma sus aumentos de radio y de daño. **[[s:Glaive de Noiteprata|Nightsilver Glaive]]** rebota 3 veces en cada ataque."
+    },
+    "tips.damage.mirana.boss": {
+      "src": "7b2d0609",
+      "text": "Dispara **[[a:mirana_arrow|Sacred Arrow]]** al jefe desde bien lejos: daño doble contra jefes y la bonificación crece con la distancia. Abre con **[[a:mirana_solar_flare|Solar Flare]]**: daño y velocidad de ataque para el equipo."
+    },
+    "tips.damage.muerta.aoe": {
+      "src": "2e073a29",
+      "text": "Suelta **[[a:muerta_the_calling|The Calling]]** en el centro de la oleada: los espíritus giran y silencian. Con **[[s:Gema da Górgona|Gorgon's Gem]]**, **[[s:Manoplas Olímpicas|Olympian Gauntlets]]** esparcen rayos; toma el aumento de radio de **[[a:muerta_dead_shot|Dead Shot]]**."
+    },
+    "tips.damage.muerta.boss": {
+      "src": "e6c897b0",
+      "text": "Contra el jefe, activa **[[a:muerta_pierce_the_veil|Pierce the Veil]]** y dispara sin moverte: el ataque se vuelve daño mágico y atraviesa los 65 de armadura de Cogliacci. **[[s:Núcleo do Canhão|Gatling Core]]** crece mientras estás quieta; **[[i:Ballista|Ballista]]** da alcance."
+    },
+    "tips.damage.oracle.aoe": {
+      "src": "c4ee942d",
+      "text": "Suelta **[[a:oracle_fortunes_end_dc|Fortune's End]]** en el centro del grupo, con el aumento de radio (hasta +170). Con **[[s:Farol Keen|Keen Beacon]]**, cada 3 hechizos salen 2 torretas: las Llamas sobre aliados cuentan."
+    },
+    "tips.damage.oracle.boss": {
+      "src": "701b02ba",
+      "text": "Con los Manuscripts, lanza **[[a:oracle_false_promise_dc|False Promise]]** sobre el aliado que mata al jefe en cada recarga: +15% de daño cada vez. No uses **[[a:oracle_purifying_flames_dc|Purifying Flames]]** en el jefe: después lo curan."
+    },
+    "tips.damage.sb.aoe": {
+      "src": "b5318106",
+      "text": "Apunta **[[a:spirit_breaker_charge_of_darkness_dc|Charge of Darkness]]** detrás de la oleada: aplica **[[a:spirit_breaker_greater_bash_dc|Greater Bash]]** a todos en el camino. Cae con **[[a:spirit_breaker_nether_strike_dc|Nether Strike]]** (todos en 400) y usa **[[i:Havoc Hammer|Havoc Hammer]]**."
+    },
+    "tips.damage.sb.boss": {
+      "src": "7c0e9b85",
+      "text": "**[[a:spirit_breaker_greater_bash_dc|Greater Bash]]** hace daño mágico y crece con la velocidad: activa **[[a:spirit_breaker_bulldoze|Bulldoze]]** y usa **[[s:Capa de Zaru'Kina|Zaru'Kina Cape]]**. **[[i:Arcanist's Armor|Arcanist's Armor]]** da +5 de armadura al equipo."
+    },
+    "tips.damage.snap.aoe": {
+      "src": "c557f033",
+      "text": "Pelea a menos de 450 del grupo: **[[a:snapfire_scatterblast|Scatterblast]]** da +25% de daño de cerca. Suelta **[[a:snapfire_mortimer_kisses|Mortimer Kisses]]** por donde va a pasar la oleada y toma el aumento de radio."
+    },
+    "tips.damage.snap.boss": {
+      "src": "cd2e68fc",
+      "text": "Apunta todos los proyectiles de **[[a:snapfire_mortimer_kisses|Mortimer Kisses]]** al jefe: es daño mágico, que rinde 3x contra Cogliacci. Toma aumentos de daño por impacto y de proyectiles (hasta +5)."
+    },
+    "tips.damage.sniper.aoe": {
+      "src": "e04017c1",
+      "text": "Lanza **[[a:sniper_shrapnel|Shrapnel]]** en el camino de la oleada y gasta todas las cargas. Con **[[s:Barril de Escopeta|Sawed-off Barrel]]**, **[[a:sniper_headshot_dc|Headshot]]** se vuelve un cono de 750 con daño 2,5x a todos."
+    },
+    "tips.damage.sniper.boss": {
+      "src": "8f281d2c",
+      "text": "Remata a cada Capitán con **[[a:sniper_assassinate_dc|Assassinate]]**: cada uno le suma +30 de daño. Contra el jefe, lánzalo en cada recarga (daño mágico, 3x contra Cogliacci) y dispara desde lo más lejos posible."
+    },
+    "tips.damage.techies.aoe": {
+      "src": "6b92dd47",
+      "text": "Lanza **[[a:techies_reactive_tazer_dc|Reactive Tazer]]** y **[[a:techies_sticky_bomb|Sticky Bomb]]** en cada recarga: con **[[s:Farol Keen|Keen Beacon]]**, cada 3 hechizos salen 2 torretas. Toma el aumento de radio de la bomba (hasta +125)."
+    },
+    "tips.damage.techies.boss": {
+      "src": "89006171",
+      "text": "Planta **[[a:techies_land_mines|Proximity Mines]]** bajo el jefe y pégale **[[a:techies_sticky_bomb|Sticky Bomb]]**: es daño mágico, 3x contra Cogliacci. **[[i:Timeless Relic|Timeless Relic]]** y **[[i:Trident|Trident]]** dan +15% de magia cada uno."
+    },
+    "tips.damage.timber.aoe": {
+      "src": "48eb8dc0",
+      "text": "Lanza **[[a:shredder_chakram|Chakram]]** en medio de la oleada y entra con **[[a:shredder_timber_chain_dc|Timber Chain]]** y **[[a:shredder_whirling_death_dc|Whirling Death]]** (radio 325). Toma el aumento de radio de [[a:shredder_chakram|Chakram]] y compra **[[i:Vermillion Robe|Vermillion Robe]]**, que quema en radio 650."
+    },
+    "tips.damage.timber.boss": {
+      "src": "89addf4f",
+      "text": "Tu daño es puro e ignora la armadura de Cogliacci. Deja **[[a:shredder_chakram|Chakram]]** quieto encima del jefe. Cada golpe del jefe sobre ti da 5 acumulaciones de **[[a:shredder_reactive_armor_dc|Reactive Armor]]** y llena **[[s:Couraça Farpada|Barbed Plate]]**."
+    },
+    "tips.damage.troll.aoe": {
+      "src": "64a00fcc",
+      "text": "Con **[[s:Trick Hatchets|Trick Hatchets]]**, vuelve a largo alcance cada 2,25s: lanza hachas a 2 enemigos. Con **[[s:Rage Band|Rage Band]]**, la muerte del objetivo suelta 1 ataque por cada acumulación de **[[a:troll_warlord_fervor|Fervor]]** en otros."
+    },
+    "tips.damage.troll.boss": {
+      "src": "a603fe45",
+      "text": "Activa **[[a:troll_warlord_battle_trance|Battle Trance]]** ya pegado al jefe: obliga a golpear al más cercano. **[[s:Bola de Neve de Cobalto|Snowball from Cobalt]]** da +10% de daño físico y **[[i:Watcher's Gaze|Watcher's Gaze]]**, −8 de armadura."
+    },
+    "tips.damage.ursa.aoe": {
+      "src": "3ddd8a3c",
+      "text": "Ursa limpia poco. Con **[[s:Rampage Paws|Rampage Paws]]**, activa **[[a:ursa_enrage|Enrage]]** en medio de la oleada y toma aumentos de radio y daño de **[[a:ursa_earthshock|Earthshock]]**. Sin ese recuerdo, enfócate en el Capitán y deja los adds al equipo."
+    },
+    "tips.damage.ursa.boss": {
+      "src": "0f597dad",
+      "text": "Contra el jefe, las acumulaciones de **[[a:ursa_fury_swipes_dc|Fury Swipes]]** duran 14s, pero se detienen en 6 a 9: toma el aumento de acumulaciones. Con **[[s:Rampage Paws|Rampage Paws]]** y **[[s:Dirty Claws|Dirty Claws]]**, **[[a:ursa_enrage|Enrage]]** suelta daño mágico cada segundo."
+    },
+    "tips.damage.veno.aoe": {
+      "src": "c987a104",
+      "text": "Reparte **[[a:venomancer_plague_ward|Plague Ward]]** (recarga de 5s, dura 40s) por donde pasa la oleada: cada 3 hechizos salen las torres de **[[s:Farol Keen|Keen Beacon]]**. Abre con **[[a:venomancer_venomous_gale|Venomous Gale]]** sobre la fila de enemigos."
+    },
+    "tips.damage.veno.boss": {
+      "src": "ab94337a",
+      "text": "El veneno es mágico y rinde 3x más que el ataque contra Cogliacci: lanza **[[a:venomancer_venomous_gale|Venomous Gale]]** y **[[a:venomancer_noxious_plague|Noxious Plague]]** al jefe en cuanto vuelvan, rodéalo de **[[a:venomancer_plague_ward|Plague Ward]]** y usa **[[i:Timeless Relic|Timeless Relic]]**."
+    },
+    "tips.damage.void.aoe": {
+      "src": "ded8e4ab",
+      "text": "Termina **[[a:void_spirit_astral_step|Astral Step]]** en medio de la oleada y suelta **[[a:void_spirit_resonant_pulse_dc|Resonant Pulse]]** (radio 500) ahí. Con **[[s:Rizzrak's Saw|Rizzrak's Saw]]**, cada hechizo gira cuchillas de daño puro en radio 325."
+    },
+    "tips.damage.void.boss": {
+      "src": "0925a2d8",
+      "text": "La magia rinde 3x más contra Cogliacci: atraviesa al jefe con las 2 cargas de **[[a:void_spirit_astral_step|Astral Step]]** y encadena **[[a:void_spirit_resonant_pulse_dc|Resonant Pulse]]** y **[[a:void_spirit_aether_remnant_dc|Aether Remnant]]**. **[[i:Spell Prism|Spell Prism]]**: −20% de recarga."
+    },
+    "tips.damage.wr.aoe": {
+      "src": "a3be5c33",
+      "text": "En la oleada, usa **[[a:windrunner_focusfire_dc|Focus Fire]]** sobre ti misma con **[[s:Prisma Dispersor|Scattering Prism]]**. Alinea **[[a:windrunner_powershot_dc|Powershot]]** con la fila (no pierde daño al atravesar) y toma su aumento de ancho."
+    },
+    "tips.damage.wr.boss": {
+      "src": "f1bc35d7",
+      "text": "**[[a:windrunner_focusfire_dc|Focus Fire]]** sobre el jefe, a 600 o menos y sin cambiar de objetivo: con **[[i:Ballista|Ballista]]**, cada ataque suma daño mágico, que la armadura de Cogliacci no frena. Toma el aumento de duración de la ulti."
+    },
     "tips.dawn.0.0": {
       "src": "a268c3fe",
       "text": "Busca **[[s:Bateria Solar|Solar Battery]]**: [[a:dawnbreaker_luminosity_dc|Luminosity]] pasa a ser activable por 25 de maná y, durante 5s, todo ataque es crítico y cura al equipo."
@@ -5044,6 +5292,10 @@
     "tips.general.3": {
       "src": "10121d89",
       "text": "Cogliacci: guarda de 500 a 800 de oro para una vida y llega con todo fuera de recarga. Después del falso \"¿Victoria?\" viene [[t:encore|Encore]] en unos 2s."
+    },
+    "tips.general.4": {
+      "src": "5e3bbbd3",
+      "text": "Cogliacci tiene 65 de armadura: la magia y el daño puro pegan cerca de 3x más que el ataque. Guarda los hechizos de daño para él."
     },
     "tips.gyro.0.0": {
       "src": "f4b38afc",

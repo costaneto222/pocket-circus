@@ -3681,6 +3681,132 @@
     ]
   },
   "_doc": "Dicas de 'O que fazer agora'. Cada entrada é uma dica ou um grupo 'firstOf' (vale só a primeira que casar). Condições em 'when' (todas precisam valer): have/lack = lembranças marcadas/não marcadas (id); bag/noBag = itens na mochila/fora dela (nome em inglês); stageMin/stageMax = ato (1 a 3, 4 = Cogliacci); extrasMin = lembranças não núcleo marcadas. 'warn' destaca; 'warnFromStage' destaca só a partir do ato. 'mark' cria o botão 'Peguei' para a lembrança. **texto** fica em negrito; {extras} vira a contagem.",
+  "damage": {
+    "lc": {
+      "boss": "Bata sem parar no chefe e pegue o aprimoramento de dano do **Momento de Coragem**. **Olhar do Observador** (-8 de armadura) vale nos chefes de ato; no Cogliacci, a lembrança **Machado** (dano puro).",
+      "aoe": "Use **Desigualdade Esmagadora** no meio da onda: cada inimigo atingido soma dano. Antes, junte o grupo com o **Martelo da Destruição**. Pegue o aprimoramento de dano por unidade."
+    },
+    "arc": {
+      "boss": "Fique parado no **Campo Magnético** com a **Duplicata Tempestuosa** batendo junto. No Cogliacci, magia rende mais: **Balista** e os espectros do Blastfire Wraith ignoram a armadura.",
+      "aoe": "Com Blastfire Wraith, ataque o meio do grupo: cada 3 ataques soltam um **Espectro Elétrico**. Pegue aprimoramento de raio dele; a **Duplicata Tempestuosa** limpa outro grupo."
+    },
+    "axe": {
+      "boss": "Tanque o chefe: cada golpe dele gira a **Contraespiral**, que fura a armadura do Cogliacci. Com Raging Rotor, gire com a mana; a **Timeless Relic** dá +15% de dano ao giro.",
+      "aoe": "Puxe a onda com o **Martelo da Destruição** e grite em seguida: todos batem em você e giram a **Contraespiral**. Pegue aprimoramento de raio do **Grito do Furioso** e da espiral."
+    },
+    "bex": {
+      "boss": "Mantenha **Massa Uivante** e **Berro de Shuggoth** em cima do chefe: no Cogliacci, magia rende cerca de 3x o ataque. **Timeless Relic** e **Prisma Enfeitiçado** primeiro.",
+      "aoe": "Jogue **Horrores Cósmicos** no centro da onda e pegue o aprimoramento de impacto e raio deles. Com **Proteção de Shiva** (+60 de área), o **Berro de Shuggoth** pega mais gente."
+    },
+    "cm": {
+      "boss": "Fraca em chefe: ponha **Congelamento** nele a cada recarga (pegue o aprimoramento de dano) e fique perto para o **Cajado do Descendente** e as torres do **Farol Keen** alcançarem.",
+      "aoe": "Abra a onda com **Explosão Cristalina** e canalize o **Campo Congelante** até o fim. Pegue o aprimoramento de dano e explosões do campo; o de dano da Explosão dá +100 a +250."
+    },
+    "ds": {
+      "boss": "Fraco em chefe: mantenha a **Carapaça Iônica** em quem bate colado nele. **Cajado do Descendente** e **Timeless Relic** somam dano mágico, que ignora os 65 de armadura do Cogliacci.",
+      "aoe": "Pegue aprimoramento de dano e raio da **Carapaça Iônica** e raio do **Vácuo**. Com o **Crânio da Queimadura Gelada**, cada pulso da Carapaça gela e queima todos em volta."
+    },
+    "dawn": {
+      "boss": "Com a **Bateria Solar**, ative a **Luminosidade** colada no chefe: 5s de ataques críticos. O **Olhar do Observador** (vitória 63,9%) tira 8 de armadura do chefe para o time.",
+      "aoe": "Pegue aprimoramento de raio e dano do **Quebra-Estrelas**. Com a **Sunward Armor**, o golpe da **Luminosidade** vira esmagamento em área; a **Túnica Carmesim** queima tudo a 650."
+    },
+    "dazzle": {
+      "boss": "Fraco em chefe: deixe **Toque Venenoso** e **Onda Sombria** acertando o chefe, cada acerto tira armadura dele. Com o **Olhar do Observador** (vitória 71,4%), o time bate mais.",
+      "aoe": "No modo o **Toque Venenoso** pega até 24 alvos: abra a onda com ele. Pegue aprimoramento de alvos e dano dele e de alvos da **Onda Sombria**, que pula entre os aliados."
+    },
+    "gyro": {
+      "boss": "Ligue a **Artilharia de Foguetes** colado no chefe: sem outros alvos, todo foguete acerta ele. Mantenha o **Míssil Teleguiado** nele: até +10% de dano recebido por 5s.",
+      "aoe": "Ligue o **Canhão Antiaéreo** no meio da onda e pegue aprimoramento de alvos e de ataques dele. Com o **Rastro de Napalm**, a 1ª rajada deixa fogo no chão por 4s."
+    },
+    "hood": {
+      "boss": "Contra chefe, bata de longe com **Balista** (vitória 68,4%) e **Olhar do Observador** (−8 de armadura). No Cogliacci a magia rende 3x: carregue o **Tiro de Elite** os 3s inteiros.",
+      "aoe": "Suba o **Disparo de Bolota** primeiro: no modo ele quica 5 a 8 vezes. Com **Dispersor de Sementes** e **Sopro da Hidra** (30% de chance de tiro extra em até 3 alvos), cada ataque varre a onda."
+    },
+    "invoker": {
+      "boss": "**Exort** no máximo, **Timeless Relic** (vitória 68,1%, a maior) e **Prisma Enfeitiçado**. No chefe, Raio Solar e Meteoro do Caos a cada recarga: no Cogliacci, magia rende 3x.",
+      "aoe": "Comece pela **Gaster's Focusing Lens**: na Alacridade, cada ataque vai 700 além do alvo. Pegue aprimoramentos de dano e distância do Meteoro do Caos e solte-o na onda junta."
+    },
+    "kotl": {
+      "boss": "No chefe, gire os feitiços sem parar: a cada 3, o **Farol Keen** põe 2 torretas batendo nele por 9s. Sem ele, dê a **Magia do Chakra** ao aliado que mais bate no chefe.",
+      "aoe": "Mire o **Iluminar** ao longo da fila, com aprimoramentos de dano total e alcance. **Wizard's Staff** e **Farol Keen** juntos: a aura e as torretas acertam o grupo todo."
+    },
+    "kez": {
+      "boss": "Grude no chefe e use a **Dança do Raptor** a cada recarga (aprimoramento de golpes): ela bate pela vida máxima do alvo. **Olhar do Observador** tira 8 de armadura dele.",
+      "aoe": "No meio da onda, **Corte Ecoante** e **Dança do Raptor** (raio 425; pegue aprimoramento de raio) acertam todos. Com a **Uchigatana Rossonante**, o corte também ecoa para trás."
+    },
+    "kunkka": {
+      "boss": "Jogue o **Navio Fantasma** em cima do chefe: com o **Leme do Capitão**, Torrentes caem em volta dele por 3s. **Timeless Relic** e **Prisma Enfeitiçado**: magia rende 3x no Cogliacci.",
+      "aoe": "Pegue aprimoramentos de raio e dano da **Torrente** e de alcance da clivagem da **Emissária da Maré**. Guarde o **Navio Fantasma** para quando a onda inteira se juntar."
+    },
+    "largo": {
+      "boss": "Lance o **Coaxado Genial** no aliado que mais bate no chefe (ou em você): até 45% do dano se repete. Jogue o **Batidão Sapoide** no chefe a cada recarga, de longe.",
+      "aoe": "Mire o **Batidão Sapoide** onde a onda se junta (aprimoramentos de pisões e dano). Com a **Tiara da Onisciência**, toque a Melodia Medicinal no meio: 75% da cura vira dano."
+    },
+    "lina": {
+      "boss": "Mire a **Lâmina Laguna** no chefe a cada recarga: a **Khanda** soma 150 + 60% do seu ataque nela e o **Prisma Enfeitiçado** a traz antes. Pegue aprimoramento de dano da Laguna.",
+      "aoe": "Abra com o **Impacto de Luz Solar** e passe o **Dragão Escravo** pelos atordoados. Aprimore raio do Impacto e largura do Dragão; o **Núcleo do Brilho Intenso** solta 5 bolas de fogo."
+    },
+    "marci": {
+      "boss": "Cole no chefe e gaste todas as cargas da **Libertar** sem trocar de alvo; **Dédalo** e **Espada Pentalaminada** dão o crítico. Com as **Tempest Wraps**, cada pulso adianta as recargas.",
+      "aoe": "Limpar não é o forte dela: pouse o **Rebote** no meio do grupo e solte a **Libertar** ali, cada combo fecha com um pulso em volta. Aprimoramento de raio e dano do pulso ajuda."
+    },
+    "mars": {
+      "boss": "Cole no chefe: com a **Rizzrak's Saw**, cada magia gira 100 + 10× sua armadura em dano puro, que passa a armadura do Cogliacci. A **Repreensão Divina** tem bônus em chefe.",
+      "aoe": "Jogue a **Lança de Marte** na fila e pegue aprimoramento de largura; com a **Varinha Explosiva**, ela explode no fim. O **Martelo da Destruição** puxa o resto para a **Túnica Carmesim**."
+    },
+    "mirana": {
+      "boss": "Atire a **Flecha Sagrada** no chefe de bem longe: dano dobrado em chefe e o bônus cresce com a distância. Abra com a **Explosão Solar**: dano e velocidade de ataque ao time.",
+      "aoe": "Pule com o **Salto** para o meio do grupo e solte a **Chuva Estelar** (raio 675); pegue aprimoramento de raio e de dano dela. A **Glaive de Noiteprata** pula 3 vezes a cada ataque."
+    },
+    "muerta": {
+      "boss": "No chefe, ligue **Além do Véu** e atire sem andar: o ataque vira dano mágico e passa os 65 de armadura do Cogliacci. O **Núcleo do Canhão** cresce parada; a **Balista** dá alcance.",
+      "aoe": "Solte **O Chamado** no centro da onda: os espíritos giram e silenciam. Com a **Gema da Górgona**, as **Manoplas Olímpicas** espalham raios; aprimore o raio do **Rebatiro**."
+    },
+    "oracle": {
+      "boss": "Com os Manuscripts, lance a **Falsa Promessa** no matador de chefe a cada recarga: +15% de dano por vez. Não use **Chamas Purificantes** no chefe: depois elas o curam.",
+      "aoe": "Solte o **Fim da Fortuna** no centro do grupo, com aprimoramento de raio (até +170). Com o **Farol Keen**, cada 3 magias soltam 2 torretas: Chamas nos aliados contam."
+    },
+    "snap": {
+      "boss": "Mire todas as **Beijocas de Mortimer** no chefe: é dano mágico, que rende 3x no Cogliacci. Pegue aprimoramento de dano por impacto e de projéteis (até +5).",
+      "aoe": "Lute a menos de 450 do grupo: a **Velharia Potente** dá +25% de dano de perto. Solte as **Beijocas de Mortimer** onde a onda vai passar e pegue aprimoramento de raio."
+    },
+    "sniper": {
+      "boss": "Finalize todo Capitão com **Assassinar**: cada um soma +30 ao dano dele. No chefe, lance a cada recarga (dano mágico, 3x no Cogliacci) e atire do mais longe possível.",
+      "aoe": "Jogue os **Estilhaços** no caminho da onda e gaste todas as cargas. Com o **Barril de Escopeta**, **Atirar na Cabeça** vira um cone de 750 com dano 2,5x em todos."
+    },
+    "sb": {
+      "boss": "A **Grande Pancada** é mágica e cresce com a velocidade: ligue **Intimidar** e use a **Capa de Zaru'Kina**. A **Proteção do Arcanista** dá +5 de armadura ao time.",
+      "aoe": "Mire a **Investida Sombria** atrás da onda: dá **Grande Pancada** em todos no caminho. Caia com **Golpe das Profundezas** (todos em 400) e use o **Martelo da Destruição**."
+    },
+    "techies": {
+      "boss": "Plante **Minas de Proximidade** sob o chefe e cole a **Bomba Pegajosa** nele: é dano mágico, 3x no Cogliacci. **Timeless Relic** e **Tridente** dão +15% de magia cada.",
+      "aoe": "Lance **Taser Reativo** e **Bomba Pegajosa** a cada recarga: com o **Farol Keen**, cada 3 magias soltam 2 torretas. Pegue aprimoramento de raio da bomba (até +125)."
+    },
+    "timber": {
+      "boss": "Seu dano é puro e ignora a armadura do Cogliacci. Pare o **Chakram** em cima do chefe. Cada golpe do chefe em você dá 5 acúmulos de **Armadura Reativa** e enche a **Couraça Farpada**.",
+      "aoe": "Lance o **Chakram** no meio da onda e entre com **Corrente Arbórea** e **Vórtice Mortal** (raio 325). Aprimore o raio do Chakram e compre a **Túnica Carmesim**, que queima em raio 650."
+    },
+    "troll": {
+      "boss": "Ligue o **Transe de Batalha** já colado no chefe: ele obriga a bater no mais perto. A **Bola de Neve de Cobalto** dá +10% de dano físico e o **Olhar do Observador**, −8 de armadura.",
+      "aoe": "Com os **Trick Hatchets**, volte ao longo alcance a cada 2,25s: joga machados em 2 inimigos. Com a **Rage Band**, a morte do alvo solta 1 ataque por acúmulo de **Fervor** em outros."
+    },
+    "ursa": {
+      "boss": "No chefe as **Garras Furiosas** duram 14s, mas param em 6 a 9 acúmulos: aprimore os acúmulos. Com **Rampage Paws** e **Dirty Claws**, o **Enfurecer** solta dano mágico todo segundo.",
+      "aoe": "Ursa limpa pouco. Com **Rampage Paws**, ligue **Enfurecer** no meio da onda e aprimore raio e dano do **Choque Terrestre**. Sem ela, foque o Capitão e deixe os adds para o time."
+    },
+    "veno": {
+      "boss": "Veneno é mágico e rende 3x mais que ataque no Cogliacci: jogue **Bola de Veneno** e **Praga Nociva** no chefe ao voltarem, cerque-o de **Sentinela de Praga** e use **Timeless Relic**.",
+      "aoe": "Espalhe a **Sentinela de Praga** (recarga de 5s, dura 40s) onde a onda passa: cada 3 magias soltam as torres do **Farol Keen**. Abra com **Bola de Veneno** na fila dos inimigos."
+    },
+    "void": {
+      "boss": "Magia rende 3x mais no Cogliacci: atravesse o chefe com as 2 cargas da **Projeção Astral** e emende **Pulso Ressonante** e **Resquício Etéreo**. **Prisma Enfeitiçado**: −20% de recarga.",
+      "aoe": "Termine a **Projeção Astral** no meio da onda e solte o **Pulso Ressonante** (raio 500) ali. Com **Rizzrak's Saw**, cada magia gira lâminas de dano puro em raio 325."
+    },
+    "wr": {
+      "boss": "**Disparos Concentrados** no chefe, a até 600 e sem trocar de alvo: com a **Balista**, cada ataque soma dano mágico, que a armadura do Cogliacci não barra. Aprimore a duração da ult.",
+      "aoe": "Na onda, use **Disparos Concentrados** em si mesma com o **Prisma Dispersor**. Alinhe o **Disparo Poderoso** na fila (não perde dano ao atravessar) e aprimore a largura dele."
+    }
+  },
   "general": [
     {
       "when": {
@@ -3712,6 +3838,13 @@
       },
       "text": "Cogliacci: guarde 500 a 800 de ouro para uma vida e chegue com tudo fora de recarga. Depois do falso \"Vitória?\" vem o Bis em cerca de 2s.",
       "warn": true
+    },
+    {
+      "when": {
+        "stageMin": 4,
+        "stageMax": 4
+      },
+      "text": "Cogliacci tem 65 de armadura: magia e dano puro batem cerca de 3x mais que o ataque. Guarde as magias de dano para ele."
     }
   ]
 }

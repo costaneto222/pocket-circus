@@ -4917,6 +4917,254 @@
       "src": "dc5a4088",
       "text": "Держитесь за передовой и кастуйте оттуда."
     },
+    "tips.damage.arc.aoe": {
+      "src": "4f5d721d",
+      "text": "С [[s:Blastfire Wraith|Blastfire Wraith]] атакуйте центр группы: каждые 3 атаки выпускают **[[a:arc_warden_spark_wraith_dc|Spark Wraith]]**. Возьмите примочку на его радиус; **[[a:arc_warden_tempest_double_dc|Tempest Double]]** зачищает другую группу."
+    },
+    "tips.damage.arc.boss": {
+      "src": "c6a9d0de",
+      "text": "Стойте в **[[a:arc_warden_magnetic_field_dc|Magnetic Field]]**, пока **[[a:arc_warden_tempest_double_dc|Tempest Double]]** бьёт вместе с вами. Против Cogliacci магия эффективнее: **[[i:Ballista|Ballista]]** и призраки от [[s:Blastfire Wraith|Blastfire Wraith]] игнорируют броню."
+    },
+    "tips.damage.axe.aoe": {
+      "src": "a0c9ed8d",
+      "text": "Стяните волну с помощью **[[i:Havoc Hammer|Havoc Hammer]]** и сразу крикните: все бьют вас и запускают **[[a:axe_counter_helix_dc|Counter Helix]]**. Возьмите примочки на радиус для **[[a:axe_berserkers_call_dc|Berserker's Call]]** и вращения."
+    },
+    "tips.damage.axe.boss": {
+      "src": "2fdbff8b",
+      "text": "Танкуйте босса: каждый его удар запускает **[[a:axe_counter_helix_dc|Counter Helix]]**, а это пробивает броню Cogliacci. С [[s:Raging Rotor|Raging Rotor]] вращайтесь за ману; **[[i:Timeless Relic|Timeless Relic]]** даёт +15% урона вращению."
+    },
+    "tips.damage.bex.aoe": {
+      "src": "a4046676",
+      "text": "Бросайте **[[a:bex_cosmic_horrors|Cosmic Horrors]]** в центр волны и возьмите примочку на их урон от удара и радиус. С **[[i:Shiva's Guard|Shiva's Guard]]** (+60 к радиусу) **[[a:bex_shriek|Shriek of Shuggoth]]** задевает больше врагов."
+    },
+    "tips.damage.bex.boss": {
+      "src": "e1e1370b",
+      "text": "Держите **[[a:bex_howling_mass|The Howling Mass]]** и **[[a:bex_shriek|Shriek of Shuggoth]]** на боссе: против Cogliacci магия бьёт примерно в 3 раза сильнее атаки. Сначала **[[i:Timeless Relic|Timeless Relic]]** и **[[i:Spell Prism|Spell Prism]]**."
+    },
+    "tips.damage.cm.aoe": {
+      "src": "97d50df5",
+      "text": "Начинайте волну с **[[a:crystal_maiden_crystal_nova|Crystal Nova]]** и поддерживайте **[[a:crystal_maiden_freezing_field_dc|Freezing Field]]** до конца. Возьмите примочки на урон и число взрывов поля; примочка на урон новы даёт от +100 до +250."
+    },
+    "tips.damage.cm.boss": {
+      "src": "d6394477",
+      "text": "Слаба против боссов: накладывайте на босса **[[a:crystal_maiden_frostbite_dc|Frostbite]]** сразу после каждой перезарядки (возьмите примочку на урон) и держитесь рядом, чтобы **[[s:Cajado do Descendente|Staff of the Scion]]** и турели **[[s:Farol Keen|Keen Beacon]]** доставали до него."
+    },
+    "tips.damage.dawn.aoe": {
+      "src": "5d04e523",
+      "text": "Возьмите примочки на радиус и урон для **[[a:dawnbreaker_fire_wreath|Starbreaker]]**. С **[[s:Sunward Armor|Sunward Armor]]** удар от **[[a:dawnbreaker_luminosity_dc|Luminosity]]** становится сокрушающим ударом по области; **[[i:Vermillion Robe|Vermillion Robe]]** жжёт всё в радиусе 650."
+    },
+    "tips.damage.dawn.boss": {
+      "src": "9325ead4",
+      "text": "С **[[s:Bateria Solar|Solar Battery]]** активируйте **[[a:dawnbreaker_luminosity_dc|Luminosity]]** вплотную к боссу: 5 с критических атак. **[[i:Watcher's Gaze|Watcher's Gaze]]** (винрейт 63,9%) снимает с босса 8 брони для всей команды."
+    },
+    "tips.damage.dazzle.aoe": {
+      "src": "7a306f9f",
+      "text": "В этом режиме **[[a:dazzle_poison_touch|Poison Touch]]** бьёт до 24 целей: начинайте волну с него. Возьмите примочки на число целей и урон для него и на число целей для **[[a:dazzle_shadow_wave_dc|Shadow Wave]]** (прыгает между союзниками)."
+    },
+    "tips.damage.dazzle.boss": {
+      "src": "f7b94f44",
+      "text": "Слаб против боссов: пусть **[[a:dazzle_poison_touch|Poison Touch]]** и **[[a:dazzle_shadow_wave_dc|Shadow Wave]]** попадают по боссу, каждое попадание снимает с него броню. С **[[i:Watcher's Gaze|Watcher's Gaze]]** (винрейт 71,4%) команда бьёт сильнее."
+    },
+    "tips.damage.ds.aoe": {
+      "src": "b8791a50",
+      "text": "Возьмите примочки на урон и радиус для **[[a:dark_seer_ion_shell|Ion Shell]]** и на радиус для **[[a:dark_seer_vacuum_dc|Vacuum]]**. С **[[s:Crânio da Queimadura Gelada|Frostburn Skull]]** каждый импульс оболочки морозит и поджигает всех вокруг."
+    },
+    "tips.damage.ds.boss": {
+      "src": "4502cdbd",
+      "text": "Слаб против боссов: держите **[[a:dark_seer_ion_shell|Ion Shell]]** на том, кто бьёт босса вплотную. **[[s:Cajado do Descendente|Staff of the Scion]]** и **[[i:Timeless Relic|Timeless Relic]]** добавляют магический урон, который игнорирует 65 брони Cogliacci."
+    },
+    "tips.damage.gyro.aoe": {
+      "src": "1d263293",
+      "text": "Включайте **[[a:gyrocopter_flak_cannon|Flak Cannon]]** в центре волны и возьмите для него примочки на число целей и атак. С **[[s:Rastro de Napalm|Napalm Array]]** 1-й залп оставляет огонь на земле на 4 с."
+    },
+    "tips.damage.gyro.boss": {
+      "src": "1d536c30",
+      "text": "Включайте **[[a:gyrocopter_rocket_barrage_dc|Rocket Barrage]]** вплотную к боссу: без других целей все ракеты попадают в него. Держите на нём **[[a:gyrocopter_homing_missile_dc|Homing Missile]]**: до +10% получаемого урона на 5 с."
+    },
+    "tips.damage.hood.aoe": {
+      "src": "48c8bce2",
+      "text": "Сначала качайте **[[a:hoodwink_acorn_shot|Acorn Shot]]**: в этом режиме отскакивает от 5 до 8 раз. С **[[s:Dispersor de Sementes|Seed Repeater]]** и **[[i:Hydra's Breath|Hydra's Breath]]** (шанс 30% на дополнительный выстрел, до 3 целей) каждая атака задевает всю волну."
+    },
+    "tips.damage.hood.boss": {
+      "src": "0e53301e",
+      "text": "Против босса бейте издалека с **[[i:Ballista|Ballista]]** (винрейт 68,4%) и **[[i:Watcher's Gaze|Watcher's Gaze]]** (−8 брони). Против Cogliacci магия бьёт в 3 раза сильнее: заряжайте **[[a:hoodwink_sharpshooter|Sharpshooter]]** все 3 с."
+    },
+    "tips.damage.invoker.aoe": {
+      "src": "be63acf1",
+      "text": "Начните с **[[s:Gaster's Focusing Lens|Gaster's Focusing Lens]]**: под [[a:invoker_alacrity|Alacrity]] каждая атака летит на 700 дальше цели. Возьмите примочки на урон и дальность для [[a:invoker_chaos_meteor|Chaos Meteor]] и бросайте его в собравшуюся волну."
+    },
+    "tips.damage.invoker.boss": {
+      "src": "490ab217",
+      "text": "**[[a:invoker_exort|Exort]]** на максимум, **[[i:Timeless Relic|Timeless Relic]]** (винрейт 68,1%, самый высокий) и **[[i:Spell Prism|Spell Prism]]**. По боссу — [[a:invoker_sun_strike|Sun Strike]] и [[a:invoker_chaos_meteor|Chaos Meteor]] сразу после перезарядки: против Cogliacci магия бьёт в 3 раза сильнее."
+    },
+    "tips.damage.kez.aoe": {
+      "src": "4c65a837",
+      "text": "В центре волны **[[a:kez_echo_slash|Echo Slash]]** и **[[a:kez_raptor_dance|Raptor Dance]]** (радиус 425; возьмите примочку на радиус) задевают всех. С **[[s:Uchigatana Rossonante|Resonant Uchigatana]]** удар отдаётся эхом и назад."
+    },
+    "tips.damage.kez.boss": {
+      "src": "2405c55a",
+      "text": "Держитесь вплотную к боссу и применяйте **[[a:kez_raptor_dance|Raptor Dance]]** сразу после перезарядки (примочка на число ударов): урон зависит от макс. здоровья цели. **[[i:Watcher's Gaze|Watcher's Gaze]]** снимает с него 8 брони."
+    },
+    "tips.damage.kotl.aoe": {
+      "src": "1fdb6ff5",
+      "text": "Направляйте **[[a:keeper_of_the_light_illuminate|Illuminate]]** вдоль строя врагов, с примочками на общий урон и дальность. **[[s:Wizard's Staff|Wizard's Staff]]** и **[[s:Farol Keen|Keen Beacon]]** вместе: аура и турели бьют всю группу."
+    },
+    "tips.damage.kotl.boss": {
+      "src": "936b16f5",
+      "text": "Против босса применяйте заклинания одно за другим без перерыва: за каждые 3 **[[s:Farol Keen|Keen Beacon]]** ставит 2 турели, которые бьют его 9 с. Без этого сувенира отдавайте **[[a:keeper_of_the_light_chakra_magic|Chakra Magic]]** союзнику, который сильнее всех бьёт босса."
+    },
+    "tips.damage.kunkka.aoe": {
+      "src": "84b0cf5e",
+      "text": "Возьмите примочки на радиус и урон для **[[a:kunkka_torrent|Torrent]]** и на дальность рассекающего удара для **[[a:kunkka_tidebringer|Tidebringer]]**. Приберегите **[[a:kunkka_ghostship|Ghostship]]** на момент, когда соберётся вся волна."
+    },
+    "tips.damage.kunkka.boss": {
+      "src": "1af07f02",
+      "text": "Направьте **[[a:kunkka_ghostship|Ghostship]]** прямо на босса: с **[[s:Leme do Capitão|Captain's Wheel]]** вокруг него 3 с бьют потоки. **[[i:Timeless Relic|Timeless Relic]]** и **[[i:Spell Prism|Spell Prism]]**: против Cogliacci магия бьёт в 3 раза сильнее."
+    },
+    "tips.damage.largo.aoe": {
+      "src": "10cb8d3e",
+      "text": "Направляйте **[[a:largo_frogstomp|Frogstomp]]** туда, где собирается волна (примочки на число топотов и урон). С **[[s:Tiara da Onisciência|Circlet of the Omniscience]]** играйте [[a:largo_song_good_vibrations|Island Elixir]] в центре: 75% лечения становится уроном."
+    },
+    "tips.damage.largo.boss": {
+      "src": "8068ecac",
+      "text": "Накладывайте **[[a:largo_croak_of_genius|Croak of Genius]]** на союзника, который сильнее всех бьёт босса (или на себя): до 45% урона повторяется. Применяйте **[[a:largo_frogstomp|Frogstomp]]** по боссу сразу после перезарядки, издалека."
+    },
+    "tips.damage.lc.aoe": {
+      "src": "80cc568c",
+      "text": "Применяйте **[[a:legion_commander_overwhelming_odds_dc|Overwhelming Odds]]** в центре волны: каждый задетый враг добавляет урон. Перед этим соберите группу с помощью **[[i:Havoc Hammer|Havoc Hammer]]**. Возьмите примочку на урон за каждого юнита."
+    },
+    "tips.damage.lc.boss": {
+      "src": "f3ec1947",
+      "text": "Бейте босса без остановки и возьмите примочку на урон для **[[a:legion_commander_moment_of_courage_dc|Moment of Courage]]**. **[[i:Watcher's Gaze|Watcher's Gaze]]** (-8 брони) работает против боссов актов; против Cogliacci — сувенир **[[s:Machado|Axe]]** (чистый урон)."
+    },
+    "tips.damage.lina.aoe": {
+      "src": "cc4c1398",
+      "text": "Начинайте с **[[a:lina_light_strike_array|Light Strike Array]]** и проводите **[[a:lina_dragon_slave_dc|Dragon Slave]]** через оглушённых. Берите примочки на радиус оглушения и ширину огненной волны; **[[s:Núcleo do Brilho Intenso|Brightest Core]]** выпускает 5 огненных шаров."
+    },
+    "tips.damage.lina.boss": {
+      "src": "3d312862",
+      "text": "Бейте босса **[[a:lina_laguna_blade|Laguna Blade]]** сразу после перезарядки: **[[i:Khanda|Khanda]]** добавляет к ней 150 + 60% вашей атаки, а **[[i:Spell Prism|Spell Prism]]** быстрее её перезаряжает. Возьмите примочку на урон лагуны."
+    },
+    "tips.damage.marci.aoe": {
+      "src": "0cf6e195",
+      "text": "Зачистка — не её сильная сторона: приземляйтесь через **[[a:marci_companion_run|Rebound]]** в центр группы и применяйте там **[[a:marci_unleash|Unleash]]**: каждая серия ударов заканчивается импульсом вокруг. Помогают примочки на радиус и урон импульса."
+    },
+    "tips.damage.marci.boss": {
+      "src": "1ec1ef34",
+      "text": "Держитесь вплотную к боссу и тратьте все заряды **[[a:marci_unleash|Unleash]]**, не меняя цель; **[[i:Daedalus|Daedalus]]** и **[[i:Penta-Edged Sword|Penta-Edged Sword]]** дают критический удар. С **[[s:Tempest Wraps|Tempest Wraps]]** каждый импульс сокращает перезарядки."
+    },
+    "tips.damage.mars.aoe": {
+      "src": "aaf2bc2b",
+      "text": "Бросайте **[[a:mars_spear_dc|Spear of Mars]]** вдоль строя и возьмите примочку на ширину; с **[[s:Varinha Explosiva|Boomstick]]** в конце пути происходит взрыв. **[[i:Havoc Hammer|Havoc Hammer]]** стягивает остальных под **[[i:Vermillion Robe|Vermillion Robe]]**."
+    },
+    "tips.damage.mars.boss": {
+      "src": "949c1d52",
+      "text": "Держитесь вплотную к боссу: с **[[s:Rizzrak's Saw|Rizzrak's Saw]]** каждое заклинание запускает пилу на 100 + 10× вашей брони чистого урона, который проходит сквозь броню Cogliacci. **[[a:mars_gods_rebuke_dc|God's Rebuke]]** получает бонус против боссов."
+    },
+    "tips.damage.mirana.aoe": {
+      "src": "e47b9bd4",
+      "text": "Прыгайте через **[[a:mirana_leap|Leap]]** в центр группы и применяйте **[[a:mirana_starfall_dc|Starstorm]]** (радиус 675); возьмите примочки на радиус и урон этой способности. **[[s:Glaive de Noiteprata|Nightsilver Glaive]]** отскакивает 3 раза за каждую атаку."
+    },
+    "tips.damage.mirana.boss": {
+      "src": "7b2d0609",
+      "text": "Стреляйте **[[a:mirana_arrow|Sacred Arrow]]** в босса с большой дистанции: по боссам двойной урон, а бонус растёт с расстоянием. Начинайте с **[[a:mirana_solar_flare|Solar Flare]]**: урон и скорость атаки для команды."
+    },
+    "tips.damage.muerta.aoe": {
+      "src": "2e073a29",
+      "text": "Применяйте **[[a:muerta_the_calling|The Calling]]** в центре волны: духи кружат и накладывают безмолвие. Если есть **[[s:Gema da Górgona|Gorgon's Gem]]**, **[[s:Manoplas Olímpicas|Olympian Gauntlets]]** разбрасывают молнии; возьмите примочку на радиус для **[[a:muerta_dead_shot|Dead Shot]]**."
+    },
+    "tips.damage.muerta.boss": {
+      "src": "e6c897b0",
+      "text": "Против босса включайте **[[a:muerta_pierce_the_veil|Pierce the Veil]]** и стреляйте, не двигаясь: атаки наносят магический урон и проходят сквозь 65 брони Cogliacci. **[[s:Núcleo do Canhão|Gatling Core]]** усиливается, пока вы стоите на месте; **[[i:Ballista|Ballista]]** даёт дальность."
+    },
+    "tips.damage.oracle.aoe": {
+      "src": "c4ee942d",
+      "text": "Применяйте **[[a:oracle_fortunes_end_dc|Fortune's End]]** в центр группы, с примочкой на радиус (до +170). С **[[s:Farol Keen|Keen Beacon]]** каждые 3 заклинания выпускают 2 турели: пламя на союзниках тоже считается."
+    },
+    "tips.damage.oracle.boss": {
+      "src": "701b02ba",
+      "text": "С Manuscripts накладывайте **[[a:oracle_false_promise_dc|False Promise]]** на главного убийцу босса сразу после перезарядки: +15% урона за каждое применение. Не применяйте **[[a:oracle_purifying_flames_dc|Purifying Flames]]** к боссу: потом эта способность его лечит."
+    },
+    "tips.damage.sb.aoe": {
+      "src": "b5318106",
+      "text": "Направляйте **[[a:spirit_breaker_charge_of_darkness_dc|Charge of Darkness]]** в цель за волной: все на пути получают **[[a:spirit_breaker_greater_bash_dc|Greater Bash]]**. Врывайтесь через **[[a:spirit_breaker_nether_strike_dc|Nether Strike]]** (все в радиусе 400) и используйте **[[i:Havoc Hammer|Havoc Hammer]]**."
+    },
+    "tips.damage.sb.boss": {
+      "src": "7c0e9b85",
+      "text": "**[[a:spirit_breaker_greater_bash_dc|Greater Bash]]** наносит магический урон, который растёт со скоростью: включайте **[[a:spirit_breaker_bulldoze|Bulldoze]]** и носите **[[s:Capa de Zaru'Kina|Zaru'Kina Cape]]**. **[[i:Arcanist's Armor|Arcanist's Armor]]** даёт команде +5 брони."
+    },
+    "tips.damage.snap.aoe": {
+      "src": "c557f033",
+      "text": "Деритесь ближе 450 к группе: **[[a:snapfire_scatterblast|Scatterblast]]** даёт +25% урона вблизи. Выпускайте **[[a:snapfire_mortimer_kisses|Mortimer Kisses]]** туда, где пройдёт волна, и возьмите примочку на радиус."
+    },
+    "tips.damage.snap.boss": {
+      "src": "cd2e68fc",
+      "text": "Направляйте все **[[a:snapfire_mortimer_kisses|Mortimer Kisses]]** в босса: это магический урон, против Cogliacci он в 3 раза сильнее. Возьмите примочки на урон от попадания и число снарядов (до +5)."
+    },
+    "tips.damage.sniper.aoe": {
+      "src": "e04017c1",
+      "text": "Бросайте **[[a:sniper_shrapnel|Shrapnel]]** на пути волны и тратьте все заряды. **[[a:sniper_headshot_dc|Headshot]]** с **[[s:Barril de Escopeta|Sawed-off Barrel]]** становится конусом длиной 750 с уроном ×2,5 по всем."
+    },
+    "tips.damage.sniper.boss": {
+      "src": "8f281d2c",
+      "text": "Добивайте каждого Капитана через **[[a:sniper_assassinate_dc|Assassinate]]**: каждый добавляет +30 к урону способности. По боссу применяйте сразу после перезарядки (магический урон, в 3 раза сильнее против Cogliacci) и стреляйте с максимальной дистанции."
+    },
+    "tips.damage.techies.aoe": {
+      "src": "6b92dd47",
+      "text": "Применяйте **[[a:techies_reactive_tazer_dc|Reactive Tazer]]** и **[[a:techies_sticky_bomb|Sticky Bomb]]** сразу после перезарядки: с **[[s:Farol Keen|Keen Beacon]]** каждые 3 заклинания выпускают 2 турели. Возьмите примочку на радиус бомбы (до +125)."
+    },
+    "tips.damage.techies.boss": {
+      "src": "89006171",
+      "text": "Ставьте **[[a:techies_land_mines|Proximity Mines]]** под босса и прилепляйте к нему **[[a:techies_sticky_bomb|Sticky Bomb]]**: это магический урон, против Cogliacci в 3 раза сильнее. **[[i:Timeless Relic|Timeless Relic]]** и **[[i:Trident|Trident]]** дают по +15% к урону заклинаний."
+    },
+    "tips.damage.timber.aoe": {
+      "src": "48eb8dc0",
+      "text": "Бросайте **[[a:shredder_chakram|Chakram]]** в центр волны и врывайтесь с **[[a:shredder_timber_chain_dc|Timber Chain]]** и **[[a:shredder_whirling_death_dc|Whirling Death]]** (радиус 325). Возьмите примочку на радиус [[a:shredder_chakram|Chakram]] и купите **[[i:Vermillion Robe|Vermillion Robe]]** (жжёт в радиусе 650)."
+    },
+    "tips.damage.timber.boss": {
+      "src": "89addf4f",
+      "text": "Ваш урон чистый и игнорирует броню Cogliacci. Останавливайте **[[a:shredder_chakram|Chakram]]** прямо над боссом. Каждый удар босса по вам даёт 5 зарядов **[[a:shredder_reactive_armor_dc|Reactive Armor]]** и заполняет **[[s:Couraça Farpada|Barbed Plate]]**."
+    },
+    "tips.damage.troll.aoe": {
+      "src": "64a00fcc",
+      "text": "С **[[s:Trick Hatchets|Trick Hatchets]]** возвращайтесь в дальний бой каждые 2,25 с: топоры летят в 2 врагов. С **[[s:Rage Band|Rage Band]]** смерть цели выпускает по другим врагам 1 атаку за каждый заряд **[[a:troll_warlord_fervor|Fervor]]**."
+    },
+    "tips.damage.troll.boss": {
+      "src": "a603fe45",
+      "text": "Включайте **[[a:troll_warlord_battle_trance|Battle Trance]]**, уже стоя вплотную к боссу: способность заставляет бить ближайшую цель. **[[s:Bola de Neve de Cobalto|Snowball from Cobalt]]** даёт +10% физического урона, а **[[i:Watcher's Gaze|Watcher's Gaze]]** — −8 брони."
+    },
+    "tips.damage.ursa.aoe": {
+      "src": "3ddd8a3c",
+      "text": "Ursa плохо зачищает. С **[[s:Rampage Paws|Rampage Paws]]** включайте **[[a:ursa_enrage|Enrage]]** в центре волны и берите примочки на радиус и урон для **[[a:ursa_earthshock|Earthshock]]**. Без этого сувенира фокусируйте Капитана, а мелких врагов оставьте команде."
+    },
+    "tips.damage.ursa.boss": {
+      "src": "0f597dad",
+      "text": "На боссе заряды **[[a:ursa_fury_swipes_dc|Fury Swipes]]** держатся 14 с, но не больше 6–9: возьмите примочку на число зарядов. **[[a:ursa_enrage|Enrage]]** с **[[s:Rampage Paws|Rampage Paws]]** и **[[s:Dirty Claws|Dirty Claws]]** наносит магический урон каждую секунду."
+    },
+    "tips.damage.veno.aoe": {
+      "src": "c987a104",
+      "text": "Расставляйте **[[a:venomancer_plague_ward|Plague Ward]]** (перезарядка 5 с, длительность 40 с) там, где проходит волна: каждые 3 заклинания выпускают турели **[[s:Farol Keen|Keen Beacon]]**. Начинайте с **[[a:venomancer_venomous_gale|Venomous Gale]]** по строю врагов."
+    },
+    "tips.damage.veno.boss": {
+      "src": "ab94337a",
+      "text": "Яд наносит магический урон и против Cogliacci бьёт в 3 раза сильнее атаки: применяйте **[[a:venomancer_venomous_gale|Venomous Gale]]** и **[[a:venomancer_noxious_plague|Noxious Plague]]** по боссу, как только они перезарядятся, окружите его **[[a:venomancer_plague_ward|Plague Ward]]** и используйте **[[i:Timeless Relic|Timeless Relic]]**."
+    },
+    "tips.damage.void.aoe": {
+      "src": "ded8e4ab",
+      "text": "Заканчивайте **[[a:void_spirit_astral_step|Astral Step]]** в центре волны и применяйте там **[[a:void_spirit_resonant_pulse_dc|Resonant Pulse]]** (радиус 500). С **[[s:Rizzrak's Saw|Rizzrak's Saw]]** каждое заклинание раскручивает лезвия с чистым уроном в радиусе 325."
+    },
+    "tips.damage.void.boss": {
+      "src": "0925a2d8",
+      "text": "Против Cogliacci магия бьёт в 3 раза сильнее: пройдите сквозь босса 2 зарядами **[[a:void_spirit_astral_step|Astral Step]]** и сразу добавьте **[[a:void_spirit_resonant_pulse_dc|Resonant Pulse]]** и **[[a:void_spirit_aether_remnant_dc|Aether Remnant]]**. **[[i:Spell Prism|Spell Prism]]**: −20% к перезарядке."
+    },
+    "tips.damage.wr.aoe": {
+      "src": "a3be5c33",
+      "text": "На волне применяйте **[[a:windrunner_focusfire_dc|Focus Fire]]** на себя с **[[s:Prisma Dispersor|Scattering Prism]]**. Пускайте **[[a:windrunner_powershot_dc|Powershot]]** вдоль строя (урон не теряется при прохождении сквозь врагов) и возьмите примочку на ширину выстрела."
+    },
+    "tips.damage.wr.boss": {
+      "src": "f1bc35d7",
+      "text": "**[[a:windrunner_focusfire_dc|Focus Fire]]** по боссу, с расстояния не больше 600 и не меняя цель: с **[[i:Ballista|Ballista]]** каждая атака добавляет магический урон, который броня Cogliacci не блокирует. Возьмите примочку на длительность способности."
+    },
     "tips.dawn.0.0": {
       "src": "a268c3fe",
       "text": "Ищите **[[s:Bateria Solar|Solar Battery]]**: [[a:dawnbreaker_luminosity_dc|Luminosity]] становится активной за 25 маны, и 5 с каждая атака критует и лечит команду."
@@ -5044,6 +5292,10 @@
     "tips.general.3": {
       "src": "10121d89",
       "text": "Cogliacci: отложите от 500 до 800 золота на жизнь и приходите со всеми способностями вне перезарядки. После ложной «Победы?» примерно через 2 с начинается [[t:encore|Encore]]."
+    },
+    "tips.general.4": {
+      "src": "5e3bbbd3",
+      "text": "У Cogliacci 65 брони: магия и чистый урон бьют примерно в 3 раза сильнее атаки. Приберегите заклинания с уроном для него."
     },
     "tips.gyro.0.0": {
       "src": "f4b38afc",

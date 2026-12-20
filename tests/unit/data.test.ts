@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { DATA, pt } from '../../src/shared/data';
 import type { Tip, TipEntry } from '../../src/shared/types';
@@ -106,4 +107,27 @@ test('Troca Estranha, chefes e fontes têm o mínimo esperado', () => {
   assert.ok(bosses.bosses.length >= 6 && bosses.final.tips.length >= 5);
   for (const b of [...bosses.bosses, bosses.final]) assert.ok(b.name && b.when && b.tips.length > 0);
   for (const s of meta.sources) assert.match(s.url, /^https:\/\//, `fonte sem https: ${s.url}`);
+});
+
+test('dicas de dano: todo herói diz como dar dano em chefe e em área, com nomes do jogo em negrito', () => {
+  const items = new Set(Object.keys(recipes).map(pt));
+  const abilities = new Set(Object.values(gameNames.abilities).map((a) => a.name));
+  // Lembranças com o nome oficial em português (a tabela tirada do jogo é indexada por ele).
+  const official = new Set(Object.keys(JSON.parse(readFileSync('data/game-names-i18n.json', 'utf8')).souvenirs));
+  for (const id of heroes.order) {
+    const d = tips.damage?.[id];
+    const h = heroes.heroes[id]!;
+    const souvenirs = new Set([...h.souvenirs, ...(h.solo?.souvenirs ?? [])].map((x) => x.name));
+    for (const role of ['boss', 'aoe'] as const) {
+      const text = d?.[role] ?? '';
+      assert.ok(text.trim(), `${id}: sem dica de dano de ${role}`);
+      assert.ok(text.length <= 200, `${id}: dica de ${role} longa demais (${text.length})`);
+      assert.equal((text.match(/\*\*/g) ?? []).length % 2, 0, `${id}: negrito sem fechar em "${text}"`);
+      for (const [, bold] of text.matchAll(/\*\*(.+?)\*\*/g)) {
+        const known = items.has(bold!) || abilities.has(bold!) || souvenirs.has(bold!) || official.has(bold!);
+        assert.ok(known, `${id}: negrito que não é nome do jogo: "${bold}"`);
+      }
+    }
+    assert.equal(typeof teams.heroes[id]?.strength, 'number', `${id}: sem força para ordenar "quem cobre"`);
+  }
 });

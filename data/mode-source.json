@@ -1,6 +1,6 @@
 {
   "note": "Arquivos do modo lidos pela última vez por \"npm run mode -- write\", com o SHA-1 de cada um. Serve para o check dizer o que um patch mudou.",
-  "generatedAt": "2026-12-18T01:47:59.311Z",
+  "generatedAt": "2026-12-20T16:39:23.467Z",
   "inputs": {
     "base-vpk:resource/localization/abilities_brazilian.txt": "cbfc80db1f5f292d36d293a4d14200cdea208916",
     "base-vpk:resource/localization/abilities_english.txt": "3d6c2f4e36adadd04974457b93a821d92ef050ea",
@@ -8,10 +8,10 @@
     "base-vpk:resource/localization/abilities_russian.txt": "2fd3eb91a401115c4fa8a4601df374a60dfa3b24",
     "base-vpk:resource/localization/abilities_spanish.txt": "55b2476596a537498976b02e229bb5f566283169",
     "base-vpk:resource/localization/dark_carnival_game_mode_brazilian.txt": "d845cd90a8f39a9a1cfb74f71b2fa5b3e045d748",
-    "base-vpk:resource/localization/dark_carnival_game_mode_english.txt": "4a8a8414ae80c9cf9efe2896e627c5789405febe",
-    "base-vpk:resource/localization/dark_carnival_game_mode_latam.txt": "66126d4cee59021ef8182dc92a7fc840d355b999",
-    "base-vpk:resource/localization/dark_carnival_game_mode_russian.txt": "46fa58463e4d026cc56d8cd413501127e4a10e31",
-    "base-vpk:resource/localization/dark_carnival_game_mode_spanish.txt": "39eff03c425d7fa2f414dbc39ab8f474ecbc257e",
+    "base-vpk:resource/localization/dark_carnival_game_mode_english.txt": "5db97c4b5651233defa06032a261d071bcca690a",
+    "base-vpk:resource/localization/dark_carnival_game_mode_latam.txt": "737d2746b68ba5d8a8fcd6517769bfc38161af64",
+    "base-vpk:resource/localization/dark_carnival_game_mode_russian.txt": "a2e15d7eded8036f9a51458d359e257c08019515",
+    "base-vpk:resource/localization/dark_carnival_game_mode_spanish.txt": "f2f5d18f618d9713e534f2b54c17c756f660bc5a",
     "base-vpk:resource/localization/dota_brazilian.txt": "42f09b55e8fc08c194d9baad377e22dff285572f",
     "base-vpk:resource/localization/dota_english.txt": "d9d1896c706abff3ff41fba28002ed38cec0b40c",
     "base-vpk:resource/localization/dota_latam.txt": "9f87a78a2c43f9e9fb6c01878d6e5c0e186788fd",
@@ -170,7 +170,7 @@
     "mode:scripts/npc/npc_items_affixes_event_npcs.txt": "7db00ce38a0e1200c297a6b66c1b3492a1789044",
     "mode:scripts/npc/npc_items_custom.txt": "a2fa18cd1008071f73c64e86bedbb5af47437a8a",
     "mode:scripts/npc/npc_items_levels_override.txt": "e8d2868024f79fa9260d9fa6ab273134ed6cf161",
-    "mode:scripts/npc/npc_items_relics.txt": "cf82d1cf9d764c12f2c02aa0b3f71a8d671cfc70",
+    "mode:scripts/npc/npc_items_relics.txt": "4ea335ab09763011667c7027adce968b678fa6a5",
     "mode:scripts/npc/npc_items_souvenir_affixes.txt": "02b3683f4be9013a2b7d7466f2ddf7ecec956e54",
     "mode:scripts/npc/npc_units_custom.txt": "8665e2355f0b2db54fb9e77347e6be4c2d48a89d"
   }

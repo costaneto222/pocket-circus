@@ -4917,6 +4917,254 @@
       "src": "dc5a4088",
       "text": "Stay behind the front line and cast your spells from there."
     },
+    "tips.damage.arc.aoe": {
+      "src": "4f5d721d",
+      "text": "With [[s:Blastfire Wraith|Blastfire Wraith]], attack the middle of the group: every 3 attacks release a **[[a:arc_warden_spark_wraith_dc|Spark Wraith]]**. Take its radius augment; the **[[a:arc_warden_tempest_double_dc|Tempest Double]]** clears another group."
+    },
+    "tips.damage.arc.boss": {
+      "src": "c6a9d0de",
+      "text": "Stand still in the **[[a:arc_warden_magnetic_field_dc|Magnetic Field]]** with the **[[a:arc_warden_tempest_double_dc|Tempest Double]]** hitting too. Against Cogliacci, magic pays off more: **[[i:Ballista|Ballista]]** and the wraiths from [[s:Blastfire Wraith|Blastfire Wraith]] ignore armor."
+    },
+    "tips.damage.axe.aoe": {
+      "src": "a0c9ed8d",
+      "text": "Pull the wave with the **[[i:Havoc Hammer|Havoc Hammer]]** and shout right after: everyone hits you and spins **[[a:axe_counter_helix_dc|Counter Helix]]**. Take the radius augments of **[[a:axe_berserkers_call_dc|Berserker's Call]]** and the Helix."
+    },
+    "tips.damage.axe.boss": {
+      "src": "2fdbff8b",
+      "text": "Tank the boss: each of its hits spins **[[a:axe_counter_helix_dc|Counter Helix]]**, which pierces Cogliacci's armor. With [[s:Raging Rotor|Raging Rotor]], spin using mana; the **[[i:Timeless Relic|Timeless Relic]]** gives the spin +15% damage."
+    },
+    "tips.damage.bex.aoe": {
+      "src": "a4046676",
+      "text": "Throw **[[a:bex_cosmic_horrors|Cosmic Horrors]]** into the center of the wave and take their impact and radius augment. With **[[i:Shiva's Guard|Shiva's Guard]]** (+60 area), **[[a:bex_shriek|Shriek of Shuggoth]]** hits more enemies."
+    },
+    "tips.damage.bex.boss": {
+      "src": "e1e1370b",
+      "text": "Keep **[[a:bex_howling_mass|The Howling Mass]]** and **[[a:bex_shriek|Shriek of Shuggoth]]** on the boss: against Cogliacci, magic deals about 3x as much as attacks. **[[i:Timeless Relic|Timeless Relic]]** and **[[i:Spell Prism|Spell Prism]]** first."
+    },
+    "tips.damage.cm.aoe": {
+      "src": "97d50df5",
+      "text": "Open the wave with **[[a:crystal_maiden_crystal_nova|Crystal Nova]]** and channel **[[a:crystal_maiden_freezing_field_dc|Freezing Field]]** to the end. Take the field's damage and explosions augment; the Nova's damage augment gives +100 to +250."
+    },
+    "tips.damage.cm.boss": {
+      "src": "d6394477",
+      "text": "Weak against bosses: cast **[[a:crystal_maiden_frostbite_dc|Frostbite]]** on it on cooldown (take the damage augment) and stay close so the **[[s:Cajado do Descendente|Staff of the Scion]]** and the **[[s:Farol Keen|Keen Beacon]]** turrets reach it."
+    },
+    "tips.damage.dawn.aoe": {
+      "src": "5d04e523",
+      "text": "Take the radius and damage augment of **[[a:dawnbreaker_fire_wreath|Starbreaker]]**. With the **[[s:Sunward Armor|Sunward Armor]]**, the **[[a:dawnbreaker_luminosity_dc|Luminosity]]** hit becomes an area smash; the **[[i:Vermillion Robe|Vermillion Robe]]** burns everything within 650."
+    },
+    "tips.damage.dawn.boss": {
+      "src": "9325ead4",
+      "text": "With the **[[s:Bateria Solar|Solar Battery]]**, trigger **[[a:dawnbreaker_luminosity_dc|Luminosity]]** right next to the boss: 5s of critical attacks. **[[i:Watcher's Gaze|Watcher's Gaze]]** (win rate 63.9%) removes 8 armor from the boss for the team."
+    },
+    "tips.damage.dazzle.aoe": {
+      "src": "7a306f9f",
+      "text": "In this mode **[[a:dazzle_poison_touch|Poison Touch]]** hits up to 24 targets: open the wave with it. Take its targets and damage augments and the targets augment of **[[a:dazzle_shadow_wave_dc|Shadow Wave]]**, which bounces between allies."
+    },
+    "tips.damage.dazzle.boss": {
+      "src": "f7b94f44",
+      "text": "Weak against bosses: keep **[[a:dazzle_poison_touch|Poison Touch]]** and **[[a:dazzle_shadow_wave_dc|Shadow Wave]]** hitting the boss, each hit removes some of its armor. With **[[i:Watcher's Gaze|Watcher's Gaze]]** (win rate 71.4%), the team hits harder."
+    },
+    "tips.damage.ds.aoe": {
+      "src": "b8791a50",
+      "text": "Take the damage and radius augments of **[[a:dark_seer_ion_shell|Ion Shell]]** and the radius augment of **[[a:dark_seer_vacuum_dc|Vacuum]]**. With the **[[s:Crânio da Queimadura Gelada|Frostburn Skull]]**, each Shell pulse chills and burns everyone around."
+    },
+    "tips.damage.ds.boss": {
+      "src": "4502cdbd",
+      "text": "Weak against bosses: keep **[[a:dark_seer_ion_shell|Ion Shell]]** on whoever hits it up close. **[[s:Cajado do Descendente|Staff of the Scion]]** and **[[i:Timeless Relic|Timeless Relic]]** add magic damage, which ignores Cogliacci's 65 armor."
+    },
+    "tips.damage.gyro.aoe": {
+      "src": "1d263293",
+      "text": "Turn on **[[a:gyrocopter_flak_cannon|Flak Cannon]]** in the middle of the wave and take its targets and attacks augments. With the **[[s:Rastro de Napalm|Napalm Array]]**, the 1st volley leaves fire on the ground for 4s."
+    },
+    "tips.damage.gyro.boss": {
+      "src": "1d536c30",
+      "text": "Turn on **[[a:gyrocopter_rocket_barrage_dc|Rocket Barrage]]** right next to the boss: with no other targets, every rocket hits it. Keep **[[a:gyrocopter_homing_missile_dc|Homing Missile]]** on it: up to +10% damage taken for 5s."
+    },
+    "tips.damage.hood.aoe": {
+      "src": "48c8bce2",
+      "text": "Level **[[a:hoodwink_acorn_shot|Acorn Shot]]** first: in this mode it bounces 5 to 8 times. With **[[s:Dispersor de Sementes|Seed Repeater]]** and **[[i:Hydra's Breath|Hydra's Breath]]** (30% chance of an extra shot at up to 3 targets), every attack sweeps the wave."
+    },
+    "tips.damage.hood.boss": {
+      "src": "0e53301e",
+      "text": "Against bosses, hit from range with **[[i:Ballista|Ballista]]** (win rate 68.4%) and **[[i:Watcher's Gaze|Watcher's Gaze]]** (−8 armor). Against Cogliacci magic deals 3x: charge **[[a:hoodwink_sharpshooter|Sharpshooter]]** for the full 3s."
+    },
+    "tips.damage.invoker.aoe": {
+      "src": "be63acf1",
+      "text": "Start with **[[s:Gaster's Focusing Lens|Gaster's Focusing Lens]]**: during [[a:invoker_alacrity|Alacrity]], each attack goes 700 past the target. Take the damage and distance augments of [[a:invoker_chaos_meteor|Chaos Meteor]] and drop it on the grouped-up wave."
+    },
+    "tips.damage.invoker.boss": {
+      "src": "490ab217",
+      "text": "**[[a:invoker_exort|Exort]]** maxed, **[[i:Timeless Relic|Timeless Relic]]** (win rate 68.1%, the highest) and **[[i:Spell Prism|Spell Prism]]**. On the boss, cast [[a:invoker_sun_strike|Sun Strike]] and [[a:invoker_chaos_meteor|Chaos Meteor]] on cooldown: against Cogliacci, magic deals 3x."
+    },
+    "tips.damage.kez.aoe": {
+      "src": "4c65a837",
+      "text": "In the middle of the wave, **[[a:kez_echo_slash|Echo Slash]]** and **[[a:kez_raptor_dance|Raptor Dance]]** (radius 425; take the radius augment) hit everyone. With the **[[s:Uchigatana Rossonante|Resonant Uchigatana]]**, the slash also echoes backward."
+    },
+    "tips.damage.kez.boss": {
+      "src": "2405c55a",
+      "text": "Stick to the boss and use **[[a:kez_raptor_dance|Raptor Dance]]** on cooldown (strikes augment): it hits based on the target's max health. **[[i:Watcher's Gaze|Watcher's Gaze]]** removes 8 of its armor."
+    },
+    "tips.damage.kotl.aoe": {
+      "src": "1fdb6ff5",
+      "text": "Aim **[[a:keeper_of_the_light_illuminate|Illuminate]]** along the line, with total damage and range augments. **[[s:Wizard's Staff|Wizard's Staff]]** and **[[s:Farol Keen|Keen Beacon]]** together: the aura and the turrets hit the whole group."
+    },
+    "tips.damage.kotl.boss": {
+      "src": "936b16f5",
+      "text": "On the boss, cycle spells nonstop: every 3, the **[[s:Farol Keen|Keen Beacon]]** puts 2 turrets hitting it for 9s. Without it, give **[[a:keeper_of_the_light_chakra_magic|Chakra Magic]]** to the ally who hits the boss the most."
+    },
+    "tips.damage.kunkka.aoe": {
+      "src": "84b0cf5e",
+      "text": "Take the radius and damage augments of **[[a:kunkka_torrent|Torrent]]** and the cleave range augment of **[[a:kunkka_tidebringer|Tidebringer]]**. Save **[[a:kunkka_ghostship|Ghostship]]** for when the whole wave groups up."
+    },
+    "tips.damage.kunkka.boss": {
+      "src": "1af07f02",
+      "text": "Drop **[[a:kunkka_ghostship|Ghostship]]** on top of the boss: with the **[[s:Leme do Capitão|Captain's Wheel]]**, Torrents fall around it for 3s. **[[i:Timeless Relic|Timeless Relic]]** and **[[i:Spell Prism|Spell Prism]]**: magic deals 3x against Cogliacci."
+    },
+    "tips.damage.largo.aoe": {
+      "src": "10cb8d3e",
+      "text": "Aim **[[a:largo_frogstomp|Frogstomp]]** where the wave groups up (stomps and damage augments). With the **[[s:Tiara da Onisciência|Circlet of the Omniscience]]**, play [[a:largo_song_good_vibrations|Island Elixir]] in the middle: 75% of the healing becomes damage."
+    },
+    "tips.damage.largo.boss": {
+      "src": "8068ecac",
+      "text": "Cast **[[a:largo_croak_of_genius|Croak of Genius]]** on the ally who hits the boss the most (or on yourself): up to 45% of the damage repeats. Cast **[[a:largo_frogstomp|Frogstomp]]** on the boss on cooldown, from range."
+    },
+    "tips.damage.lc.aoe": {
+      "src": "80cc568c",
+      "text": "Use **[[a:legion_commander_overwhelming_odds_dc|Overwhelming Odds]]** in the middle of the wave: each enemy hit adds damage. Before that, group them up with the **[[i:Havoc Hammer|Havoc Hammer]]**. Take the damage-per-unit augment."
+    },
+    "tips.damage.lc.boss": {
+      "src": "f3ec1947",
+      "text": "Hit the boss nonstop and take the damage augment of **[[a:legion_commander_moment_of_courage_dc|Moment of Courage]]**. **[[i:Watcher's Gaze|Watcher's Gaze]]** (-8 armor) is worth it against act bosses; against Cogliacci, the **[[s:Machado|Axe]]** souvenir (pure damage)."
+    },
+    "tips.damage.lina.aoe": {
+      "src": "cc4c1398",
+      "text": "Open with **[[a:lina_light_strike_array|Light Strike Array]]** and run **[[a:lina_dragon_slave_dc|Dragon Slave]]** through the stunned enemies. Augment the Array's radius and the Dragon's width; the **[[s:Núcleo do Brilho Intenso|Brightest Core]]** releases 5 fireballs."
+    },
+    "tips.damage.lina.boss": {
+      "src": "3d312862",
+      "text": "Aim **[[a:lina_laguna_blade|Laguna Blade]]** at the boss on cooldown: **[[i:Khanda|Khanda]]** adds 150 + 60% of your attack to it and **[[i:Spell Prism|Spell Prism]]** brings it back sooner. Take the Laguna damage augment."
+    },
+    "tips.damage.marci.aoe": {
+      "src": "0cf6e195",
+      "text": "Clearing is not her strength: land **[[a:marci_companion_run|Rebound]]** in the middle of the group and release **[[a:marci_unleash|Unleash]]** there, each combo ends with a pulse around her. The pulse's radius and damage augment helps."
+    },
+    "tips.damage.marci.boss": {
+      "src": "1ec1ef34",
+      "text": "Stick to the boss and spend all **[[a:marci_unleash|Unleash]]** charges without switching targets; **[[i:Daedalus|Daedalus]]** and **[[i:Penta-Edged Sword|Penta-Edged Sword]]** give the crit. With the **[[s:Tempest Wraps|Tempest Wraps]]**, each pulse speeds up the cooldowns."
+    },
+    "tips.damage.mars.aoe": {
+      "src": "aaf2bc2b",
+      "text": "Throw **[[a:mars_spear_dc|Spear of Mars]]** along the line and take the width augment; with the **[[s:Varinha Explosiva|Boomstick]]**, it explodes at the end. The **[[i:Havoc Hammer|Havoc Hammer]]** pulls the rest into the **[[i:Vermillion Robe|Vermillion Robe]]**."
+    },
+    "tips.damage.mars.boss": {
+      "src": "949c1d52",
+      "text": "Stick to the boss: with **[[s:Rizzrak's Saw|Rizzrak's Saw]]**, each spell spins 100 + 10× your armor as pure damage, which goes through Cogliacci's armor. **[[a:mars_gods_rebuke_dc|God's Rebuke]]** has a bonus against bosses."
+    },
+    "tips.damage.mirana.aoe": {
+      "src": "e47b9bd4",
+      "text": "Use **[[a:mirana_leap|Leap]]** to jump into the middle of the group and release **[[a:mirana_starfall_dc|Starstorm]]** (radius 675); take its radius and damage augments. The **[[s:Glaive de Noiteprata|Nightsilver Glaive]]** bounces 3 times on each attack."
+    },
+    "tips.damage.mirana.boss": {
+      "src": "7b2d0609",
+      "text": "Shoot **[[a:mirana_arrow|Sacred Arrow]]** at the boss from very far: double damage against bosses and the bonus grows with distance. Open with **[[a:mirana_solar_flare|Solar Flare]]**: damage and attack speed for the team."
+    },
+    "tips.damage.muerta.aoe": {
+      "src": "2e073a29",
+      "text": "Release **[[a:muerta_the_calling|The Calling]]** in the center of the wave: the spirits circle and silence. With the **[[s:Gema da Górgona|Gorgon's Gem]]**, the **[[s:Manoplas Olímpicas|Olympian Gauntlets]]** spread lightning; augment the radius of **[[a:muerta_dead_shot|Dead Shot]]**."
+    },
+    "tips.damage.muerta.boss": {
+      "src": "e6c897b0",
+      "text": "On the boss, turn on **[[a:muerta_pierce_the_veil|Pierce the Veil]]** and shoot without moving: attacks become magic damage and go through Cogliacci's 65 armor. The **[[s:Núcleo do Canhão|Gatling Core]]** grows while you stand still; the **[[i:Ballista|Ballista]]** gives range."
+    },
+    "tips.damage.oracle.aoe": {
+      "src": "c4ee942d",
+      "text": "Release **[[a:oracle_fortunes_end_dc|Fortune's End]]** in the center of the group, with the radius augment (up to +170). With the **[[s:Farol Keen|Keen Beacon]]**, every 3 spells release 2 turrets: Flames on allies count."
+    },
+    "tips.damage.oracle.boss": {
+      "src": "701b02ba",
+      "text": "With the Manuscripts, cast **[[a:oracle_false_promise_dc|False Promise]]** on the boss killer on cooldown: +15% damage each time. Do not use **[[a:oracle_purifying_flames_dc|Purifying Flames]]** on the boss: afterward they heal it."
+    },
+    "tips.damage.sb.aoe": {
+      "src": "b5318106",
+      "text": "Aim **[[a:spirit_breaker_charge_of_darkness_dc|Charge of Darkness]]** behind the wave: it applies **[[a:spirit_breaker_greater_bash_dc|Greater Bash]]** to everyone in the path. Land with **[[a:spirit_breaker_nether_strike_dc|Nether Strike]]** (everyone within 400) and use the **[[i:Havoc Hammer|Havoc Hammer]]**."
+    },
+    "tips.damage.sb.boss": {
+      "src": "7c0e9b85",
+      "text": "**[[a:spirit_breaker_greater_bash_dc|Greater Bash]]** is magic and grows with speed: turn on **[[a:spirit_breaker_bulldoze|Bulldoze]]** and use the **[[s:Capa de Zaru'Kina|Zaru'Kina Cape]]**. **[[i:Arcanist's Armor|Arcanist's Armor]]** gives the team +5 armor."
+    },
+    "tips.damage.snap.aoe": {
+      "src": "c557f033",
+      "text": "Fight within 450 of the group: **[[a:snapfire_scatterblast|Scatterblast]]** gives +25% damage up close. Drop **[[a:snapfire_mortimer_kisses|Mortimer Kisses]]** where the wave will pass and take the radius augment."
+    },
+    "tips.damage.snap.boss": {
+      "src": "cd2e68fc",
+      "text": "Aim all **[[a:snapfire_mortimer_kisses|Mortimer Kisses]]** at the boss: it is magic damage, which deals 3x against Cogliacci. Take the damage-per-impact and projectiles augments (up to +5)."
+    },
+    "tips.damage.sniper.aoe": {
+      "src": "e04017c1",
+      "text": "Throw **[[a:sniper_shrapnel|Shrapnel]]** in the wave's path and spend all charges. With the **[[s:Barril de Escopeta|Sawed-off Barrel]]**, **[[a:sniper_headshot_dc|Headshot]]** becomes a 750 cone with 2.5x damage on everyone."
+    },
+    "tips.damage.sniper.boss": {
+      "src": "8f281d2c",
+      "text": "Finish every Captain with **[[a:sniper_assassinate_dc|Assassinate]]**: each one adds +30 to its damage. On the boss, cast it on cooldown (magic damage, 3x against Cogliacci) and shoot from as far as possible."
+    },
+    "tips.damage.techies.aoe": {
+      "src": "6b92dd47",
+      "text": "Cast **[[a:techies_reactive_tazer_dc|Reactive Tazer]]** and **[[a:techies_sticky_bomb|Sticky Bomb]]** on cooldown: with the **[[s:Farol Keen|Keen Beacon]]**, every 3 spells release 2 turrets. Take the bomb's radius augment (up to +125)."
+    },
+    "tips.damage.techies.boss": {
+      "src": "89006171",
+      "text": "Plant **[[a:techies_land_mines|Proximity Mines]]** under the boss and stick **[[a:techies_sticky_bomb|Sticky Bomb]]** on it: it is magic damage, 3x against Cogliacci. **[[i:Timeless Relic|Timeless Relic]]** and **[[i:Trident|Trident]]** give +15% spell damage each."
+    },
+    "tips.damage.timber.aoe": {
+      "src": "48eb8dc0",
+      "text": "Throw **[[a:shredder_chakram|Chakram]]** into the middle of the wave and go in with **[[a:shredder_timber_chain_dc|Timber Chain]]** and **[[a:shredder_whirling_death_dc|Whirling Death]]** (radius 325). Augment the radius of [[a:shredder_chakram|Chakram]] and buy the **[[i:Vermillion Robe|Vermillion Robe]]**, which burns in a 650 radius."
+    },
+    "tips.damage.timber.boss": {
+      "src": "89addf4f",
+      "text": "Your damage is pure and ignores Cogliacci's armor. Stop **[[a:shredder_chakram|Chakram]]** on top of the boss. Each boss hit on you gives 5 stacks of **[[a:shredder_reactive_armor_dc|Reactive Armor]]** and fills the **[[s:Couraça Farpada|Barbed Plate]]**."
+    },
+    "tips.damage.troll.aoe": {
+      "src": "64a00fcc",
+      "text": "With the **[[s:Trick Hatchets|Trick Hatchets]]**, switch back to ranged every 2.25s: it throws axes at 2 enemies. With the **[[s:Rage Band|Rage Band]]**, the target's death releases 1 attack per **[[a:troll_warlord_fervor|Fervor]]** stack onto others."
+    },
+    "tips.damage.troll.boss": {
+      "src": "a603fe45",
+      "text": "Turn on **[[a:troll_warlord_battle_trance|Battle Trance]]** once you are next to the boss: it forces attacks on the closest target. The **[[s:Bola de Neve de Cobalto|Snowball from Cobalt]]** gives +10% physical damage and **[[i:Watcher's Gaze|Watcher's Gaze]]**, −8 armor."
+    },
+    "tips.damage.ursa.aoe": {
+      "src": "3ddd8a3c",
+      "text": "Ursa clears poorly. With **[[s:Rampage Paws|Rampage Paws]]**, turn on **[[a:ursa_enrage|Enrage]]** in the middle of the wave and augment the radius and damage of **[[a:ursa_earthshock|Earthshock]]**. Without them, focus the Captain and leave the adds to the team."
+    },
+    "tips.damage.ursa.boss": {
+      "src": "0f597dad",
+      "text": "On the boss, **[[a:ursa_fury_swipes_dc|Fury Swipes]]** last 14s but cap at 6 to 9 stacks: augment the stacks. With **[[s:Rampage Paws|Rampage Paws]]** and **[[s:Dirty Claws|Dirty Claws]]**, **[[a:ursa_enrage|Enrage]]** deals magic damage every second."
+    },
+    "tips.damage.veno.aoe": {
+      "src": "c987a104",
+      "text": "Spread **[[a:venomancer_plague_ward|Plague Ward]]** (5s cooldown, lasts 40s) where the wave passes: every 3 spells release the **[[s:Farol Keen|Keen Beacon]]** turrets. Open with **[[a:venomancer_venomous_gale|Venomous Gale]]** on the enemy line."
+    },
+    "tips.damage.veno.boss": {
+      "src": "ab94337a",
+      "text": "Poison is magic and deals 3x more than attacks against Cogliacci: throw **[[a:venomancer_venomous_gale|Venomous Gale]]** and **[[a:venomancer_noxious_plague|Noxious Plague]]** at the boss when they come back, surround it with **[[a:venomancer_plague_ward|Plague Ward]]** and use **[[i:Timeless Relic|Timeless Relic]]**."
+    },
+    "tips.damage.void.aoe": {
+      "src": "ded8e4ab",
+      "text": "End **[[a:void_spirit_astral_step|Astral Step]]** in the middle of the wave and release **[[a:void_spirit_resonant_pulse_dc|Resonant Pulse]]** (radius 500) there. With **[[s:Rizzrak's Saw|Rizzrak's Saw]]**, each spell spins pure-damage blades in a 325 radius."
+    },
+    "tips.damage.void.boss": {
+      "src": "0925a2d8",
+      "text": "Magic deals 3x more against Cogliacci: go through the boss with both charges of **[[a:void_spirit_astral_step|Astral Step]]** and chain **[[a:void_spirit_resonant_pulse_dc|Resonant Pulse]]** and **[[a:void_spirit_aether_remnant_dc|Aether Remnant]]**. **[[i:Spell Prism|Spell Prism]]**: −20% cooldown."
+    },
+    "tips.damage.wr.aoe": {
+      "src": "a3be5c33",
+      "text": "On the wave, use **[[a:windrunner_focusfire_dc|Focus Fire]]** on yourself with the **[[s:Prisma Dispersor|Scattering Prism]]**. Line up **[[a:windrunner_powershot_dc|Powershot]]** along the line (it does not lose damage going through) and augment its width."
+    },
+    "tips.damage.wr.boss": {
+      "src": "f1bc35d7",
+      "text": "**[[a:windrunner_focusfire_dc|Focus Fire]]** on the boss, within 600 and without switching targets: with the **[[i:Ballista|Ballista]]**, each attack adds magic damage, which Cogliacci's armor does not block. Augment the ultimate's duration."
+    },
     "tips.dawn.0.0": {
       "src": "a268c3fe",
       "text": "Look for the **[[s:Bateria Solar|Solar Battery]]**: [[a:dawnbreaker_luminosity_dc|Luminosity]] becomes active for 25 mana and, for 5s, every attack crits and heals the team."
@@ -5044,6 +5292,10 @@
     "tips.general.3": {
       "src": "10121d89",
       "text": "Cogliacci: save 500 to 800 gold for a life and arrive with everything off cooldown. After the fake \"Victory?\" the [[t:encore|Encore]] comes in about 2s."
+    },
+    "tips.general.4": {
+      "src": "5e3bbbd3",
+      "text": "Cogliacci has 65 armor: magic and pure damage hit about 3x harder than attacks. Save your damage spells for him."
     },
     "tips.gyro.0.0": {
       "src": "f4b38afc",
