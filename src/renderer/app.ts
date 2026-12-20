@@ -17,8 +17,8 @@ import {
   search,
   settlePins,
   shopLabel,
-  shoppingList,
   teamChecks,
+  teamCovers,
   togglePin,
   treePlan,
 } from '../shared/engine';
@@ -60,12 +60,10 @@ const TABS: { id: Tab; text: Exclude<keyof UiText['tabs'], 'aria'> }[] = [
 ];
 /** Valor do campo "unlock" dos dados para os heróis que já vêm liberados. */
 const FREE_UNLOCK = 'Grátis';
-const FOLDS = ['f-souv', 'f-tree', 'f-info'];
+const FOLDS = ['f-souv', 'f-info'];
 const UNDO_MS = 10_000;
 /** No modo compacto aparecem só as dicas mais importantes; o resto abre com um toque. */
 const TIP_LIMIT = 4;
-/** Itens da fila à vista no modo compacto (o da vez e os seguintes). */
-const QUEUE_LIMIT = 3;
 
 const api = window.circo;
 /** Textos da tela no idioma em uso. */
@@ -91,15 +89,18 @@ let query = '';
 let scrollBeforeSearch: number | undefined;
 let helpOpen = false;
 let sliding = false;
-/** Cartão aberto em "Mais perto de concluir": undefined = o primeiro; null = nenhum. */
-let nearChoice: string | null | undefined;
-let nearOpenNow: string | null = null;
+/**
+ * Itens abertos na lista: o da vez abre sozinho, a não ser que o jogador feche; os outros abrem com um toque
+ * e ficam abertos até ele fechar. `cardsSeen` muda a cada toque, para a lista ser refeita.
+ */
+const openCards = new Set<string>();
+const shutCards = new Set<string>();
+let cardsSeen = 0;
 let tipsExpanded = false;
 /** A grade "Trocar herói" está aberta. */
 let heroMenu = false;
 /** As opções de idioma estão abertas no menu. */
 let langOpen = false;
-const openTrees = new Set<string>();
 const foldOpen: Record<string, boolean> = {};
 let toastTimer = 0;
 let toastAction: (() => void) | undefined;
@@ -178,6 +179,14 @@ function heroGroups(): { label: string; ids: string[] }[] {
   return [...groups].filter(([, ids]) => ids.length).map(([label, ids]) => ({ label, ids: ids.sort(byName) }));
 }
 
+/** Nome curto do papel (Chefe, Área, Tanque, Cura). */
+const roleShort = (role: string): string => (t.roles as Record<string, string>)[role] ?? DATA.teams.roles[role] ?? role;
+
+/** As marcas de papel de um herói; as que cobrem o que falta no time ficam em dourado. */
+function roleMarks(roles: string[], gaps: Set<string>): Child[] {
+  return roles.flatMap((role, i) => [i ? ' · ' : null, h('span', { class: gaps.has(role) ? 'gap' : null }, roleShort(role))]);
+}
+
 function renderPick(): void {
   const compact = ui.mode === 'compact';
   // Com o jogo mandando o herói, trocar à mão não vale: o próximo pacote trocaria de volta.
@@ -196,11 +205,15 @@ function renderPick(): void {
   btn.title = locked ? t.pick.heroFromGameTitle(d.name) : t.pick.heroTitle(d.name);
   const grid = $('heroes');
   grid.hidden = !heroMenu;
+  // Papéis que o resto do time marcado não cobre (só com o seu herói no time): ficam em dourado na grade.
+  const rest = state.team.includes(state.hero) ? state.team.filter((id) => id !== state.hero) : [];
+  const gaps = new Set(rest.length ? teamChecks(rest).filter((c) => !c.ok).map((c) => c.role) : []);
   grid.replaceChildren(
     ...heroGroups().flatMap((g) => [
       h('p', { class: 'hg' }, g.label === FREE_UNLOCK ? t.pick.free : t.pick.unlock(g.label)),
       ...g.ids.map((id) => {
         const hd = DATA.heroes.heroes[id] as HeroData;
+        const roles = DATA.teams.heroes[id]?.roles ?? [];
         return h(
           'button',
           {
@@ -209,9 +222,10 @@ function renderPick(): void {
             'data-act': 'hero',
             'data-id': id,
             'aria-pressed': String(id === state.hero),
-            title: hd.name,
+            title: [hd.name, ...roles.map((role) => DATA.teams.roles[role] ?? role)].join(' · '),
           },
           compact ? hd.short : hd.name,
+          roles.length ? h('small', { class: 'rl' }, ...roleMarks(roles, gaps)) : null,
         );
       }),
     ]),
@@ -275,7 +289,7 @@ function skillTip(): TipOut | undefined {
 
 function renderTips(): void {
   const skill = skillTip();
-  const all: TipOut[] = [...(skill ? [skill] : []), ...evalTips(state.hero, state.build, run())];
+  const all: TipOut[] = [...(skill ? [skill] : []), ...evalTips(state.hero, state.build, run(), state.team)];
   let shown = all;
   if (ui.mode === 'compact' && !tipsExpanded && all.length > TIP_LIMIT) {
     // Avisos (em destaque) sempre aparecem; o resto entra na ordem até completar o limite.
@@ -290,8 +304,11 @@ function renderTips(): void {
     ...shown.map((tip) =>
       h(
         'li',
-        { class: tip === skill ? 'skill' : tip.warn ? 'warn' : null },
+        { class: tip === skill ? 'skill' : tip.warn ? 'warn' : tip.damage ? `dmg${tip.damage.gap ? ' gap' : ''}` : null },
         tip.mark ? souvenirIcon(state.hero, tip.mark, 'ico tip-ico') : null,
+        // Dica de dano: a abertura diz se é o que falta no time ou o papel do próprio herói.
+        tip.damage ? h('span', { class: 'lead' }, (tip.damage.gap ? t.tips.gap : t.tips.focus)[tip.damage.role]) : null,
+        tip.damage ? ' ' : null,
         ...rich(tip.text),
         tip.mark ? h('button', { type: 'button', class: 'mini', 'data-act': 'mark', 'data-id': tip.mark }, t.tips.gotIt) : null,
       ),
@@ -321,17 +338,30 @@ function pinButton(name: string, pinned: boolean, act = 'pin'): HTMLElement {
   );
 }
 
-function nearCard(row: ItemRow, gold: number, open: boolean, first: boolean): HTMLElement {
+/** O item está aberto na lista: o da vez abre sozinho (se o jogador não fechou); os outros, com um toque. */
+function cardOpen(name: string, first: boolean): boolean {
+  return openCards.has(name) || (first && !shutCards.has(name));
+}
+
+/** Fecha todos os itens da lista: o da vez volta a abrir sozinho (outro herói, outra build, run nova). */
+function resetCards(): void {
+  openCards.clear();
+  shutCards.clear();
+  cardsSeen++;
+}
+
+/** Um item da lista: o resumo (falta, barra, alfinete) e, aberto, o porquê e a árvore de peças. */
+function itemCard(row: ItemRow, gold: number, open: boolean, first: boolean): HTMLElement {
   const can = gold > 0 && gold >= row.missing;
-  const fromGame = liveItems();
   const goldPct = row.total > 0 ? Math.min(100 - row.pct, Math.round((Math.min(gold, row.missing) / row.total) * 100)) : 0;
-  const hint = can ? t.queue.canClose : gold > 0 ? t.queue.goldShort(fmt(row.missing - gold)) : '';
+  // Fechado, o item só diz "dá para fechar"; o quanto falta com o seu ouro aparece quando ele abre.
+  const hint = can ? t.queue.canClose : gold > 0 && open ? t.queue.goldShort(fmt(row.missing - gold)) : '';
   const pinned = row.pin !== undefined;
   const head = h(
     'button',
     { type: 'button', class: 'nr-h', 'data-act': 'near-toggle', 'data-name': row.name, 'aria-expanded': String(open) },
     itemIcon(row.name, 'ico big'),
-    // Item de fora da build (só está na fila porque foi fixado) não tem número na build.
+    // Item de fora da build (só está na lista porque foi fixado) não tem número na build.
     h('b', null, row.extra ? pt(row.name) : `${row.index + 1}. ${pt(row.name)}`),
     h(
       'span',
@@ -350,36 +380,18 @@ function nearCard(row: ItemRow, gold: number, open: boolean, first: boolean): HT
   );
   const card = h(
     'div',
-    { class: `nr${can ? ' ok' : ''}${first ? ' cur' : ''}`, 'data-item': row.name },
+    { class: `nr${can ? ' ok' : ''}${first ? ' cur' : ''}${open ? ' open' : ''}`, 'data-item': row.name },
     head,
     pinButton(row.name, pinned),
   );
   if (open) {
-    const buy = shoppingList(row.name, cloneInv(run().inv));
+    const note = [row.note, t.items.total(fmt(row.total))].filter(Boolean).join(' ');
     card.append(
       h(
         'div',
         { class: 'nr-b' },
-        h(
-          'div',
-          { class: 'buy' },
-          ...buy.map((entry) => {
-            const cls = gold > 0 && gold >= entry.cost ? 'chip can' : 'chip';
-            if (entry.kind === 'recipe') {
-              return h('span', { class: 'chip rec' }, recipeIcon(), t.shop.recipeOf(pt(entry.name)), h('span', { class: 'c' }, fmt(entry.cost)));
-            }
-            // Com os itens vindo do jogo, a peça entra sozinha quando você compra.
-            if (fromGame) return h('span', { class: cls }, itemIcon(entry.name), pt(entry.name), h('span', { class: 'c' }, fmt(entry.cost)));
-            return h(
-              'button',
-              { type: 'button', class: cls, 'data-act': 'add', 'data-name': entry.name, title: t.queue.pieceTitle },
-              itemIcon(entry.name),
-              pt(entry.name),
-              h('span', { class: 'c' }, fmt(entry.cost)),
-            );
-          }),
-        ),
-        fromGame ? null : h('button', { type: 'button', class: 'mini', 'data-act': 'add', 'data-name': row.name }, t.queue.haveItem),
+        h('p', { class: 'nr-note' }, note),
+        h('div', { class: 'itree' }, h('ul', null, ...treeTop(buildTree(row.name, cloneInv(run().inv)), liveItems(), gold))),
       ),
     );
   }
@@ -416,7 +428,10 @@ function renderBuyNow(current: ItemRow | undefined, inv: Inv, gold: number): voi
   box.replaceChildren(...rich(text, icons));
 }
 
-/** Fila da build: os prontos numa linha, o item da vez aberto e os seguintes. */
+/**
+ * Itens da build, numa lista só: os que estão com todas as peças, o da vez aberto com a árvore de peças, os
+ * seguintes na ordem (os fixados primeiro) e, no fim, os prontos numa linha.
+ */
 function renderNear(rows: ItemRow[]): void {
   const r = run();
   const fromGame = liveItems();
@@ -434,27 +449,26 @@ function renderNear(rows: ItemRow[]): void {
     }
   }
   const { done, queue } = buildQueue(rows);
+  // O fechado à mão volta a abrir sozinho quando deixa de ser o da vez e volta a ser.
+  for (const name of [...shutCards]) if (queue[0]?.name !== name) shutCards.delete(name);
+  queue.forEach((row, i) => out.push(itemCard(row, r.gold, cardOpen(row.name, i === 0), i === 0)));
+  const build = rows.filter((row) => !row.extra);
   const ready = done.filter((row) => hasItem(r.inv, row.name));
   if (ready.length) {
     out.push(
       h(
         'div',
         { class: 'qdone' },
-        h('span', { class: 'qd-h' }, t.queue.ready(ready.length, rows.filter((row) => !row.extra).length)),
+        h('span', { class: 'qd-h' }, t.queue.ready(ready.length, build.length)),
         ...ready.map((row) => h('span', { class: 'qd' }, '✓ ', itemIcon(row.name, 'ico sm'), pt(row.name))),
       ),
     );
-  }
-  const shown = ui.mode === 'compact' ? queue.slice(0, QUEUE_LIMIT) : queue;
-  nearOpenNow = nearChoice === undefined ? (shown[0]?.name ?? null) : nearChoice;
-  shown.forEach((row, i) => out.push(nearCard(row, r.gold, row.name === nearOpenNow, i === 0)));
-  if (queue.length > shown.length) {
-    out.push(h('p', { class: 'empty' }, t.queue.more(queue.length - shown.length)));
   }
   if (queue.length === 0 && out.length === 0) out.push(h('p', { class: 'empty' }, t.queue.allDone));
   else if (queue.length === 0) out.push(h('p', { class: 'empty' }, t.queue.empty));
   renderBuyNow(queue[0], r.inv, r.gold);
   $('near').replaceChildren(...out);
+  $('tree-count').textContent = `${build.filter((row) => row.done).length}/${build.length}`;
 }
 
 function renderBag(): void {
@@ -559,78 +573,37 @@ function renderSouvenirs(): void {
   $('souv-count').textContent = marked ? t.souvenirs.marked(marked) : '';
 }
 
-function treeNode(n: TreeNode, fromGame: boolean): HTMLElement {
-  if (fromGame) {
-    const row = h(
-      'span',
-      { class: n.owned ? 'nd on' : 'nd' },
-      h('span', { class: 'b' }, n.owned ? '✓' : ''),
-      itemIcon(n.name),
-      pt(n.name),
-      h('span', { class: 'c' }, n.owned ? t.items.have : fmt(n.cost)),
-    );
-    if (n.owned || !n.children) return h('li', null, row);
-    return h(
-      'li',
-      null,
-      row,
-      h('ul', null, ...n.children.map((c) => treeNode(c, true)), n.recipe ? h('li', { class: 'rc' }, recipeIcon('ico sm'), t.items.recipe(fmt(n.recipe))) : null),
-    );
-  }
-  if (n.owned) {
-    return h(
-      'li',
-      null,
-      h(
-        'button',
-        { type: 'button', class: 'nd on', 'data-act': 'del', 'data-name': n.name },
-        h('span', { class: 'b' }, '✓'),
-        itemIcon(n.name),
-        pt(n.name),
-        h('span', { class: 'c' }, t.items.have),
-      ),
-    );
-  }
-  const button = h(
-    'button',
-    { type: 'button', class: 'nd', 'data-act': 'add', 'data-name': n.name },
-    h('span', { class: 'b' }),
-    itemIcon(n.name),
-    pt(n.name),
-    h('span', { class: 'c' }, fmt(n.cost)),
-  );
-  if (!n.children) return h('li', null, button);
-  return h(
-    'li',
-    null,
-    button,
-    h('ul', null, ...n.children.map((c) => treeNode(c, false)), n.recipe ? h('li', { class: 'rc' }, recipeIcon('ico sm'), t.items.recipe(fmt(n.recipe))) : null),
-  );
+/**
+ * O topo da árvore de um item. Com os itens vindo do jogo, a árvore começa pelas peças (o item já está no
+ * título); à mão, o próprio item vem primeiro, para marcar que você já tem ele inteiro.
+ */
+function treeTop(n: TreeNode, fromGame: boolean, gold: number): HTMLElement[] {
+  if (!fromGame || !n.children || n.owned) return [treeNode(n, fromGame, gold)];
+  const top = treeNode(n, fromGame, gold).querySelector(':scope > ul');
+  return top ? [...top.children].filter((el): el is HTMLElement => el instanceof HTMLElement) : [];
 }
 
-function renderTree(rows: ItemRow[]): void {
-  const inv = run().inv;
-  $('items').replaceChildren(
-    ...rows.map((x) => {
-      const details = h(
-        'details',
-        { class: x.done ? 'tg done' : 'tg', 'data-t': x.name },
-        h(
-          'summary',
-          null,
-          h('span', { class: 'tg-t' }, itemIcon(x.name, 'ico big'), h('b', null, `${x.index + 1}. ${pt(x.name)}`), h('small', null, `${x.note} ${t.items.total(fmt(x.total))}`)),
-          h('span', { class: 'm' }, x.done ? t.items.done : t.common.missing(fmt(x.missing))),
-          x.done ? null : pinButton(x.name, x.pin !== undefined),
-          h('span', { class: 'pb', 'aria-hidden': 'true' }, h('i', { style: { width: `${x.pct}%` } })),
-        ),
-        h('div', { class: 'tree' }, h('ul', null, treeNode(buildTree(x.name, cloneInv(inv)), liveItems()))),
-      );
-      details.open = openTrees.has(x.name);
-      return details;
-    }),
-  );
-  const done = rows.filter((x) => x.done).length;
-  $('tree-count').textContent = `${done}/${rows.length}`;
+/**
+ * Uma peça da árvore. Peça solta e receita que o ouro paga ficam em dourado. Com os itens vindo do jogo, a
+ * árvore só mostra; à mão, tocar numa peça marca ou desmarca que você tem.
+ */
+function treeNode(n: TreeNode, fromGame: boolean, gold: number): HTMLElement {
+  const affordable = (cost: number): boolean => gold > 0 && cost <= gold;
+  const leafCan = !n.owned && !n.children && affordable(n.cost);
+  const recipe = (): HTMLElement | null =>
+    n.recipe
+      ? h('li', { class: affordable(n.recipe) ? 'rc can' : 'rc' }, recipeIcon('ico sm'), t.items.recipe(fmt(n.recipe)))
+      : null;
+  const cls = n.owned ? 'nd on' : leafCan ? 'nd can' : 'nd';
+  const parts = [h('span', { class: 'b' }, n.owned ? '✓' : ''), itemIcon(n.name), pt(n.name), h('span', { class: 'c' }, n.owned ? t.items.have : fmt(n.cost))];
+  let row: HTMLElement;
+  if (fromGame) row = h('span', { class: cls }, ...parts);
+  else {
+    const title = n.owned ? undefined : t.queue.pieceTitle;
+    row = h('button', { type: 'button', class: cls, 'data-act': n.owned ? 'del' : 'add', 'data-name': n.name, title }, ...parts);
+  }
+  if (n.owned || !n.children) return h('li', null, row);
+  return h('li', null, row, h('ul', null, ...n.children.map((c) => treeNode(c, fromGame, gold)), recipe()));
 }
 
 function renderInfo(): void {
@@ -651,16 +624,13 @@ function renderInfo(): void {
 function renderRun(): void {
   const r = run();
   const rows = queueRows(state.hero, state.build, r);
-  // A árvore mostra só a build; os fixados de fora da build ficam na fila.
-  const target = rows.filter((x) => !x.extra);
   const items = liveItems();
   const skill = skillTip()?.text;
-  part('tips', [state.hero, state.build, r.have, r.extra, r.inv, r.stage, tipsExpanded, ui.mode, skill], renderTips);
-  part('near', [state.hero, state.build, r.inv, r.gold, r.pins, nearChoice, ui.mode, items], () => renderNear(rows));
+  part('tips', [state.hero, state.build, r.have, r.extra, r.inv, r.stage, tipsExpanded, ui.mode, skill, state.team], renderTips);
+  part('near', [state.hero, state.build, r.inv, r.gold, r.pins, cardsSeen, items], () => renderNear(rows));
   part('bag', [r.inv, items], renderBag);
   part('hits', [query, state.hero, state.build, r.inv, r.have, r.pins, items], renderHits);
   part('souv', [state.hero, state.build, r.have, r.extra], renderSouvenirs);
-  part('tree', [state.hero, state.build, r.inv, r.pins, items], () => renderTree(target));
   part('info', [state.hero, state.build], renderInfo);
   const gold = input('gold');
   const fromGame = liveGold();
@@ -701,10 +671,39 @@ function renderTeam(): void {
       }),
   );
   $('team-hint').hidden = !full;
+  // O seu herói no time: só assim as dicas de dano sabem o que falta nesta partida.
+  const me = heroes[state.hero]?.name ?? hero().name;
+  const meIn = state.team.includes(state.hero);
+  const meParts: (HTMLElement | null)[] = [
+    h('p', { class: meIn ? 'mut' : 'warn' }, meIn ? t.team.meIn : t.team.meMissing(me)),
+    !meIn && !full && heroes[state.hero] ? h('button', { type: 'button', class: 'btn', 'data-act': 'team-me' }, t.team.addMe(me)) : null,
+    heroes[state.hero] ? h('button', { type: 'button', class: 'btn ghost', 'data-act': 'team-clear' }, t.team.clear(me)) : null,
+  ];
+  $('team-me').replaceChildren(...meParts.filter((el): el is HTMLElement => el !== null));
   $('checks').replaceChildren(
-    ...teamChecks(state.team).map((c) =>
-      h('div', { class: c.ok ? 'cbox ok' : 'cbox no' }, h('strong', null, `${c.count} / ${c.min}`), c.label),
-    ),
+    ...teamChecks(state.team).map((c) => {
+      const covers = c.ok ? [] : teamCovers(state.team, c.role);
+      return h(
+        'div',
+        { class: c.ok ? 'cbox ok' : 'cbox no' },
+        h('strong', null, `${c.count} / ${c.min}`),
+        c.label,
+        covers.length
+          ? h(
+              'div',
+              { class: 'covers' },
+              h('small', null, t.team.covers),
+              ...covers.map((id) =>
+                h(
+                  'button',
+                  { type: 'button', class: 'poolb', 'data-act': 'team-toggle', 'data-id': id, disabled: full, title: t.team.add(heroes[id]!.name) },
+                  heroes[id]!.name,
+                ),
+              ),
+            )
+          : null,
+      );
+    }),
   );
   $('presets').replaceChildren(
     ...DATA.teams.presets.map((p, i) =>
@@ -1052,7 +1051,7 @@ function resetRun(message?: string): void {
   state.runs[id] = emptyRun();
   // Ouro e itens continuam vindo do jogo.
   if (liveRun() && game) applyGameToRun(game);
-  nearChoice = undefined;
+  resetCards();
   acts.reset();
   commit();
   toast(
@@ -1074,8 +1073,7 @@ function switchHero(id: string): void {
   query = '';
   input('q').value = '';
   scrollBeforeSearch = undefined;
-  nearChoice = undefined;
-  openTrees.clear();
+  resetCards();
   acts.reset();
 }
 
@@ -1196,8 +1194,9 @@ function pinItem(name: string, fromSearch: boolean): void {
   if (result === 'full') toast(t.queue.pinLimit(LIMITS.pins));
   else if (result === 'owned') toast(t.queue.pinOwned(pt(name)));
   if (result !== 'pinned' && result !== 'unpinned') return;
-  // O cartão aberto volta a ser o da vez (que agora pode ser o fixado).
-  nearChoice = undefined;
+  // O da vez (que agora pode ser o fixado) volta a abrir sozinho.
+  shutCards.clear();
+  cardsSeen++;
   if (fromSearch) {
     clearSearch();
     if (result === 'pinned') toast(t.queue.pinDone(pt(name), run().pins?.length ?? 1));
@@ -1227,8 +1226,8 @@ const actions: Record<string, (d: DOMStringMap) => void> = {
   build: (d) => {
     if (!isBuildKind(d.id) || d.id === state.build) return;
     state.build = d.id;
-    // A fila é outra: o cartão aberto volta a ser o item da vez.
-    nearChoice = undefined;
+    // A lista é outra: só o item da vez fica aberto.
+    resetCards();
     commit();
   },
   stage: (d) => {
@@ -1278,8 +1277,19 @@ const actions: Record<string, (d: DOMStringMap) => void> = {
     renderTips();
   },
   'near-toggle': (d) => {
-    nearChoice = d.name && d.name !== nearOpenNow ? d.name : null;
-    renderNear(queueRows(state.hero, state.build, run()));
+    const name = d.name;
+    if (!name) return;
+    const rows = queueRows(state.hero, state.build, run());
+    const first = buildQueue(rows).queue[0]?.name === name;
+    if (cardOpen(name, first)) {
+      openCards.delete(name);
+      if (first) shutCards.add(name);
+    } else {
+      openCards.add(name);
+      shutCards.delete(name);
+    }
+    cardsSeen++;
+    renderNear(rows);
   },
   hit: (d) => applyHit(d.kind, d.key),
   pin: (d) => {
@@ -1312,6 +1322,17 @@ const actions: Record<string, (d: DOMStringMap) => void> = {
       if (free < 0) return;
       state.team[free] = d.id;
     }
+    commit();
+  },
+  'team-me': () => {
+    const free = state.team.indexOf('none');
+    if (free < 0 || state.team.includes(state.hero) || !DATA.teams.heroes[state.hero]) return;
+    state.team[free] = state.hero;
+    commit();
+  },
+  'team-clear': () => {
+    if (!DATA.teams.heroes[state.hero]) return;
+    state.team = [state.hero, 'none', 'none', 'none'];
     commit();
   },
   'team-remove': (d) => {
@@ -1427,18 +1448,6 @@ function wire(): void {
       if (ui.mode === 'compact') foldOpen[id] = fold.open;
     });
   }
-  $('items').addEventListener(
-    'toggle',
-    (e) => {
-      const el = e.target as HTMLDetailsElement;
-      const name = el.dataset.t;
-      if (!name) return;
-      if (el.open) openTrees.add(name);
-      else openTrees.delete(name);
-    },
-    true,
-  );
-
   // Barra de título: arrastar a janela.
   wireGesture($('bar'), api.dragStart, api.dragMove, api.dragEnd, 'dragging');
   document.querySelectorAll<HTMLElement>('.rz').forEach((handle) => {

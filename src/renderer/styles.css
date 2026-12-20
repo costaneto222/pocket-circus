@@ -187,6 +187,9 @@ span.chip,span.nd{cursor:default}
 .stage-note{font-size:13px;color:var(--teal);font-weight:600;line-height:1.35}
 .build-note{font-size:13px;color:var(--mut);line-height:1.35}
 .tips li.skill{color:var(--teal);font-weight:600}
+/* Dica de dano: a abertura em dourado; quando é o que falta no time, com uma faixa do lado. */
+.tips li .lead{color:#ffd76a;font-weight:800}
+.tips li.gap{padding-left:8px;border-left:3px solid #ffd76a;margin-left:-11px}
 .tips li.skill b{color:#fff}
 
 /* ---------- mochila e busca ---------- */
@@ -243,8 +246,6 @@ span.chip,span.nd{cursor:default}
 .hit-ico.sq{width:30px;height:30px}
 .souv-ico{float:left;width:40px;height:40px;margin:2px 10px 4px 0;border-radius:6px}
 .souv-row{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}
-.tg-t{display:block;min-width:0}
-.tg-t>.ico{float:left;margin:2px 10px 2px 0}
 .rc .ico{margin-right:6px;vertical-align:-4px}
 
 /* ---------- fixar no topo da fila (alfinete: deitado = solto; em pé e cheio = fixado) ---------- */
@@ -256,34 +257,31 @@ span.chip,span.nd{cursor:default}
 .nr{position:relative}
 .nr>.pin{position:absolute;top:0;right:0}
 .nr-h b,.nr-h .num{padding-right:22px}
-/* Na árvore, o alfinete fica embaixo do "falta", para o nome do item não perder largura. */
-.tg summary>.tg-t{grid-row:1/span 2}
-.tg summary>.m{grid-row:1;grid-column:2}
-.tg summary>.pin{grid-row:2;grid-column:2;justify-self:end;margin:-4px -10px -6px 0}
 .hitw{display:flex;gap:4px}
 .hitw>.hit{flex:1;min-width:0}
 .hitw>.pin{height:auto;min-height:44px;border:1.5px solid var(--line);background:var(--solid)}
 
-/* ---------- árvore de itens ---------- */
-.tg{border:1.5px solid var(--line);border-radius:12px;background:rgb(0 0 0/.2)}
-.tg[open]{border-color:rgb(255 255 255/.4)}
-.tg summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;min-height:44px;padding:10px 12px;cursor:pointer}
-.tg summary::-webkit-details-marker{display:none}
-.tg summary b{font-weight:700}
-.tg summary small{display:block;color:var(--mut);font-size:13.5px;line-height:1.4}
-.tg summary .m{text-align:right;font-weight:700;white-space:nowrap}
-.tg.done summary .m{color:var(--teal)}
-.tg summary .pb{grid-column:1/-1}
-.tree{padding:0 12px 12px}
-.tree ul{list-style:none;margin:0;padding-left:14px;border-left:2px solid var(--line)}
-.tree>ul{padding-left:0;border:0}
+/* ---------- árvore de peças (dentro do item aberto da lista) ---------- */
+.items-help{margin:0 0 8px;font-size:14px}
+h2 .count{font:600 13px/1 Inter,sans-serif;margin-left:6px;vertical-align:2px}
+/* Com os itens vindo do jogo a árvore só mostra: a caixinha vazia não aparece (só o ✓ do que você tem). */
+span.nd .b:empty{display:none}
+.nr.open{border-color:rgb(255 255 255/.32)}
+.nr.ok.open{border-color:var(--teal)}
+.nr-note{margin:0;color:var(--mut);font-size:14px;line-height:1.4}
+.itree ul{list-style:none;margin:0;padding-left:14px;border-left:2px solid var(--line)}
+.itree>ul{padding-left:0;border:0}
 .nd{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:4px 0;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:rgb(0 0 0/.25);text-align:left}
 .nd:hover{background:rgb(255 255 255/.1)}
 .nd .c{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap}
 .nd .b{flex:none;display:grid;place-items:center;width:22px;height:22px;border:2px solid var(--line);border-radius:6px;font-size:14px;font-weight:800;line-height:1}
 .nd.on{border-color:var(--teal);background:var(--teal-soft)}
 .nd.on .b{background:var(--teal);border-color:var(--teal);color:#06302d;text-shadow:none}
+/* Peça solta que o ouro paga agora: dourada, como na caixa "Dá para comprar agora". */
+.nd.can{border-color:#ffd76a}
+.nd.can .c{color:#ffd76a;font-weight:800}
 .rc{padding:2px 10px 6px;font-size:14px;color:var(--mut)}
+.rc.can{color:#ffd76a;font-weight:700}
 
 .plain{margin:0;padding-left:20px;display:grid;gap:4px}
 .sk{display:flex;flex-wrap:wrap;gap:6px}
@@ -309,11 +307,20 @@ span.chip,span.nd{cursor:default}
 .poolb{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--soft);font-weight:600}
 .poolb[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--red);text-shadow:none}
 .poolb:disabled{opacity:.45;cursor:not-allowed}
-.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:16px 0}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:16px 0;align-items:start}
 .cbox{padding:12px;border-radius:12px;background:var(--soft)}
 .cbox strong{display:block;font-size:22px}
 .cbox.ok strong{color:var(--teal)}
 .cbox.no strong{color:var(--warn)}
+.covers{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.covers small{flex-basis:100%;color:var(--mut);font-size:13px;font-weight:600}
+.team-me{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px}
+.team-me p{flex:1 1 320px;margin:0}
+.team-me p.warn{color:var(--warn);font-weight:600}
+/* Marcas de papel na grade "Trocar herói"; dourado = cobre o que falta no time marcado. */
+.heroc .rl{display:block;margin-top:-2px;font-size:11.5px;font-weight:600;color:var(--mut);overflow:hidden;text-overflow:ellipsis}
+.heroc .rl .gap{color:#ffd76a}
+.heroc[aria-pressed=true] .rl{color:rgb(200 40 60/.8)}
 .presets{display:grid;gap:8px;margin-bottom:12px}
 .pre{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px;border:1.5px solid var(--line);border-radius:12px}
 .pre>div:first-child{flex:1 1 260px}
@@ -403,9 +410,9 @@ span.chip,span.nd{cursor:default}
 .app[data-mode=compact] .s-near{order:2}
 .app[data-mode=compact] .s-bag{order:3}
 .app[data-mode=compact] .s-souv{order:4}
-.app[data-mode=compact] .s-tree{order:5}
-.app[data-mode=compact] .s-info{order:6}
-.app[data-mode=compact] .s-head{order:7;padding:0;background:transparent}
+.app[data-mode=compact] .s-info{order:5}
+.app[data-mode=compact] .s-head{order:6;padding:0;background:transparent}
+.app[data-mode=compact] .items-help{display:none}
 .app[data-mode=compact] .s-head .row{margin:0}
 .app[data-mode=compact] .s-head .btn{width:100%}
 .app[data-mode=compact] .it{grid-template-columns:44px minmax(0,1fr)}

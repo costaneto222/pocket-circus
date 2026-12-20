@@ -97,12 +97,13 @@
 
         <section class="sec s-near">
           <div class="row">
-            <h2 data-t="queue.title"></h2>
+            <h2><span data-t="items.title"></span> <span class="count" id="tree-count"></span></h2>
             <label class="gold" for="gold"><span data-t="queue.gold"></span>
               <input id="gold" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="0">
               <span class="live-tag" id="gold-live" data-t="common.fromGame" hidden></span>
             </label>
           </div>
+          <p class="mut items-help" data-t="items.help"></p>
           <p class="buynow" id="buynow" role="status" hidden></p>
           <div class="near" id="near"></div>
         </section>
@@ -128,11 +129,6 @@
           <div class="list" id="extra"></div>
         </details>
 
-        <details class="sec fold s-tree" id="f-tree">
-          <summary><h2 data-t="items.title"></h2><span class="count" id="tree-count"></span></summary>
-          <p class="mut" data-t="items.help"></p>
-          <div class="list" id="items"></div>
-        </details>
       </div>
 
       <aside class="col-side">
@@ -157,6 +153,7 @@
     <div class="view" id="v-time">
       <h2 data-t="team.title"></h2>
       <p class="mut" id="team-rule"></p>
+      <div class="team-me" id="team-me"></div>
       <div class="slots" id="slots"></div>
       <div class="pool" id="pool" role="group" data-t-aria="team.poolAria"></div>
       <p class="mut" id="team-hint" data-t="team.full" hidden></p>

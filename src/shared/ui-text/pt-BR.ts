@@ -131,35 +131,35 @@ export const ptBR = {
     gotIt: 'Peguei',
     showMore: (n: number) => `Ver mais ${n} ${plural(n, 'dica', 'dicas')}`,
     showLess: 'Ver menos dicas',
+    /** Abertura da dica de dano: o papel que falta no time marcado, ou o papel do próprio herói. */
+    gap: { boss: 'O time não tem matador de chefe.', aoe: 'Falta dano em área no time.' },
+    focus: { boss: 'Dano em chefe:', aoe: 'Dano em área:' },
   },
 
-  /** Fila da build e "dá para comprar agora". */
+  /** Lista "Itens da build": ouro, "dá para comprar agora" e cada item. */
   queue: {
-    title: 'Fila da build',
     gold: 'Ouro agora',
     goldFromGame: 'O ouro vem do jogo.',
     /** Marca do primeiro item da fila. */
     current: 'Da vez',
     /** Marca do item que o jogador fixou no topo da fila. */
     pinned: 'Fixado',
-    pin: (item: string) => `Fixar ${item} no topo da fila`,
+    pin: (item: string) => `Fixar ${item} no topo da lista`,
     unpin: (item: string) => `Desfixar ${item}`,
     /** `place`: posição entre os fixados (1 = o primeiro da fila). */
     pinDone: (item: string, place: number) =>
-      place === 1 ? `${item} agora está no topo da fila.` : `${item} agora está em ${place}º na fila.`,
+      place === 1 ? `${item} agora está no topo da lista.` : `${item} agora está em ${place}º na lista.`,
     pinOwned: (item: string) => `${item} já está na mochila.`,
     pinLimit: (n: number) => `Dá para fixar até ${n} itens. Desfixe um antes.`,
     canClose: 'Dá para fechar agora.',
     goldShort: (gold: string) => `Com seu ouro faltam ${gold}.`,
     pieceTitle: 'Toque quando comprar ou achar esta peça',
-    haveItem: 'Já tenho este item',
     allPieces: (item: string) => `**${item}** está com todas as peças.`,
     allPiecesShop: (item: string) => `**${item}** está com todas as peças: monte na loja.`,
     built: 'Montei',
     ready: (n: number, total: number) => `Prontos ${n}/${total}:`,
-    more: (n: number) => `E mais ${n} na fila (veja em Itens da build).`,
     allDone: 'Todos os itens da lista estão prontos.',
-    empty: 'Fila vazia: todos os itens da build estão prontos.',
+    empty: 'Nada falta: todos os itens da build estão prontos.',
     /** `list` já vem com os nomes em negrito, juntos por common.list. */
     closes: (item: string, list: string, spend: string) => `Dá para fechar **${item}** agora: ${list} (${spend}).`,
     canBuy: (list: string, spend: string) => `Dá para comprar agora: ${list} (${spend}).`,
@@ -219,9 +219,8 @@ export const ptBR = {
   /** Itens da build (árvore de componentes). */
   items: {
     title: 'Itens da build',
-    help: 'Abra um item para ver a árvore de componentes. Toque em cada peça que você já tem: o painel desconta do que falta. Quando marcar uma peça montada (como Sange), as partes dela saem da mochila sozinhas. O alfinete fixa o item no topo da fila.',
+    help: 'O item da vez já vem aberto, com a árvore de peças; toque em outro para abrir. As peças que o seu ouro paga ficam em dourado. Sem o jogo ligado, toque em cada peça que você já tem: o painel desconta do que falta. O alfinete fixa o item no topo da lista.',
     total: (gold: string) => `Total ${gold}.`,
-    done: 'Pronto',
     have: 'tenho',
     recipe: (gold: string) => `+ receita ${gold}`,
   },
@@ -243,7 +242,17 @@ export const ptBR = {
     slot: (n: number) => `Vaga ${n}`,
     remove: (name: string) => `Tirar ${name} do time`,
     use: 'Usar',
+    /** Embaixo de cada papel que falta: os heróis que cobrem, do mais forte para o mais fraco. */
+    covers: 'Quem cobre:',
+    add: (name: string) => `Pôr ${name} no time`,
+    clear: (hero: string) => `Limpar o time (fica ${hero})`,
+    addMe: (hero: string) => `Pôr ${hero} no time`,
+    meMissing: (hero: string) => `${hero} não está no time: as dicas de dano não sabem o que falta.`,
+    meIn: 'As dicas de dano em O que fazer agora seguem o que falta neste time.',
   },
+
+  /** Marcas curtas dos papéis (grade de heróis). */
+  roles: { tank: 'Tanque', aoe: 'Área', boss: 'Chefe', heal: 'Cura' },
 
   /** Aba Troca Estranha. */
   perks: {
