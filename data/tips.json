@@ -69,7 +69,7 @@
                 "Watcher's Gaze"
               ]
             },
-            "text": "Próximo: **Anel do Gigante** para aguentar na frente ou **Olhar do Observador** para furar a armadura do Cogliacci."
+            "text": "Próximo: **Anel do Gigante** para aguentar na frente ou **Olhar do Observador** para tirar 8 de armadura dos chefes de ato."
           }
         ]
       },
@@ -624,7 +624,7 @@
                 "Watcher's Gaze"
               ]
             },
-            "text": "Próximo: **Olhar do Observador**, que também ajuda contra a armadura do Cogliacci."
+            "text": "Próximo: **Olhar do Observador**: tira 8 de armadura do alvo, forte nos chefes de ato."
           }
         ]
       },
@@ -778,7 +778,7 @@
                 "Watcher's Gaze"
               ]
             },
-            "text": "Próximo: **Olhar do Observador**: +25% de dano físico no alvo, ótimo contra o Cogliacci."
+            "text": "Próximo: **Olhar do Observador**: tira 8 de armadura e petrifica em cone (+25% de dano físico), forte nos chefes de ato."
           }
         ]
       },
@@ -1698,7 +1698,7 @@
                 "Watcher's Gaze"
               ]
             },
-            "text": "Próximo: **Olhar do Observador**: fura a armadura do Cogliacci."
+            "text": "Próximo: **Olhar do Observador**: tira 8 de armadura do alvo, forte nos chefes de ato."
           },
           {
             "when": {
@@ -2482,7 +2482,7 @@
                 "Watcher's Gaze"
               ]
             },
-            "text": "Próximo: **Olhar do Observador**: tira armadura e fura os 65 de armadura do Cogliacci."
+            "text": "Próximo: **Olhar do Observador**: tira 8 de armadura, forte nos chefes de ato. No Cogliacci (65 de armadura) rende pouco."
           },
           {
             "when": {
@@ -2902,7 +2902,7 @@
                 "Watcher's Gaze"
               ]
             },
-            "text": "Próximo: **Olhar do Observador**, que também ajuda contra a armadura do Cogliacci."
+            "text": "Próximo: **Olhar do Observador**: tira 8 de armadura do alvo, forte nos chefes de ato."
           }
         ]
       },

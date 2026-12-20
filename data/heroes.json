@@ -4566,7 +4566,7 @@
         },
         {
           "name": "Watcher's Gaze",
-          "note": "Antiguidade. A que mais ganha com muitas partidas: 60,3% (+12,4). Fura a armadura do Cogliacci."
+          "note": "Antiguidade. A que mais ganha com muitas partidas: 60,3% (+12,4). Tira armadura: rende mais nos chefes de ato."
         },
         {
           "name": "Slippers of the Abyss",
@@ -4684,7 +4684,7 @@
       "items": [
         {
           "name": "Watcher's Gaze",
-          "note": "Antiguidade. A que mais ganha com muitas partidas: 60,3% (+13,1). Fura a armadura do Cogliacci."
+          "note": "Antiguidade. A que mais ganha com muitas partidas: 60,3% (+13,1). Tira armadura: rende mais nos chefes de ato."
         },
         {
           "name": "Sange and Yasha",
@@ -5187,7 +5187,7 @@
           },
           {
             "name": "Watcher's Gaze",
-            "note": "Antiguidade. Petrifica em cone e +25% de dano físico recebido; fura a armadura do Cogliacci. Vitória 56,2%."
+            "note": "Antiguidade. Petrifica em cone e +25% de dano físico recebido; tira 8 de armadura do alvo. Vitória 56,2%."
           },
           {
             "name": "Satanic",

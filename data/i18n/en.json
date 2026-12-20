@@ -102,8 +102,8 @@
       "text": "Cogliacci"
     },
     "bosses.final.tips.0": {
-      "src": "6fabe704",
-      "text": "It has 65 armor: use [[i:Assault Cuirass|Assault Cuirass]], [[i:Watcher's Gaze|Watcher's Gaze]] and pure or magic damage ([[a:axe_counter_helix_dc|Counter Helix]])."
+      "src": "42394071",
+      "text": "It has 65 armor: magic and pure damage (like [[a:axe_counter_helix_dc|Counter Helix]]) hit about 3x harder than attacks. Removing armor helps little here."
     },
     "bosses.final.tips.1": {
       "src": "71ac146b",
@@ -4002,8 +4002,8 @@
       "text": "First item, the most bought among winners: win rate 55.3% (+7.7)."
     },
     "heroes.troll.items.1.note": {
-      "src": "2e8d7291",
-      "text": "Antique. The top winner with many matches: 60.3% (+12.4). Pierces Cogliacci's armor."
+      "src": "6c48347a",
+      "text": "Antique. The top winner with many matches: 60.3% (+12.4). Removes armor: worth more against act bosses."
     },
     "heroes.troll.items.2.note": {
       "src": "5c18426a",
@@ -4118,8 +4118,8 @@
       "text": "The guide gives no order by phase. [[a:ursa_fury_swipes_dc|Fury Swipes]] always: time until reset (1 to 2.5s, also against bosses), damage per attack (3 to 6) and max stacks."
     },
     "heroes.ursa.items.0.note": {
-      "src": "27d8910d",
-      "text": "Antique. The top winner with many matches: 60.3% (+13.1). Pierces Cogliacci's armor."
+      "src": "c4d1f0be",
+      "text": "Antique. The top winner with many matches: 60.3% (+13.1). Removes armor: worth more against act bosses."
     },
     "heroes.ursa.items.1.note": {
       "src": "7c98872a",
@@ -4526,8 +4526,8 @@
       "text": "Antique. Attack and spell lifesteal: without a team, it's what heals you. Win rate 58.4%."
     },
     "heroes.wr.solo.items.5.note": {
-      "src": "57906cfd",
-      "text": "Antique. Petrifies in a cone and +25% physical damage taken; pierces Cogliacci's armor. Win rate 56.2%."
+      "src": "8d5e356f",
+      "text": "Antique. Petrifies in a cone and +25% physical damage taken; removes 8 armor from the target. Win rate 56.2%."
     },
     "heroes.wr.solo.items.6.note": {
       "src": "6d277626",
@@ -4986,8 +4986,8 @@
       "text": "Next: **[[i:Trident|Trident]]**."
     },
     "tips.dazzle.3.3": {
-      "src": "6decb13f",
-      "text": "Next: **[[i:Watcher's Gaze|Watcher's Gaze]]**, which also helps against Cogliacci's armor."
+      "src": "ac0fbc2d",
+      "text": "Next: **[[i:Watcher's Gaze|Watcher's Gaze]]**: removes 8 armor from the target, strong against act bosses."
     },
     "tips.dazzle.4": {
       "src": "a0d91a42",
@@ -5114,8 +5114,8 @@
       "text": "Next: **[[i:Ballista|Ballista]]**: range and guaranteed hits. One of the items that wins the most on Hoodwink."
     },
     "tips.hood.2.3": {
-      "src": "c5858033",
-      "text": "Next: **[[i:Watcher's Gaze|Watcher's Gaze]]**: +25% physical damage on the target, great against Cogliacci."
+      "src": "cbbd820f",
+      "text": "Next: **[[i:Watcher's Gaze|Watcher's Gaze]]**: removes 8 armor and petrifies in a cone (+25% physical damage), strong against act bosses."
     },
     "tips.hood.3": {
       "src": "47c25248",
@@ -5338,8 +5338,8 @@
       "text": "Next: **[[i:Paladin Sword|Paladin Sword]]**, attack and spell lifesteal."
     },
     "tips.lc.3.2": {
-      "src": "09666df2",
-      "text": "Next: **[[i:Giant's Ring|Giant's Ring]]** to hold the front or **[[i:Watcher's Gaze|Watcher's Gaze]]** to pierce Cogliacci's armor."
+      "src": "2535925e",
+      "text": "Next: **[[i:Giant's Ring|Giant's Ring]]** to hold the front or **[[i:Watcher's Gaze|Watcher's Gaze]]** to remove 8 armor from act bosses."
     },
     "tips.lc.4": {
       "src": "9a1fe72b",
@@ -5638,8 +5638,8 @@
       "text": "Next: **[[i:Ballista|Ballista]]**, to shoot from afar."
     },
     "tips.snap.3.2": {
-      "src": "a04bdfd0",
-      "text": "Next: **[[i:Watcher's Gaze|Watcher's Gaze]]**: it pierces Cogliacci's armor."
+      "src": "ac0fbc2d",
+      "text": "Next: **[[i:Watcher's Gaze|Watcher's Gaze]]**: removes 8 armor from the target, strong against act bosses."
     },
     "tips.snap.3.3": {
       "src": "d39e6229",
@@ -5842,8 +5842,8 @@
       "text": "Next: **[[i:Trickster Cloak|Trickster Cloak]]**: armor, and the active gives you a barrier and invisibility."
     },
     "tips.solo.dazzle.2.3": {
-      "src": "6decb13f",
-      "text": "Next: **[[i:Watcher's Gaze|Watcher's Gaze]]**, which also helps against Cogliacci's armor."
+      "src": "ac0fbc2d",
+      "text": "Next: **[[i:Watcher's Gaze|Watcher's Gaze]]**: removes 8 armor from the target, strong against act bosses."
     },
     "tips.solo.dazzle.3": {
       "src": "f1dbd802",
@@ -5994,8 +5994,8 @@
       "text": "Next: **[[i:Paladin Sword|Paladin Sword]]**, attack and spell lifesteal."
     },
     "tips.solo.lc.3.2": {
-      "src": "2611a81f",
-      "text": "Next: **[[i:Watcher's Gaze|Watcher's Gaze]]**: removes armor and pierces Cogliacci's 65 armor."
+      "src": "ae13791f",
+      "text": "Next: **[[i:Watcher's Gaze|Watcher's Gaze]]**: removes 8 armor, strong against act bosses. Against Cogliacci (65 armor) it does little."
     },
     "tips.solo.lc.3.3": {
       "src": "87d7da89",

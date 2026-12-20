@@ -54,6 +54,16 @@ const ALL_ITEMS = Object.keys(R);
 const CHANGED_BY_MODE = new Set(['Buckler', 'Ring of Basilius']);
 /** Os itens mudados e as peças antigas deles (o painel ainda conta o Anel de Proteção dentro do Broquel). */
 const TOUCHED = new Set([...CHANGED_BY_MODE].flatMap((n) => closure(n)));
+
+/**
+ * Dicas do chefe final que o app corrigiu depois do painel (texto do painel -> texto do app): com 65 de armadura,
+ * tirar 8 ou 10 (Olhar do Observador, Couraça de Combate) quase não muda o dano no Cogliacci (conta de 20/12/2026);
+ * magia e dano puro, sim.
+ */
+const FINAL_TIPS_FIXED: Record<string, string> = {
+  'Tem 65 de armadura: use Couraça de Combate, Olhar do Observador e dano puro ou mágico (Contraespiral).':
+    'Tem 65 de armadura: magia e dano puro (como a Contraespiral) batem cerca de 3x mais que o ataque. Tirar armadura ajuda pouco aqui.',
+};
 const POOL = ALL_ITEMS.filter((n) => !closure(n).some((c) => TOUCHED.has(c)));
 
 /**
@@ -112,7 +122,7 @@ test('dados: receitas, nomes em português, chefes, composição e Troca Estranh
     DATA.bosses.bosses.map((b) => [b.name, b.when, b.tips]),
     B,
   );
-  assert.deepEqual(DATA.bosses.final.tips, FIN);
+  assert.deepEqual(DATA.bosses.final.tips, (FIN as string[]).map((t) => FINAL_TIPS_FIXED[t] ?? t));
   assert.deepEqual(DATA.teams.roles, RN);
   for (const [id, [name, roles]] of Object.entries(HE)) {
     if (id === 'none') continue;

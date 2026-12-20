@@ -102,8 +102,8 @@
       "text": "Cogliacci"
     },
     "bosses.final.tips.0": {
-      "src": "6fabe704",
-      "text": "Tiene 65 de armadura: usa [[i:Assault Cuirass|Assault Cuirass]], [[i:Watcher's Gaze|Watcher's Gaze]] y daño puro o mágico ([[a:axe_counter_helix_dc|Counter Helix]])."
+      "src": "42394071",
+      "text": "Tiene 65 de armadura: la magia y el daño puro (como [[a:axe_counter_helix_dc|Counter Helix]]) pegan cerca de 3x más que el ataque. Quitar armadura ayuda poco aquí."
     },
     "bosses.final.tips.1": {
       "src": "71ac146b",
@@ -4002,8 +4002,8 @@
       "text": "Primer objeto, el más comprado entre los que ganan: tasa de victoria 55,3% (+7,7)."
     },
     "heroes.troll.items.1.note": {
-      "src": "2e8d7291",
-      "text": "Antigüedad. La que más gana con muchas partidas: 60,3% (+12,4). Atraviesa la armadura de Cogliacci."
+      "src": "6c48347a",
+      "text": "Antigüedad. La que más gana con muchas partidas: 60,3% (+12,4). Quita armadura: rinde más contra los jefes de acto."
     },
     "heroes.troll.items.2.note": {
       "src": "5c18426a",
@@ -4118,8 +4118,8 @@
       "text": "La guía no da orden por fase. [[a:ursa_fury_swipes_dc|Fury Swipes]] siempre: tiempo hasta reiniciarse (1 a 2,5s, también contra jefes), daño por ataque (3 a 6) y acumulaciones máximas."
     },
     "heroes.ursa.items.0.note": {
-      "src": "27d8910d",
-      "text": "Antigüedad. La que más gana con muchas partidas: 60,3% (+13,1). Atraviesa la armadura de Cogliacci."
+      "src": "c4d1f0be",
+      "text": "Antigüedad. La que más gana con muchas partidas: 60,3% (+13,1). Quita armadura: rinde más contra los jefes de acto."
     },
     "heroes.ursa.items.1.note": {
       "src": "7c98872a",
@@ -4526,8 +4526,8 @@
       "text": "Antigüedad. Robo de vida por ataque y por hechizo: sin equipo, es lo que te cura. Victoria 58,4%."
     },
     "heroes.wr.solo.items.5.note": {
-      "src": "57906cfd",
-      "text": "Antigüedad. Petrifica en cono y +25% de daño físico recibido; atraviesa la armadura de Cogliacci. Victoria 56,2%."
+      "src": "8d5e356f",
+      "text": "Antigüedad. Petrifica en cono y +25% de daño físico recibido; quita 8 de armadura al objetivo. Victoria 56,2%."
     },
     "heroes.wr.solo.items.6.note": {
       "src": "6d277626",
@@ -4986,8 +4986,8 @@
       "text": "Siguiente: **[[i:Trident|Trident]]**."
     },
     "tips.dazzle.3.3": {
-      "src": "6decb13f",
-      "text": "Siguiente: **[[i:Watcher's Gaze|Watcher's Gaze]]**, que también ayuda contra la armadura de Cogliacci."
+      "src": "ac0fbc2d",
+      "text": "Siguiente: **[[i:Watcher's Gaze|Watcher's Gaze]]**: quita 8 de armadura al objetivo, fuerte contra los jefes de acto."
     },
     "tips.dazzle.4": {
       "src": "a0d91a42",
@@ -5114,8 +5114,8 @@
       "text": "Siguiente: **[[i:Ballista|Ballista]]**: alcance y golpe asegurado. Uno de los objetos que más ganan con Hoodwink."
     },
     "tips.hood.2.3": {
-      "src": "c5858033",
-      "text": "Siguiente: **[[i:Watcher's Gaze|Watcher's Gaze]]**: +25% de daño físico en el objetivo, excelente contra Cogliacci."
+      "src": "cbbd820f",
+      "text": "Siguiente: **[[i:Watcher's Gaze|Watcher's Gaze]]**: quita 8 de armadura y petrifica en cono (+25% de daño físico), fuerte contra los jefes de acto."
     },
     "tips.hood.3": {
       "src": "47c25248",
@@ -5338,8 +5338,8 @@
       "text": "Siguiente: **[[i:Paladin Sword|Paladin Sword]]**, robo de vida de ataque y por hechizo."
     },
     "tips.lc.3.2": {
-      "src": "09666df2",
-      "text": "Siguiente: **[[i:Giant's Ring|Giant's Ring]]** para aguantar al frente o **[[i:Watcher's Gaze|Watcher's Gaze]]** para atravesar la armadura de Cogliacci."
+      "src": "2535925e",
+      "text": "Siguiente: **[[i:Giant's Ring|Giant's Ring]]** para aguantar al frente o **[[i:Watcher's Gaze|Watcher's Gaze]]** para quitarles 8 de armadura a los jefes de acto."
     },
     "tips.lc.4": {
       "src": "9a1fe72b",
@@ -5638,8 +5638,8 @@
       "text": "Siguiente: **[[i:Ballista|Ballista]]**, para disparar de lejos."
     },
     "tips.snap.3.2": {
-      "src": "a04bdfd0",
-      "text": "Siguiente: **[[i:Watcher's Gaze|Watcher's Gaze]]**: atraviesa la armadura de Cogliacci."
+      "src": "ac0fbc2d",
+      "text": "Siguiente: **[[i:Watcher's Gaze|Watcher's Gaze]]**: quita 8 de armadura al objetivo, fuerte contra los jefes de acto."
     },
     "tips.snap.3.3": {
       "src": "d39e6229",
@@ -5842,8 +5842,8 @@
       "text": "Siguiente: **[[i:Trickster Cloak|Trickster Cloak]]**: armadura, y el activo te da barrera e invisibilidad."
     },
     "tips.solo.dazzle.2.3": {
-      "src": "6decb13f",
-      "text": "Siguiente: **[[i:Watcher's Gaze|Watcher's Gaze]]**, que también ayuda contra la armadura de Cogliacci."
+      "src": "ac0fbc2d",
+      "text": "Siguiente: **[[i:Watcher's Gaze|Watcher's Gaze]]**: quita 8 de armadura al objetivo, fuerte contra los jefes de acto."
     },
     "tips.solo.dazzle.3": {
       "src": "f1dbd802",
@@ -5994,8 +5994,8 @@
       "text": "Siguiente: **[[i:Paladin Sword|Paladin Sword]]**, robo de vida por ataque y por hechizo."
     },
     "tips.solo.lc.3.2": {
-      "src": "2611a81f",
-      "text": "Siguiente: **[[i:Watcher's Gaze|Watcher's Gaze]]**: quita armadura y atraviesa los 65 de armadura de Cogliacci."
+      "src": "ae13791f",
+      "text": "Siguiente: **[[i:Watcher's Gaze|Watcher's Gaze]]**: quita 8 de armadura, fuerte contra los jefes de acto. Contra Cogliacci (65 de armadura) rinde poco."
     },
     "tips.solo.lc.3.3": {
       "src": "87d7da89",
