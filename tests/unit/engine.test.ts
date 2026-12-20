@@ -5,6 +5,8 @@ import {
   buyNow,
   addItem,
   buildTree,
+  damageAdvice,
+  damageGaps,
   evalTips,
   findItem,
   itemRows,
@@ -21,6 +23,7 @@ import {
   shoppingList,
   splitBold,
   teamChecks,
+  teamCovers,
   togglePin,
 } from '../../src/shared/engine';
 import { DATA, pt } from '../../src/shared/data';
@@ -314,4 +317,51 @@ test('no Circo o Broquel e o Anel de Basílio não têm receita: o painel nunca 
   const plan = buyNow('Assault Cuirass', { 'Ring of Protection': 1 }, 1161);
   assert.ok(plan.buy.every((e) => e.kind !== 'recipe' || e.name === 'Assault Cuirass'), JSON.stringify(plan.buy));
   assert.ok(plan.buy.some((e) => e.name === 'Buckler'), 'compra o Broquel inteiro');
+});
+
+test('dano: sem o herói do jogador no time marcado, nada falta e a dica é do papel dele', () => {
+  assert.deepEqual(damageGaps(['lc', 'none', 'none', 'none'], 'hood'), [], 'time sem a Hoodwink não diz nada desta partida');
+  const advice = damageAdvice('hood', ['lc', 'none', 'none', 'none']);
+  assert.ok(advice, 'a Hoodwink tem dica de dano');
+  assert.equal(advice.gap, false);
+  const roles = DATA.teams.heroes.hood!.roles;
+  assert.equal(advice.role, roles.includes('boss') ? 'boss' : roles.includes('aoe') ? 'aoe' : 'boss', 'o papel de dano do próprio herói');
+});
+
+test('dano: o que falta no time manda na dica (chefe antes de área)', () => {
+  const tankOnly = Object.keys(DATA.teams.heroes).find((id) => DATA.teams.heroes[id]!.roles.join() === 'tank')!;
+  // Só o seu herói (de cura) e um tanque: faltam chefe e área; a dica é de chefe.
+  const healer = Object.keys(DATA.teams.heroes).find((id) => DATA.teams.heroes[id]!.roles.join() === 'heal')!;
+  const team = [healer, tankOnly, 'none', 'none'];
+  assert.deepEqual(damageGaps(team, healer), ['boss', 'aoe']);
+  assert.deepEqual(damageAdvice(healer, team), { role: 'boss', text: DATA.tips.damage![healer]!.boss, gap: true });
+  // Com dois de área e um matador de chefe, nada de dano falta: volta ao papel do herói.
+  const aoe = Object.keys(DATA.teams.heroes).filter((id) => DATA.teams.heroes[id]!.roles.includes('aoe') && !DATA.teams.heroes[id]!.roles.includes('boss'));
+  const boss = Object.keys(DATA.teams.heroes).find((id) => DATA.teams.heroes[id]!.roles.join() === 'boss')!;
+  const full = [healer, aoe[0]!, aoe[1]!, boss];
+  assert.deepEqual(damageGaps(full, healer), []);
+  assert.equal(damageAdvice(healer, full)!.gap, false);
+  // Falta só área: a dica é de área.
+  const noAoe = [boss, tankOnly, healer, 'none'];
+  assert.deepEqual(damageGaps(noAoe, boss), ['aoe']);
+  assert.equal(damageAdvice(boss, noAoe)!.role, 'aoe');
+});
+
+test('dano: a dica entra logo depois da primeira dica do herói, nas duas builds', () => {
+  for (const kind of ['team', 'solo'] as const) {
+    const tips = evalTips('hood', kind, emptyRun(), ['hood', 'none', 'none', 'none']);
+    const at = tips.findIndex((t) => t.damage);
+    assert.equal(at, 1, `${kind}: depois da primeira dica`);
+    assert.equal(tips.filter((t) => t.damage).length, 1, `${kind}: uma dica de dano só`);
+  }
+});
+
+test('composição: quem cobre o que falta vem do mais forte para o mais fraco, sem quem já está no time', () => {
+  const covers = teamCovers(['lc', 'none', 'none', 'none'], 'boss', 31);
+  assert.ok(covers.length >= 3);
+  assert.ok(!covers.includes('lc'), 'quem já está no time não aparece');
+  for (const id of covers) assert.ok(DATA.teams.heroes[id]!.roles.includes('boss'), `${id} cobre chefe`);
+  const strength = covers.map((id) => DATA.teams.heroes[id]!.strength ?? 0);
+  assert.deepEqual(strength, [...strength].sort((a, b) => b - a), 'do mais forte para o mais fraco');
+  assert.equal(teamCovers([], 'aoe').length, 5, 'até 5 por papel');
 });

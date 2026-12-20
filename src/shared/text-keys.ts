@@ -78,6 +78,10 @@ export function collectTexts(d: TextSources): TextSlot[] {
   };
   for (const [id, entries] of Object.entries(isObj(tips.heroes) ? tips.heroes : {})) tipList(`tips.${id}`, entries);
   for (const [id, entries] of Object.entries(isObj(tips.solo) ? tips.solo : {})) tipList(`tips.solo.${id}`, entries);
+  // Dano em chefe e em área de cada herói.
+  for (const [id, d] of Object.entries(isObj(tips.damage) ? tips.damage : {})) {
+    for (const role of ['boss', 'aoe']) field(`tips.damage.${id}.${role}`, d, role);
+  }
   tipList('tips.general', tips.general);
 
   // teams.json: regra, nota, papéis e notas das composições testadas.

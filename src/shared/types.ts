@@ -83,6 +83,8 @@ export interface BossesFile {
 export interface TeamHero {
   name: string;
   roles: string[];
+  /** Força no dotacounterpick (pontos acima ou abaixo da média): ordena quem cobre o que falta no time. */
+  strength?: number;
   /** Com quem o herói mais ganha (id e vitória do time, em %). */
   partners?: { id: string; winRate: number }[];
 }
@@ -155,10 +157,17 @@ export interface TipGroup {
 
 export type TipEntry = Tip | TipGroup;
 
+/** Papéis de dano: matar chefe e dano em área. */
+export type DamageRole = 'boss' | 'aoe';
+
+export type DamageText = Partial<Record<DamageRole, string>>;
+
 export interface TipsFile {
   heroes: Record<string, TipEntry[]>;
   /** Dicas da build "Forte sozinho" (herói sem elas usa as do time: a build dele muda pouco). */
   solo?: Record<string, TipEntry[]>;
+  /** Como cada herói dá mais dano em chefe e em área (vale para as duas builds). */
+  damage?: Record<string, DamageText>;
   general: TipEntry[];
 }
 

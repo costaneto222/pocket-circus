@@ -3,7 +3,7 @@
  * Engrenagens, composição e busca. Tudo função pura sobre os dados de data/.
  */
 import { allSouvenirs, DATA, heroBuild, heroTips, pt } from './data';
-import type { BuildKind, HeroRun, Inv, Tip, TipCondition, TipEntry } from './types';
+import type { BuildKind, DamageRole, HeroRun, Inv, Tip, TipCondition, TipEntry } from './types';
 import { ptBR, type UiText } from './ui-text/pt-BR';
 
 const R = DATA.recipes;
@@ -308,6 +308,8 @@ export interface TipOut {
   warn: boolean;
   /** Lembrança que a dica manda buscar (vira o botão "Peguei"). */
   mark?: string;
+  /** Dica de dano: o papel e se ele falta no time (a tela escreve a abertura). */
+  damage?: { role: DamageRole; gap: boolean };
 }
 
 function resolveTips(entries: TipEntry[], run: HeroRun, extras: number, out: TipOut[]): void {
@@ -326,13 +328,54 @@ function resolveTips(entries: TipEntry[], run: HeroRun, extras: number, out: Tip
   }
 }
 
-/** Lista "O que fazer agora" para o herói, a build e a run. */
-export function evalTips(heroId: string, kind: BuildKind, run: HeroRun): TipOut[] {
+/**
+ * Lista "O que fazer agora" para o herói, a build e a run. A dica de dano (pelo que falta no time marcado, ou
+ * pelo papel do herói) entra logo depois da primeira dica do herói, para aparecer também no modo compacto.
+ */
+export function evalTips(heroId: string, kind: BuildKind, run: HeroRun, team: string[] = []): TipOut[] {
   const extras = extrasCount(heroId, kind, run);
   const out: TipOut[] = [];
   resolveTips(heroTips(heroId, kind), run, extras, out);
+  const advice = damageAdvice(heroId, team);
+  if (advice) {
+    out.splice(Math.min(1, out.length), 0, { text: advice.text, warn: false, damage: { role: advice.role, gap: advice.gap } });
+  }
   resolveTips(DATA.tips.general, run, extras, out);
   return out;
+}
+
+/** Os papéis de dano, na ordem de prioridade (chefe primeiro: é o que decide a run). */
+export const DAMAGE_ROLES: readonly DamageRole[] = ['boss', 'aoe'];
+
+/**
+ * Papéis de dano que faltam no time marcado. Só conta com o herói do jogador no time: sem ele, o time marcado
+ * é de outra partida (ou o padrão) e não diz nada sobre esta.
+ */
+export function damageGaps(team: string[], heroId: string): DamageRole[] {
+  if (!team.includes(heroId)) return [];
+  const missing = new Set(teamChecks(team).filter((c) => !c.ok).map((c) => c.role));
+  return DAMAGE_ROLES.filter((role) => missing.has(role));
+}
+
+export interface DamageAdvice {
+  role: DamageRole;
+  text: string;
+  /** O papel falta no time marcado (senão é o papel do próprio herói). */
+  gap: boolean;
+}
+
+/**
+ * A dica de dano do herói: o papel que falta no time (chefe antes de área), ou, com o time completo ou sem o
+ * herói nele, o papel de dano do próprio herói (chefe se ele não tem nenhum dos dois).
+ */
+export function damageAdvice(heroId: string, team: string[]): DamageAdvice | undefined {
+  const d = DATA.tips.damage?.[heroId];
+  if (!d) return undefined;
+  const gap = damageGaps(team, heroId).find((role) => d[role]);
+  if (gap) return { role: gap, text: d[gap]!, gap: true };
+  const roles = DATA.teams.heroes[heroId]?.roles ?? [];
+  const own = DAMAGE_ROLES.find((role) => roles.includes(role) && d[role]) ?? DAMAGE_ROLES.find((role) => d[role]);
+  return own ? { role: own, text: d[own]!, gap: false } : undefined;
 }
 
 /** Separa "**negrito**" do texto comum, para montar a tela sem HTML solto. */
@@ -438,6 +481,18 @@ export interface TeamCheck {
   count: number;
   min: number;
   ok: boolean;
+}
+
+/**
+ * Heróis que cobrem o papel e ainda não estão no time, do mais forte para o mais fraco (força do
+ * dotacounterpick; empate, ordem alfabética).
+ */
+export function teamCovers(team: string[], role: string, limit = 5): string[] {
+  const heroes = DATA.teams.heroes;
+  return Object.keys(heroes)
+    .filter((id) => !team.includes(id) && heroes[id]!.roles.includes(role))
+    .sort((a, b) => (heroes[b]!.strength ?? 0) - (heroes[a]!.strength ?? 0) || heroes[a]!.name.localeCompare(heroes[b]!.name))
+    .slice(0, limit);
 }
 
 export function teamChecks(team: string[]): TeamCheck[] {
