@@ -4,13 +4,13 @@
 <p align="center"><a href="README.md">English</a> · <a href="README.pt-BR.md">Português</a> · Español · <a href="README.ru.md">Русский</a></p>
 <p align="center"><a href="https://costaneto222.github.io/pocket-circus/es/">Sitio web</a> · <a href="https://github.com/costaneto222/pocket-circus/releases/latest">Descargar</a> · <a href="#apoya-el-proyecto">Donar</a></p>
 
-<p align="center"><a href="https://costaneto222.github.io/pocket-circus/es/guide/"><img src="site/src/assets/guide/game-shop.jpg" width="800" alt="Pocket Circus encima de la tienda de Dota 2: consejos para el héroe y el acto, y la cola de la build con lo que el oro puede comprar ahora"></a></p>
+<p align="center"><a href="https://costaneto222.github.io/pocket-circus/es/guide/"><img src="site/src/assets/guide/game-shop.jpg" width="800" alt="Pocket Circus encima de la tienda de Dota 2: consejos para el héroe y el acto, y los objetos de la build con lo que el oro puede comprar ahora"></a></p>
 <p align="center"><b><a href="https://costaneto222.github.io/pocket-circus/es/guide/">Guía paso a paso con imágenes</a></b>: instálalo en unos 2 minutos y entiende cada parte del panel.</p>
 
 Una ventana pequeña que se queda **encima de Dota 2** mientras juegas la Calle de la Locura (en España, Circo de la
-Locura) y te dice qué hacer ahora: consejos para tu héroe y el acto, la cola de objetos de tu build, lo que puedes
-comprar con tu oro, tu próximo punto de habilidad, la composición del equipo y una guía rápida de los jefes. Incluye
-los 31 héroes del modo.
+Locura) y te dice qué hacer ahora: consejos para tu héroe y el acto, cómo hacer más daño a jefes y en área, los
+objetos de tu build con las piezas de cada uno, lo que puedes comprar con tu oro, tu próximo punto de habilidad, la
+composición del equipo y una guía rápida de los jefes. Incluye los 31 héroes del modo.
 
 Hecho para quienes solo pueden jugar una o dos partidas por semana y aun así quieren aprender rápido y divertirse.
 
@@ -70,20 +70,31 @@ muestra, oculta, cambia de modo y cierra la app.
   si se equivoca).
 - **Dos builds por héroe**: **Fuerte solo** (la que se abre) hace a tu héroe lo más fuerte posible en daño y
   supervivencia, sin contar con el equipo; **Para el equipo** es la build de las tasas de victoria, que cuenta con
-  un equipo que aprovecha auras y ayudas. Una línea debajo de la elección dice qué cambia en ese héroe. La cola, los
-  consejos, el orden de habilidades y el Intercambio extraño siguen la build elegida.
+  un equipo que aprovecha auras y ayudas. Una línea debajo de la elección dice qué cambia en ese héroe. La lista de
+  objetos, los consejos, el orden de habilidades y el Intercambio extraño siguen la build elegida.
 - **Qué hacer ahora**: los consejos cambian según el acto, los recuerdos que marcaste y los objetos de tu
   inventario. Los urgentes, en rojo. Con los datos del juego, el primer consejo es tu **próximo punto de habilidad**.
-- **Cola de la build**: los objetos en orden, empezando por el actual, cuánto oro falta y lo que **puedes comprar
-  ahora mismo**. Cada objeto y cada recuerdo lleva **su icono del juego**, para encontrarlo en la tienda de un vistazo.
-- **Fijar un objeto** arriba de la cola cuando quieres hacerlo antes; los fijados siguen el orden en que los fijaste.
-  La búsqueda encuentra cualquier objeto que la app conoce, aunque no esté en tu build, y también lo fija. El
-  objeto fijado sale solo de la cola cuando está listo.
-- **Oro** y **búsqueda de objetos o recuerdos**.
+- **Daño a jefes y en área**: cada héroe tiene un consejo para hacer el mayor daño posible a los jefes y otro de
+  daño en área (limpiar las oleadas). Uno de ellos aparece justo después del primer consejo del héroe: el que le
+  falta al equipo marcado en la pestaña Composición o, si no falta nada, el del rol de tu héroe. Contra Cogliacci,
+  un consejo te recuerda que la magia y el daño puro pegan unas 3 veces más que los ataques (tiene 65 de armadura).
+- **Objetos de la build**: una sola lista, igual en los dos modos, con toda la build en orden. Arriba, **Oro
+  ahora** y el cuadro **Puedes comprar ahora**. El objeto que toca viene abierto, con el porqué, su costo total y su
+  árbol de piezas; las piezas y recetas que tu oro paga se ven en dorado. Los demás muestran cuánto falta (en % y
+  en oro); toca uno para abrir su árbol. Los listos quedan en una línea al final. Cada objeto y cada recuerdo lleva
+  **su icono del juego**, para encontrarlo en la tienda de un vistazo.
+- **Fijar un objeto** arriba de la lista cuando quieres hacerlo antes; los fijados siguen el orden en que los
+  fijaste. La búsqueda encuentra cualquier objeto que la app conoce, aunque no esté en tu build, y también lo fija.
+  El objeto fijado sale solo de arriba de la lista cuando está listo.
+- **Búsqueda de objetos o recuerdos**.
 - **Nueva partida** reinicia solo el héroe actual, con 10 segundos para **Deshacer**.
 
 **Modo completo** (una ventana grande para estudiar entre partidas): partida actual, composición del equipo, mejoras
-entre partidas (cómo debería quedar el árbol de mejoras para tu héroe y los puntos que tienes) y jefes.
+entre partidas (cómo debería quedar el árbol de mejoras para tu héroe y los puntos que tienes) y jefes. En
+**Composición**, marca tu equipo (el juego no envía los héroes de tus compañeros): debajo de cada rol que falta, la
+app muestra los héroes que lo cubren, del más fuerte al más débil, y con un toque los pones en el equipo. Ese equipo
+es el que elige el consejo de daño. En la cuadrícula de héroes, cada uno muestra sus roles (Jefe, Área, Tanque,
+Cura), con los que le faltan al equipo en dorado.
 
 Arrastra la ventana por la barra roja de arriba y cambia su tamaño desde los bordes. El engranaje abre las opciones:
 opacidad del fondo, dejar pasar los clics, foco, autocompletado, grabar lo que envía el juego, idioma, ayuda y un

@@ -4,12 +4,13 @@
 <p align="center"><a href="README.md">English</a> · Português · <a href="README.es.md">Español</a> · <a href="README.ru.md">Русский</a></p>
 <p align="center"><a href="https://costaneto222.github.io/pocket-circus/pt-br/">Site</a> · <a href="https://github.com/costaneto222/pocket-circus/releases/latest">Baixar</a> · <a href="#apoie-o-projeto">Doar</a></p>
 
-<p align="center"><a href="https://costaneto222.github.io/pocket-circus/pt-br/guide/"><img src="site/src/assets/guide/game-shop.jpg" width="800" alt="Pocket Circus por cima da loja do Dota 2: dicas para o herói e o ato, e a fila da build com o que o ouro compra agora"></a></p>
+<p align="center"><a href="https://costaneto222.github.io/pocket-circus/pt-br/guide/"><img src="site/src/assets/guide/game-shop.jpg" width="800" alt="Pocket Circus por cima da loja do Dota 2: dicas para o herói e o ato, e os itens da build com o que o ouro compra agora"></a></p>
 <p align="center"><b><a href="https://costaneto222.github.io/pocket-circus/pt-br/guide/">Guia passo a passo com imagens</a></b>: instale em uns 2 minutos e entenda cada parte do painel.</p>
 
 Uma janelinha que fica **por cima do Dota 2** enquanto você joga o Circo da Loucura (Midway of Madness) e diz o
-que fazer agora: dicas para o seu herói e o ato, a fila de itens da build, o que dá para comprar com o seu ouro,
-a próxima habilidade, a composição do time e a cola dos chefes. Vale para os 31 heróis do modo.
+que fazer agora: dicas para o seu herói e o ato, como dar mais dano em chefe e em área, os itens da build com as
+peças de cada um, o que dá para comprar com o seu ouro, a próxima habilidade, a composição do time e a cola dos
+chefes. Vale para os 31 heróis do modo.
 
 Feito para quem só tem tempo para uma ou duas partidas por semana e quer aprender rápido e se divertir.
 
@@ -67,20 +68,30 @@ esconde, troca o modo e fecha o app.
   certo se errar).
 - **Duas builds por herói**: **Forte sozinho** (a que abre) deixa o seu herói o mais forte possível em dano e
   sobrevivência, sem contar com o time; **Para o time** é a build dos números de vitória, que conta com um time que
-  aproveita auras e ajudas. Uma linha embaixo da escolha diz o que muda naquele herói. A fila, as dicas, a ordem
-  de habilidades e a Troca Estranha seguem a build escolhida.
+  aproveita auras e ajudas. Uma linha embaixo da escolha diz o que muda naquele herói. A lista de itens, as dicas,
+  a ordem de habilidades e a Troca Estranha seguem a build escolhida.
 - **O que fazer agora**: as dicas mudam conforme o ato, as lembranças marcadas e os itens da mochila. Em
   vermelho, o que é urgente. A primeira dica, com os dados do jogo, é o **próximo ponto de habilidade**.
-- **Fila da build**: os itens na ordem, começando pelo da vez, com quanto ouro falta e o que **dá para comprar
-  agora**. Cada item e cada lembrança aparece com **o ícone do jogo**, para você achar na loja de bate-pronto.
-- **Fixar um item** no topo da fila quando você quer fazer ele antes; os fixados seguem a ordem em que você fixou.
-  A busca acha qualquer item que o app conhece, mesmo fora da build, e fixa também. O item fixado sai da fila
-  sozinho quando fica pronto.
-- **Ouro agora** e **Buscar item ou lembrança** (aceita nome em português ou inglês, sem acento).
+- **Dano em chefe e em área**: cada herói tem uma dica de como dar mais dano nos chefes e outra de dano em área
+  (limpar as ondas). Uma delas aparece logo depois da primeira dica do herói: a do que falta no time marcado na
+  aba Composição ou, se não falta nada, a do papel do seu herói. No Cogliacci, uma dica lembra que magia e dano
+  puro batem cerca de 3x mais que ataque (ele tem 65 de armadura).
+- **Itens da build**: uma lista só, igual nos dois modos, com a build inteira na ordem. No alto, **Ouro agora** e
+  o quadro **Dá para comprar agora**. O item da vez vem aberto, com o porquê, o custo total e a árvore de peças; as
+  peças e receitas que o seu ouro paga ficam em dourado. Os outros mostram quanto falta (em % e em ouro); toque
+  para abrir a árvore. Os prontos ficam numa linha no fim. Cada item e cada lembrança aparece com **o ícone do
+  jogo**, para você achar na loja de bate-pronto.
+- **Fixar um item** no topo da lista quando você quer fazer ele antes; os fixados seguem a ordem em que você
+  fixou. A busca acha qualquer item que o app conhece, mesmo fora da build, e fixa também. O item fixado sai do
+  topo sozinho quando fica pronto.
+- **Buscar item ou lembrança** (aceita nome em português ou inglês, sem acento).
 - **Nova run** zera só o herói atual, com 10 segundos para **Desfazer**.
 
 **Modo completo** (janela grande, para estudar entre partidas): run atual, composição, Troca Estranha
-(como a árvore de melhorias deve ficar para o seu herói e os pontos que você tem) e chefes.
+(como a árvore de melhorias deve ficar para o seu herói e os pontos que você tem) e chefes. Na **Composição**,
+marque o time (o jogo não envia os heróis dos colegas): embaixo de cada papel que falta, o app lista os heróis que
+cobrem, do mais forte para o mais fraco, e um toque põe no time. É esse time que escolhe a dica de dano. Na grade
+de heróis, cada um mostra os papéis dele (Chefe, Área, Tanque, Cura), com os que faltam no time em dourado.
 
 Arraste a janela pela barra vermelha do topo e redimensione pelas bordas. A engrenagem abre as opções:
 opacidade do fundo, clique atravessa, foco, preencher sozinho, gravação do que o jogo envia, idioma, ajuda e um link

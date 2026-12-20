@@ -4,12 +4,13 @@
 <p align="center">English · <a href="README.pt-BR.md">Português</a> · <a href="README.es.md">Español</a> · <a href="README.ru.md">Русский</a></p>
 <p align="center"><a href="https://costaneto222.github.io/pocket-circus/">Website</a> · <a href="https://github.com/costaneto222/pocket-circus/releases/latest">Download</a> · <a href="#support-the-project">Donate</a></p>
 
-<p align="center"><a href="https://costaneto222.github.io/pocket-circus/guide/"><img src="site/src/assets/guide/game-shop.jpg" width="800" alt="Pocket Circus on top of the Dota 2 shop: tips for the hero and act, and the build queue with what the gold can buy now"></a></p>
+<p align="center"><a href="https://costaneto222.github.io/pocket-circus/guide/"><img src="site/src/assets/guide/game-shop.jpg" width="800" alt="Pocket Circus on top of the Dota 2 shop: tips for the hero and act, and the build items with what the gold can buy now"></a></p>
 <p align="center"><b><a href="https://costaneto222.github.io/pocket-circus/guide/">Step-by-step guide with screenshots</a></b>: install it in about 2 minutes and learn every part of the panel.</p>
 
 A small window that sits **on top of Dota 2** while you play Midway of Madness and tells you what to do now: tips
-for your hero and act, the item queue of your build, what your gold can buy, your next skill point, team
-composition and a bosses cheat sheet. All 31 heroes of the mode.
+for your hero and act, how to deal more boss and area damage, the items of your build with the pieces of each one,
+what your gold can buy, your next skill point, team composition and a bosses cheat sheet. All 31 heroes of the
+mode.
 
 Made for people who only get to play one or two matches a week and still want to learn fast and have fun.
 
@@ -66,20 +67,30 @@ switches mode and closes the app.
   it is wrong).
 - **Two builds per hero**: **Solo power** (the default) makes your own hero as strong as possible in damage and
   survival, without counting on the team; **Team play** is the build from the win rates, which counts on teammates
-  who make use of auras and support. One line under the switch says what changes for that hero. The queue, tips,
-  skill order and Strange Exchange follow the build you pick.
+  who make use of auras and support. One line under the switch says what changes for that hero. The item list,
+  tips, skill order and Strange Exchange follow the build you pick.
 - **What to do now**: tips change with the act, the souvenirs you marked and the items in your bag. Urgent ones
   in red. With game data, the first tip is your **next skill point**.
-- **Build queue**: items in order, starting with the current one, how much gold is missing and what you **can
-  buy right now**. Every item and souvenir shows **its icon from the game**, so you spot it in the shop at a glance.
-- **Pin an item** to the top of the queue when you want to build it first; pinned items go in the order you pin
+- **Boss and area damage**: each hero has a tip on dealing the most damage to bosses and one on area damage
+  (clearing waves). One of them shows right after the hero's first tip: the one your team (marked on the Team tab) is
+  missing or, if nothing is missing, the one for your hero's role. On Cogliacci, a tip reminds you that magic and
+  pure damage hit about 3x harder than attacks (he has 65 armor).
+- **Build items**: a single list, the same in both modes, with the whole build in order. At the top, **Gold now**
+  and the **You can buy now** box. The next item comes open with why you buy it, its total cost and its tree of
+  pieces; pieces and recipes your gold can pay for are in gold. The others show how much is missing (in % and
+  gold); tap one to open its tree. Ready items go into one line at the end. Every item and souvenir shows **its
+  icon from the game**, so you spot it in the shop at a glance.
+- **Pin an item** to the top of the list when you want to build it first; pinned items go in the order you pin
   them. The search finds any item the app knows, even outside your build, and pins it too. A pinned item leaves
-  the queue on its own once it is built.
-- **Gold** and **item or souvenir search**.
+  the top on its own once it is built.
+- **Item or souvenir search**.
 - **New run** resets only the current hero, with 10 seconds to **Undo**.
 
 **Full mode** (a large window to study between matches): current run, team composition, between-runs upgrades
-(how the upgrade tree should look for your hero and the points you have) and bosses.
+(how the upgrade tree should look for your hero and the points you have) and bosses. On the **Team** tab, mark
+your team (the game does not send your teammates' heroes): under each role it is missing, the app lists the heroes
+who cover it, strongest first, and one tap adds them. That team is what picks the damage tip. In the hero grid,
+each hero shows its roles (Boss, Area, Tank, Heal), with the ones your team is missing in gold.
 
 Drag the window by the red bar at the top and resize it from the edges. The gear opens the options: background
 opacity, click-through, focus, auto-fill, recording what the game sends, language, help and a link to support the

@@ -21,7 +21,7 @@ outro programa.
   integração está instalada (o app lê `gsi.json`, nunca cria; quem cria é o instalador, se o jogador aceitar) e com "Preencher sozinho" (ligado por padrão) ou
   "Gravar o que o jogo envia" (desligado por padrão) ligado. Nunca liga para fora. O texto do chat nunca é
   guardado. O teste de segurança descreve e trava essa exceção.
-- Estado (0.11.0): **preenchimento automático pronto** (herói, ouro, itens, ato por palpite, partida nova,
+- Estado (0.12.0): **preenchimento automático pronto** (herói, ouro, itens, ato por palpite, partida nova,
   próxima habilidade, fila da build e "dá para comprar agora"), **os 31 heróis do modo** com build, dicas e
   parceiros (pesquisa de 16/12/2026), o app **em 4 línguas** (pt-BR, en, es, ru; segue o Windows ou o menu
   "Idioma"), **o ícone do jogo ao lado de cada item e lembrança**, **itens fixados no topo da fila** (também
@@ -29,6 +29,11 @@ outro programa.
   sozinho" (dano e sobrevivência do próprio herói, sem contar com o time; o app abre nela, decisão do Costa em
   17/12/2026) e "Para o time" (a dos números de vitória). Decisões em `docs/kickoff-fase-3.md` e `docs/kickoff-fase-4.md`.
   Venomancer: as duas builds seguem os números do dotacounterpick em tudo (decisão do Costa em 17/12/2026).
+- 0.12.0 (pedidos do Costa em 20/12/2026): **uma lista só de itens** ("Itens da build", nos dois modos: o item da
+  vez abre com a árvore de peças, as peças que o ouro paga ficam em dourado, os prontos viram uma linha no fim) e
+  **dicas de dano em chefe e em área** para os 31 heróis: a dica muda com o que falta no time marcado na
+  Composição, que também mostra quem cobre cada papel que falta (do mais forte para o mais fraco) e marca os
+  papéis na grade de heróis. A loja do mercador ficou para depois: o jogo não envia o que ela oferece.
 - Aviso de versão nova **sem internet** (`src/shared/update.ts`): o app guarda o dia da montagem
   (`scripts/build.mjs`, `CIRCO_BUILT_ON`); a partir de 4 dias, o modo completo mostra uma barra na base com "Ver
   versões" e "Depois" (volta 4 dias depois; o Costa pediu de 3 a 5). "Procurar versão nova" fica na bandeja (na
@@ -58,6 +63,9 @@ outro programa.
   `heroBuild` (`src/shared/data.ts`) junta as duas; tudo no motor recebe a build (`state.build`). A mesma
   lembrança tem o mesmo id nas duas (a linha "pule estas" diferente vira `skip-solo`). Pesquisa e junção:
   `npm run heroes -- solo <pasta>` (passo 4b da skill `dota-patch-update`, `solo-research.md`).
+- Dicas de dano: `tips.json` `damage` (`boss` e `aoe` por herói) e, em `teams.json`, papéis e força (`strength`,
+  o número do dotacounterpick). `damageAdvice`, `damageGaps` e `teamCovers` em `engine.ts`. Pesquisa e junção:
+  `npm run heroes -- damage <pasta>` (passo 4d da skill, `damage-research.md`).
   `recipes.json` segue o jogo onde o modo difere do painel original (Broquel e Anel de Basílio sem receita).
 - Planejador da Troca Estranha (aba do modo completo): `treePlan` em `engine.ts` segue a ordem de compra de
   `perks.json` (`plan`: ❤ Adicional, Poder, Sobrevivência e Loja, depois as 3 linhas do herói em `heroes.json`
@@ -78,9 +86,9 @@ outro programa.
   (`scripts/mode/kv3.mjs` + `tree.mjs`). Os ícones saem das texturas do jogo (`scripts/mode/vtex.mjs` +
   `icons.mjs`) para `assets/items/*.png`: arte da Valve, fora da licença MIT (`assets/items/NOTICE.md`); o app
   só mostra os PNGs embutidos. Patch novo: skill `dota-patch-update`.
-- `scripts/hero-data.mjs`: `npm run heroes -- ref | merge | solo <pasta>`, o material e a junção da pesquisa
-  das builds (roteiro e instruções dos ajudantes na skill `dota-patch-update`, `hero-research.md` e
-  `solo-research.md`).
+- `scripts/hero-data.mjs`: `npm run heroes -- ref | merge | solo | damage <pasta>`, o material e a junção da pesquisa
+  das builds (roteiro e instruções dos ajudantes na skill `dota-patch-update`, `hero-research.md`,
+  `solo-research.md` e `damage-research.md`).
 - `tests/fixtures/legacy-data/`: heróis, dicas e times como saíram do painel original, só para o teste de
   migração provar que o motor faz as mesmas contas.
 - `tests/fixtures/circo-run.json`: a partida real de 16/12/2026, reduzida (sem chat, nomes nem IDs).
