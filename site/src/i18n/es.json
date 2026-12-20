@@ -22,9 +22,10 @@
   "what.title": "Qué muestra",
   "what.items": [
     "**Qué hacer ahora:** consejos que cambian según tu héroe, el acto, los recuerdos que elegiste y los objetos de tu inventario. Los urgentes, en rojo.",
-    "**Tu build, en orden:** el siguiente objeto que debes comprar, cuánto oro te falta y lo que puedes comprar ahora mismo con el oro que tienes. Elige **Fuerte solo**, que hace a tu héroe lo más fuerte posible sin contar con el equipo, o **Para el equipo**.",
+    "**Más daño a jefes y en área:** cada héroe tiene un consejo para pegarles más fuerte a los jefes y otro para limpiar las oleadas. El panel te muestra el que le falta al equipo que marcaste.",
+    "**Toda tu build, en orden:** el siguiente objeto ya abierto con sus piezas, cuánto oro te falta y lo que puedes comprar ahora mismo con el oro que tienes. Elige **Fuerte solo**, que hace a tu héroe lo más fuerte posible sin contar con el equipo, o **Para el equipo**.",
     "**Próximo punto de habilidad**, siguiendo la build de tu héroe.",
-    "**Composición del equipo:** los mejores compañeros para tu héroe.",
+    "**Composición del equipo:** los mejores compañeros para tu héroe y, para cada rol que le falta al equipo, quién lo cubre, del más fuerte al más débil.",
     "**Árbol de mejoras para tu héroe:** dile cuántos puntos tienes y te muestra cómo debería quedar el árbol entre partidas, con la siguiente meta. Y una guía rápida de los jefes.",
     "**Se completa solo:** con la integración oficial de Dota activada, el héroe, el oro, los objetos y el acto llegan directo del juego."
   ],
@@ -132,7 +133,7 @@
   "guide.facts.time.text": "Descargar, instalar, una opción en Steam y un ajuste en Dota.",
   "guide.facts.safe.title": "No toca el juego",
   "guide.facts.safe.text": "No lee la memoria ni cambia archivos del juego. Es solo una ventana encima.",
-  "guide.top.alt": "Dota 2 con la tienda abierta y el panel de Pocket Circus a la derecha, con consejos y la cola de la build",
+  "guide.top.alt": "Dota 2 con la tienda abierta y el panel de Pocket Circus a la derecha, con consejos y los objetos de la build",
   "guide.top.caption": "El panel a la derecha, encima de la tienda de Dota: consejos para tu héroe y el acto, y tu build con lo que tu oro puede comprar ahora mismo.",
   "guide.top.start": "Empezar el paso a paso",
   "guide.video.title": "Míralo en 2 minutos",
@@ -146,9 +147,9 @@
   "guide.looks.match.alt": "Una partida de la Calle de la Locura con el panel compacto a la izquierda y el héroe en el mapa",
   "guide.looks.match.title": "Durante la partida.",
   "guide.looks.match.text": "El panel compacto se queda a un lado y deja libre la pelea. El primer consejo es tu próximo punto de habilidad. Oculta el panel cuando quieras con Ctrl+Shift+O.",
-  "guide.looks.shop.alt": "La tienda abierta con el panel a la derecha mostrando la cola de la build",
+  "guide.looks.shop.alt": "La tienda abierta con el panel a la derecha mostrando los objetos de la build",
   "guide.looks.shop.title": "En la tienda.",
-  "guide.looks.shop.text": "Junto a la tienda, la cola de la build muestra el siguiente objeto, el oro que te falta y lo que puedes comprar ahora mismo.",
+  "guide.looks.shop.text": "Junto a la tienda, la lista de objetos de la build muestra el siguiente objeto, el oro que te falta y lo que puedes comprar ahora mismo.",
   "guide.looks.upgrades.alt": "La pantalla de mejoras del juego con la ventana grande de Pocket Circus en la pestaña Intercambio extraño",
   "guide.looks.upgrades.title": "Entre partidas.",
   "guide.looks.upgrades.text": "El modo completo, en la pestaña Intercambio extraño, encima de la pantalla de mejoras del juego: cómo dejar el árbol para tu héroe.",
@@ -209,32 +210,34 @@
   "guide.panel.top.items": [
     "**La barra roja.** Arrástrala para mover el panel. A la derecha: el engranaje (opciones), las flechas (modo completo) y la raya (ocultar).",
     "**La línea de estado** dice qué está llegando del juego. En la partida: **Del juego:** tu héroe, oro y objetos. Si dice otra cosa, mira [Problemas y soluciones](#problems).",
-    "**Héroe y acto.** Con el autocompletado, el héroe se elige solo. Los botones de acto (**Acto 1**, **Acto 2**, **Acto 3**, **Cogliacci**) cambian a medida que te mueves por el mapa. Es una estimación: si está mal, toca el correcto.",
-    "**Fuerte solo o Para el equipo.** Justo debajo del héroe: **Fuerte solo** (el panel se abre en ella) hace a tu héroe lo más fuerte posible en daño y supervivencia, sin contar con el equipo; **Para el equipo** es la build de las tasas de victoria, que cuenta con un equipo que aprovecha auras y ayudas. La línea de abajo dice qué cambia en tu héroe, y la cola, los consejos y el Intercambio extraño siguen la que elijas.",
+    "**Héroe y acto.** Con el autocompletado, el héroe se elige solo. Los botones de acto (**Acto 1**, **Acto 2**, **Acto 3**, **Cogliacci**) cambian a medida que te mueves por el mapa. Es una estimación: si está mal, toca el correcto. El botón **Cambiar** abre la cuadrícula de héroes: cada uno muestra sus roles (**Jefe**, **Área**, **Tanque**, **Cura**), y los que le faltan al equipo marcado se ven en dorado.",
+    "**Fuerte solo o Para el equipo.** Justo debajo del héroe: **Fuerte solo** (el panel se abre en ella) hace a tu héroe lo más fuerte posible en daño y supervivencia, sin contar con el equipo; **Para el equipo** es la build de las tasas de victoria, que cuenta con un equipo que aprovecha auras y ayudas. La línea de abajo dice qué cambia en tu héroe, y los objetos de la build, los consejos y el Intercambio extraño siguen la que elijas.",
     "**El campo de búsqueda** encuentra cualquier objeto o Recuerdo (más abajo te explicamos).",
-    "**Qué hacer ahora:** consejos cortos para tu héroe, el acto y lo que ya tienes. Los urgentes van en rojo. Con el autocompletado, el primer consejo es tu próximo punto de habilidad. Un consejo que te manda a buscar un Recuerdo tiene el botón **Lo tengo**: haz clic cuando lo tengas, y los consejos avanzan."
+    "**Qué hacer ahora:** consejos cortos para tu héroe, el acto y lo que ya tienes. Los urgentes van en rojo. Con el autocompletado, el primer consejo es tu próximo punto de habilidad. Un consejo que te manda a buscar un Recuerdo tiene el botón **Lo tengo**: haz clic cuando lo tengas, y los consejos avanzan.",
+    "**El consejo de daño** aparece justo después del primer consejo del héroe, abierto en dorado. Si al equipo marcado en la pestaña **Composición** (con tu héroe en él) le falta quien mate jefes o daño en área, empieza con **Tu equipo no tiene quien mate jefes.** o **A tu equipo le falta daño en área.** Si no falta nada, muestra **Daño a jefes:** o **Daño en área:**, según el rol de tu héroe. Contra Cogliacci (65 de armadura), la magia y el daño puro pegan unas 3 veces más que los ataques."
   ],
-  "guide.panel.queue.alt": "La cola de la build: el oro que viene del juego, el cuadro Puedes comprar ahora y los siguientes objetos con sus piezas y precios",
-  "guide.panel.queue.title": "La cola de la build: qué comprar",
+  "guide.panel.queue.alt": "Objetos de la build: el oro que viene del juego, el cuadro Puedes comprar ahora, el objeto que toca abierto con su árbol de piezas y los demás objetos debajo",
+  "guide.panel.queue.title": "Objetos de la build: qué comprar",
   "guide.panel.queue.items": [
     "**Oro ahora** viene del juego (al lado dice “del juego”). Sin el autocompletado, escribe tu oro ahí.",
-    "**El cuadro encima de las tarjetas** te dice qué hacer con tu oro: **Puedes comprar ahora:** lista las piezas que tu oro ya paga. Si todavía no alcanza, muestra la **Próxima compra:** y cuánto falta.",
-    "**La primera tarjeta**, marcada **Ahora**, está abierta: las piezas del objeto con sus precios. Las piezas que ya puedes pagar aparecen resaltadas. La barra y el porcentaje muestran cuánto del objeto ya tienes, y “faltan” muestra el oro que falta.",
-    "Toca otra tarjeta para abrirla. El modo compacto muestra los 3 siguientes objetos; el modo completo y **Objetos de la build** muestran la build entera. Cada objeto tiene su ícono del juego, para que lo encuentres fácil en la tienda."
+    "**El cuadro encima de la lista** te dice qué hacer con tu oro: **Puedes comprar ahora:** lista las piezas que tu oro ya paga. Si todavía no alcanza, muestra la **Próxima compra:** y cuánto falta.",
+    "**El objeto que toca**, marcado **Ahora**, viene abierto: por qué comprarlo, su costo total y su árbol de piezas con los precios. Las piezas y recetas que tu oro ya paga se ven en dorado.",
+    "**Los demás objetos** vienen debajo, en el orden de la build (los fijados primero). Cada fila muestra cuánto del objeto ya tienes, el oro que falta, la barra y el alfiler. Toca un objeto para abrir su árbol. Los listos quedan en una línea al final (**Listos 2/10**).",
+    "La lista es la misma en los dos modos y muestra la build entera. Cada objeto tiene su ícono del juego, para que lo encuentres fácil en la tienda. Sin el autocompletado, toca cada pieza que ya tienes, y el panel la descuenta de lo que falta."
   ],
-  "guide.panel.pin.alt": "Una tarjeta fijada arriba de la cola de la build, con el alfiler resaltado",
+  "guide.panel.pin.alt": "Un objeto fijado arriba de la lista de objetos de la build, con el alfiler resaltado",
   "guide.panel.pin.title": "El alfiler: armar otra cosa primero",
   "guide.panel.pin.items": [
-    "¿Cambiaste de plan? Haz clic en el **alfiler** de una tarjeta. Ese objeto sube arriba de la cola, marcado **Fijado**, y el oro que falta y **Puedes comprar ahora** pasan a seguirlo.",
-    "También puedes fijar desde **Objetos de la build** y desde la búsqueda, incluso objetos que no están en tu build.",
+    "¿Cambiaste de plan? Haz clic en el **alfiler** de un objeto. Sube arriba de la lista, marcado **Fijado**, y el oro que falta y **Puedes comprar ahora** pasan a seguirlo.",
+    "También puedes fijar desde la búsqueda, incluso objetos que no están en tu build.",
     "Fija varios y siguen el orden en que los fijaste (hasta 10). Haz clic de nuevo en el alfiler para desfijar.",
-    "Un objeto fijado sale solo de la cola cuando entra en tu inventario. Los fijados se guardan por héroe hasta que termina la partida: una partida nueva o **Nueva partida** los borra."
+    "Un objeto fijado sale solo de arriba de la lista cuando entra en tu inventario. Los fijados se guardan por héroe hasta que termina la partida: una partida nueva o **Nueva partida** los borra."
   ],
   "guide.panel.search.alt": "El campo de búsqueda con unas letras escritas y los objetos encontrados debajo",
   "guide.panel.search.title": "Búsqueda: encuentra cualquier objeto",
   "guide.panel.search.items": [
     "Escribe unas letras en el campo de búsqueda, arriba del panel. Encuentra todos los objetos que la app conoce y los Recuerdos de tu héroe. El nombre en inglés también funciona.",
-    "Con el autocompletado activado, haz clic en un objeto para fijarlo arriba de la cola (a la derecha dice **fijar**).",
+    "Con el autocompletado activado, haz clic en un objeto para fijarlo arriba de la lista (a la derecha dice **fijar**).",
     "Sin el autocompletado, el clic agrega el objeto a tu inventario, y el alfiler de al lado lo fija.",
     "Haz clic en un Recuerdo para marcar que lo tienes. **Enter** elige el primer resultado y **Esc** borra la búsqueda."
   ],
@@ -242,7 +245,6 @@
   "guide.panel.more.items": [
     "**Inventario:** los objetos de la build que tienes. Con el autocompletado, vienen del juego.",
     "**Recuerdos:** marca los que elegiste. El juego no los envía, así que esta parte siempre es a mano, y los consejos usan lo que marques.",
-    "**Objetos de la build:** cada objeto de la build con las piezas que lo forman. Cada uno tiene un alfiler.",
     "**Habilidades y aumentos:** el orden de las habilidades, las líneas del Intercambio extraño para tu héroe y los aumentos de cada fase.",
     "**Nueva partida** (abajo del todo) empieza de cero con el héroe actual. Tienes 10 segundos para hacer clic en **Deshacer**. Con el autocompletado, una partida nueva lo hace sola."
   ],
@@ -251,7 +253,7 @@
   "guide.panel.full.text": "Presiona `Ctrl+Shift+M` (o haz clic en las flechas de la barra roja) para abrir la ventana grande, y otra vez para volver. Tiene cuatro pestañas:",
   "guide.panel.full.items": [
     "**Partida actual:** todo lo del panel compacto, en dos columnas.",
-    "**Composición:** arma un equipo de cuatro y mira composiciones probadas.",
+    "**Composición:** marca el equipo de cuatro, porque el juego no envía los héroes de tus compañeros. Debajo de cada rol que falta, el panel muestra quién lo cubre, del más fuerte al más débil, y con un toque lo pones en el equipo. **Vaciar el equipo** deja solo a tu héroe. Con tu héroe en el equipo, el consejo de daño de **Qué hacer ahora** sigue lo que falta. Debajo, composiciones probadas.",
     "**Intercambio extraño:** escribe cuántos puntos tienes. El panel muestra cómo dejar el árbol para tu héroe, la próxima meta y cuántos engranajes cuesta. El juego no envía tu árbol, así que es una sugerencia para que la copies en el juego.",
     "**Jefes:** una guía rápida de cada jefe."
   ],

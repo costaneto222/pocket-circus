@@ -22,9 +22,10 @@
   "what.title": "What it shows",
   "what.items": [
     "**What to do now:** tips that change with your hero, the act, the souvenirs you picked and the items in your bag. Urgent ones in red.",
-    "**Your build, in order:** the next item to buy, how much gold is missing, and what you can buy right now with the gold you have. Pick **Solo power**, which makes your own hero as strong as possible without counting on the team, or **Team play**.",
+    "**More boss and area damage:** each hero has a tip on hitting bosses harder and one on clearing waves. The panel shows the one your marked team is missing.",
+    "**Your whole build, in order:** the next item already open with its pieces, how much gold is missing, and what you can buy right now with the gold you have. Pick **Solo power**, which makes your own hero as strong as possible without counting on the team, or **Team play**.",
     "**Next skill point**, following the build for your hero.",
-    "**Team composition:** the best partners for your hero.",
+    "**Team composition:** the best partners for your hero and, for each role your team is missing, the heroes who cover it, strongest first.",
     "**Upgrade tree for your hero:** say how many points you have and it lights up how the between-runs tree should look, with the next goal. Plus a bosses cheat sheet.",
     "**Fills in by itself:** with Dota's official integration turned on, hero, gold, items and act come straight from the game."
   ],
@@ -132,7 +133,7 @@
   "guide.facts.time.text": "Download, install, one Steam option, one Dota setting.",
   "guide.facts.safe.title": "Never touches the game",
   "guide.facts.safe.text": "No memory reading, no game files changed. It is just a window on top.",
-  "guide.top.alt": "Dota 2 with the shop open and the Pocket Circus panel on the right, showing tips and the build queue",
+  "guide.top.alt": "Dota 2 with the shop open and the Pocket Circus panel on the right, showing tips and the build items",
   "guide.top.caption": "The panel on the right, over Dota's shop: tips for your hero and act, and your build with what your gold can buy right now.",
   "guide.top.start": "Start the steps",
   "guide.video.title": "Watch it in 2 minutes",
@@ -146,9 +147,9 @@
   "guide.looks.match.alt": "A Midway of Madness match with the compact panel on the left and the hero on the map",
   "guide.looks.match.title": "During the match.",
   "guide.looks.match.text": "The compact panel sits on the side and leaves the fight clear. The first tip is your next skill point. Hide the panel any time with Ctrl+Shift+O.",
-  "guide.looks.shop.alt": "The shop open with the panel on the right showing the build queue",
+  "guide.looks.shop.alt": "The shop open with the panel on the right showing the build items",
   "guide.looks.shop.title": "At the shop.",
-  "guide.looks.shop.text": "Next to the shop, the build queue shows the next item, the gold you are missing and what you can buy right now.",
+  "guide.looks.shop.text": "Next to the shop, the build items list shows the next item, the gold you are missing and what you can buy right now.",
   "guide.looks.upgrades.alt": "The game's upgrade screen with the large Pocket Circus window on the Strange Exchange tab",
   "guide.looks.upgrades.title": "Between runs.",
   "guide.looks.upgrades.text": "Full mode, on the Strange Exchange tab, over the game's upgrade screen: how to set up the tree for your hero.",
@@ -209,32 +210,34 @@
   "guide.panel.top.items": [
     "**The red bar.** Drag it to move the panel. On the right: the gear (options), the arrows (full mode) and the line (hide).",
     "**The status line** says what is coming from the game. In a match: **From the game:** your hero, gold and items. If it says something else, see [Problems and fixes](#problems).",
-    "**Hero and act.** With auto-fill, your hero is picked for you. The act buttons (**Act 1**, **Act 2**, **Act 3**, **Cogliacci**) change as you move on the map. It is a guess: if it is wrong, click the right one.",
-    "**Solo power or Team play.** Right under the hero: **Solo power** (the panel opens on it) makes your hero as strong as possible in damage and survival, without counting on the team; **Team play** is the build from the win rates, which counts on teammates who make use of auras and support. The line underneath says what changes for your hero, and the queue, tips and Strange Exchange follow the one you pick.",
+    "**Hero and act.** With auto-fill, your hero is picked for you. The act buttons (**Act 1**, **Act 2**, **Act 3**, **Cogliacci**) change as you move on the map. It is a guess: if it is wrong, click the right one. The **Change** button opens the hero grid: each hero shows its roles (**Boss**, **Area**, **Tank**, **Heal**), and the ones your marked team is missing are in gold.",
+    "**Solo power or Team play.** Right under the hero: **Solo power** (the panel opens on it) makes your hero as strong as possible in damage and survival, without counting on the team; **Team play** is the build from the win rates, which counts on teammates who make use of auras and support. The line underneath says what changes for your hero, and the build items, tips and Strange Exchange follow the one you pick.",
     "**The search field** finds any item or souvenir (more on it below).",
-    "**What to do now:** short tips for your hero, the act and what you already have. Urgent ones are red. With auto-fill, the first tip is your next skill point. A tip that sends you after a souvenir has a **Got it** button: click it once you have that souvenir, and the tips move on."
+    "**What to do now:** short tips for your hero, the act and what you already have. Urgent ones are red. With auto-fill, the first tip is your next skill point. A tip that sends you after a souvenir has a **Got it** button: click it once you have that souvenir, and the tips move on.",
+    "**The damage tip** comes right after the hero's first tip, opened in gold. If the team marked on the **Team** tab (with your hero in it) has no boss killer or lacks area damage, it starts with **Your team has no boss killer.** or **Your team lacks area damage.** If nothing is missing, it shows **Boss damage:** or **Area damage:**, following your hero's role. On Cogliacci (65 armor), magic and pure damage hit about 3x harder than attacks."
   ],
-  "guide.panel.queue.alt": "The build queue: gold from the game, the You can buy now box and the next items with their pieces and prices",
-  "guide.panel.queue.title": "The build queue: what to buy",
+  "guide.panel.queue.alt": "Build items: gold from the game, the You can buy now box, the next item open with its tree of pieces and the other items below",
+  "guide.panel.queue.title": "Build items: what to buy",
   "guide.panel.queue.items": [
     "**Gold now** comes from the game (it says “from game” next to it). Without auto-fill, type your gold there.",
-    "**The box above the cards** tells you what to do with your gold: **You can buy now:** lists the pieces your gold already pays for. If it is not enough yet, it says **Next buy:** and how much is missing.",
-    "**The first card**, marked **Next up**, is open: the pieces of the item with their prices. Pieces you can already pay for are highlighted. The bar and the percentage show how much of the item you have, and “need” shows the gold missing.",
-    "Click another card to open it. Compact mode shows the next 3 items; full mode and **Build items** show the whole build. Every item has its icon from the game, so you can spot it in the shop."
+    "**The box above the list** tells you what to do with your gold: **You can buy now:** lists the pieces your gold already pays for. If it is not enough yet, it says **Next buy:** and how much is missing.",
+    "**The next item**, marked **Next up**, comes open: why you buy it, its total cost and its tree of pieces with prices. Pieces and recipes your gold already pays for are in gold.",
+    "**The other items** come below, in build order (pinned ones first). Each row shows how much of the item you have, the gold missing, the bar and the pin. Click an item to open its tree. Ready items go into one line at the end (**Ready 2/10**).",
+    "The list is the same in both modes and shows the whole build. Every item has its icon from the game, so you can spot it in the shop. Without auto-fill, click each piece you already have, and the panel takes it off what you still need."
   ],
-  "guide.panel.pin.alt": "A queue card pinned to the top of the build queue, with the pin highlighted",
+  "guide.panel.pin.alt": "An item pinned to the top of the build items list, with the pin highlighted",
   "guide.panel.pin.title": "The pin: build something else first",
   "guide.panel.pin.items": [
-    "Changed your plan? Click the **pin** on a card. That item jumps to the top of the queue, marked **Pinned**, and the gold missing and **You can buy now** follow it.",
-    "You can also pin from **Build items** and from the search, even items outside your build.",
+    "Changed your plan? Click the **pin** on an item. It jumps to the top of the list, marked **Pinned**, and the gold missing and **You can buy now** follow it.",
+    "You can also pin from the search, even items outside your build.",
     "Pin several and they go in the order you pinned them (up to 10). Click the pin again to unpin.",
-    "A pinned item leaves the queue by itself once it is in your bag. Pins are kept for each hero until the run ends: a new match or **New run** clears them."
+    "A pinned item leaves the top by itself once it is in your bag. Pins are kept for each hero until the run ends: a new match or **New run** clears them."
   ],
   "guide.panel.search.alt": "The search field with a few letters typed and the matching items listed below it",
   "guide.panel.search.title": "Search: find any item",
   "guide.panel.search.items": [
     "Type a few letters in the search field at the top of the panel. It finds every item the app knows and your hero's souvenirs. The English name works too.",
-    "With auto-fill on, click an item to pin it to the top of the queue (the right side says **pin**).",
+    "With auto-fill on, click an item to pin it to the top of the list (the right side says **pin**).",
     "Without auto-fill, a click adds the item to your bag, and the pin next to it pins it.",
     "Click a souvenir to mark that you have it. **Enter** picks the first result and **Esc** clears the search."
   ],
@@ -242,7 +245,6 @@
   "guide.panel.more.items": [
     "**Bag:** the build items you have. With auto-fill they come from the game.",
     "**Souvenirs:** mark the ones you picked. The game does not send them, so this part is always by hand, and the tips use it.",
-    "**Build items:** every item of the build with the pieces it is made of. Each one has a pin.",
     "**Skills and augments:** the skill order, the Strange Exchange rows for your hero and the augments for each phase.",
     "**New run** (at the very bottom) starts the current hero over. You have 10 seconds to click **Undo**. With auto-fill, a new match does this by itself."
   ],
@@ -251,7 +253,7 @@
   "guide.panel.full.text": "Press `Ctrl+Shift+M` (or click the arrows on the red bar) to open the big window, and again to go back. It has four tabs:",
   "guide.panel.full.items": [
     "**Current run:** everything from the compact panel, in two columns.",
-    "**Team:** build a team of four and see team comps that were tested.",
+    "**Team:** mark the team of four, because the game does not send your teammates' heroes. Under each role the team is missing, the panel lists who covers it, strongest first, and one click adds them. **Clear the team** keeps only your hero. With your hero on the team, the damage tip in **What to do now** follows what is missing. Below, team comps that were tested.",
     "**Strange Exchange:** type how many points you have. The panel lights up how to set up the tree for your hero, the next goal and how many Cogs it takes. The game does not send your tree, so it is a suggestion to copy in the game.",
     "**Bosses:** a cheat sheet for each boss."
   ],
