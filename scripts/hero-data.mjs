@@ -7,13 +7,17 @@
 //   npm run heroes -- merge <pasta> [--dry]
 //       Junta <pasta>/research/<id>.json e <pasta>/research/_meta.json em data/heroes.json,
 //       data/tips.json, data/skills.json e data/teams.json. Com --dry só confere.
+//   npm run heroes -- damage <pasta> [--dry]
+//       Junta a pesquisa de dano (<pasta>/research/<id>.json: como o herói dá mais dano em chefe e em área, os
+//       papéis e a força do dia) em tips.json (`damage`) e teams.json (`roles` e `strength`). Com --dry só confere.
 //   npm run heroes -- solo <pasta> [--dry]
 //       Junta a pesquisa da build "Forte sozinho" (<pasta>/research/<id>.json) em `solo` de cada herói
 //       (data/heroes.json), em tips.json (`solo`) e em skills.json (`solo` do herói). Guarda só o que muda
 //       em relação à build do time. Com --dry só confere.
 //
 // O roteiro da pesquisa (o que cada ajudante lê, escreve e confere) está em
-// .claude/skills/dota-patch-update/hero-research.md (build do time) e solo-research.md ("Forte sozinho").
+// .claude/skills/dota-patch-update/hero-research.md (build do time), solo-research.md ("Forte sozinho") e
+// damage-research.md (dano em chefe e em área).
 // Nada aqui grava na pasta do jogo.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -34,8 +38,8 @@ function fail(message) {
   process.exit(1);
 }
 
-if (!['ref', 'merge', 'solo'].includes(command) || !folder) {
-  fail('Uso: npm run heroes -- ref <pasta> [--dota "<pasta do Dota 2>"]  ou  npm run heroes -- merge|solo <pasta> [--dry]');
+if (!['ref', 'merge', 'solo', 'damage'].includes(command) || !folder) {
+  fail('Uso: npm run heroes -- ref <pasta> [--dota "<pasta do Dota 2>"]  ou  npm run heroes -- merge|solo|damage <pasta> [--dry]');
 }
 
 /** A linha "pule estas" junta várias lembranças separadas por vírgula ("skip"; na "Forte sozinho", "skip-solo"). */
@@ -367,6 +371,77 @@ function mergeSolo(dry) {
   console.log('Gravei data/heroes.json, tips.json e skills.json. Agora: npm run mode -- write, npm test.');
 }
 
+/** Tamanho máximo de uma dica de dano (o roteiro pede até uns 170 caracteres). */
+const DAMAGE_MAX = 200;
+const DAMAGE_ROLES = ['boss', 'aoe'];
+
+/**
+ * Pesquisa de dano: `damage` em tips.json (texto de chefe e de área de cada herói) e, em teams.json, os papéis
+ * (quando a pesquisa muda) e a força do dia (ordena "quem cobre" na Composição).
+ */
+function mergeDamage(dry) {
+  const dir = join(work, 'research');
+  const ref = join(work, 'ref');
+  const heroes = readJson(dataFile('heroes.json'));
+  const tips = readJson(dataFile('tips.json'));
+  const teams = readJson(dataFile('teams.json'));
+  const shop = readJson(join(ref, 'items.json'));
+  const souvenirs = readJson(join(ref, 'souvenirs.json'));
+  const official = new Set([...shop, ...souvenirs].flatMap((x) => [x.en, x.ptBr]).filter(Boolean));
+  const damage = {};
+  const problems = [];
+  const report = [];
+  for (const id of heroes.order) {
+    const say = (m) => problems.push(`${id}: ${m}`);
+    const file = join(dir, `${id}.json`);
+    if (!existsSync(file)) {
+      say('sem pesquisa de dano');
+      continue;
+    }
+    const r = readJson(file);
+    const h = heroes.heroes[id];
+    const own = new Set([
+      ...readJson(join(ref, 'heroes', `${id}.json`)).abilities.flatMap((a) => [a.ptBr, a.en]),
+      ...[...h.souvenirs, ...(h.solo?.souvenirs ?? [])].map((s) => s.name),
+    ]);
+    const entry = {};
+    for (const role of DAMAGE_ROLES) {
+      const text = typeof r[role] === 'string' ? r[role].trim() : '';
+      if (!text) {
+        say(`sem texto de ${role}`);
+        continue;
+      }
+      if (text.length > DAMAGE_MAX) say(`texto de ${role} com ${text.length} caracteres`);
+      if ((text.match(/\*\*/g) ?? []).length % 2) say(`negrito sem fechar no texto de ${role}`);
+      for (const [, bold] of text.matchAll(/\*\*(.+?)\*\*/g)) if (!official.has(bold) && !own.has(bold)) say(`negrito que não é nome do jogo: "${bold}"`);
+      entry[role] = text;
+    }
+    damage[id] = entry;
+    const team = teams.heroes[id];
+    if (!team) {
+      say('fora de teams.json');
+      continue;
+    }
+    const roles = Array.isArray(r.roles) ? r.roles : [];
+    if (roles.length >= 1 && roles.length <= 2 && roles.every((x) => teams.roles[x])) {
+      if (roles.join() !== team.roles.join()) report.push(`${id}: papéis ${team.roles.join('+')} -> ${roles.join('+')}`);
+      team.roles = roles;
+    } else say(`papéis inválidos: ${JSON.stringify(r.roles)}`);
+    if (typeof r.strength === 'number' && Number.isFinite(r.strength)) team.strength = r.strength;
+    else say('sem força do dotacounterpick');
+  }
+  console.log(report.length ? report.join('\n') : 'Papéis iguais aos de antes.');
+  console.log(problems.length ? `Conferir:\n- ${problems.join('\n- ')}` : 'Nada a conferir.');
+  if (dry) return;
+  // tips.json: "damage" depois de "solo", antes de "general".
+  const { general, ...rest } = tips;
+  const write = (f, v) => writeFileSync(dataFile(f), `${JSON.stringify(v, null, 2)}\n`);
+  write('tips.json', { ...rest, damage, general });
+  write('teams.json', teams);
+  console.log('Gravei data/tips.json e data/teams.json. Agora: npm run mode -- write, npm run i18n -- export, npm test.');
+}
+
 if (command === 'ref') writeRef();
 else if (command === 'solo') mergeSolo(rest.includes('--dry'));
+else if (command === 'damage') mergeDamage(rest.includes('--dry'));
 else merge(rest.includes('--dry'));

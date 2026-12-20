@@ -114,6 +114,21 @@ andaram, não refaça a pesquisa: compare e mude só o que os números mudaram.
 4. Leia os `changes/*.md`: decisões de conteúdo vão para o Costa; regra dele (17/12/2026): **vale o número da
    ferramenta, não opinião**. No Venomancer, as duas builds seguem os números em tudo.
 
+## 4d. Dicas de dano em chefe e em área (herói novo, patch de balanço ou "as dicas de dano estão velhas")
+Cada herói tem duas dicas de dano em `tips.json` `damage` (`boss`: como o herói bate mais no chefe; `aoe`: como
+limpa a onda) e, em `teams.json`, os papéis (`tank`, `aoe`, `boss`, `heal`) e a força (`strength`, o número do
+dotacounterpick). O app escolhe a dica pelo que falta no time marcado na aba Composição e mostra quem cobre cada
+papel que falta, do mais forte para o mais fraco.
+1. `npm run heroes -- ref "<scratchpad>/dmg"` e uma pasta `research` vazia ao lado. Copie
+   `damage-research.md` para a pasta trocando `WORK` e dispare ajudantes em paralelo (5 a 6 heróis cada).
+2. `npm run heroes -- damage "<scratchpad>/dmg" --dry` confere nome em negrito que não é item, habilidade nem
+   lembrança do herói, texto acima de 200 caracteres e papel desconhecido. Sem `--dry`, grava `tips.json`
+   `damage` e os papéis e forças de `teams.json` (diz o que mudou de papel).
+3. `npm run mode -- write` (os itens citados em negrito entram em `recipes.json`), traduções (passo 5) e
+   `npm test` (`tests/unit/data.test.ts`, "dicas de dano").
+4. Leia o `unsure` e o `conflicts` de cada arquivo: papel novo, item fora das builds e número que a ferramenta não
+   confirma vão para o Costa.
+
 ## 5. Traduções (en, es, ru)
 Os textos dos dados (dicas, notas dos heróis, chefes, composição, Troca Estranha) têm tradução em
 `data/i18n/<língua>.json`; os nomes do jogo nas 5 línguas vêm de `data/game-names-i18n.json` (o `write` regrava).

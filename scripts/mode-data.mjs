@@ -131,6 +131,16 @@ function usedItems() {
   for (const entries of Object.values(tipsData.heroes ?? {})) visit(entries);
   for (const entries of Object.values(tipsData.solo ?? {})) visit(entries);
   visit(tipsData.general);
+  // As dicas de dano citam o item em negrito pelo nome oficial em português: volta para o nome em inglês.
+  const enByPt = new Map(Object.entries(readJson(namesFile, { ptBr: {} }).ptBr ?? {}).map(([en, ptName]) => [ptName, en]));
+  for (const d of Object.values(tipsData.damage ?? {})) {
+    for (const text of Object.values(d)) {
+      for (const [, bold] of String(text).matchAll(/\*\*(.+?)\*\*/g)) {
+        const en = enByPt.get(bold);
+        if (en) used.add(en);
+      }
+    }
+  }
   return used;
 }
 
