@@ -19,6 +19,7 @@ const api: CircoApi = {
   hide: () => ipcRenderer.send(IPC.hide),
   quit: () => ipcRenderer.send(IPC.quit),
   openSource: (index: number) => ipcRenderer.send(IPC.openSource, index),
+  openBuilds: (heroId: string) => ipcRenderer.send(IPC.openBuilds, heroId),
   openDonate: () => ipcRenderer.send(IPC.openDonate),
   openReleases: () => ipcRenderer.send(IPC.openReleases),
   updateLater: () => ipcRenderer.send(IPC.updateLater),

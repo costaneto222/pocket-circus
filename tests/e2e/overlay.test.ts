@@ -15,7 +15,6 @@ import { join } from 'node:path';
 import { after, before, describe, test } from 'node:test';
 import { _electron as electron, type ElectronApplication, type Page } from 'playwright-core';
 import { DATA, heroBuild, pt } from '../../src/shared/data';
-import { buyNow, shopLabel } from '../../src/shared/engine';
 import { pickLang } from '../../src/shared/i18n';
 
 const root = process.cwd();
@@ -186,7 +185,7 @@ describe('uso normal, da primeira abertura até reabrir', () => {
       module: 'undefined',
       api: [
         'boot', 'dismissTip', 'dragEnd', 'dragMove', 'dragStart', 'hide', 'keyboard', 'onGame', 'onProbe', 'onSettings', 'onShowHelp',
-        'openDonate', 'openReleases', 'openSource', 'quit', 'resizeEnd', 'resizeMove', 'resizeStart', 'saveState', 'setClickThrough', 'setKeepGameFocus',
+        'openBuilds', 'openDonate', 'openReleases', 'openSource', 'quit', 'resizeEnd', 'resizeMove', 'resizeStart', 'saveState', 'setClickThrough', 'setKeepGameFocus',
         'setLang', 'setLive', 'setMode', 'setOpacity', 'setProbe', 'updateLater',
       ],
     });
@@ -282,7 +281,7 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     assert.equal((await view(page)).hero, 'lc');
   });
 
-  test('"Itens da build" é uma lista só: o item da vez aberto com a árvore, os seguintes fechados, e o ouro diz o que dá para comprar agora', async () => {
+  test('"Itens da build" é uma lista só: o item da vez aberto com a árvore, os seguintes fechados, e o ouro diz se fecha o item ou se é para guardar', async () => {
     const page = run.page;
     const cards = await page.$$eval('#near .nr', (els) => els.length);
     assert.equal(cards, LC_BUILD.length, `a build inteira na lista: ${cards}`);
@@ -301,16 +300,16 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     assert.equal(await page.$$eval('#near .nr.open', (els) => els.length), 2);
     await second.locator('.nr-h').click();
     assert.equal(await second.evaluate((e) => e.classList.contains('open')), false);
-    assert.match((await page.textContent('#buynow')) ?? '', /^Próxima compra: /, 'sem ouro: a próxima compra e quanto falta');
+    assert.match((await page.textContent('#buynow')) ?? '', /^Guarde o ouro para fechar .+: faltam /, 'sem ouro: guarde para o item inteiro');
     assert.equal(await page.$$eval('#near .nr .pb', (els) => els.length), cards, 'cada item tem barra de progresso');
     assert.equal(await page.$$eval('#near .nd.can', (els) => els.length), 0, 'sem ouro, nada destacado');
 
+    // Dica do vídeo: sem ouro para o item inteiro, não compre peça por peça (a loja dá desconto no item inteiro).
     await page.fill('#gold', '500');
-    const can = await page.$$eval('#near .nd.can .c', (els) => els.map((e) => Number((e.textContent ?? '').replace(/\D/g, ''))));
-    assert.ok(can.length >= 1, 'com 500 de ouro alguma peça fica destacada');
-    assert.ok(can.every((cost) => cost <= 500), `só peças que cabem no ouro: ${can.join(', ')}`);
+    assert.equal(await page.$$eval('#near .nd.can, #near .rc.can', (els) => els.length), 0, 'com 500 o item da vez não fecha: nenhuma peça em dourado');
     assert.equal(await page.$$eval('#near .nr.ok', (els) => els.length), 0);
-    assert.match((await page.textContent('#buynow')) ?? '', /^Dá para comprar agora: /);
+    assert.match((await page.textContent('#buynow')) ?? '', /^Guarde o ouro para fechar .+: faltam /);
+    assert.equal(await page.$eval('#buynow', (e) => e.classList.contains('ok')), false);
 
     // Cada peça e cada nome em "dá para comprar agora" leva o ícone do jogo, e a imagem carrega de verdade.
     await page.waitForFunction(() => [...document.querySelectorAll<HTMLImageElement>('#near img.ico, #buynow img.ico')].every((i) => i.complete));
@@ -325,6 +324,7 @@ describe('uso normal, da primeira abertura até reabrir', () => {
 
     await page.fill('#gold', '99999');
     assert.match((await page.textContent('#buynow')) ?? '', /^Dá para fechar /);
+    assert.ok((await page.$$eval('#near .nr.cur .nd.can', (els) => els.length)) >= 1, 'com o ouro que fecha o item, as peças que faltam ficam em dourado');
     assert.ok((await page.$$eval('#near .nr.ok', (els) => els.length)) >= 1, 'com muito ouro dá para fechar um item');
     assert.match((await page.textContent('#near .nr.ok .hint')) ?? '', /Dá para fechar agora/);
 
@@ -434,8 +434,7 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     await page.click(`#near .nr[data-item="${third}"] .pin`);
     assert.deepEqual(await top(), [third, first, second]);
     assert.match((await page.textContent('#near .nr.cur .num')) ?? '', /^Da vez · Fixado · /);
-    const next = buyNow(third, { [LC_PIECE]: 1 }, 0).next!;
-    assert.ok(((await page.textContent('#buynow')) ?? '').includes(shopLabel(next)), 'a próxima compra é do item fixado');
+    assert.ok(((await page.textContent('#buynow')) ?? '').includes(pt(third)), 'a linha de compra é do item fixado');
 
     // O alfinete de um item fechado: fixa sem abrir o item, e o segundo fixado vem depois do primeiro.
     await page.click(`#near .nr[data-item="${second}"] .pin`);
@@ -562,6 +561,44 @@ describe('uso normal, da primeira abertura até reabrir', () => {
 
     await page.click('#b-mode');
     await page.waitForFunction(() => document.getElementById('app')!.dataset.mode === 'compact');
+  });
+
+  test('dicas do guia: link das builds de jogadores, time sem matador de chefe e as Dicas da run na aba Chefes', async () => {
+    const page = run.page;
+    await page.click('#b-mode');
+    await page.waitForFunction(() => document.getElementById('app')!.dataset.mode === 'full');
+    await page.click('#tabs [data-id="run"]');
+    // O link só mostra o texto: tocar abriria o navegador do Windows (o endereço é conferido no teste de segurança).
+    assert.equal(await page.isVisible('#player-builds'), true);
+    assert.match((await page.textContent('#player-builds')) ?? '', /^Builds de jogadores de .+ no midwaymadness\.org$/);
+
+    await page.click('#tabs [data-id="time"]');
+    assert.match((await page.textContent('#team-solo')) ?? '', /fila solo/);
+    const slots = (): Promise<number> => page.$$eval('#slots [data-act="team-remove"]', (els) => els.length);
+    const before = await page.$$eval('#slots [data-act="team-remove"]', (els) => els.map((e) => e.querySelector('b')?.textContent ?? ''));
+    while ((await slots()) > 0) await page.click('#slots [data-act="team-remove"]');
+    for (const id of ['axe', 'cm', 'dazzle', 'oracle']) await page.click(`#pool [data-id="${id}"]`);
+    assert.equal(await page.isVisible('#team-noboss'), true, 'quatro heróis e nenhum matador de chefe: aviso');
+    assert.match((await page.textContent('#team-noboss')) ?? '', /recomeçar/);
+    await page.click('#slots [data-act="team-remove"]');
+    assert.equal(await page.isVisible('#team-noboss'), false, 'time aberto: sem aviso');
+    await page.click('#pool [data-id="sniper"]');
+    assert.equal(await page.isVisible('#team-noboss'), false, 'com o Sniper no time, o aviso some');
+    // Devolve o time de antes, para os testes seguintes.
+    while ((await slots()) > 0) await page.click('#slots [data-act="team-remove"]');
+    const ids = await page.$$eval('#pool .poolb', (els, names) => els.filter((e) => names.includes(e.textContent ?? '')).map((e) => (e as HTMLElement).dataset.id ?? ''), before);
+    for (const id of ids) await page.click(`#pool [data-id="${id}"]`);
+
+    await page.click('#tabs [data-id="chefes"]');
+    assert.deepEqual(await page.$$eval('#guide .bc h3', (els) => els.map((e) => e.textContent)), ['Time', 'Ouro e loja', 'Itens', 'Durante a run', 'Rodadas bônus']);
+    assert.match((await page.textContent('#guide')) ?? '', /Corrida de Monociclos/);
+    assert.match((await page.textContent('#boss .bc.final')) ?? '', /nunca as solta de baixo/);
+
+    await page.click('#tabs [data-id="run"]');
+    await page.click('#b-mode');
+    await page.waitForFunction(() => document.getElementById('app')!.dataset.mode === 'compact');
+    assert.equal(await page.isVisible('#player-builds'), false, 'no modo compacto o link fica escondido');
+    assert.deepEqual(run.errors, []);
   });
 
   test('a opacidade fica entre 30% e 100% e muda só o fundo', async () => {

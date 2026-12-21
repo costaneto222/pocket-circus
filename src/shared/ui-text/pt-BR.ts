@@ -121,6 +121,8 @@ export const ptBR = {
     reset: 'Nova run',
     /** `names` já vem junto por common.list. */
     partners: (names: string) => `Ganha mais com ${names}.`,
+    builds: (hero: string) => `Builds de jogadores de ${hero} no midwaymadness.org`,
+    buildsTitle: 'Abre o site no navegador. Lá dá para filtrar pela lembrança que você tem.',
   },
 
   /** O que fazer agora. */
@@ -162,9 +164,9 @@ export const ptBR = {
     empty: 'Nada falta: todos os itens da build estão prontos.',
     /** `list` já vem com os nomes em negrito, juntos por common.list. */
     closes: (item: string, list: string, spend: string) => `Dá para fechar **${item}** agora: ${list} (${spend}).`,
-    canBuy: (list: string, spend: string) => `Dá para comprar agora: ${list} (${spend}).`,
-    then: (label: string, short: string) => ` Depois, ${label}: faltam ${short}.`,
-    next: (label: string, cost: string, short: string) => `Próxima compra: **${label}** (${cost}). Faltam ${short}.`,
+    /** O ouro ainda não fecha o item da vez: guardar em vez de comprar peça por peça (descontos da loja). */
+    save: (item: string, short: string) =>
+      `Guarde o ouro para fechar **${item}** de uma vez: faltam ${short}. A loja às vezes vende o item inteiro com desconto.`,
   },
 
   /** Peças da loja. */
@@ -279,6 +281,8 @@ export const ptBR = {
   /** Aba Chefes. */
   bosses: {
     title: 'Cola dos chefes',
+    guide: 'Dicas da run',
+    guideSource: 'Do vídeo de 9 dicas do yuhdoto e dos guias do midwaymadness.org, conferido nos arquivos do jogo.',
   },
 
   /** Rodapé. */

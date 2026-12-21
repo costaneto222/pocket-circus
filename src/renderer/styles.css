@@ -317,6 +317,8 @@ span.nd .b:empty{display:none}
 .team-me{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px}
 .team-me p{flex:1 1 320px;margin:0}
 .team-me p.warn{color:var(--warn);font-weight:600}
+#team-noboss{margin:10px 0 0;color:var(--warn);font-weight:600}
+.builds-link{display:block;margin-top:2px;text-align:left}
 /* Marcas de papel na grade "Trocar herói"; dourado = cobre o que falta no time marcado. */
 .heroc .rl{display:block;margin-top:-2px;font-size:11.5px;font-weight:600;color:var(--mut);overflow:hidden;text-overflow:ellipsis}
 .heroc .rl .gap{color:#ffd76a}
@@ -365,6 +367,9 @@ span.nd .b:empty{display:none}
 .bc li{margin:4px 0}
 .bc.final{grid-column:1/-1;background:rgb(196 22 47/.85);color:#fff;text-shadow:none}
 .bc.final .w{color:#ffe3e7}
+/* Dicas da run: depois das cartas dos chefes, com um respiro antes do título. */
+#guide{margin-bottom:8px}
+.view>.boss+h2{margin-top:22px}
 
 .foot{flex:none;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
 /* Aviso de versão nova: barra na base do modo completo, fora da rolagem. */
@@ -401,6 +406,7 @@ span.nd .b:empty{display:none}
 .app[data-mode=compact] #run-title,
 .app[data-mode=compact] #rating,
 .app[data-mode=compact] #partners,
+.app[data-mode=compact] #player-builds,
 .app[data-mode=compact] .fold>.mut{display:none}
 .app[data-mode=compact] #v-run{display:flex;flex-direction:column;gap:10px}
 .app[data-mode=compact] .col-main,

@@ -391,14 +391,18 @@ function itemCard(row: ItemRow, gold: number, open: boolean, first: boolean): HT
         'div',
         { class: 'nr-b' },
         h('p', { class: 'nr-note' }, note),
-        h('div', { class: 'itree' }, h('ul', null, ...treeTop(buildTree(row.name, cloneInv(run().inv)), liveItems(), gold))),
+        // Peças em dourado só quando o ouro fecha o item inteiro: antes disso, a linha de compra manda guardar.
+        h('div', { class: 'itree' }, h('ul', null, ...treeTop(buildTree(row.name, cloneInv(run().inv)), liveItems(), can ? gold : 0))),
       ),
     );
   }
   return card;
 }
 
-/** "Dá para comprar agora": o que o ouro já paga do item da vez. */
+/**
+ * A linha de compra do item da vez: com o ouro que fecha o item inteiro, o que comprar; antes disso, guarde
+ * (peça por peça, o jogador perde os descontos da loja no item inteiro).
+ */
 function renderBuyNow(current: ItemRow | undefined, inv: Inv, gold: number): void {
   const box = $('buynow');
   if (!current) {
@@ -412,19 +416,12 @@ function renderBuyNow(current: ItemRow | undefined, inv: Inv, gold: number): voi
   const label = (e: (typeof plan.buy)[number]): string =>
     mark(e.kind === 'recipe' ? recipeIcon('ico inl') : itemIcon(e.name, 'ico inl')) + shopLabel(e, t);
   const names = t.common.list(plan.buy.map((e) => `**${label(e)}**`));
-  let text: string;
-  if (plan.closes) {
-    text = t.queue.closes(mark(itemIcon(current.name, 'ico inl')) + pt(current.name), names, fmt(plan.spend));
-  } else if (plan.buy.length > 0) {
-    text = t.queue.canBuy(names, fmt(plan.spend)) + (plan.next ? t.queue.then(label(plan.next), fmt(plan.short)) : '');
-  } else if (plan.next) {
-    text = t.queue.next(label(plan.next), fmt(plan.next.cost), fmt(plan.short));
-  } else {
-    box.hidden = true;
-    return;
-  }
+  const item = mark(itemIcon(current.name, 'ico inl')) + pt(current.name);
+  const text = plan.closes
+    ? t.queue.closes(item, names, fmt(plan.spend))
+    : t.queue.save(item, fmt(Math.max(0, current.missing - gold)));
   box.hidden = false;
-  box.classList.toggle('ok', plan.buy.length > 0);
+  box.classList.toggle('ok', plan.closes);
   box.replaceChildren(...rich(text, icons));
 }
 
@@ -584,7 +581,8 @@ function treeTop(n: TreeNode, fromGame: boolean, gold: number): HTMLElement[] {
 }
 
 /**
- * Uma peça da árvore. Peça solta e receita que o ouro paga ficam em dourado. Com os itens vindo do jogo, a
+ * Uma peça da árvore. Com o ouro que fecha o item inteiro (`gold` vem 0 se não fecha), as peças soltas e as
+ * receitas que faltam ficam em dourado. Com os itens vindo do jogo, a
  * árvore só mostra; à mão, tocar numa peça marca ou desmarca que você tem.
  */
 function treeNode(n: TreeNode, fromGame: boolean, gold: number): HTMLElement {
@@ -615,6 +613,10 @@ function renderInfo(): void {
   const with_ = $('partners');
   with_.hidden = partners.length === 0;
   with_.textContent = partners.length ? t.run.partners(t.common.list(partners)) : '';
+  const builds = $('player-builds');
+  builds.hidden = !DATA.teams.heroes[state.hero]?.site;
+  builds.textContent = t.run.builds(who.name);
+  builds.title = t.run.buildsTitle;
   $('skills').replaceChildren(...d.skills.map((s) => h('li', null, s)));
   $('skill-note').textContent = d.skillNote;
   $('exch').replaceChildren(...d.exchange.map((x, i) => h('span', null, `${t.common.ordinal(i + 1)} ${exchangeRow(x)}`)));
@@ -671,6 +673,8 @@ function renderTeam(): void {
       }),
   );
   $('team-hint').hidden = !full;
+  // Time fechado sem matador de chefe: a run costuma perder no Cogliacci (vale propor recomeçar).
+  $('team-noboss').hidden = !(full && teamChecks(state.team).some((c) => c.role === 'boss' && !c.ok));
   // O seu herói no time: só assim as dicas de dano sabem o que falta nesta partida.
   const me = heroes[state.hero]?.name ?? hero().name;
   const meIn = state.team.includes(state.hero);
@@ -803,6 +807,8 @@ function renderPerks(): void {
 function renderStatic(): void {
   $('team-rule').textContent = DATA.teams.rule;
   $('team-note').textContent = DATA.teams.note;
+  $('team-solo').textContent = DATA.teams.soloPick;
+  $('team-noboss').textContent = DATA.teams.noBoss;
   $('perk-note').textContent = DATA.perks.note;
   $('tree-note').textContent = DATA.perks.plan.note;
   $('tree-src').textContent = t.perks.sources(DATA.perks.plan.sources);
@@ -817,6 +823,9 @@ function renderStatic(): void {
       h('ul', null, ...b.tips.map((tip) => h('li', null, tip))),
     );
   $('boss').replaceChildren(...DATA.bosses.bosses.map((b) => card(b, false)), card(DATA.bosses.final, true));
+  $('guide').replaceChildren(
+    ...DATA.bosses.guide.map((g) => h('div', { class: 'bc' }, h('h3', null, g.title), h('ul', null, ...g.tips.map((tip) => h('li', null, tip))))),
+  );
 
   const meta = DATA.meta;
   $('foot').replaceChildren(
@@ -1349,6 +1358,7 @@ const actions: Record<string, (d: DOMStringMap) => void> = {
     commit();
   },
   source: (d) => api.openSource(Number(d.i)),
+  'player-builds': () => api.openBuilds(state.hero),
   'click-through': () => {
     setMenu(false);
     api.setClickThrough(true);

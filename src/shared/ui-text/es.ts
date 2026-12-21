@@ -102,6 +102,8 @@ export const es: UiText = {
     title: (hero: string) => `Tu partida con ${hero}`,
     reset: 'Nueva partida',
     partners: (names: string) => `Rinde más con ${names}.`,
+    builds: (hero: string) => `Builds de jugadores de ${hero} en midwaymadness.org`,
+    buildsTitle: 'Abre el sitio en tu navegador. Ahí puedes filtrar por el recuerdo que tienes.',
   },
 
   tips: {
@@ -136,9 +138,8 @@ export const es: UiText = {
     allDone: 'Todos los objetos de la lista están listos.',
     empty: 'No falta nada: todos los objetos de la build están listos.',
     closes: (item: string, list: string, spend: string) => `Puedes completar **${item}** ahora: ${list} (${spend}).`,
-    canBuy: (list: string, spend: string) => `Puedes comprar ahora: ${list} (${spend}).`,
-    then: (label: string, short: string) => ` Después, ${label}: faltan ${short}.`,
-    next: (label: string, cost: string, short: string) => `Próxima compra: **${label}** (${cost}). Faltan ${short}.`,
+    save: (item: string, short: string) =>
+      `Guarda el oro para completar **${item}** de una vez: faltan ${short}. La tienda a veces vende el objeto entero con descuento.`,
   },
 
   shop: {
@@ -238,6 +239,8 @@ export const es: UiText = {
 
   bosses: {
     title: 'Guía rápida de los jefes',
+    guide: 'Consejos para la partida',
+    guideSource: 'Del video de 9 consejos de yuhdoto y de las guías de midwaymadness.org, comprobado en los archivos del juego.',
   },
 
   foot: {

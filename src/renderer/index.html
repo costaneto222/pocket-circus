@@ -93,6 +93,7 @@
           </div>
           <p class="mut" id="rating"></p>
           <p class="mut" id="partners" hidden></p>
+          <button class="link builds-link" type="button" id="player-builds" data-act="player-builds" hidden></button>
         </section>
 
         <section class="sec s-near">
@@ -153,11 +154,13 @@
     <div class="view" id="v-time">
       <h2 data-t="team.title"></h2>
       <p class="mut" id="team-rule"></p>
+      <p class="mut" id="team-solo"></p>
       <div class="team-me" id="team-me"></div>
       <div class="slots" id="slots"></div>
       <div class="pool" id="pool" role="group" data-t-aria="team.poolAria"></div>
       <p class="mut" id="team-hint" data-t="team.full" hidden></p>
       <div class="checks" id="checks"></div>
+      <p class="warn" id="team-noboss" hidden></p>
       <h3 data-t="team.presets"></h3>
       <div class="presets" id="presets"></div>
       <p class="mut" id="team-note"></p>
@@ -186,6 +189,9 @@
       <h2 data-t="bosses.title"></h2>
       <p class="mut" id="boss-intro"></p>
       <div class="boss" id="boss"></div>
+      <h2 data-t="bosses.guide"></h2>
+      <div class="boss" id="guide"></div>
+      <p class="mut" data-t="bosses.guideSource"></p>
     </div>
 
     <footer class="foot" id="foot"></footer>

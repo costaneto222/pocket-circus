@@ -106,6 +106,8 @@ export const ru: UiText = {
     title: (hero: string) => `Ваш забег за ${hero}`,
     reset: 'Новый забег',
     partners: (names: string) => `Чаще побеждает с ${names}.`,
+    builds: (hero: string) => `Билды игроков: ${hero} на midwaymadness.org`,
+    buildsTitle: 'Откроет сайт в браузере. Там можно отфильтровать билды по вашему сувениру.',
   },
 
   tips: {
@@ -140,10 +142,8 @@ export const ru: UiText = {
     allDone: 'Все предметы из списка готовы.',
     empty: 'Ничего не осталось: все предметы билда готовы.',
     closes: (item: string, list: string, spend: string) => `Можно собрать **${item}** сейчас: ${list} (${spend}).`,
-    canBuy: (list: string, spend: string) => `Можно купить сейчас: ${list} (${spend}).`,
-    then: (label: string, short: string) => ` Затем ${label}: не хватает ${short}.`,
-    next: (label: string, cost: string, short: string) =>
-      `Следующая покупка: **${label}** (${cost}). Не хватает ${short}.`,
+    save: (item: string, short: string) =>
+      `Копите золото, чтобы собрать **${item}** целиком: не хватает ${short}. В магазине иногда бывает скидка на весь предмет.`,
   },
 
   shop: {
@@ -243,6 +243,8 @@ export const ru: UiText = {
 
   bosses: {
     title: 'Шпаргалка по боссам',
+    guide: 'Советы на забег',
+    guideSource: 'Из видео yuhdoto «9 советов» и гайдов midwaymadness.org, сверено с файлами игры.',
   },
 
   foot: {

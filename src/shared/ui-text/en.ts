@@ -104,6 +104,8 @@ export const en: UiText = {
     title: (hero: string) => `Your ${hero} run`,
     reset: 'New run',
     partners: (names: string) => `Does better with ${names}.`,
+    builds: (hero: string) => `${hero} player builds on midwaymadness.org`,
+    buildsTitle: 'Opens the site in your browser. There you can filter by the souvenir you have.',
   },
 
   tips: {
@@ -138,9 +140,8 @@ export const en: UiText = {
     allDone: 'Every item on the list is ready.',
     empty: 'Nothing missing: every item in the build is ready.',
     closes: (item: string, list: string, spend: string) => `You can complete **${item}** now: ${list} (${spend}).`,
-    canBuy: (list: string, spend: string) => `You can buy now: ${list} (${spend}).`,
-    then: (label: string, short: string) => ` Then ${label}: need ${short} more.`,
-    next: (label: string, cost: string, short: string) => `Next buy: **${label}** (${cost}). Need ${short} more.`,
+    save: (item: string, short: string) =>
+      `Save your gold to finish **${item}** at once: ${short} to go. The shop sometimes sells the whole item at a discount.`,
   },
 
   shop: {
@@ -239,6 +240,8 @@ export const en: UiText = {
 
   bosses: {
     title: 'Bosses cheat sheet',
+    guide: 'Run tips',
+    guideSource: "From yuhdoto's 9-tips video and the midwaymadness.org guides, checked against the game files.",
   },
 
   foot: {

@@ -135,7 +135,7 @@ function displayRects(kind: 'bounds' | 'workArea'): Rect[] {
 
 /**
  * Página de doações do projeto, na língua da tela. Endereços fixos: o app não abre nenhum outro além das
- * fontes dos dados (tests/unit/safety.test.ts confere).
+ * fontes dos dados, da página de versões e das builds de jogadores (tests/unit/safety.test.ts confere).
  */
 const DONATE_URL: Record<Lang, string> = {
   'pt-BR': 'https://costaneto222.github.io/pocket-circus/pt-br/#donate',
@@ -149,6 +149,17 @@ const DONATE_URL: Record<Lang, string> = {
  * Endereço fixo: o app só a abre no navegador e nunca consulta a rede (tests/unit/safety.test.ts confere).
  */
 const RELEASES_URL = 'https://github.com/costaneto222/pocket-circus/releases/latest';
+
+/**
+ * Builds de jogadores do midwaymadness.org (dica do vídeo do yuhdoto; aprovado pelo Costa em 21/12/2026): o
+ * endereço fixo da página na língua da tela, mais o nome do herói como o site escreve (teams.json, `site`).
+ */
+const BUILDS_URL: Record<Lang, string> = {
+  en: 'https://midwaymadness.org/builds?hero=',
+  'pt-BR': 'https://midwaymadness.org/pt/builds?hero=',
+  es: 'https://midwaymadness.org/es/builds?hero=',
+  ru: 'https://midwaymadness.org/ru/builds?hero=',
+};
 
 /** Dia em que este app foi montado (scripts/build.mjs). */
 declare const __BUILT_ON__: string;
@@ -643,6 +654,10 @@ function registerIpc(): void {
   on(IPC.openSource, (index) => {
     const source = typeof index === 'number' ? DATA.meta.sources[index] : undefined;
     if (source && source.url.startsWith('https://')) void shell.openExternal(source.url);
+  });
+  on(IPC.openBuilds, (heroId) => {
+    const slug = typeof heroId === 'string' ? DATA.teams.heroes[heroId]?.site : undefined;
+    if (slug && /^[a-z]+(-[a-z]+)*$/.test(slug)) void shell.openExternal(BUILDS_URL[language().ui] + slug);
   });
   on(IPC.openDonate, () => void shell.openExternal(DONATE_URL[language().ui]));
   on(IPC.openReleases, openReleases);
