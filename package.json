@@ -1,7 +1,7 @@
 {
   "name": "pocket-circus",
   "productName": "Pocket Circus",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "description": "Free pocket guide for Dota 2 Midway of Madness: a small window on top of the game with tips, build and what to buy now. Only a window: no memory reading, no game file changes.",
   "author": "Costa Neto",
   "license": "MIT",
