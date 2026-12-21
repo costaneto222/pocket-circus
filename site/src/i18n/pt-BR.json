@@ -23,10 +23,11 @@
   "what.items": [
     "**O que fazer agora:** dicas que mudam com o herói, o ato, as lembranças que você pegou e os itens da mochila. As urgentes em vermelho.",
     "**Mais dano em chefe e em área:** cada herói tem uma dica de como bater mais forte nos chefes e outra de como limpar as ondas. O painel mostra a que falta no time que você marcou.",
-    "**A build inteira, na ordem:** o próximo item já aberto com as peças, quanto ouro falta e o que dá para comprar agora com o ouro que você tem. Escolha **Forte sozinho**, que deixa o seu herói o mais forte possível sem contar com o time, ou **Para o time**.",
+    "**A build inteira, na ordem:** o próximo item já aberto com as peças e quanto ouro falta. Quando o seu ouro fecha o item inteiro, ele diz o que comprar; antes disso, manda guardar, porque a loja às vezes vende o item inteiro com desconto. Escolha **Forte sozinho**, que deixa o seu herói o mais forte possível sem contar com o time, ou **Para o time**.",
     "**Próximo ponto de habilidade**, seguindo a build do seu herói.",
     "**Composição do time:** os melhores parceiros para o seu herói e, para cada papel que falta no time, quem cobre, do mais forte para o mais fraco.",
     "**Árvore de melhorias do seu herói:** diga quantos pontos você tem e ele acende como a Troca Estranha deve ficar, com a próxima meta. E a cola dos chefes.",
+    "**Dicas da run:** o time que não pode faltar, o ouro e a loja, o que vender antes do chefe final, as rodadas bônus e o plano contra o Cogliacci, do [vídeo de 9 dicas do yuhdoto](https://www.youtube.com/watch?v=-OPXmsXD-No) conferido nos arquivos do jogo. E um botão que abre as builds de jogadores do seu herói no midwaymadness.org.",
     "**Preenche sozinho:** com a integração oficial do Dota ligada, herói, ouro, itens e ato vêm direto do jogo."
   ],
   "what.appLanguage": "O app fala português, inglês, espanhol e russo. Ele segue a língua do Windows, e você troca no menu da engrenagem. Os nomes de itens, habilidades e lembranças aparecem como o jogo escreve.",
@@ -121,7 +122,7 @@
     ]
   ],
   "foot.valve": "O Pocket Circus é uma ferramenta feita por fã. Não tem vínculo com a Valve nem é endossado por ela. Dota 2 é marca registrada da Valve Corporation.",
-  "foot.sources": "Builds e dicas se baseiam em estatísticas e guias públicos do [dotacounterpick.com](https://dotacounterpick.com/midway-of-madness) e do [midwaymadness.org](https://midwaymadness.org/heroes), conferidos com os arquivos do jogo.",
+  "foot.sources": "Builds e dicas se baseiam em estatísticas e guias públicos do [dotacounterpick.com](https://dotacounterpick.com/midway-of-madness) e do [midwaymadness.org](https://midwaymadness.org/heroes) e no [vídeo de 9 dicas do yuhdoto](https://www.youtube.com/watch?v=-OPXmsXD-No), conferidos com os arquivos do jogo.",
   "foot.links": "[Código-fonte]({repo}) · [Avisar um problema]({issues}) · [Licença MIT]({license})",
   "guide.meta.title": "Como usar o Pocket Circus: guia passo a passo com imagens",
   "guide.meta.description": "Instale o Pocket Circus em uns 2 minutos e entenda cada parte do painel durante uma partida do Circo da Loucura. Imagens de verdade, passos simples e como resolver os problemas mais comuns.",
@@ -149,7 +150,7 @@
   "guide.looks.match.text": "O painel compacto fica no canto e deixa a luta livre. A primeira dica é o próximo ponto de habilidade. Esconda o painel quando quiser com Ctrl+Shift+O.",
   "guide.looks.shop.alt": "A loja aberta com o painel à direita mostrando os itens da build",
   "guide.looks.shop.title": "Na loja.",
-  "guide.looks.shop.text": "Ao lado da loja, a lista de itens da build mostra o próximo item, o ouro que falta e o que dá para comprar agora.",
+  "guide.looks.shop.text": "Ao lado da loja, a lista de itens da build mostra o próximo item, o ouro que falta e se já dá para fechá-lo.",
   "guide.looks.upgrades.alt": "A tela de aprimoramentos do jogo com a janela grande do Pocket Circus na aba Troca Estranha",
   "guide.looks.upgrades.title": "Entre as runs.",
   "guide.looks.upgrades.text": "O modo completo, na aba Troca Estranha, por cima da tela de aprimoramentos do jogo: como deixar a árvore para o seu herói.",
@@ -216,19 +217,19 @@
     "**O que fazer agora:** dicas curtas para o seu herói, o ato e o que você já tem. As urgentes ficam em vermelho. Com o preenchimento automático, a primeira dica é o próximo ponto de habilidade. Uma dica que manda buscar uma lembrança tem o botão **Peguei**: clique quando estiver com ela, e as dicas seguem em frente.",
     "**A dica de dano** vem logo depois da primeira dica do herói, aberta em dourado. Se no time marcado na aba **Composição** (com o seu herói nele) falta matador de chefe ou dano em área, ela começa com **O time não tem matador de chefe.** ou **Falta dano em área no time.** Se não falta, mostra **Dano em chefe:** ou **Dano em área:**, conforme o papel do seu herói. No Cogliacci (65 de armadura), magia e dano puro batem cerca de 3x mais que ataque."
   ],
-  "guide.panel.queue.alt": "Itens da build: ouro vindo do jogo, o quadro Dá para comprar agora, o item da vez aberto com a árvore de peças e os outros itens embaixo",
+  "guide.panel.queue.alt": "Itens da build: ouro vindo do jogo, o quadro de compra, o item da vez aberto com a árvore de peças e os outros itens embaixo",
   "guide.panel.queue.title": "Itens da build: o que comprar",
   "guide.panel.queue.items": [
     "**Ouro agora** vem do jogo (aparece “do jogo” ao lado). Sem o preenchimento automático, digite o seu ouro ali.",
-    "**O quadro acima da lista** diz o que fazer com o seu ouro: **Dá para comprar agora:** lista as peças que o seu ouro já paga. Se ainda não der, ele mostra a **Próxima compra:** e quanto falta.",
-    "**O item da vez**, marcado **Da vez**, vem aberto: por que comprar, o custo total e a árvore de peças com os preços. As peças e as receitas que o seu ouro já paga ficam em dourado.",
+    "**O quadro acima da lista** diz o que fazer com o seu ouro: quando ele paga o item da vez inteiro, **Dá para fechar** lista o que comprar. Antes disso, **Guarde o ouro** diz quanto falta: comprar peça por peça faz você perder os descontos da loja no item inteiro.",
+    "**O item da vez**, marcado **Da vez**, vem aberto: por que comprar, o custo total e a árvore de peças com os preços. Quando o seu ouro fecha o item, as peças e receitas que faltam ficam em dourado.",
     "**Os outros itens** vêm embaixo, na ordem da build (os fixados primeiro). Cada linha mostra quanto do item você já tem, o ouro que falta, a barra e o alfinete. Toque num item para abrir a árvore dele. Os prontos ficam numa linha no fim (**Prontos 2/10**).",
     "A lista é a mesma nos dois modos e mostra a build inteira. Cada item tem o ícone do jogo, para você achar fácil na loja. Sem o preenchimento automático, toque em cada peça que você já tem, e o painel desconta do que falta."
   ],
   "guide.panel.pin.alt": "Um item fixado no topo da lista de itens da build, com o alfinete em destaque",
   "guide.panel.pin.title": "O alfinete: montar outra coisa primeiro",
   "guide.panel.pin.items": [
-    "Mudou de plano? Clique no **alfinete** de um item. Ele vai para o topo da lista, marcado **Fixado**, e o ouro que falta e o **Dá para comprar agora** passam a seguir ele.",
+    "Mudou de plano? Clique no **alfinete** de um item. Ele vai para o topo da lista, marcado **Fixado**, e o ouro que falta e o quadro de compra passam a seguir ele.",
     "Também dá para fixar pela busca, até itens de fora da build.",
     "Fixe vários e eles seguem a ordem em que você fixou (até 10). Clique no alfinete de novo para desfixar.",
     "O item fixado sai do topo sozinho quando entra na mochila. Os fixados ficam guardados por herói até a run acabar: uma partida nova ou **Nova run** limpa tudo."

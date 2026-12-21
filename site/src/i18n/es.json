@@ -23,10 +23,11 @@
   "what.items": [
     "**Qué hacer ahora:** consejos que cambian según tu héroe, el acto, los recuerdos que elegiste y los objetos de tu inventario. Los urgentes, en rojo.",
     "**Más daño a jefes y en área:** cada héroe tiene un consejo para pegarles más fuerte a los jefes y otro para limpiar las oleadas. El panel te muestra el que le falta al equipo que marcaste.",
-    "**Toda tu build, en orden:** el siguiente objeto ya abierto con sus piezas, cuánto oro te falta y lo que puedes comprar ahora mismo con el oro que tienes. Elige **Fuerte solo**, que hace a tu héroe lo más fuerte posible sin contar con el equipo, o **Para el equipo**.",
+    "**Toda tu build, en orden:** el siguiente objeto ya abierto con sus piezas y cuánto oro te falta. Cuando tu oro alcanza para el objeto entero, te dice qué comprar; antes de eso, te pide guardar, porque la tienda a veces vende el objeto entero con descuento. Elige **Fuerte solo**, que hace a tu héroe lo más fuerte posible sin contar con el equipo, o **Para el equipo**.",
     "**Próximo punto de habilidad**, siguiendo la build de tu héroe.",
     "**Composición del equipo:** los mejores compañeros para tu héroe y, para cada rol que le falta al equipo, quién lo cubre, del más fuerte al más débil.",
     "**Árbol de mejoras para tu héroe:** dile cuántos puntos tienes y te muestra cómo debería quedar el árbol entre partidas, con la siguiente meta. Y una guía rápida de los jefes.",
+    "**Consejos para la partida:** el equipo que no puede faltar, el oro y la tienda, qué vender antes del jefe final, las rondas de bonificación y el plan contra Cogliacci, del [video de 9 consejos de yuhdoto](https://www.youtube.com/watch?v=-OPXmsXD-No), comprobado en los archivos del juego. Y un botón que abre las builds de jugadores de tu héroe en midwaymadness.org.",
     "**Se completa solo:** con la integración oficial de Dota activada, el héroe, el oro, los objetos y el acto llegan directo del juego."
   ],
   "what.appLanguage": "La app habla español, inglés, portugués de Brasil y ruso. Sigue el idioma de Windows y puedes cambiarlo en el menú del engranaje. Los nombres de objetos, habilidades y Recuerdos aparecen como los escribe el juego.",
@@ -121,7 +122,7 @@
     ]
   ],
   "foot.valve": "Pocket Circus es una herramienta hecha por fans. No está afiliada a Valve ni cuenta con su respaldo. Dota 2 es una marca registrada de Valve Corporation.",
-  "foot.sources": "Las builds y los consejos se basan en estadísticas y guías públicas de [dotacounterpick.com](https://dotacounterpick.com/midway-of-madness) y [midwaymadness.org](https://midwaymadness.org/heroes), verificados con los archivos del juego.",
+  "foot.sources": "Las builds y los consejos se basan en estadísticas y guías públicas de [dotacounterpick.com](https://dotacounterpick.com/midway-of-madness) y [midwaymadness.org](https://midwaymadness.org/heroes) y en el [video de 9 consejos de yuhdoto](https://www.youtube.com/watch?v=-OPXmsXD-No), verificados con los archivos del juego.",
   "foot.links": "[Código fuente]({repo}) · [Reportar un problema]({issues}) · [Licencia MIT]({license})",
   "guide.meta.title": "Cómo usar Pocket Circus: guía paso a paso con imágenes",
   "guide.meta.description": "Instala Pocket Circus en unos 2 minutos y entiende cada parte del panel durante una partida de la Calle de la Locura (Midway of Madness). Imágenes reales, pasos simples y cómo resolver los problemas más comunes.",
@@ -149,7 +150,7 @@
   "guide.looks.match.text": "El panel compacto se queda a un lado y deja libre la pelea. El primer consejo es tu próximo punto de habilidad. Oculta el panel cuando quieras con Ctrl+Shift+O.",
   "guide.looks.shop.alt": "La tienda abierta con el panel a la derecha mostrando los objetos de la build",
   "guide.looks.shop.title": "En la tienda.",
-  "guide.looks.shop.text": "Junto a la tienda, la lista de objetos de la build muestra el siguiente objeto, el oro que te falta y lo que puedes comprar ahora mismo.",
+  "guide.looks.shop.text": "Junto a la tienda, la lista de objetos de la build muestra el siguiente objeto, el oro que te falta y si ya puedes completarlo.",
   "guide.looks.upgrades.alt": "La pantalla de mejoras del juego con la ventana grande de Pocket Circus en la pestaña Intercambio extraño",
   "guide.looks.upgrades.title": "Entre partidas.",
   "guide.looks.upgrades.text": "El modo completo, en la pestaña Intercambio extraño, encima de la pantalla de mejoras del juego: cómo dejar el árbol para tu héroe.",
@@ -216,19 +217,19 @@
     "**Qué hacer ahora:** consejos cortos para tu héroe, el acto y lo que ya tienes. Los urgentes van en rojo. Con el autocompletado, el primer consejo es tu próximo punto de habilidad. Un consejo que te manda a buscar un Recuerdo tiene el botón **Lo tengo**: haz clic cuando lo tengas, y los consejos avanzan.",
     "**El consejo de daño** aparece justo después del primer consejo del héroe, abierto en dorado. Si al equipo marcado en la pestaña **Composición** (con tu héroe en él) le falta quien mate jefes o daño en área, empieza con **Tu equipo no tiene quien mate jefes.** o **A tu equipo le falta daño en área.** Si no falta nada, muestra **Daño a jefes:** o **Daño en área:**, según el rol de tu héroe. Contra Cogliacci (65 de armadura), la magia y el daño puro pegan unas 3 veces más que los ataques."
   ],
-  "guide.panel.queue.alt": "Objetos de la build: el oro que viene del juego, el cuadro Puedes comprar ahora, el objeto que toca abierto con su árbol de piezas y los demás objetos debajo",
+  "guide.panel.queue.alt": "Objetos de la build: el oro que viene del juego, el cuadro de compra, el objeto que toca abierto con su árbol de piezas y los demás objetos debajo",
   "guide.panel.queue.title": "Objetos de la build: qué comprar",
   "guide.panel.queue.items": [
     "**Oro ahora** viene del juego (al lado dice “del juego”). Sin el autocompletado, escribe tu oro ahí.",
-    "**El cuadro encima de la lista** te dice qué hacer con tu oro: **Puedes comprar ahora:** lista las piezas que tu oro ya paga. Si todavía no alcanza, muestra la **Próxima compra:** y cuánto falta.",
-    "**El objeto que toca**, marcado **Ahora**, viene abierto: por qué comprarlo, su costo total y su árbol de piezas con los precios. Las piezas y recetas que tu oro ya paga se ven en dorado.",
+    "**El cuadro encima de la lista** te dice qué hacer con tu oro: cuando alcanza para el objeto entero que toca, **Puedes completar** lista qué comprar. Antes de eso, **Guarda el oro** dice cuánto falta: comprar pieza por pieza te hace perder los descuentos de la tienda en el objeto entero.",
+    "**El objeto que toca**, marcado **Ahora**, viene abierto: por qué comprarlo, su costo total y su árbol de piezas con los precios. Cuando tu oro completa el objeto, las piezas y recetas que faltan se ven en dorado.",
     "**Los demás objetos** vienen debajo, en el orden de la build (los fijados primero). Cada fila muestra cuánto del objeto ya tienes, el oro que falta, la barra y el alfiler. Toca un objeto para abrir su árbol. Los listos quedan en una línea al final (**Listos 2/10**).",
     "La lista es la misma en los dos modos y muestra la build entera. Cada objeto tiene su ícono del juego, para que lo encuentres fácil en la tienda. Sin el autocompletado, toca cada pieza que ya tienes, y el panel la descuenta de lo que falta."
   ],
   "guide.panel.pin.alt": "Un objeto fijado arriba de la lista de objetos de la build, con el alfiler resaltado",
   "guide.panel.pin.title": "El alfiler: armar otra cosa primero",
   "guide.panel.pin.items": [
-    "¿Cambiaste de plan? Haz clic en el **alfiler** de un objeto. Sube arriba de la lista, marcado **Fijado**, y el oro que falta y **Puedes comprar ahora** pasan a seguirlo.",
+    "¿Cambiaste de plan? Haz clic en el **alfiler** de un objeto. Sube arriba de la lista, marcado **Fijado**, y el oro que falta y el cuadro de compra pasan a seguirlo.",
     "También puedes fijar desde la búsqueda, incluso objetos que no están en tu build.",
     "Fija varios y siguen el orden en que los fijaste (hasta 10). Haz clic de nuevo en el alfiler para desfijar.",
     "Un objeto fijado sale solo de arriba de la lista cuando entra en tu inventario. Los fijados se guardan por héroe hasta que termina la partida: una partida nueva o **Nueva partida** los borra."

@@ -23,10 +23,11 @@
   "what.items": [
     "**What to do now:** tips that change with your hero, the act, the souvenirs you picked and the items in your bag. Urgent ones in red.",
     "**More boss and area damage:** each hero has a tip on hitting bosses harder and one on clearing waves. The panel shows the one your marked team is missing.",
-    "**Your whole build, in order:** the next item already open with its pieces, how much gold is missing, and what you can buy right now with the gold you have. Pick **Solo power**, which makes your own hero as strong as possible without counting on the team, or **Team play**.",
+    "**Your whole build, in order:** the next item already open with its pieces, and how much gold is missing. When your gold pays for the whole item, it tells you what to buy; before that, it tells you to save, because the shop sometimes sells the whole item at a discount. Pick **Solo power**, which makes your own hero as strong as possible without counting on the team, or **Team play**.",
     "**Next skill point**, following the build for your hero.",
     "**Team composition:** the best partners for your hero and, for each role your team is missing, the heroes who cover it, strongest first.",
     "**Upgrade tree for your hero:** say how many points you have and it lights up how the between-runs tree should look, with the next goal. Plus a bosses cheat sheet.",
+    "**Run tips:** the team you can't do without, gold and the shop, what to sell before the final boss, the bonus rounds and the plan against Cogliacci, from [yuhdoto's 9-tips video](https://www.youtube.com/watch?v=-OPXmsXD-No), checked against the game files. And a button that opens the player builds for your hero on midwaymadness.org.",
     "**Fills in by itself:** with Dota's official integration turned on, hero, gold, items and act come straight from the game."
   ],
   "what.appLanguage": "The app speaks English, Brazilian Portuguese, Spanish and Russian. It follows the Windows language, and you can change it in the gear menu. Item, ability and souvenir names appear as the game writes them.",
@@ -121,7 +122,7 @@
     ]
   ],
   "foot.valve": "Pocket Circus is a fan-made tool. It is not affiliated with or endorsed by Valve. Dota 2 is a registered trademark of Valve Corporation.",
-  "foot.sources": "Builds and tips are based on public statistics and guides from [dotacounterpick.com](https://dotacounterpick.com/midway-of-madness) and [midwaymadness.org](https://midwaymadness.org/heroes), checked against the game files.",
+  "foot.sources": "Builds and tips are based on public statistics and guides from [dotacounterpick.com](https://dotacounterpick.com/midway-of-madness) and [midwaymadness.org](https://midwaymadness.org/heroes) and on [yuhdoto's 9-tips video](https://www.youtube.com/watch?v=-OPXmsXD-No), checked against the game files.",
   "foot.links": "[Source code]({repo}) · [Report a problem]({issues}) · [MIT license]({license})",
   "guide.meta.title": "How to use Pocket Circus: step-by-step guide with screenshots",
   "guide.meta.description": "Install Pocket Circus in about 2 minutes and learn every part of the panel during a Midway of Madness match. Real screenshots, simple steps, and how to fix common problems.",
@@ -149,7 +150,7 @@
   "guide.looks.match.text": "The compact panel sits on the side and leaves the fight clear. The first tip is your next skill point. Hide the panel any time with Ctrl+Shift+O.",
   "guide.looks.shop.alt": "The shop open with the panel on the right showing the build items",
   "guide.looks.shop.title": "At the shop.",
-  "guide.looks.shop.text": "Next to the shop, the build items list shows the next item, the gold you are missing and what you can buy right now.",
+  "guide.looks.shop.text": "Next to the shop, the build items list shows the next item, the gold you are missing and whether you can complete it yet.",
   "guide.looks.upgrades.alt": "The game's upgrade screen with the large Pocket Circus window on the Strange Exchange tab",
   "guide.looks.upgrades.title": "Between runs.",
   "guide.looks.upgrades.text": "Full mode, on the Strange Exchange tab, over the game's upgrade screen: how to set up the tree for your hero.",
@@ -216,19 +217,19 @@
     "**What to do now:** short tips for your hero, the act and what you already have. Urgent ones are red. With auto-fill, the first tip is your next skill point. A tip that sends you after a souvenir has a **Got it** button: click it once you have that souvenir, and the tips move on.",
     "**The damage tip** comes right after the hero's first tip, opened in gold. If the team marked on the **Team** tab (with your hero in it) has no boss killer or lacks area damage, it starts with **Your team has no boss killer.** or **Your team lacks area damage.** If nothing is missing, it shows **Boss damage:** or **Area damage:**, following your hero's role. On Cogliacci (65 armor), magic and pure damage hit about 3x harder than attacks."
   ],
-  "guide.panel.queue.alt": "Build items: gold from the game, the You can buy now box, the next item open with its tree of pieces and the other items below",
+  "guide.panel.queue.alt": "Build items: gold from the game, the buy box, the next item open with its tree of pieces and the other items below",
   "guide.panel.queue.title": "Build items: what to buy",
   "guide.panel.queue.items": [
     "**Gold now** comes from the game (it says “from game” next to it). Without auto-fill, type your gold there.",
-    "**The box above the list** tells you what to do with your gold: **You can buy now:** lists the pieces your gold already pays for. If it is not enough yet, it says **Next buy:** and how much is missing.",
-    "**The next item**, marked **Next up**, comes open: why you buy it, its total cost and its tree of pieces with prices. Pieces and recipes your gold already pays for are in gold.",
+    "**The box above the list** tells you what to do with your gold: when it pays for the whole next item, **You can complete** lists what to buy. Before that, **Save your gold** says how much is missing: buying piece by piece makes you miss the shop discounts on the whole item.",
+    "**The next item**, marked **Next up**, comes open: why you buy it, its total cost and its tree of pieces with prices. When your gold completes the item, the pieces and recipes still missing are in gold.",
     "**The other items** come below, in build order (pinned ones first). Each row shows how much of the item you have, the gold missing, the bar and the pin. Click an item to open its tree. Ready items go into one line at the end (**Ready 2/10**).",
     "The list is the same in both modes and shows the whole build. Every item has its icon from the game, so you can spot it in the shop. Without auto-fill, click each piece you already have, and the panel takes it off what you still need."
   ],
   "guide.panel.pin.alt": "An item pinned to the top of the build items list, with the pin highlighted",
   "guide.panel.pin.title": "The pin: build something else first",
   "guide.panel.pin.items": [
-    "Changed your plan? Click the **pin** on an item. It jumps to the top of the list, marked **Pinned**, and the gold missing and **You can buy now** follow it.",
+    "Changed your plan? Click the **pin** on an item. It jumps to the top of the list, marked **Pinned**, and the gold missing and the buy box follow it.",
     "You can also pin from the search, even items outside your build.",
     "Pin several and they go in the order you pinned them (up to 10). Click the pin again to unpin.",
     "A pinned item leaves the top by itself once it is in your bag. Pins are kept for each hero until the run ends: a new match or **New run** clears them."
