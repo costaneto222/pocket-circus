@@ -40,14 +40,15 @@ outro programa.
   dourado das peças só aparece quando o ouro paga **o item inteiro**; antes, "Guarde o ouro… faltam X". A
   Composição avisa quando o time de 4 não tem matador de chefe (`teams.json` `noBoss`, `soloPick`).
   **midwaymadness.org**: os termos do site proíbem extrair dados dele para outra ferramenta. O app só abre o link
-  "Builds de jogadores" do herói (`teams.json` `site`); nada do site entra nos dados.
+  "Builds de jogadores" do herói, em "Itens da build" nos dois modos (0.13.1), filtrado pelo nome interno do herói no
+  jogo (`heroGameName`) e pela lembrança marcada (`icons.json` `relics`); nada do site entra nos dados.
 - Aviso de versão nova **sem internet** (`src/shared/update.ts`): o app guarda o dia da montagem
   (`scripts/build.mjs`, `CIRCO_BUILT_ON`); a partir de 4 dias, o modo completo mostra uma barra na base com "Ver
   versões" e "Depois" (volta 4 dias depois; o Costa pediu de 3 a 5). "Procurar versão nova" fica na bandeja (na
   engrenagem não cabe: o menu passaria da altura do modo compacto). Testes fingem o dia com `CIRCO_TEST_TODAY` (só com `CIRCO_TEST=1`).
 - Links que o app abre no navegador: as fontes dos dados (`meta.json`), a página de doações (`DONATE_URL` em
   `src/main/main.ts`, 4 endereços fixos), a página de versões (`RELEASES_URL`, mesmo arquivo) e as builds de
-  jogadores do herói no midwaymadness.org (`BUILDS_URL`, uma por língua, mais o `site` do herói de `teams.json`).
+  jogadores do herói no midwaymadness.org (`BUILDS_URL`, uma por língua, mais o nome do herói e da lembrança no jogo).
   O teste de segurança trava os quatro.
 - O instalador (`build/installer.nsh`) acha o Dota pelo Steam e **pergunta** se instala a integração (mostra o
   caminho exato). Atualização mantém a integração sem perguntar; desinstalar remove o `.cfg` e o `gsi.json`.

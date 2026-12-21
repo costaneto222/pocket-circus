@@ -94,7 +94,8 @@ who cover it, strongest first, and one tap adds them. That team is what picks th
 each hero shows its roles (Boss, Area, Tank, Heal), with the ones your team is missing in gold. With four heroes
 and no boss killer, it warns that the run usually dies at Cogliacci. The **Bosses** tab has a cheat sheet for each
 boss, the step-by-step plan for Cogliacci and the **Run tips** (team, gold and shop, items, during the run, bonus
-rounds). Under your hero, a link opens that hero's **player builds** on midwaymadness.org in your browser.
+rounds). In **Build items**, right under the buy line, a link opens your hero's **player builds** on midwaymadness.org
+in your browser, already filtered by the souvenir you marked.
 
 Drag the window by the red bar at the top and resize it from the edges. The gear opens the options: background
 opacity, click-through, focus, auto-fill, recording what the game sends, language, help and a link to support the

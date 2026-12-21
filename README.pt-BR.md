@@ -95,7 +95,8 @@ cobrem, do mais forte para o mais fraco, e um toque põe no time. É esse time q
 de heróis, cada um mostra os papéis dele (Chefe, Área, Tanque, Cura), com os que faltam no time em dourado. Com
 quatro heróis e nenhum matador de chefe, o app avisa que a run costuma morrer no Cogliacci. A aba **Chefes** tem a
 cola de cada chefe, o plano do Cogliacci passo a passo e as **Dicas da run** (time, ouro e loja, itens, durante a
-run, rodadas bônus). Abaixo do herói, um link abre no navegador as **builds de jogadores** dele no midwaymadness.org.
+run, rodadas bônus). Em **Itens da build**, logo abaixo da linha de compra, um link abre no navegador as **builds de
+jogadores** do herói no midwaymadness.org, já filtradas pela lembrança que você marcou.
 
 Arraste a janela pela barra vermelha do topo e redimensione pelas bordas. A engrenagem abre as opções:
 opacidade do fundo, clique atravessa, foco, preencher sozinho, gravação do que o jogo envia, idioma, ajuda e um link
