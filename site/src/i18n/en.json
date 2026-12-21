@@ -27,7 +27,7 @@
     "**Next skill point**, following the build for your hero.",
     "**Team composition:** the best partners for your hero and, for each role your team is missing, the heroes who cover it, strongest first.",
     "**Upgrade tree for your hero:** say how many points you have and it lights up how the between-runs tree should look, with the next goal. Plus a bosses cheat sheet.",
-    "**Run tips:** the team you can't do without, gold and the shop, what to sell before the final boss, the bonus rounds and the plan against Cogliacci, from [yuhdoto's 9-tips video](https://www.youtube.com/watch?v=-OPXmsXD-No), checked against the game files. And a button that opens the player builds for your hero on midwaymadness.org.",
+    "**Run tips:** the team you can't do without, gold and the shop, what to sell before the final boss, the bonus rounds and the plan against Cogliacci, from [yuhdoto's 9-tips video](https://www.youtube.com/watch?v=-OPXmsXD-No), checked against the game files. And, in the item list, a link that opens the player builds for your hero on midwaymadness.org, already filtered by the souvenir you marked.",
     "**Fills in by itself:** with Dota's official integration turned on, hero, gold, items and act come straight from the game."
   ],
   "what.appLanguage": "The app speaks English, Brazilian Portuguese, Spanish and Russian. It follows the Windows language, and you can change it in the gear menu. Item, ability and souvenir names appear as the game writes them.",
