@@ -40,7 +40,24 @@ function loadData() {
 }
 
 /** Termos do modo (data/game-names-i18n.json, terms) que viram marca quando aparecem nos textos. */
-const MARKED_TERMS = ['augmentSmith', 'difficultyJester', 'difficultyHarlequin', 'difficultyPuppetKing', 'encore', 'grandFinale'];
+const MARKED_TERMS = [
+  'augmentSmith',
+  'difficultyJester',
+  'difficultyHarlequin',
+  'difficultyPuppetKing',
+  'encore',
+  'grandFinale',
+  // "Ancestral" (Eldritch) fica fora: em português o jogo usa a mesma palavra para o inimigo e para a raridade
+  // dos aprimoramentos, e em russo o termo do inimigo ("Жуткий враг") não serve para a raridade. Vai só no glossário.
+  'lifeBroker',
+  'hexedBargain',
+  'unwavering',
+  'prizeHen',
+  'unicycleDerby',
+  'balanceAct',
+  'mysteryShuffle',
+  'bigTopBrawl',
+];
 
 /** Nomes do jogo em português -> marca. O mais comprido ganha quando um nome contém outro. */
 function nameMarks() {
@@ -144,9 +161,11 @@ if (command === 'export') {
   for (const lang of LANGS) {
     const { missing, stale } = status(lang);
     const table = loadTable(lang).texts ?? {};
-    // Texto idêntico (mesma soma) já traduzido noutra chave: vale a mesma tradução, sem ajudante.
+    // Texto idêntico (mesma soma) já traduzido noutra chave: vale a mesma tradução, sem ajudante. Vale também
+    // quando o texto só mudou de lugar (a chave antiga ficou velha): a tradução guardada é a do texto daquela
+    // soma, e as marcas são conferidas de novo abaixo.
     const byHash = new Map();
-    for (const [key, t] of Object.entries(table)) if (source.get(key)?.hash === t.src && !byHash.has(t.src)) byHash.set(t.src, t.text);
+    for (const t of Object.values(table)) if (!byHash.has(t.src)) byHash.set(t.src, t.text);
     const reused = {};
     const todo = [];
     for (const key of [...missing, ...stale]) {
