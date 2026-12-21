@@ -70,15 +70,16 @@ esconde, troca o modo e fecha o app.
   sobrevivência, sem contar com o time; **Para o time** é a build dos números de vitória, que conta com um time que
   aproveita auras e ajudas. Uma linha embaixo da escolha diz o que muda naquele herói. A lista de itens, as dicas,
   a ordem de habilidades e a Troca Estranha seguem a build escolhida.
-- **O que fazer agora**: as dicas mudam conforme o ato, as lembranças marcadas e os itens da mochila. Em
+- **O que fazer agora**: as dicas mudam conforme o ato, o papel do herói, as lembranças marcadas e os itens da mochila. Em
   vermelho, o que é urgente. A primeira dica, com os dados do jogo, é o **próximo ponto de habilidade**.
 - **Dano em chefe e em área**: cada herói tem uma dica de como dar mais dano nos chefes e outra de dano em área
   (limpar as ondas). Uma delas aparece logo depois da primeira dica do herói: a do que falta no time marcado na
   aba Composição ou, se não falta nada, a do papel do seu herói. No Cogliacci, uma dica lembra que magia e dano
   puro batem cerca de 3x mais que ataque (ele tem 65 de armadura).
 - **Itens da build**: uma lista só, igual nos dois modos, com a build inteira na ordem. No alto, **Ouro agora** e
-  o quadro **Dá para comprar agora**. O item da vez vem aberto, com o porquê, o custo total e a árvore de peças; as
-  peças e receitas que o seu ouro paga ficam em dourado. Os outros mostram quanto falta (em % e em ouro); toque
+  uma linha sobre o item da vez: enquanto o ouro não paga o item inteiro, quanto falta (guarde: a loja às vezes
+  vende o item inteiro com desconto); quando paga, as peças para comprar, em dourado. O item da vez vem aberto, com o
+  porquê, o custo total e a árvore de peças. Os outros mostram quanto falta (em % e em ouro); toque
   para abrir a árvore. Os prontos ficam numa linha no fim. Cada item e cada lembrança aparece com **o ícone do
   jogo**, para você achar na loja de bate-pronto.
 - **Fixar um item** no topo da lista quando você quer fazer ele antes; os fixados seguem a ordem em que você
@@ -91,7 +92,10 @@ esconde, troca o modo e fecha o app.
 (como a árvore de melhorias deve ficar para o seu herói e os pontos que você tem) e chefes. Na **Composição**,
 marque o time (o jogo não envia os heróis dos colegas): embaixo de cada papel que falta, o app lista os heróis que
 cobrem, do mais forte para o mais fraco, e um toque põe no time. É esse time que escolhe a dica de dano. Na grade
-de heróis, cada um mostra os papéis dele (Chefe, Área, Tanque, Cura), com os que faltam no time em dourado.
+de heróis, cada um mostra os papéis dele (Chefe, Área, Tanque, Cura), com os que faltam no time em dourado. Com
+quatro heróis e nenhum matador de chefe, o app avisa que a run costuma morrer no Cogliacci. A aba **Chefes** tem a
+cola de cada chefe, o plano do Cogliacci passo a passo e as **Dicas da run** (time, ouro e loja, itens, durante a
+run, rodadas bônus). Abaixo do herói, um link abre no navegador as **builds de jogadores** dele no midwaymadness.org.
 
 Arraste a janela pela barra vermelha do topo e redimensione pelas bordas. A engrenagem abre as opções:
 opacidade do fundo, clique atravessa, foco, preencher sozinho, gravação do que o jogo envia, idioma, ajuda e um link
@@ -201,7 +205,8 @@ Detalhes para quem vai mexer no código: [`docs/desenvolvimento.md`](docs/desenv
 Builds e dicas se baseiam em estatísticas e guias públicos do
 [dotacounterpick.com](https://dotacounterpick.com/midway-of-madness) e do
 [midwaymadness.org](https://midwaymadness.org/heroes), conferidos com os arquivos do jogo em 16 de dezembro de
-2026. Fontes Inter e Rye sob a SIL Open Font License.
+2026. As dicas da run vêm do [vídeo de 9 dicas do yuhdoto](https://www.youtube.com/watch?v=-OPXmsXD-No), em palavras nossas, conferidas com os arquivos do
+jogo em 21 de dezembro de 2026. Fontes Inter e Rye sob a SIL Open Font License.
 
 Código sob a [licença MIT](LICENSE). O Pocket Circus é uma ferramenta feita por fã, sem vínculo com a Valve nem
 endossada por ela. Dota 2 é marca registrada da Valve Corporation. Os ícones de itens e lembranças em

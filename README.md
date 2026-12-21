@@ -69,15 +69,16 @@ switches mode and closes the app.
   survival, without counting on the team; **Team play** is the build from the win rates, which counts on teammates
   who make use of auras and support. One line under the switch says what changes for that hero. The item list,
   tips, skill order and Strange Exchange follow the build you pick.
-- **What to do now**: tips change with the act, the souvenirs you marked and the items in your bag. Urgent ones
+- **What to do now**: tips change with the act, your hero's role, the souvenirs you marked and the items in your bag. Urgent ones
   in red. With game data, the first tip is your **next skill point**.
 - **Boss and area damage**: each hero has a tip on dealing the most damage to bosses and one on area damage
   (clearing waves). One of them shows right after the hero's first tip: the one your team (marked on the Team tab) is
   missing or, if nothing is missing, the one for your hero's role. On Cogliacci, a tip reminds you that magic and
   pure damage hit about 3x harder than attacks (he has 65 armor).
 - **Build items**: a single list, the same in both modes, with the whole build in order. At the top, **Gold now**
-  and the **You can buy now** box. The next item comes open with why you buy it, its total cost and its tree of
-  pieces; pieces and recipes your gold can pay for are in gold. The others show how much is missing (in % and
+  one line about the next item: until your gold pays for all of it, how much is missing (save it: the shop
+  sometimes sells the whole item at a discount); once it does, the pieces to buy, in gold. The next item comes open
+  with why you buy it, its total cost and its tree of pieces. The others show how much is missing (in % and
   gold); tap one to open its tree. Ready items go into one line at the end. Every item and souvenir shows **its
   icon from the game**, so you spot it in the shop at a glance.
 - **Pin an item** to the top of the list when you want to build it first; pinned items go in the order you pin
@@ -90,7 +91,10 @@ switches mode and closes the app.
 (how the upgrade tree should look for your hero and the points you have) and bosses. On the **Team** tab, mark
 your team (the game does not send your teammates' heroes): under each role it is missing, the app lists the heroes
 who cover it, strongest first, and one tap adds them. That team is what picks the damage tip. In the hero grid,
-each hero shows its roles (Boss, Area, Tank, Heal), with the ones your team is missing in gold.
+each hero shows its roles (Boss, Area, Tank, Heal), with the ones your team is missing in gold. With four heroes
+and no boss killer, it warns that the run usually dies at Cogliacci. The **Bosses** tab has a cheat sheet for each
+boss, the step-by-step plan for Cogliacci and the **Run tips** (team, gold and shop, items, during the run, bonus
+rounds). Under your hero, a link opens that hero's **player builds** on midwaymadness.org in your browser.
 
 Drag the window by the red bar at the top and resize it from the edges. The gear opens the options: background
 opacity, click-through, focus, auto-fill, recording what the game sends, language, help and a link to support the
@@ -200,7 +204,9 @@ Developer notes (in Portuguese): [`docs/desenvolvimento.md`](docs/desenvolviment
 
 Builds and tips are based on public statistics and guides from
 [dotacounterpick.com](https://dotacounterpick.com/midway-of-madness) and
-[midwaymadness.org](https://midwaymadness.org/heroes), checked against the game files on December 16, 2026.
+[midwaymadness.org](https://midwaymadness.org/heroes), checked against the game files on December 16, 2026. The
+run tips come from [yuhdoto's 9-tips video](https://www.youtube.com/watch?v=-OPXmsXD-No), in our own words, checked against the game files on December 21,
+2026.
 Inter and Rye fonts under the SIL Open Font License.
 
 Code under the [MIT license](LICENSE). Pocket Circus is a fan-made tool, not affiliated with or endorsed by Valve.

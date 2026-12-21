@@ -72,15 +72,16 @@ muestra, oculta, cambia de modo y cierra la app.
   supervivencia, sin contar con el equipo; **Para el equipo** es la build de las tasas de victoria, que cuenta con
   un equipo que aprovecha auras y ayudas. Una línea debajo de la elección dice qué cambia en ese héroe. La lista de
   objetos, los consejos, el orden de habilidades y el Intercambio extraño siguen la build elegida.
-- **Qué hacer ahora**: los consejos cambian según el acto, los recuerdos que marcaste y los objetos de tu
+- **Qué hacer ahora**: los consejos cambian según el acto, el rol de tu héroe, los recuerdos que marcaste y los objetos de tu
   inventario. Los urgentes, en rojo. Con los datos del juego, el primer consejo es tu **próximo punto de habilidad**.
 - **Daño a jefes y en área**: cada héroe tiene un consejo para hacer el mayor daño posible a los jefes y otro de
   daño en área (limpiar las oleadas). Uno de ellos aparece justo después del primer consejo del héroe: el que le
   falta al equipo marcado en la pestaña Composición o, si no falta nada, el del rol de tu héroe. Contra Cogliacci,
   un consejo te recuerda que la magia y el daño puro pegan unas 3 veces más que los ataques (tiene 65 de armadura).
 - **Objetos de la build**: una sola lista, igual en los dos modos, con toda la build en orden. Arriba, **Oro
-  ahora** y el cuadro **Puedes comprar ahora**. El objeto que toca viene abierto, con el porqué, su costo total y su
-  árbol de piezas; las piezas y recetas que tu oro paga se ven en dorado. Los demás muestran cuánto falta (en % y
+  ahora** y una línea sobre el objeto que toca: mientras tu oro no paga el objeto entero, cuánto falta (guárdalo:
+  la tienda a veces vende el objeto entero con descuento); cuando lo paga, las piezas que comprar, en dorado. El
+  objeto que toca viene abierto, con el porqué, su costo total y su árbol de piezas. Los demás muestran cuánto falta (en % y
   en oro); toca uno para abrir su árbol. Los listos quedan en una línea al final. Cada objeto y cada recuerdo lleva
   **su icono del juego**, para encontrarlo en la tienda de un vistazo.
 - **Fijar un objeto** arriba de la lista cuando quieres hacerlo antes; los fijados siguen el orden en que los
@@ -94,7 +95,10 @@ entre partidas (cómo debería quedar el árbol de mejoras para tu héroe y los 
 **Composición**, marca tu equipo (el juego no envía los héroes de tus compañeros): debajo de cada rol que falta, la
 app muestra los héroes que lo cubren, del más fuerte al más débil, y con un toque los pones en el equipo. Ese equipo
 es el que elige el consejo de daño. En la cuadrícula de héroes, cada uno muestra sus roles (Jefe, Área, Tanque,
-Cura), con los que le faltan al equipo en dorado.
+Cura), con los que le faltan al equipo en dorado. Con cuatro héroes y ninguno que mate jefes, la app avisa que la
+partida suele morir en Cogliacci. La pestaña **Jefes** tiene la chuleta de cada jefe, el plan de Cogliacci paso a
+paso y los **Consejos para la partida** (equipo, oro y tienda, objetos, durante la partida, rondas extra). Debajo de
+tu héroe, un enlace abre en el navegador sus **builds de jugadores** en midwaymadness.org.
 
 Arrastra la ventana por la barra roja de arriba y cambia su tamaño desde los bordes. El engranaje abre las opciones:
 opacidad del fondo, dejar pasar los clics, foco, autocompletado, grabar lo que envía el juego, idioma, ayuda y un
@@ -212,7 +216,8 @@ Notas para desarrolladores (en portugués): [`docs/desenvolvimento.md`](docs/des
 Las builds y los consejos se basan en estadísticas y guías públicas de
 [dotacounterpick.com](https://dotacounterpick.com/midway-of-madness) y
 [midwaymadness.org](https://midwaymadness.org/heroes), verificados con los archivos del juego el 16 de diciembre de
-2026. Fuentes Inter y Rye bajo la SIL Open Font License.
+2026. Los consejos para la partida vienen del [video de 9 consejos de yuhdoto](https://www.youtube.com/watch?v=-OPXmsXD-No), con nuestras palabras,
+verificados con los archivos del juego el 21 de diciembre de 2026. Fuentes Inter y Rye bajo la SIL Open Font License.
 
 Código bajo la [licencia MIT](LICENSE). Pocket Circus es una herramienta hecha por fans, no está afiliada a Valve ni
 cuenta con su respaldo. Dota 2 es una marca registrada de Valve Corporation. Los iconos de objetos y recuerdos en

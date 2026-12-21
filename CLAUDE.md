@@ -21,7 +21,7 @@ outro programa.
   integração está instalada (o app lê `gsi.json`, nunca cria; quem cria é o instalador, se o jogador aceitar) e com "Preencher sozinho" (ligado por padrão) ou
   "Gravar o que o jogo envia" (desligado por padrão) ligado. Nunca liga para fora. O texto do chat nunca é
   guardado. O teste de segurança descreve e trava essa exceção.
-- Estado (0.12.0): **preenchimento automático pronto** (herói, ouro, itens, ato por palpite, partida nova,
+- Estado (0.13.0): **preenchimento automático pronto** (herói, ouro, itens, ato por palpite, partida nova,
   próxima habilidade, fila da build e "dá para comprar agora"), **os 31 heróis do modo** com build, dicas e
   parceiros (pesquisa de 16/12/2026), o app **em 4 línguas** (pt-BR, en, es, ru; segue o Windows ou o menu
   "Idioma"), **o ícone do jogo ao lado de cada item e lembrança**, **itens fixados no topo da fila** (também
@@ -30,17 +30,25 @@ outro programa.
   17/12/2026) e "Para o time" (a dos números de vitória). Decisões em `docs/kickoff-fase-3.md` e `docs/kickoff-fase-4.md`.
   Venomancer: as duas builds seguem os números do dotacounterpick em tudo (decisão do Costa em 17/12/2026).
 - 0.12.0 (pedidos do Costa em 20/12/2026): **uma lista só de itens** ("Itens da build", nos dois modos: o item da
-  vez abre com a árvore de peças, as peças que o ouro paga ficam em dourado, os prontos viram uma linha no fim) e
+  vez abre com a árvore de peças, os prontos viram uma linha no fim) e
   **dicas de dano em chefe e em área** para os 31 heróis: a dica muda com o que falta no time marcado na
   Composição, que também mostra quem cobre cada papel que falta (do mais forte para o mais fraco) e marca os
   papéis na grade de heróis. A loja do mercador ficou para depois: o jogo não envia o que ela oferece.
+- 0.13.0 (pedido do Costa em 21/12/2026): **as dicas do vídeo de 9 dicas do yuhdoto**, conferidas nos arquivos do
+  jogo: "Dicas da run" na aba Chefes (`bosses.json` `guide`, 5 cartões), o plano do Cogliacci no cartão final e,
+  em "O que fazer agora", só a dica do ato, do papel (`when.role`) e da mochila (`tips.json` `general`). O
+  dourado das peças só aparece quando o ouro paga **o item inteiro**; antes, "Guarde o ouro… faltam X". A
+  Composição avisa quando o time de 4 não tem matador de chefe (`teams.json` `noBoss`, `soloPick`).
+  **midwaymadness.org**: os termos do site proíbem extrair dados dele para outra ferramenta. O app só abre o link
+  "Builds de jogadores" do herói (`teams.json` `site`); nada do site entra nos dados.
 - Aviso de versão nova **sem internet** (`src/shared/update.ts`): o app guarda o dia da montagem
   (`scripts/build.mjs`, `CIRCO_BUILT_ON`); a partir de 4 dias, o modo completo mostra uma barra na base com "Ver
   versões" e "Depois" (volta 4 dias depois; o Costa pediu de 3 a 5). "Procurar versão nova" fica na bandeja (na
   engrenagem não cabe: o menu passaria da altura do modo compacto). Testes fingem o dia com `CIRCO_TEST_TODAY` (só com `CIRCO_TEST=1`).
 - Links que o app abre no navegador: as fontes dos dados (`meta.json`), a página de doações (`DONATE_URL` em
-  `src/main/main.ts`, 4 endereços fixos) e a página de versões (`RELEASES_URL`, mesmo arquivo). O teste de
-  segurança trava os três.
+  `src/main/main.ts`, 4 endereços fixos), a página de versões (`RELEASES_URL`, mesmo arquivo) e as builds de
+  jogadores do herói no midwaymadness.org (`BUILDS_URL`, uma por língua, mais o `site` do herói de `teams.json`).
+  O teste de segurança trava os quatro.
 - O instalador (`build/installer.nsh`) acha o Dota pelo Steam e **pergunta** se instala a integração (mostra o
   caminho exato). Atualização mantém a integração sem perguntar; desinstalar remove o `.cfg` e o `gsi.json`.
   Teste sem tocar no Steam de verdade: `CIRCO_TEST_STEAM`, `CIRCO_TEST_INTEGRATION=yes|no` e `CIRCO_USER_DATA`.
