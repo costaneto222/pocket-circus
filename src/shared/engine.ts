@@ -291,8 +291,9 @@ export function extrasCount(heroId: string, kind: BuildKind, run: HeroRun): numb
   return allSouvenirs(heroId).filter((s) => run.have[s.id] && !core.has(s.id)).length + run.extra.length;
 }
 
-function matches(cond: TipCondition | undefined, run: HeroRun, extras: number): boolean {
+function matches(cond: TipCondition | undefined, heroId: string, run: HeroRun, extras: number): boolean {
   if (!cond) return true;
+  if (cond.role && !cond.role.some((role) => DATA.teams.heroes[heroId]?.roles.includes(role))) return false;
   if (cond.have && !cond.have.every((id) => run.have[id])) return false;
   if (cond.lack && !cond.lack.every((id) => !run.have[id])) return false;
   if (cond.bag && !cond.bag.every((n) => hasItem(run.inv, n))) return false;
@@ -312,12 +313,12 @@ export interface TipOut {
   damage?: { role: DamageRole; gap: boolean };
 }
 
-function resolveTips(entries: TipEntry[], run: HeroRun, extras: number, out: TipOut[]): void {
+function resolveTips(entries: TipEntry[], heroId: string, run: HeroRun, extras: number, out: TipOut[]): void {
   for (const entry of entries) {
     const tip: Tip | undefined =
       'firstOf' in entry
-        ? entry.firstOf.find((t) => matches(t.when, run, extras))
-        : matches(entry.when, run, extras)
+        ? entry.firstOf.find((t) => matches(t.when, heroId, run, extras))
+        : matches(entry.when, heroId, run, extras)
           ? entry
           : undefined;
     if (!tip) continue;
@@ -335,12 +336,12 @@ function resolveTips(entries: TipEntry[], run: HeroRun, extras: number, out: Tip
 export function evalTips(heroId: string, kind: BuildKind, run: HeroRun, team: string[] = []): TipOut[] {
   const extras = extrasCount(heroId, kind, run);
   const out: TipOut[] = [];
-  resolveTips(heroTips(heroId, kind), run, extras, out);
+  resolveTips(heroTips(heroId, kind), heroId, run, extras, out);
   const advice = damageAdvice(heroId, team);
   if (advice) {
     out.splice(Math.min(1, out.length), 0, { text: advice.text, warn: false, damage: { role: advice.role, gap: advice.gap } });
   }
-  resolveTips(DATA.tips.general, run, extras, out);
+  resolveTips(DATA.tips.general, heroId, run, extras, out);
   return out;
 }
 

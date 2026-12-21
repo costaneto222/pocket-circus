@@ -1,6 +1,8 @@
 {
   "rule": "A regra que mais ganha: dois heróis de dano em área, um tanque ou disabler e um matador de chefe. Um curandeiro ajuda muito nas dificuldades altas.",
   "note": "Os papéis de cada herói são uma aproximação minha a partir dos guias. As taxas de vitória vêm dos sites citados no rodapé e mudam a cada patch.",
+  "soloPick": "Na fila solo, escolha por último e cubra o que o time não tem.",
+  "noBoss": "Sem matador de chefe, a run costuma chegar ao Cogliacci e perder. Vale propor recomeçar: morrer de propósito na primeira fase.",
   "roles": {
     "tank": "Tanque/disable",
     "aoe": "Dano em área",
@@ -50,7 +52,8 @@
           "winRate": 49.3
         }
       ],
-      "strength": 8.7
+      "strength": 8.7,
+      "site": "legion-commander"
     },
     "arc": {
       "name": "Arc Warden",
@@ -71,7 +74,8 @@
           "winRate": 41.8
         }
       ],
-      "strength": 1.3
+      "strength": 1.3,
+      "site": "arc-warden"
     },
     "axe": {
       "name": "Axe",
@@ -93,7 +97,8 @@
           "winRate": 40.4
         }
       ],
-      "strength": 0.2
+      "strength": 0.2,
+      "site": "axe"
     },
     "bex": {
       "name": "Bex & Bogg",
@@ -114,7 +119,8 @@
           "winRate": 37.8
         }
       ],
-      "strength": -1.8
+      "strength": -1.8,
+      "site": "bex"
     },
     "cm": {
       "name": "Crystal Maiden",
@@ -135,7 +141,8 @@
           "winRate": 36.8
         }
       ],
-      "strength": -2.6
+      "strength": -2.6,
+      "site": "crystal-maiden"
     },
     "ds": {
       "name": "Dark Seer",
@@ -157,7 +164,8 @@
           "winRate": 43.1
         }
       ],
-      "strength": 4.2
+      "strength": 4.2,
+      "site": "dark-seer"
     },
     "dawn": {
       "name": "Dawnbreaker",
@@ -179,7 +187,8 @@
           "winRate": 43.2
         }
       ],
-      "strength": 1
+      "strength": 1,
+      "site": "dawnbreaker"
     },
     "dazzle": {
       "name": "Dazzle",
@@ -200,7 +209,8 @@
           "winRate": 39.3
         }
       ],
-      "strength": -0.8
+      "strength": -0.8,
+      "site": "dazzle"
     },
     "gyro": {
       "name": "Gyrocopter",
@@ -222,7 +232,8 @@
           "winRate": 37.6
         }
       ],
-      "strength": 0.3
+      "strength": 0.3,
+      "site": "gyrocopter"
     },
     "hood": {
       "name": "Hoodwink",
@@ -243,7 +254,8 @@
           "winRate": 39.9
         }
       ],
-      "strength": 1.4
+      "strength": 1.4,
+      "site": "hoodwink"
     },
     "invoker": {
       "name": "Invoker",
@@ -264,7 +276,8 @@
           "winRate": 32.5
         }
       ],
-      "strength": -5.8
+      "strength": -5.8,
+      "site": "invoker"
     },
     "kotl": {
       "name": "Keeper of the Light",
@@ -286,7 +299,8 @@
           "winRate": 43.6
         }
       ],
-      "strength": 2.4
+      "strength": 2.4,
+      "site": "keeper-of-the-light"
     },
     "kez": {
       "name": "Kez",
@@ -307,7 +321,8 @@
           "winRate": 41.9
         }
       ],
-      "strength": 0
+      "strength": 0,
+      "site": "kez"
     },
     "kunkka": {
       "name": "Kunkka",
@@ -329,7 +344,8 @@
           "winRate": 40.7
         }
       ],
-      "strength": 0.2
+      "strength": 0.2,
+      "site": "kunkka"
     },
     "largo": {
       "name": "Largo",
@@ -350,7 +366,8 @@
           "winRate": 46.4
         }
       ],
-      "strength": 7.3
+      "strength": 7.3,
+      "site": "largo"
     },
     "lina": {
       "name": "Lina",
@@ -372,7 +389,8 @@
           "winRate": 35.5
         }
       ],
-      "strength": -1.5
+      "strength": -1.5,
+      "site": "lina"
     },
     "marci": {
       "name": "Marci",
@@ -393,7 +411,8 @@
           "winRate": 46.4
         }
       ],
-      "strength": 5.4
+      "strength": 5.4,
+      "site": "marci"
     },
     "mars": {
       "name": "Mars",
@@ -415,7 +434,8 @@
           "winRate": 40.4
         }
       ],
-      "strength": 0.2
+      "strength": 0.2,
+      "site": "mars"
     },
     "mirana": {
       "name": "Mirana",
@@ -436,7 +456,8 @@
           "winRate": 40.7
         }
       ],
-      "strength": 2.1
+      "strength": 2.1,
+      "site": "mirana"
     },
     "muerta": {
       "name": "Muerta",
@@ -458,7 +479,8 @@
           "winRate": 35.9
         }
       ],
-      "strength": -1.2
+      "strength": -1.2,
+      "site": "muerta"
     },
     "oracle": {
       "name": "Oracle",
@@ -479,7 +501,8 @@
           "winRate": 46.3
         }
       ],
-      "strength": 5
+      "strength": 5,
+      "site": "oracle"
     },
     "snap": {
       "name": "Snapfire",
@@ -501,7 +524,8 @@
           "winRate": 37.5
         }
       ],
-      "strength": -1.6
+      "strength": -1.6,
+      "site": "snapfire"
     },
     "sniper": {
       "name": "Sniper",
@@ -522,7 +546,8 @@
           "winRate": 36.9
         }
       ],
-      "strength": 0.1
+      "strength": 0.1,
+      "site": "sniper"
     },
     "sb": {
       "name": "Spirit Breaker",
@@ -543,7 +568,8 @@
           "winRate": 31.3
         }
       ],
-      "strength": -7.9
+      "strength": -7.9,
+      "site": "spirit-breaker"
     },
     "techies": {
       "name": "Techies",
@@ -564,7 +590,8 @@
           "winRate": 40.5
         }
       ],
-      "strength": -0.7
+      "strength": -0.7,
+      "site": "techies"
     },
     "timber": {
       "name": "Timbersaw",
@@ -586,7 +613,8 @@
           "winRate": 46.3
         }
       ],
-      "strength": 3.5
+      "strength": 3.5,
+      "site": "timbersaw"
     },
     "troll": {
       "name": "Troll Warlord",
@@ -607,7 +635,8 @@
           "winRate": 38.7
         }
       ],
-      "strength": -2.8
+      "strength": -2.8,
+      "site": "troll-warlord"
     },
     "ursa": {
       "name": "Ursa",
@@ -628,7 +657,8 @@
           "winRate": 38
         }
       ],
-      "strength": -3
+      "strength": -3,
+      "site": "ursa"
     },
     "veno": {
       "name": "Venomancer",
@@ -649,7 +679,8 @@
           "winRate": 39.6
         }
       ],
-      "strength": 3.1
+      "strength": 3.1,
+      "site": "venomancer"
     },
     "void": {
       "name": "Void Spirit",
@@ -671,7 +702,8 @@
           "winRate": 42.4
         }
       ],
-      "strength": -0.5
+      "strength": -0.5,
+      "site": "void-spirit"
     },
     "wr": {
       "name": "Windranger",
@@ -692,7 +724,8 @@
           "winRate": 42.4
         }
       ],
-      "strength": 2.1
+      "strength": 2.1,
+      "site": "windranger"
     }
   },
   "defaultTeam": [

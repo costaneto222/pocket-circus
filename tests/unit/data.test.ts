@@ -56,8 +56,12 @@ test('dicas só citam lembranças e itens que existem', () => {
     }
   }
   for (const id of heroes.order) assert.ok(tips.heroes[id]?.length, `herói sem dicas: ${id}`);
+  const items = new Set(Object.keys(recipes).map(pt));
   for (const tip of flat(tips.general)) {
     assert.ok(!tip.when?.have && !tip.when?.lack && !tip.mark, 'dica geral não pode depender de lembrança');
+    for (const n of [...(tip.when?.bag ?? []), ...(tip.when?.noBag ?? [])]) assert.ok(recipes[n], `dica geral cita item desconhecido "${n}"`);
+    for (const role of tip.when?.role ?? []) assert.ok(teams.roles[role], `dica geral com papel desconhecido "${role}"`);
+    for (const [, bold] of tip.text.matchAll(/\*\*(.+?)\*\*/g)) assert.ok(items.has(bold!), `dica geral: negrito que não é item do jogo: "${bold}"`);
   }
 });
 
@@ -107,6 +111,19 @@ test('Troca Estranha, chefes e fontes têm o mínimo esperado', () => {
   assert.ok(bosses.bosses.length >= 6 && bosses.final.tips.length >= 5);
   for (const b of [...bosses.bosses, bosses.final]) assert.ok(b.name && b.when && b.tips.length > 0);
   for (const s of meta.sources) assert.match(s.url, /^https:\/\//, `fonte sem https: ${s.url}`);
+  // Dicas da run (aba Chefes): as cinco seções do vídeo e dos guias, cada uma com tema e dicas.
+  assert.deepEqual(
+    bosses.guide.map((g) => g.title),
+    ['Time', 'Ouro e loja', 'Itens', 'Durante a run', 'Rodadas bônus'],
+  );
+  for (const g of bosses.guide) for (const tip of g.tips) assert.ok(tip.trim() && !tip.includes('**'), `${g.title}: dica vazia ou com negrito`);
+});
+
+test('composição: cada herói tem o nome do endereço das builds de jogadores, e os avisos do time existem', () => {
+  for (const [id, h] of Object.entries(teams.heroes)) assert.match(h.site ?? '', /^[a-z]+(-[a-z]+)*$/, `${id}: nome no site`);
+  const sites = Object.values(teams.heroes).map((h) => h.site);
+  assert.equal(new Set(sites).size, sites.length, 'dois heróis com o mesmo nome no site');
+  assert.ok(teams.soloPick.trim() && teams.noBoss.trim());
 });
 
 test('dicas de dano: todo herói diz como dar dano em chefe e em área, com nomes do jogo em negrito', () => {

@@ -74,10 +74,17 @@ export interface Boss {
   tips: string[];
 }
 
+/** Uma seção de "Dicas da run" (aba Chefes): o tema e as dicas, do vídeo e dos guias, conferidas no jogo. */
+export interface GuideSection {
+  title: string;
+  tips: string[];
+}
+
 export interface BossesFile {
   intro: string;
   bosses: Boss[];
   final: Boss;
+  guide: GuideSection[];
 }
 
 export interface TeamHero {
@@ -87,11 +94,17 @@ export interface TeamHero {
   strength?: number;
   /** Com quem o herói mais ganha (id e vitória do time, em %). */
   partners?: { id: string; winRate: number }[];
+  /** Nome do herói no endereço das builds de jogadores do midwaymadness.org (só letras e hífen). */
+  site?: string;
 }
 
 export interface TeamsFile {
   rule: string;
   note: string;
+  /** Dica de escolha na fila solo. */
+  soloPick: string;
+  /** Aviso do time completo sem matador de chefe. */
+  noBoss: string;
   roles: Record<string, string>;
   needs: { role: string; min: number; label: string }[];
   heroes: Record<string, TeamHero>;
@@ -141,6 +154,8 @@ export interface TipCondition {
   stageMin?: number;
   stageMax?: number;
   extrasMin?: number;
+  /** O herói tem pelo menos um destes papéis (teams.json: tank, aoe, boss, heal). */
+  role?: string[];
 }
 
 export interface Tip {
@@ -374,6 +389,8 @@ export interface CircoApi {
   hide(): void;
   quit(): void;
   openSource(index: number): void;
+  /** Abre no navegador as builds de jogadores do herói no midwaymadness.org, na língua da tela. */
+  openBuilds(heroId: string): void;
   /** Abre a página de doações do projeto no navegador, na língua da tela. */
   openDonate(): void;
   dragStart(): void;

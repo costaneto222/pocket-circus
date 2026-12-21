@@ -88,6 +88,8 @@ export function collectTexts(d: TextSources): TextSlot[] {
   const teams = isObj(d.teams) ? d.teams : {};
   field('teams.rule', teams, 'rule');
   field('teams.note', teams, 'note');
+  field('teams.soloPick', teams, 'soloPick');
+  field('teams.noBoss', teams, 'noBoss');
   if (isObj(teams.roles)) for (const k of Object.keys(teams.roles)) field(`teams.roles.${k}`, teams.roles, k);
   if (Array.isArray(teams.needs)) {
     for (const n of teams.needs) if (isObj(n) && typeof n.role === 'string') field(`teams.needs.${n.role}`, n, 'label');
@@ -104,6 +106,14 @@ export function collectTexts(d: TextSources): TextSlot[] {
   };
   if (Array.isArray(bosses.bosses)) bosses.bosses.forEach((b, i) => boss(`bosses.${i}`, b));
   boss('bosses.final', bosses.final);
+  // Dicas da run: o tema de cada seção e as dicas.
+  if (Array.isArray(bosses.guide)) {
+    bosses.guide.forEach((g, i) => {
+      if (!isObj(g)) return;
+      field(`bosses.guide.${i}.title`, g, 'title');
+      list(`bosses.guide.${i}.tips`, g.tips);
+    });
+  }
 
   // perks.json: notas, metas e a explicação da sugestão da árvore.
   const perks = isObj(d.perks) ? d.perks : {};

@@ -110,24 +110,152 @@
       "text": "Пополните запасы заранее: ни в финале, ни на этапе [[t:encore|Encore]] нет Святыни. Отложите от 500 до 800 золота на жизнь."
     },
     "bosses.final.tips.2": {
-      "src": "0cebd630",
-      "text": "После ложной «Победы?» [[t:encore|Encore]] начинается примерно через 2 с. Не тратьте ульту и уходите из центра."
+      "src": "b48226af",
+      "text": "Прожектор: вне круга темнота отнимает здоровье постепенно, а не сразу. С вампиризмом ([[i:Satanic|Satanic]]) можно стоять снаружи и продолжать бить: это лучшее время для урона. Без вампиризма стойте внутри круга. На этапе [[t:encore|Encore]] лечение вне круга падает вдвое."
     },
     "bosses.final.tips.3": {
+      "src": "5fe4d6e1",
+      "text": "Прыгающие шары: отходите к нижнему краю арены. На этапе [[t:encore|Encore]] после шаров идут колёса."
+    },
+    "bosses.final.tips.4": {
+      "src": "637f93a2",
+      "text": "Колёса: Cogliacci никогда не запускает их снизу. Стойте у нижнего края, смотрите вверх и уходите в сторону. Это чистый урон, и он проходит сквозь иммунитет к магии: [[i:Black King Bar|Black King Bar]] и [[i:Minotaur Horn|Minotaur Horn]] не защищают."
+    },
+    "bosses.final.tips.5": {
+      "src": "c52275d8",
+      "text": "Ящики: пока они гонятся за командой, Cogliacci стоит на месте. Продолжайте бить, а когда ящик подъедет, примените на себя [[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]] (или [[i:Wind Waker|Wind Waker]]): ящик далеко отбрасывает и крадёт 1 предмет. Саппорт: применяйте на керри."
+    },
+    "bosses.final.tips.6": {
       "src": "bd85341b",
       "text": "Если Cogliacci запрёт союзника в ящик, вместе переключитесь на ящик и сломайте его, чтобы оживить союзника. [[i:Minotaur Horn|Minotaur Horn]] тоже его ломает."
     },
-    "bosses.final.tips.4": {
+    "bosses.final.tips.7": {
+      "src": "0cebd630",
+      "text": "После ложной «Победы?» [[t:encore|Encore]] начинается примерно через 2 с. Не тратьте ульту и уходите из центра."
+    },
+    "bosses.final.tips.8": {
       "src": "9105d0b7",
       "text": "Берегите развеивание от [[a:legion_commander_press_the_attack|Press The Attack]] для союзников, пойманных способностью [[a:pudge_meat_hook|Meat Hook]]."
-    },
-    "bosses.final.tips.5": {
-      "src": "c1d2010b",
-      "text": "Когда по земле стелется туман, держитесь внутри движущегося круга прожектора."
     },
     "bosses.final.when": {
       "src": "3054eb64",
       "text": "Финальный босс. Начиная со сложности [[t:difficultyHarlequin|Harlequin]] есть вторая фаза — [[t:encore|Encore]]."
+    },
+    "bosses.guide.0.tips.0": {
+      "src": "861bb950",
+      "text": "Обязательно нужны танк впереди (Axe, Legion Commander, Mars) и убийца боссов (Muerta, Sniper, Snapfire, Troll Warlord, Kez, Windranger, Arc Warden). Два других места свободны: саппорт или ещё один убийца боссов."
+    },
+    "bosses.guide.0.tips.1": {
+      "src": "b676feca",
+      "text": "В соло-очереди выбирайте последним и закройте то, чего нет у команды."
+    },
+    "bosses.guide.0.tips.2": {
+      "src": "8c5d6c16",
+      "text": "Без убийцы боссов забег обычно доходит до Cogliacci и проигрывает. Стоит предложить начать заново: нарочно погибнуть на первом этапе. То же самое, если 3 игрока начинают с плохими сувенирами."
+    },
+    "bosses.guide.0.title": {
+      "src": "dfe4e404",
+      "text": "Команда"
+    },
+    "bosses.guide.1.tips.0": {
+      "src": "39039117",
+      "text": "Золото в забеге ограничено: лагерей для фарма нет. Если золота не хватает на весь предмет, не покупайте компоненты: копите."
+    },
+    "bosses.guide.1.tips.1": {
+      "src": "691b6481",
+      "text": "В лавке бывают предметы со скидкой (около 20%). С отложенным золотом можно купить предмет целиком, когда он появится дёшево: [[i:Octarine Core|Octarine Core]], [[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]], [[i:Wind Waker|Wind Waker]], [[i:Vladmir's Offering|Vladmir's Offering]]."
+    },
+    "bosses.guide.1.tips.2": {
+      "src": "49fd86c3",
+      "text": "В начале [[i:Bracer|Bracer]] и другие дешёвые предметы на атрибуты со скидкой стоят того, если сборка идёт в [[i:Treads of Ermacor|Treads of Ermacor]]."
+    },
+    "bosses.guide.1.tips.3": {
+      "src": "62f07424",
+      "text": "[[i:Phase Boots|Phase Boots]] и ранний [[i:Wind Lace|Wind Lace]] помогают уворачиваться. [[i:Wind Lace|Wind Lace]] продаётся почти без потерь или собирается в [[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]]."
+    },
+    "bosses.guide.1.title": {
+      "src": "5344b097",
+      "text": "Золото и лавка"
+    },
+    "bosses.guide.2.tips.0": {
+      "src": "bda10a07",
+      "text": "Почти в каждом забеге кто-то из команды (танк или саппорт) покупает [[i:Vladmir's Offering|Vladmir's Offering]], а потом [[i:Ristul's Devotion|Ristul's Devotion]]: вампиризм и дополнительный урон для всех."
+    },
+    "bosses.guide.2.tips.1": {
+      "src": "b4b4a929",
+      "text": "[[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]] и [[i:Wind Waker|Wind Waker]]: покупайте ближе к концу, к финальному боссу (со скидкой — сразу). В последнем слоте керри они полезнее другого предмета."
+    },
+    "bosses.guide.2.tips.2": {
+      "src": "4588b9c7",
+      "text": "[[i:Arcanist's Armor|Arcanist's Armor]] ([[i:Pipe of Insight|Pipe of Insight]], [[i:Consecrated Wraps|Consecrated Wraps]] и рецепт) даёт команде барьер от чистого урона: очень помогает против Cogliacci."
+    },
+    "bosses.guide.2.tips.3": {
+      "src": "c5617b6e",
+      "text": "Керри: лучшие — [[i:Daedalus|Daedalus]] и [[i:Satanic|Satanic]]. Героям дальнего боя [[i:Hydra's Breath|Hydra's Breath]] зачищает волны, но [[i:Ballista|Ballista]] сильнее бьёт по боссу: если команда и так хорошо зачищает, берите [[i:Ballista|Ballista]]."
+    },
+    "bosses.guide.2.tips.4": {
+      "src": "5dd9b0b4",
+      "text": "[[i:Trident|Trident]] выгоднее всего на универсальном герое (Windranger, Void Spirit). [[i:Treads of Ermacor|Treads of Ermacor]] дают много атрибутов; с [[i:Sabatons of Mordiggian|Sabatons of Mordiggian]] вы проходите сквозь существ — удобно, чтобы уворачиваться."
+    },
+    "bosses.guide.2.tips.5": {
+      "src": "a5c4ec9b",
+      "text": "Перед финальным боссом продайте [[i:Radiance|Radiance]] и [[i:Battle Fury|Battle Fury]]: там они не помогают. Полезнее [[i:Crystalys|Crystalys]], [[i:Blink Dagger|Blink Dagger]], [[i:Glimmer Cape|Glimmer Cape]] или [[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]]."
+    },
+    "bosses.guide.2.tips.6": {
+      "src": "a9889817",
+      "text": "Саппорт: против финального босса ваша задача — держать в живых тех, кто бьёт. Соберите [[i:Wind Waker|Wind Waker]], [[i:Arcanist's Armor|Arcanist's Armor]] или [[i:Wand of the Brine|Wand of the Brine]] и возьмите примочку на +1 заряд предмета."
+    },
+    "bosses.guide.2.title": {
+      "src": "d8325a00",
+      "text": "Предметы"
+    },
+    "bosses.guide.3.tips.0": {
+      "src": "c9dc0434",
+      "text": "Не стойте на месте: ударили — сдвинулись, ударили — сдвинулись. Удары по земле видно заранее, а у некоторых боссов перед сильным ударом над головой появляется «!»."
+    },
+    "bosses.guide.3.tips.1": {
+      "src": "2f110393",
+      "text": "С 3 звёздами в зале идите к выходу: оставшиеся мешки с золотом почти ничего не дают, и умирать от Рошана не стоит."
+    },
+    "bosses.guide.3.tips.2": {
+      "src": "440d9967",
+      "text": "Когда появляется Жуткий враг, вся команда вместе идёт к нему и сразу убивает. Если такие враги накопятся, забег усложнится."
+    },
+    "bosses.guide.3.tips.3": {
+      "src": "539b4b1f",
+      "text": "Обмен жизней ([[t:lifeBroker|Asmodeal]]): [[t:hexedBargain|Hexed Bargain Augment]] (скидка 10% в лавке) выгодна, если попадётся до Акта 3, и чем раньше, тем лучше. Отдавать жизнь за золото или за [[t:unwavering|Unwavering Condition]] не стоит."
+    },
+    "bosses.guide.3.tips.4": {
+      "src": "751fc1f6",
+      "text": "Разбитые ящики повышают шанс, что появится [[t:prizeHen|Prize Hen]]."
+    },
+    "bosses.guide.3.title": {
+      "src": "a52a545a",
+      "text": "Во время забега"
+    },
+    "bosses.guide.4.tips.0": {
+      "src": "9789dc89",
+      "text": "Цель: 3000 золота или больше в каждом. Смерть в них не отнимает жизнь."
+    },
+    "bosses.guide.4.tips.1": {
+      "src": "0abe92f2",
+      "text": "[[t:unicycleDerby|Unicycle Derby]]: никогда не двигайтесь назад. Каждый полный круг даёт 200 золота — намного больше, чем мешки на пути, а против движения вы только мешаете остальным."
+    },
+    "bosses.guide.4.tips.2": {
+      "src": "7a187d1a",
+      "text": "[[t:balanceAct|Balance Act]]: прыгнуть на соседний канат быстрее, чем идти. Дойти до конца со всеми 3 попытками — это 200 золота: это важнее всего. Если остаётся время, ждите и собирайте монеты."
+    },
+    "bosses.guide.4.tips.3": {
+      "src": "0e26b2df",
+      "text": "[[t:mysteryShuffle|Mystery Shuffle]]: следите за ящиком курсором мыши. С опытом можно следить за двумя."
+    },
+    "bosses.guide.4.tips.4": {
+      "src": "a05ca41e",
+      "text": "[[t:bigTopBrawl|Big Top Brawl]]: золото перестаёт расти на 3500. Сражайтесь, не убегая, пока не наберёте столько; потом ломайте ящики, чтобы появилась [[t:prizeHen|Prize Hen]]. В конце дайте керри остаться последним на ногах, чтобы бонус достался ему."
+    },
+    "bosses.guide.4.title": {
+      "src": "5960b5bf",
+      "text": "Сайдшоу (бонусные раунды)"
     },
     "bosses.intro": {
       "src": "fe532f6f",
@@ -4638,8 +4766,8 @@
       "text": "100 шестерён"
     },
     "meta.dataDate": {
-      "src": "a71cd2a9",
-      "text": "17 декабря 2026 г."
+      "src": "fbc07504",
+      "text": "21 декабря 2026 г."
     },
     "meta.note": {
       "src": "fc595747",
@@ -4701,6 +4829,10 @@
       "src": "760a50e3",
       "text": "Танк или контроль"
     },
+    "teams.noBoss": {
+      "src": "f4982fd0",
+      "text": "Без убийцы боссов забег обычно доходит до Cogliacci и проигрывает. Стоит предложить начать заново: нарочно погибнуть на первом этапе."
+    },
     "teams.note": {
       "src": "e2642a1e",
       "text": "Роли героев — моя примерная оценка по гайдам. Винрейты взяты с сайтов, указанных внизу, и меняются с каждым патчем."
@@ -4756,6 +4888,10 @@
     "teams.rule": {
       "src": "91c835b2",
       "text": "Правило, которое чаще всего побеждает: два героя с уроном по области, танк или контроль и убийца боссов. Лекарь очень помогает на высоких сложностях."
+    },
+    "teams.soloPick": {
+      "src": "b676feca",
+      "text": "В соло-очереди выбирайте последним и закройте то, чего нет у команды."
     },
     "tips.arc.0.0": {
       "src": "998eb1f5",
@@ -5285,17 +5421,53 @@
       "src": "7303ed0f",
       "text": "Акт 1: зачистите арену до конца таймера, иначе за командой придёт Рошан."
     },
-    "tips.general.2": {
-      "src": "73a9e0ad",
-      "text": "Акт 3: начинайте копить золото. Святыни нет ни в финале, ни на этапе [[t:encore|Encore]]."
-    },
-    "tips.general.3": {
+    "tips.general.10": {
       "src": "10121d89",
       "text": "Cogliacci: отложите от 500 до 800 золота на жизнь и приходите со всеми способностями вне перезарядки. После ложной «Победы?» примерно через 2 с начинается [[t:encore|Encore]]."
     },
-    "tips.general.4": {
+    "tips.general.11": {
       "src": "5e3bbbd3",
       "text": "У Cogliacci 65 брони: магия и чистый урон бьют примерно в 3 раза сильнее атаки. Приберегите заклинания с уроном для него."
+    },
+    "tips.general.12": {
+      "src": "662cb02b",
+      "text": "Прожектор: с вампиризмом ([[i:Satanic|Satanic]]) стойте вне круга и бейте Cogliacci: это лучшее время для урона. Без вампиризма стойте внутри. На этапе [[t:encore|Encore]] лечение вне круга падает вдвое."
+    },
+    "tips.general.13": {
+      "src": "928810f4",
+      "text": "Ящики: Cogliacci стоит на месте. Продолжайте бить и примените на себя **[[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]]**, когда ящик подъедет (он отталкивает и крадёт 1 предмет). Колёса никогда не идут снизу: ждите у нижнего края."
+    },
+    "tips.general.2": {
+      "src": "2e3ee645",
+      "text": "С 3 звёздами в зале идите к выходу: оставшееся золото не стоит риска."
+    },
+    "tips.general.3": {
+      "src": "4471cb9c",
+      "text": "Обмен жизней ([[t:lifeBroker|Asmodeal]]): выгодна только [[t:hexedBargain|Hexed Bargain Augment]] (скидка 10% в лавке), и чем раньше, тем лучше. Отдавать жизнь за золото или за [[t:unwavering|Unwavering Condition]] не стоит."
+    },
+    "tips.general.4": {
+      "src": "c14c4e66",
+      "text": "Договоритесь в команде: танк или саппорт покупает **[[i:Vladmir's Offering|Vladmir's Offering]]**, а потом **[[i:Ristul's Devotion|Ristul's Devotion]]**. Вампиризм и дополнительный урон для всех, почти в каждом забеге."
+    },
+    "tips.general.5": {
+      "src": "73a9e0ad",
+      "text": "Акт 3: начинайте копить золото. Святыни нет ни в финале, ни на этапе [[t:encore|Encore]]."
+    },
+    "tips.general.6": {
+      "src": "eef4fc99",
+      "text": "Продайте **[[i:Radiance|Radiance]]** перед Cogliacci: там этот предмет не помогает. Полезнее [[i:Crystalys|Crystalys]], [[i:Blink Dagger|Blink Dagger]], [[i:Glimmer Cape|Glimmer Cape]] или [[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]]."
+    },
+    "tips.general.7": {
+      "src": "714d4be7",
+      "text": "Продайте **[[i:Battle Fury|Battle Fury]]** перед Cogliacci: там этот предмет не помогает. Полезнее [[i:Crystalys|Crystalys]], [[i:Blink Dagger|Blink Dagger]], [[i:Glimmer Cape|Glimmer Cape]] или [[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]]."
+    },
+    "tips.general.8": {
+      "src": "3a986116",
+      "text": "Саппорт: против Cogliacci ваша задача — держать в живых тех, кто бьёт. **[[i:Wind Waker|Wind Waker]]**, **[[i:Arcanist's Armor|Arcanist's Armor]]** или **[[i:Wand of the Brine|Wand of the Brine]]** и примочка на +1 заряд предмета."
+    },
+    "tips.general.9": {
+      "src": "dc146ca5",
+      "text": "Против Cogliacci помогает **[[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]]** в последнем слоте: с ним вы уходите от ящиков, не переставая бить."
     },
     "tips.gyro.0.0": {
       "src": "f4b38afc",

@@ -56,10 +56,64 @@
     "tips": [
       "Tem 65 de armadura: magia e dano puro (como a Contraespiral) batem cerca de 3x mais que o ataque. Tirar armadura ajuda pouco aqui.",
       "Reabasteça antes: nem o final nem o Bis têm Santuário. Guarde 500 a 800 de ouro para uma vida.",
-      "Depois do falso \"Vitória?\", o Bis começa em cerca de 2s. Não gaste o ult e saia do centro.",
+      "Holofote: fora do círculo, a escuridão tira vida aos poucos, não de uma vez. Com roubo de vida (Satânico), dá para ficar fora e seguir batendo: é a melhor hora de dano. Sem roubo de vida, fique dentro do círculo. No Bis, a cura fora dele cai pela metade.",
+      "Bolas quicando: recue para a borda de baixo da arena. No Bis, depois das bolas vêm as rodas.",
+      "Rodas: o Cogliacci nunca as solta de baixo. Fique na borda de baixo, olhe para cima e desvie para o lado. São dano puro e passam pela imunidade a magia: Bastão Preto da Realeza e Chifre de Minotauro não protegem.",
+      "Caixas: enquanto elas perseguem o time, o Cogliacci fica parado. Siga batendo e, quando a caixa chegar, use o Cetro Divino de Eul (ou o Domador Eólico) em você: ela empurra longe e rouba 1 item. Suporte: use no carregador.",
       "Se o Cogliacci encaixotar um aliado, troquem de alvo juntos e quebrem a caixa para revivê-lo. O Chifre de Minotauro também quebra.",
-      "Guarde a dissipação do Forçar o Ataque para aliados presos pelo Gancho de Carne.",
-      "Com névoa no chão, fique dentro do anel de holofote que se move."
+      "Depois do falso \"Vitória?\", o Bis começa em cerca de 2s. Não gaste o ult e saia do centro.",
+      "Guarde a dissipação do Forçar o Ataque para aliados presos pelo Gancho de Carne."
     ]
-  }
+  },
+  "guide": [
+    {
+      "title": "Time",
+      "tips": [
+        "Não pode faltar: um tanque na frente (Axe, Legion Commander, Mars) e um matador de chefe (Muerta, Sniper, Snapfire, Troll Warlord, Kez, Windranger, Arc Warden). As outras duas vagas são livres: um suporte ou mais um matador de chefe.",
+        "Na fila solo, escolha por último e cubra o que o time não tem.",
+        "Sem matador de chefe, a run costuma chegar ao Cogliacci e perder. Vale propor recomeçar: morrer de propósito na primeira fase. O mesmo vale se 3 jogadores começam com lembranças ruins."
+      ]
+    },
+    {
+      "title": "Ouro e loja",
+      "tips": [
+        "O ouro da run é contado: não há acampamento para farmar. Se o ouro não paga o item inteiro, não compre as peças: guarde.",
+        "A loja oferece itens com desconto (cerca de 20%). Com ouro guardado, dá para levar o item inteiro quando ele aparece barato: Núcleo Octarina, Cetro Divino de Eul, Domador Eólico, Oferenda de Vladmir.",
+        "No começo, Braçadeira e os outros itens baratos de atributo com desconto valem a pena se a build vai para Coturnos de Ermacor.",
+        "Botas de Fase e uma Fita Eólica cedo ajudam a desviar. A Fita Eólica se vende quase sem perda ou vira Cetro Divino de Eul."
+      ]
+    },
+    {
+      "title": "Itens",
+      "tips": [
+        "Em quase toda run, alguém do time (o tanque ou o suporte) compra a Oferenda de Vladmir e depois a Devoção de Ristul: roubo de vida e dano extra para todos.",
+        "Cetro Divino de Eul e Domador Eólico: compre mais para o fim, para o chefe final (com desconto, compre logo). No último espaço do carregador, valem mais que outro item.",
+        "Proteção do Arcanista (Cachimbo de Introspecção, Faixas Consagradas e receita) dá ao time uma barreira contra dano puro: ajuda muito no Cogliacci.",
+        "Carregador: Dédalo e Satânico são os melhores. À distância, o Sopro da Hidra limpa as ondas, mas a Balista bate mais no chefe: se o time já limpa bem, prefira a Balista.",
+        "Tridente rende mais em herói universal (Windranger, Void Spirit). Coturnos de Ermacor dão muitos atributos; Escarpes de Mordiggian deixam você atravessar unidades, bom para desviar.",
+        "Antes do chefe final, venda Resplendor e Fúria de Batalha: lá não ajudam. Cristális, Adaga de Translocação, Capa Cintilante ou Cetro Divino de Eul rendem mais.",
+        "Suporte: no chefe final, seu trabalho é manter vivo quem bate. Leve Domador Eólico, Proteção do Arcanista ou Varinha de Salmoura e pegue o aprimoramento de +1 carga de item."
+      ]
+    },
+    {
+      "title": "Durante a run",
+      "tips": [
+        "Não pare de andar: bata e ande, bata e ande. Os golpes no chão dão aviso, e alguns chefes mostram um ! na cabeça antes do golpe forte.",
+        "Com 3 estrelas na sala, vá para a saída: os sacos de ouro que sobram dão quase nada e não vale morrer para o Roshan.",
+        "Quando aparecer um inimigo Ancestral, o time todo vai junto e mata logo. Se eles acumularem, a run complica.",
+        "Troca de vida com o Satrato: o Aprimoramento da Barganha Enfeitiçada (10% de desconto na loja) vale se vier antes do ato 3, e quanto antes, melhor. Vida por ouro ou pelo Condicionamento Inabalável, não.",
+        "Quebrar caixas aumenta a chance de aparecer a Galinha Premiada."
+      ]
+    },
+    {
+      "title": "Rodadas bônus",
+      "tips": [
+        "Meta: 3000 de ouro ou mais em cada uma. Morrer nelas não gasta vida.",
+        "Corrida de Monociclos: nunca ande para trás. Cada volta completa dá 200 de ouro, bem mais que os sacos do caminho, e na contramão você só atrapalha os outros.",
+        "Ato de Equilíbrio: pular para a corda do lado é mais rápido que andar. Chegar com as 3 tentativas dá 200 de ouro: isso vem primeiro. Sobrando tempo, espere pegando moedas.",
+        "Embaralhamento Misterioso: siga a caixa com o cursor do mouse. Com treino, dá para seguir duas.",
+        "Batalha da Grande Tenda: o ouro para em 3500. Lute sem fugir até chegar lá; depois quebre caixas atrás da Galinha Premiada. No fim, deixe o carregador ser o último de pé, para ele levar o bônus."
+      ]
+    }
+  ]
 }

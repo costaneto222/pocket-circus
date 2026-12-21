@@ -64,6 +64,13 @@ const FINAL_TIPS_FIXED: Record<string, string> = {
   'Tem 65 de armadura: use Couraça de Combate, Olhar do Observador e dano puro ou mágico (Contraespiral).':
     'Tem 65 de armadura: magia e dano puro (como a Contraespiral) batem cerca de 3x mais que o ataque. Tirar armadura ajuda pouco aqui.',
 };
+/**
+ * Plano do Cogliacci do vídeo de 9 dicas do yuhdoto (21/12/2026), conferido nos arquivos do jogo: a dica do
+ * Holofote substitui a da névoa (a escuridão fora do círculo tira vida aos poucos, e quem tem roubo de vida pode
+ * ficar fora batendo), e entram as das bolas, das rodas (nunca vêm de baixo) e das caixas.
+ */
+const FINAL_TIPS_GUIDE = ['Holofote:', 'Bolas quicando:', 'Rodas:', 'Caixas:'];
+const FINAL_TIPS_DROPPED = ['Com névoa no chão, fique dentro do anel de holofote que se move.'];
 const POOL = ALL_ITEMS.filter((n) => !closure(n).some((c) => TOUCHED.has(c)));
 
 /**
@@ -122,7 +129,10 @@ test('dados: receitas, nomes em português, chefes, composição e Troca Estranh
     DATA.bosses.bosses.map((b) => [b.name, b.when, b.tips]),
     B,
   );
-  assert.deepEqual(DATA.bosses.final.tips, (FIN as string[]).map((t) => FINAL_TIPS_FIXED[t] ?? t));
+  const panelFinal = (FIN as string[]).map((t) => FINAL_TIPS_FIXED[t] ?? t).filter((t) => !FINAL_TIPS_DROPPED.includes(t));
+  const fromGuide = (t: string): boolean => FINAL_TIPS_GUIDE.some((p) => t.startsWith(p));
+  assert.deepEqual(DATA.bosses.final.tips.filter((t) => !fromGuide(t)).sort(), [...panelFinal].sort());
+  assert.equal(DATA.bosses.final.tips.filter(fromGuide).length, FINAL_TIPS_GUIDE.length);
   assert.deepEqual(DATA.teams.roles, RN);
   for (const [id, [name, roles]] of Object.entries(HE)) {
     if (id === 'none') continue;

@@ -110,24 +110,152 @@
       "text": "Reabastécete antes: ni el final ni [[t:encore|Encore]] tienen Santuario. Guarda de 500 a 800 de oro para una vida."
     },
     "bosses.final.tips.2": {
-      "src": "0cebd630",
-      "text": "Después del falso \"¿Victoria?\", [[t:encore|Encore]] empieza en unos 2s. No gastes la ulti y sal del centro."
+      "src": "b48226af",
+      "text": "Reflector: fuera del círculo, la oscuridad quita vida poco a poco, no de golpe. Con robo de vida ([[i:Satanic|Satanic]]), puedes quedarte fuera y seguir pegando: es el mejor momento de daño. Sin robo de vida, quédate dentro del círculo. En [[t:encore|Encore]], la curación fuera de él baja a la mitad."
     },
     "bosses.final.tips.3": {
+      "src": "5fe4d6e1",
+      "text": "Bolas que rebotan: retrocede al borde de abajo de la arena. En [[t:encore|Encore]], después de las bolas vienen las ruedas."
+    },
+    "bosses.final.tips.4": {
+      "src": "637f93a2",
+      "text": "Ruedas: Cogliacci nunca las suelta desde abajo. Quédate en el borde de abajo, mira hacia arriba y esquiva hacia un lado. Son daño puro y atraviesan la inmunidad a la magia: [[i:Black King Bar|Black King Bar]] y [[i:Minotaur Horn|Minotaur Horn]] no protegen."
+    },
+    "bosses.final.tips.5": {
+      "src": "c52275d8",
+      "text": "Cajas: mientras persiguen al equipo, Cogliacci se queda quieto. Sigue pegando y, cuando llegue la caja, usa [[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]] (o [[i:Wind Waker|Wind Waker]]) sobre ti: empuja lejos y roba 1 objeto. Soporte: úsalo en el carry."
+    },
+    "bosses.final.tips.6": {
       "src": "bd85341b",
       "text": "Si Cogliacci encierra a un aliado en una caja, cambien de objetivo juntos y rompan la caja para revivirlo. [[i:Minotaur Horn|Minotaur Horn]] también la rompe."
     },
-    "bosses.final.tips.4": {
+    "bosses.final.tips.7": {
+      "src": "0cebd630",
+      "text": "Después del falso \"¿Victoria?\", [[t:encore|Encore]] empieza en unos 2s. No gastes la ulti y sal del centro."
+    },
+    "bosses.final.tips.8": {
       "src": "9105d0b7",
       "text": "Guarda la disipación de [[a:legion_commander_press_the_attack|Press The Attack]] para aliados atrapados por [[a:pudge_meat_hook|Meat Hook]]."
-    },
-    "bosses.final.tips.5": {
-      "src": "c1d2010b",
-      "text": "Con niebla en el suelo, quédate dentro del anillo del reflector que se mueve."
     },
     "bosses.final.when": {
       "src": "3054eb64",
       "text": "Jefe final. A partir de [[t:difficultyHarlequin|Harlequin]] tiene la segunda fase, [[t:encore|Encore]]."
+    },
+    "bosses.guide.0.tips.0": {
+      "src": "861bb950",
+      "text": "No puede faltar: un tanque al frente (Axe, Legion Commander, Mars) y un asesino de jefes (Muerta, Sniper, Snapfire, Troll Warlord, Kez, Windranger, Arc Warden). Los otros dos lugares quedan libres: un soporte u otro asesino de jefes."
+    },
+    "bosses.guide.0.tips.1": {
+      "src": "b676feca",
+      "text": "En cola solo, elige en último lugar y cubre lo que le falta al equipo."
+    },
+    "bosses.guide.0.tips.2": {
+      "src": "8c5d6c16",
+      "text": "Sin asesino de jefes, la run suele llegar a Cogliacci y perder. Conviene proponer rehacer la partida muriendo a propósito en la primera fase. Lo mismo vale si 3 jugadores empiezan con recuerdos malos."
+    },
+    "bosses.guide.0.title": {
+      "src": "dfe4e404",
+      "text": "Equipo"
+    },
+    "bosses.guide.1.tips.0": {
+      "src": "39039117",
+      "text": "El oro de la run es limitado: no hay campamentos para farmear. Si el oro no alcanza para el objeto completo, no compres las piezas: guárdalo."
+    },
+    "bosses.guide.1.tips.1": {
+      "src": "691b6481",
+      "text": "La tienda ofrece objetos con descuento (cerca del 20%). Con oro guardado, puedes llevarte el objeto completo cuando aparece barato: [[i:Octarine Core|Octarine Core]], [[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]], [[i:Wind Waker|Wind Waker]], [[i:Vladmir's Offering|Vladmir's Offering]]."
+    },
+    "bosses.guide.1.tips.2": {
+      "src": "49fd86c3",
+      "text": "Al inicio, [[i:Bracer|Bracer]] y los otros objetos baratos de atributos con descuento valen la pena si la build va hacia [[i:Treads of Ermacor|Treads of Ermacor]]."
+    },
+    "bosses.guide.1.tips.3": {
+      "src": "62f07424",
+      "text": "[[i:Phase Boots|Phase Boots]] y [[i:Wind Lace|Wind Lace]] temprano ayudan a esquivar. [[i:Wind Lace|Wind Lace]] se vende casi sin pérdida o se convierte en [[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]]."
+    },
+    "bosses.guide.1.title": {
+      "src": "5344b097",
+      "text": "Oro y tienda"
+    },
+    "bosses.guide.2.tips.0": {
+      "src": "bda10a07",
+      "text": "En casi toda run, alguien del equipo (el tanque o el soporte) compra [[i:Vladmir's Offering|Vladmir's Offering]] y después [[i:Ristul's Devotion|Ristul's Devotion]]: robo de vida y daño extra para todos."
+    },
+    "bosses.guide.2.tips.1": {
+      "src": "b4b4a929",
+      "text": "[[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]] y [[i:Wind Waker|Wind Waker]]: cómpralos más hacia el final, para el jefe final (con descuento, cómpralos ya). En el último espacio del carry, valen más que otro objeto."
+    },
+    "bosses.guide.2.tips.2": {
+      "src": "4588b9c7",
+      "text": "[[i:Arcanist's Armor|Arcanist's Armor]] ([[i:Pipe of Insight|Pipe of Insight]], [[i:Consecrated Wraps|Consecrated Wraps]] y receta) le da al equipo una barrera contra el daño puro: ayuda mucho contra Cogliacci."
+    },
+    "bosses.guide.2.tips.3": {
+      "src": "c5617b6e",
+      "text": "Carry: [[i:Daedalus|Daedalus]] y [[i:Satanic|Satanic]] son los mejores. A distancia, [[i:Hydra's Breath|Hydra's Breath]] limpia las oleadas, pero [[i:Ballista|Ballista]] le pega más al jefe: si el equipo ya limpia bien, prefiere [[i:Ballista|Ballista]]."
+    },
+    "bosses.guide.2.tips.4": {
+      "src": "5dd9b0b4",
+      "text": "[[i:Trident|Trident]] rinde más en un héroe universal (Windranger, Void Spirit). [[i:Treads of Ermacor|Treads of Ermacor]] dan muchos atributos; [[i:Sabatons of Mordiggian|Sabatons of Mordiggian]] te dejan atravesar unidades, bueno para esquivar."
+    },
+    "bosses.guide.2.tips.5": {
+      "src": "a5c4ec9b",
+      "text": "Antes del jefe final, vende [[i:Radiance|Radiance]] y [[i:Battle Fury|Battle Fury]]: ahí no ayudan. [[i:Crystalys|Crystalys]], [[i:Blink Dagger|Blink Dagger]], [[i:Glimmer Cape|Glimmer Cape]] o [[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]] rinden más."
+    },
+    "bosses.guide.2.tips.6": {
+      "src": "a9889817",
+      "text": "Soporte: contra el jefe final, tu trabajo es mantener vivo a quien pega. Lleva [[i:Wind Waker|Wind Waker]], [[i:Arcanist's Armor|Arcanist's Armor]] o [[i:Wand of the Brine|Wand of the Brine]] y toma el aumento de +1 carga de objeto."
+    },
+    "bosses.guide.2.title": {
+      "src": "d8325a00",
+      "text": "Objetos"
+    },
+    "bosses.guide.3.tips.0": {
+      "src": "c9dc0434",
+      "text": "No dejes de moverte: pega y muévete, pega y muévete. Los golpes en el suelo dan aviso, y algunos jefes muestran un ! sobre la cabeza antes del golpe fuerte."
+    },
+    "bosses.guide.3.tips.1": {
+      "src": "2f110393",
+      "text": "Con 3 estrellas en la sala, ve a la salida: las bolsas de oro que quedan dan casi nada y no vale la pena que Roshan te mate."
+    },
+    "bosses.guide.3.tips.2": {
+      "src": "440d9967",
+      "text": "Cuando aparezca un enemigo Sobrenatural, todo el equipo va junto y lo mata ya. Si se acumulan, la run se complica."
+    },
+    "bosses.guide.3.tips.3": {
+      "src": "539b4b1f",
+      "text": "Cambiar una vida con [[t:lifeBroker|Asmodeal]]: [[t:hexedBargain|Hexed Bargain Augment]] (10% de descuento en la tienda) vale si llega antes del Acto 3, y cuanto antes, mejor. Vida por oro o por [[t:unwavering|Unwavering Condition]], no."
+    },
+    "bosses.guide.3.tips.4": {
+      "src": "751fc1f6",
+      "text": "Romper cajas aumenta la probabilidad de que aparezca la [[t:prizeHen|Prize Hen]]."
+    },
+    "bosses.guide.3.title": {
+      "src": "a52a545a",
+      "text": "Durante la run"
+    },
+    "bosses.guide.4.tips.0": {
+      "src": "9789dc89",
+      "text": "Meta: 3000 de oro o más en cada una. Morir en ellas no cuesta vidas."
+    },
+    "bosses.guide.4.tips.1": {
+      "src": "0abe92f2",
+      "text": "[[t:unicycleDerby|Unicycle Derby]]: nunca vayas hacia atrás. Cada vuelta completa da 200 de oro, mucho más que las bolsas del camino, y en sentido contrario solo estorbas a los demás."
+    },
+    "bosses.guide.4.tips.2": {
+      "src": "7a187d1a",
+      "text": "[[t:balanceAct|Balance Act]]: saltar a la cuerda de al lado es más rápido que caminar. Llegar con los 3 intentos da 200 de oro: eso va primero. Si sobra tiempo, espera recogiendo monedas."
+    },
+    "bosses.guide.4.tips.3": {
+      "src": "0e26b2df",
+      "text": "[[t:mysteryShuffle|Mystery Shuffle]]: sigue la caja con el cursor del mouse. Con práctica, puedes seguir dos."
+    },
+    "bosses.guide.4.tips.4": {
+      "src": "a05ca41e",
+      "text": "[[t:bigTopBrawl|Big Top Brawl]]: el oro tiene tope en 3500. Pelea sin huir hasta llegar ahí; después rompe cajas en busca de la [[t:prizeHen|Prize Hen]]. Al final, deja que el carry sea el último en pie, para que se lleve el bono."
+    },
+    "bosses.guide.4.title": {
+      "src": "5960b5bf",
+      "text": "Espectáculos (rondas de bonificación)"
     },
     "bosses.intro": {
       "src": "fe532f6f",
@@ -4638,8 +4766,8 @@
       "text": "100 Engranajes"
     },
     "meta.dataDate": {
-      "src": "a71cd2a9",
-      "text": "17 de diciembre de 2026"
+      "src": "fbc07504",
+      "text": "21 de diciembre de 2026"
     },
     "meta.note": {
       "src": "fc595747",
@@ -4701,6 +4829,10 @@
       "src": "760a50e3",
       "text": "Tanque o disable"
     },
+    "teams.noBoss": {
+      "src": "f4982fd0",
+      "text": "Sin asesino de jefes, la run suele llegar a Cogliacci y perder. Conviene proponer rehacer la partida muriendo a propósito en la primera fase."
+    },
     "teams.note": {
       "src": "e2642a1e",
       "text": "Los roles de cada héroe son una aproximación mía a partir de las guías. Las tasas de victoria vienen de los sitios citados al pie y cambian con cada parche."
@@ -4756,6 +4888,10 @@
     "teams.rule": {
       "src": "91c835b2",
       "text": "La regla que más gana: dos héroes de daño en área, un tanque o disabler y un asesino de jefes. Un curandero ayuda mucho en las dificultades altas."
+    },
+    "teams.soloPick": {
+      "src": "b676feca",
+      "text": "En cola solo, elige en último lugar y cubre lo que le falta al equipo."
     },
     "tips.arc.0.0": {
       "src": "998eb1f5",
@@ -5285,17 +5421,53 @@
       "src": "7303ed0f",
       "text": "Acto 1: limpia la arena antes de que se acabe el tiempo, o Roshan irá tras el equipo."
     },
-    "tips.general.2": {
-      "src": "73a9e0ad",
-      "text": "Acto 3: empieza a guardar oro. No hay Santuario en el final ni en [[t:encore|Encore]]."
-    },
-    "tips.general.3": {
+    "tips.general.10": {
       "src": "10121d89",
       "text": "Cogliacci: guarda de 500 a 800 de oro para una vida y llega con todo fuera de recarga. Después del falso \"¿Victoria?\" viene [[t:encore|Encore]] en unos 2s."
     },
-    "tips.general.4": {
+    "tips.general.11": {
       "src": "5e3bbbd3",
       "text": "Cogliacci tiene 65 de armadura: la magia y el daño puro pegan cerca de 3x más que el ataque. Guarda los hechizos de daño para él."
+    },
+    "tips.general.12": {
+      "src": "662cb02b",
+      "text": "Reflector: con robo de vida ([[i:Satanic|Satanic]]), quédate fuera del círculo pegándole a Cogliacci: es el mejor momento de daño. Sin robo de vida, quédate dentro. En [[t:encore|Encore]], la curación fuera del círculo baja a la mitad."
+    },
+    "tips.general.13": {
+      "src": "928810f4",
+      "text": "Cajas: Cogliacci se queda quieto. Sigue pegando y usa **[[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]]** sobre ti cuando llegue la caja (empuja y roba 1 objeto). Las ruedas nunca vienen de abajo: espera en el borde de abajo."
+    },
+    "tips.general.2": {
+      "src": "2e3ee645",
+      "text": "Con 3 estrellas en la sala, ve a la salida: el oro que queda no vale el riesgo."
+    },
+    "tips.general.3": {
+      "src": "4471cb9c",
+      "text": "Cambiar una vida con [[t:lifeBroker|Asmodeal]]: solo vale [[t:hexedBargain|Hexed Bargain Augment]] (10% de descuento en la tienda), y cuanto antes, mejor. Vida por oro o por [[t:unwavering|Unwavering Condition]], no."
+    },
+    "tips.general.4": {
+      "src": "c14c4e66",
+      "text": "Acuerda con tu equipo: el tanque o el soporte compra **[[i:Vladmir's Offering|Vladmir's Offering]]** y después **[[i:Ristul's Devotion|Ristul's Devotion]]**. Robo de vida y daño extra para todos, en casi toda run."
+    },
+    "tips.general.5": {
+      "src": "73a9e0ad",
+      "text": "Acto 3: empieza a guardar oro. No hay Santuario en el final ni en [[t:encore|Encore]]."
+    },
+    "tips.general.6": {
+      "src": "eef4fc99",
+      "text": "Vende **[[i:Radiance|Radiance]]** antes de Cogliacci: ahí no ayuda. [[i:Crystalys|Crystalys]], [[i:Blink Dagger|Blink Dagger]], [[i:Glimmer Cape|Glimmer Cape]] o [[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]] rinden más."
+    },
+    "tips.general.7": {
+      "src": "714d4be7",
+      "text": "Vende **[[i:Battle Fury|Battle Fury]]** antes de Cogliacci: ahí no ayuda. [[i:Crystalys|Crystalys]], [[i:Blink Dagger|Blink Dagger]], [[i:Glimmer Cape|Glimmer Cape]] o [[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]] rinden más."
+    },
+    "tips.general.8": {
+      "src": "3a986116",
+      "text": "Soporte: contra Cogliacci, tu trabajo es mantener vivo a quien pega. **[[i:Wind Waker|Wind Waker]]**, **[[i:Arcanist's Armor|Arcanist's Armor]]** o **[[i:Wand of the Brine|Wand of the Brine]]**, y el aumento de +1 carga de objeto."
+    },
+    "tips.general.9": {
+      "src": "dc146ca5",
+      "text": "Para Cogliacci, un **[[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]]** en el último espacio ayuda: con él esquivas las cajas sin dejar de pegar."
     },
     "tips.gyro.0.0": {
       "src": "f4b38afc",

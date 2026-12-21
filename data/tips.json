@@ -3825,11 +3825,76 @@
     },
     {
       "when": {
+        "stageMax": 3
+      },
+      "text": "Com 3 estrelas na sala, vá para a saída: o ouro que sobra não vale o risco."
+    },
+    {
+      "when": {
+        "stageMax": 2
+      },
+      "text": "Troca de vida com o Satrato: só o Aprimoramento da Barganha Enfeitiçada (10% de desconto na loja) vale, e quanto antes, melhor. Vida por ouro ou pelo Condicionamento Inabalável, não."
+    },
+    {
+      "when": {
+        "stageMax": 2,
+        "role": [
+          "tank",
+          "heal"
+        ],
+        "noBag": [
+          "Vladmir's Offering",
+          "Ristul's Devotion"
+        ]
+      },
+      "text": "Combine no time: o tanque ou o suporte compra a **Oferenda de Vladmir** e depois a **Devoção de Ristul**. Roubo de vida e dano extra para todos, em quase toda run."
+    },
+    {
+      "when": {
         "stageMin": 3,
         "stageMax": 3
       },
       "text": "Ato 3: comece a guardar ouro. Não há Santuário no final nem no Bis.",
       "warn": true
+    },
+    {
+      "when": {
+        "stageMin": 3,
+        "bag": [
+          "Radiance"
+        ]
+      },
+      "text": "Venda o **Resplendor** antes do Cogliacci: lá ele não ajuda. Cristális, Adaga de Translocação, Capa Cintilante ou Cetro Divino de Eul rendem mais.",
+      "warn": true
+    },
+    {
+      "when": {
+        "stageMin": 3,
+        "bag": [
+          "Battle Fury"
+        ]
+      },
+      "text": "Venda a **Fúria de Batalha** antes do Cogliacci: lá ela não ajuda. Cristális, Adaga de Translocação, Capa Cintilante ou Cetro Divino de Eul rendem mais.",
+      "warn": true
+    },
+    {
+      "when": {
+        "stageMin": 3,
+        "role": [
+          "heal"
+        ]
+      },
+      "text": "Suporte: no Cogliacci, seu trabalho é manter vivo quem bate. **Domador Eólico**, **Proteção do Arcanista** ou **Varinha de Salmoura**, e o aprimoramento de +1 carga de item."
+    },
+    {
+      "when": {
+        "stageMin": 3,
+        "noBag": [
+          "Eul's Scepter of Divinity",
+          "Wind Waker"
+        ]
+      },
+      "text": "Para o Cogliacci, um **Cetro Divino de Eul** no último espaço ajuda: com ele você desvia das caixas sem parar de bater."
     },
     {
       "when": {
@@ -3845,6 +3910,20 @@
         "stageMax": 4
       },
       "text": "Cogliacci tem 65 de armadura: magia e dano puro batem cerca de 3x mais que o ataque. Guarde as magias de dano para ele."
+    },
+    {
+      "when": {
+        "stageMin": 4,
+        "stageMax": 4
+      },
+      "text": "Holofote: com roubo de vida (Satânico), fique fora do círculo batendo no Cogliacci: é a melhor hora de dano. Sem roubo de vida, fique dentro. No Bis, a cura fora do círculo cai pela metade."
+    },
+    {
+      "when": {
+        "stageMin": 4,
+        "stageMax": 4
+      },
+      "text": "Caixas: o Cogliacci fica parado. Siga batendo e use o **Cetro Divino de Eul** em você quando a caixa chegar (ela empurra e rouba 1 item). As rodas nunca vêm de baixo: espere na borda de baixo."
     }
   ]
 }

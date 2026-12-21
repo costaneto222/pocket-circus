@@ -1,5 +1,5 @@
 {
-  "dataDate": "17 de dezembro de 2026",
+  "dataDate": "21 de dezembro de 2026",
   "note": "Confira depois de cada patch.",
   "sources": [
     {
@@ -17,6 +17,10 @@
     {
       "name": "esport.vision",
       "url": "https://esport.vision/news/dota-2-midway-of-madness-tier-list-win-rates-duos-builds"
+    },
+    {
+      "name": "yuhdoto (YouTube)",
+      "url": "https://www.youtube.com/watch?v=-OPXmsXD-No"
     }
   ],
   "otherSources": [

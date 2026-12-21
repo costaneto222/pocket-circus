@@ -110,24 +110,152 @@
       "text": "Restock first: neither the finale nor the [[t:encore|Encore]] has a Shrine. Save 500 to 800 gold for a life."
     },
     "bosses.final.tips.2": {
-      "src": "0cebd630",
-      "text": "After the fake \"Victory?\", the [[t:encore|Encore]] starts in about 2s. Don't spend your ult and get out of the center."
+      "src": "b48226af",
+      "text": "Spotlight: outside the circle, the darkness drains HP little by little, not all at once. With lifesteal ([[i:Satanic|Satanic]]), you can stay outside and keep hitting: it's the best damage window. Without lifesteal, stay inside the circle. In the [[t:encore|Encore]], healing outside it is cut in half."
     },
     "bosses.final.tips.3": {
+      "src": "5fe4d6e1",
+      "text": "Bouncing balls: back off to the bottom edge of the arena. In the [[t:encore|Encore]], the wheels come after the balls."
+    },
+    "bosses.final.tips.4": {
+      "src": "637f93a2",
+      "text": "Wheels: Cogliacci never launches them from the bottom. Stay at the bottom edge, look up and dodge to the side. They deal pure damage and pierce debuff immunity: [[i:Black King Bar|Black King Bar]] and [[i:Minotaur Horn|Minotaur Horn]] don't protect you."
+    },
+    "bosses.final.tips.5": {
+      "src": "c52275d8",
+      "text": "Boxes: while they chase the team, Cogliacci stands still. Keep hitting and, when the box reaches you, use [[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]] (or [[i:Wind Waker|Wind Waker]]) on yourself: the box knocks you far back and steals 1 item. Support: use it on the carry."
+    },
+    "bosses.final.tips.6": {
       "src": "bd85341b",
       "text": "If Cogliacci boxes an ally, switch targets together and break the box to revive them. [[i:Minotaur Horn|Minotaur Horn]] also breaks it."
     },
-    "bosses.final.tips.4": {
+    "bosses.final.tips.7": {
+      "src": "0cebd630",
+      "text": "After the fake \"Victory?\", the [[t:encore|Encore]] starts in about 2s. Don't spend your ult and get out of the center."
+    },
+    "bosses.final.tips.8": {
       "src": "9105d0b7",
       "text": "Save the dispel from [[a:legion_commander_press_the_attack|Press The Attack]] for allies caught by [[a:pudge_meat_hook|Meat Hook]]."
-    },
-    "bosses.final.tips.5": {
-      "src": "c1d2010b",
-      "text": "When there is fog on the ground, stay inside the moving spotlight ring."
     },
     "bosses.final.when": {
       "src": "3054eb64",
       "text": "Final Boss. From [[t:difficultyHarlequin|Harlequin]] on, it has a second phase, the [[t:encore|Encore]]."
+    },
+    "bosses.guide.0.tips.0": {
+      "src": "861bb950",
+      "text": "Must-haves: a tank up front (Axe, Legion Commander, Mars) and a boss killer (Muerta, Sniper, Snapfire, Troll Warlord, Kez, Windranger, Arc Warden). The other two slots are open: a support or another boss killer."
+    },
+    "bosses.guide.0.tips.1": {
+      "src": "b676feca",
+      "text": "In solo queue, pick last and cover what the team is missing."
+    },
+    "bosses.guide.0.tips.2": {
+      "src": "8c5d6c16",
+      "text": "Without a boss killer, the run usually reaches Cogliacci and loses. It's worth suggesting a remake: die on purpose in the first stage. The same goes if 3 players start with bad souvenirs."
+    },
+    "bosses.guide.0.title": {
+      "src": "dfe4e404",
+      "text": "Team"
+    },
+    "bosses.guide.1.tips.0": {
+      "src": "39039117",
+      "text": "Gold is limited in a run: there are no camps to farm. If your gold can't pay for the whole item, don't buy the components: save it."
+    },
+    "bosses.guide.1.tips.1": {
+      "src": "691b6481",
+      "text": "The shop offers discounted items (about 20%). With gold saved, you can grab the whole item when it shows up cheap: [[i:Octarine Core|Octarine Core]], [[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]], [[i:Wind Waker|Wind Waker]], [[i:Vladmir's Offering|Vladmir's Offering]]."
+    },
+    "bosses.guide.1.tips.2": {
+      "src": "49fd86c3",
+      "text": "Early on, a discounted [[i:Bracer|Bracer]] and the other cheap attribute items are worth it if the build goes into [[i:Treads of Ermacor|Treads of Ermacor]]."
+    },
+    "bosses.guide.1.tips.3": {
+      "src": "62f07424",
+      "text": "[[i:Phase Boots|Phase Boots]] and an early [[i:Wind Lace|Wind Lace]] help you dodge. The [[i:Wind Lace|Wind Lace]] sells back with almost no loss or turns into [[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]]."
+    },
+    "bosses.guide.1.title": {
+      "src": "5344b097",
+      "text": "Gold and shop"
+    },
+    "bosses.guide.2.tips.0": {
+      "src": "bda10a07",
+      "text": "In almost every run, someone on the team (the tank or the support) buys [[i:Vladmir's Offering|Vladmir's Offering]] and then [[i:Ristul's Devotion|Ristul's Devotion]]: lifesteal and extra damage for everyone."
+    },
+    "bosses.guide.2.tips.1": {
+      "src": "b4b4a929",
+      "text": "[[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]] and [[i:Wind Waker|Wind Waker]]: buy them toward the end, for the final boss (if discounted, buy them right away). In the carry's last slot, they are worth more than another item."
+    },
+    "bosses.guide.2.tips.2": {
+      "src": "4588b9c7",
+      "text": "[[i:Arcanist's Armor|Arcanist's Armor]] ([[i:Pipe of Insight|Pipe of Insight]], [[i:Consecrated Wraps|Consecrated Wraps]] and recipe) gives the team a barrier against pure damage: it helps a lot against Cogliacci."
+    },
+    "bosses.guide.2.tips.3": {
+      "src": "c5617b6e",
+      "text": "Carry: [[i:Daedalus|Daedalus]] and [[i:Satanic|Satanic]] are the best. For ranged carries, [[i:Hydra's Breath|Hydra's Breath]] clears the waves, but [[i:Ballista|Ballista]] hits the boss harder: if the team already clears well, prefer [[i:Ballista|Ballista]]."
+    },
+    "bosses.guide.2.tips.4": {
+      "src": "5dd9b0b4",
+      "text": "[[i:Trident|Trident]] pays off most on universal heroes (Windranger, Void Spirit). [[i:Treads of Ermacor|Treads of Ermacor]] give lots of attributes; [[i:Sabatons of Mordiggian|Sabatons of Mordiggian]] let you walk through units, good for dodging."
+    },
+    "bosses.guide.2.tips.5": {
+      "src": "a5c4ec9b",
+      "text": "Before the final boss, sell [[i:Radiance|Radiance]] and [[i:Battle Fury|Battle Fury]]: they don't help there. [[i:Crystalys|Crystalys]], [[i:Blink Dagger|Blink Dagger]], [[i:Glimmer Cape|Glimmer Cape]] or [[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]] are worth more."
+    },
+    "bosses.guide.2.tips.6": {
+      "src": "a9889817",
+      "text": "Support: at the final boss, your job is to keep the damage dealers alive. Bring [[i:Wind Waker|Wind Waker]], [[i:Arcanist's Armor|Arcanist's Armor]] or [[i:Wand of the Brine|Wand of the Brine]] and take the +1 item charge augment."
+    },
+    "bosses.guide.2.title": {
+      "src": "d8325a00",
+      "text": "Items"
+    },
+    "bosses.guide.3.tips.0": {
+      "src": "c9dc0434",
+      "text": "Keep moving: hit and move, hit and move. Ground attacks give a warning, and some bosses show a ! over their head before the big hit."
+    },
+    "bosses.guide.3.tips.1": {
+      "src": "2f110393",
+      "text": "With 3 stars in the room, head for the exit: the leftover gold bags give almost nothing and it's not worth dying to Roshan."
+    },
+    "bosses.guide.3.tips.2": {
+      "src": "440d9967",
+      "text": "When an Eldritch enemy shows up, go in as a whole team and kill it right away. If they pile up, the run gets hard."
+    },
+    "bosses.guide.3.tips.3": {
+      "src": "539b4b1f",
+      "text": "Life trade with [[t:lifeBroker|Asmodeal]]: the [[t:hexedBargain|Hexed Bargain Augment]] (10% shop discount) is worth it if it comes before Act 3, and the sooner the better. Don't trade a life for gold or for [[t:unwavering|Unwavering Condition]]."
+    },
+    "bosses.guide.3.tips.4": {
+      "src": "751fc1f6",
+      "text": "Breaking boxes raises the chance of the [[t:prizeHen|Prize Hen]] showing up."
+    },
+    "bosses.guide.3.title": {
+      "src": "a52a545a",
+      "text": "During the run"
+    },
+    "bosses.guide.4.tips.0": {
+      "src": "9789dc89",
+      "text": "Goal: 3000 gold or more in each one. Dying in them doesn't cost a life."
+    },
+    "bosses.guide.4.tips.1": {
+      "src": "0abe92f2",
+      "text": "[[t:unicycleDerby|Unicycle Derby]]: never go backward. Each full lap gives 200 gold, much more than the bags along the way, and going the wrong way only gets in everyone else's way."
+    },
+    "bosses.guide.4.tips.2": {
+      "src": "7a187d1a",
+      "text": "[[t:balanceAct|Balance Act]]: jumping to the rope beside you is faster than walking. Finishing with all 3 tries left gives 200 gold: that comes first. With time to spare, wait and pick up coins."
+    },
+    "bosses.guide.4.tips.3": {
+      "src": "0e26b2df",
+      "text": "[[t:mysteryShuffle|Mystery Shuffle]]: follow the box with your mouse cursor. With practice, you can follow two."
+    },
+    "bosses.guide.4.tips.4": {
+      "src": "a05ca41e",
+      "text": "[[t:bigTopBrawl|Big Top Brawl]]: gold caps at 3500. Fight without running away until you get there; then break boxes looking for the [[t:prizeHen|Prize Hen]]. At the end, let the carry be the last one standing, so they get the bonus."
+    },
+    "bosses.guide.4.title": {
+      "src": "5960b5bf",
+      "text": "Sideshows (bonus rounds)"
     },
     "bosses.intro": {
       "src": "fe532f6f",
@@ -4638,8 +4766,8 @@
       "text": "100 Cogs"
     },
     "meta.dataDate": {
-      "src": "a71cd2a9",
-      "text": "December 17, 2026"
+      "src": "fbc07504",
+      "text": "December 21, 2026"
     },
     "meta.note": {
       "src": "fc595747",
@@ -4701,6 +4829,10 @@
       "src": "760a50e3",
       "text": "Tank or disable"
     },
+    "teams.noBoss": {
+      "src": "f4982fd0",
+      "text": "Without a boss killer, the run usually reaches Cogliacci and loses. It's worth suggesting a remake: die on purpose in the first stage."
+    },
     "teams.note": {
       "src": "e2642a1e",
       "text": "The roles of each hero are my own approximation based on the guides. The win rates come from the sites cited in the footer and change with every patch."
@@ -4756,6 +4888,10 @@
     "teams.rule": {
       "src": "91c835b2",
       "text": "The rule that wins the most: two area damage heroes, a tank or disabler, and a boss killer. A healer helps a lot on high difficulties."
+    },
+    "teams.soloPick": {
+      "src": "b676feca",
+      "text": "In solo queue, pick last and cover what the team is missing."
     },
     "tips.arc.0.0": {
       "src": "998eb1f5",
@@ -5285,17 +5421,53 @@
       "src": "7303ed0f",
       "text": "Act 1: clear the arena before the timer runs out, or Roshan comes after the team."
     },
-    "tips.general.2": {
-      "src": "73a9e0ad",
-      "text": "Act 3: start saving gold. There is no Shrine at the finale or in the [[t:encore|Encore]]."
-    },
-    "tips.general.3": {
+    "tips.general.10": {
       "src": "10121d89",
       "text": "Cogliacci: save 500 to 800 gold for a life and arrive with everything off cooldown. After the fake \"Victory?\" the [[t:encore|Encore]] comes in about 2s."
     },
-    "tips.general.4": {
+    "tips.general.11": {
       "src": "5e3bbbd3",
       "text": "Cogliacci has 65 armor: magic and pure damage hit about 3x harder than attacks. Save your damage spells for him."
+    },
+    "tips.general.12": {
+      "src": "662cb02b",
+      "text": "Spotlight: with lifesteal ([[i:Satanic|Satanic]]), stay outside the circle hitting Cogliacci: it's the best damage window. Without lifesteal, stay inside. In the [[t:encore|Encore]], healing outside the circle is cut in half."
+    },
+    "tips.general.13": {
+      "src": "928810f4",
+      "text": "Boxes: Cogliacci stands still. Keep hitting and use **[[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]]** on yourself when the box reaches you (it knocks you back and steals 1 item). The wheels never come from the bottom: wait at the bottom edge."
+    },
+    "tips.general.2": {
+      "src": "2e3ee645",
+      "text": "With 3 stars in the room, head for the exit: the leftover gold isn't worth the risk."
+    },
+    "tips.general.3": {
+      "src": "4471cb9c",
+      "text": "Life trade with [[t:lifeBroker|Asmodeal]]: only the [[t:hexedBargain|Hexed Bargain Augment]] (10% shop discount) is worth it, and the sooner the better. Don't trade a life for gold or for [[t:unwavering|Unwavering Condition]]."
+    },
+    "tips.general.4": {
+      "src": "c14c4e66",
+      "text": "Agree as a team: the tank or the support buys **[[i:Vladmir's Offering|Vladmir's Offering]]** and then **[[i:Ristul's Devotion|Ristul's Devotion]]**. Lifesteal and extra damage for everyone, in almost every run."
+    },
+    "tips.general.5": {
+      "src": "73a9e0ad",
+      "text": "Act 3: start saving gold. There is no Shrine at the finale or in the [[t:encore|Encore]]."
+    },
+    "tips.general.6": {
+      "src": "eef4fc99",
+      "text": "Sell **[[i:Radiance|Radiance]]** before Cogliacci: it doesn't help there. [[i:Crystalys|Crystalys]], [[i:Blink Dagger|Blink Dagger]], [[i:Glimmer Cape|Glimmer Cape]] or [[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]] are worth more."
+    },
+    "tips.general.7": {
+      "src": "714d4be7",
+      "text": "Sell **[[i:Battle Fury|Battle Fury]]** before Cogliacci: it doesn't help there. [[i:Crystalys|Crystalys]], [[i:Blink Dagger|Blink Dagger]], [[i:Glimmer Cape|Glimmer Cape]] or [[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]] are worth more."
+    },
+    "tips.general.8": {
+      "src": "3a986116",
+      "text": "Support: at Cogliacci, your job is to keep the damage dealers alive. **[[i:Wind Waker|Wind Waker]]**, **[[i:Arcanist's Armor|Arcanist's Armor]]** or **[[i:Wand of the Brine|Wand of the Brine]]**, and the +1 item charge augment."
+    },
+    "tips.general.9": {
+      "src": "dc146ca5",
+      "text": "For Cogliacci, **[[i:Eul's Scepter of Divinity|Eul's Scepter of Divinity]]** in your last slot helps: with it you dodge the boxes without stopping your attacks."
     },
     "tips.gyro.0.0": {
       "src": "f4b38afc",

@@ -34,6 +34,26 @@ import type { HeroRun } from '../../src/shared/types';
 
 const run = (over: Partial<HeroRun> = {}): HeroRun => ({ ...emptyRun(), ...over });
 
+test('dicas da run: papel do herói, item na mochila e ato', () => {
+  const has = (tips: { text: string }[], start: string): boolean => tips.some((x) => x.text.startsWith(start));
+  // Suporte (papel "Cura") no ato 3: manter vivo quem bate; quem não é suporte não vê.
+  assert.ok(has(evalTips('oracle', 'team', run({ stage: 3 })), 'Suporte: no Cogliacci'));
+  assert.ok(!has(evalTips('sniper', 'team', run({ stage: 3 })), 'Suporte: no Cogliacci'));
+  assert.ok(!has(evalTips('oracle', 'team', run({ stage: 2 })), 'Suporte: no Cogliacci'), 'só a partir do ato 3');
+  // Tanque ou suporte nos atos 1 e 2: combinar quem compra a Oferenda de Vladmir; some quando já tem.
+  assert.ok(has(evalTips('axe', 'team', run({ stage: 1 })), 'Combine no time'));
+  assert.ok(!has(evalTips('sniper', 'team', run({ stage: 1 })), 'Combine no time'));
+  assert.ok(!has(evalTips('axe', 'team', run({ stage: 1, inv: { "Vladmir's Offering": 1 } })), 'Combine no time'));
+  // Resplendor na mochila a partir do ato 3: vender antes do Cogliacci, em destaque.
+  const sell = evalTips('kunkka', 'team', run({ stage: 3, inv: { Radiance: 1 } })).find((x) => x.text.startsWith('Venda o **Resplendor**'));
+  assert.equal(sell?.warn, true);
+  assert.ok(!has(evalTips('kunkka', 'team', run({ stage: 2, inv: { Radiance: 1 } })), 'Venda o'));
+  // Cogliacci: as janelas de dano (Holofote e caixas) e o Eul só para quem ainda não tem.
+  const cog = evalTips('sniper', 'team', run({ stage: 4 }));
+  assert.ok(has(cog, 'Holofote:') && has(cog, 'Caixas:') && has(cog, 'Para o Cogliacci, um'));
+  assert.ok(!has(evalTips('sniper', 'team', run({ stage: 4, inv: { 'Wind Waker': 1 } })), 'Para o Cogliacci, um'));
+});
+
 test('ouro que falta: mochila vazia custa o item inteiro', () => {
   assert.equal(missingGold('Sange', {}), 2000);
   assert.equal(missingGold('Sabatons of Mordiggian', {}), 5950);
