@@ -3609,6 +3609,20 @@
       "es-419": "Aumentos",
       "ru": "Примочки"
     },
+    "balanceAct": {
+      "en": "Balance Act",
+      "pt-BR": "Ato de Equilíbrio",
+      "es-ES": "Número de Equilibrio",
+      "es-419": "Acto de Equilibrio",
+      "ru": "Поиск баланса"
+    },
+    "bigTopBrawl": {
+      "en": "Big Top Brawl",
+      "pt-BR": "Batalha da Grande Tenda",
+      "es-ES": "Combate en la Gran Carpa",
+      "es-419": "Combate en la Gran Carpa",
+      "ru": "Цирковое побоище"
+    },
     "bossStage": {
       "en": "Boss Stage",
       "pt-BR": "Fase de chefe",
@@ -3672,6 +3686,13 @@
       "es-419": "Rey de las Marionetas",
       "ru": "Король кукол"
     },
+    "eldritch": {
+      "en": "Eldritch",
+      "pt-BR": "Ancestral",
+      "es-ES": "Sobrenatural",
+      "es-419": "Sobrenatural",
+      "ru": "Жуткий враг"
+    },
     "encore": {
       "en": "Encore",
       "pt-BR": "Bis",
@@ -3700,6 +3721,20 @@
       "es-419": "Gran Final",
       "ru": "Финал шоу"
     },
+    "hexedBargain": {
+      "en": "Hexed Bargain Augment",
+      "pt-BR": "Aprimoramento da Barganha Enfeitiçada",
+      "es-ES": "Aumento de Ganga Maldita",
+      "es-419": "Aumento: Ganga Maldita",
+      "ru": "Примочка заклятой сделки"
+    },
+    "lifeBroker": {
+      "en": "Asmodeal",
+      "pt-BR": "Satrato",
+      "es-ES": "Asmodeal",
+      "es-419": "Asmodeal",
+      "ru": "Асмодель"
+    },
     "lives": {
       "en": "Lives",
       "pt-BR": "Vidas",
@@ -3713,6 +3748,20 @@
       "es-ES": "Circo de la Locura",
       "es-419": "Calle de la Locura",
       "ru": "Балаган безумия"
+    },
+    "mysteryShuffle": {
+      "en": "Mystery Shuffle",
+      "pt-BR": "Embaralhamento Misterioso",
+      "es-ES": "Mezcla Misteriosa",
+      "es-419": "Mezcla Misteriosa",
+      "ru": "Игра в ящики"
+    },
+    "prizeHen": {
+      "en": "Prize Hen",
+      "pt-BR": "Galinha Premiada",
+      "es-ES": "Gallina Premiada",
+      "es-419": "Gallina Premiada",
+      "ru": "Курица первенства"
     },
     "shop": {
       "en": "Shop",
@@ -3741,6 +3790,20 @@
       "es-ES": "Fase",
       "es-419": "Fase",
       "ru": "Зал"
+    },
+    "unicycleDerby": {
+      "en": "Unicycle Derby",
+      "pt-BR": "Corrida de Monociclos",
+      "es-ES": "Derbi de Monociclos",
+      "es-419": "Derbi de Monociclos",
+      "ru": "Одноколёсное дерби"
+    },
+    "unwavering": {
+      "en": "Unwavering Condition",
+      "pt-BR": "Condicionamento Inabalável",
+      "es-ES": "Condición Inquebrantable",
+      "es-419": "Condición Inquebrantable",
+      "ru": "Unwavering Condition"
     },
     "upgrades": {
       "en": "Upgrades",

@@ -1015,6 +1015,16 @@ export function extractMode(modeDirArg, baseDirArg, opts = {}) {
     difficultyInsanity: 'DOTA_DarkCarnivalGameMode_AscensionName_Infinite_NoLevel',
     augmentSmith: 'npc_dota_dark_carnival_funhouse_event_npc_augment_smith',
     antique: 'DarkCarnival_Tooltip_Antique',
+    // Dicas da run: o inimigo opcional, o NPC que compra vidas e o que ele oferece, e as Atrações Secundárias.
+    eldritch: 'DarkCarnival_OptionalObjectiveName_Elite',
+    lifeBroker: 'npc_dota_dark_carnival_funhouse_event_npc_life_broker',
+    hexedBargain: 'npc_dota_dark_carnival_funhouse_event_npc_life_broker_trade_shop_discount',
+    unwavering: 'npc_dota_dark_carnival_funhouse_event_npc_life_broker_trade_unwavering_condition',
+    prizeHen: 'npc_dota_creature_bonus_chicken',
+    unicycleDerby: 'bonus_unicycle_race',
+    balanceAct: 'bonus_tight_rope',
+    mysteryShuffle: 'bonus_mystery_box',
+    bigTopBrawl: 'bonus_player_battle',
   };
   const terms = {};
   for (const [id, key] of Object.entries(TERM_KEYS)) {
