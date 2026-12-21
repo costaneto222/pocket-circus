@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { DATA, pt } from '../../src/shared/data';
+import { allSouvenirs, DATA, pt } from '../../src/shared/data';
 import type { Tip, TipEntry } from '../../src/shared/types';
 
 const { heroes, recipes, ptBr, teams, perks, tips, bosses, meta, gameNames } = DATA;
@@ -123,6 +123,14 @@ test('composição: cada herói tem o nome do endereço das builds de jogadores,
   for (const [id, h] of Object.entries(teams.heroes)) assert.match(h.site ?? '', /^[a-z]+(-[a-z]+)*$/, `${id}: nome no site`);
   const sites = Object.values(teams.heroes).map((h) => h.site);
   assert.equal(new Set(sites).size, sites.length, 'dois heróis com o mesmo nome no site');
+  // O filtro do link pela lembrança marcada: o nome interno no jogo, de cada lembrança (menos "pule estas").
+  for (const id of heroes.order) {
+    const relics = DATA.icons.relics[id] ?? {};
+    for (const s of allSouvenirs(id)) {
+      if (/^skip(-|$)/.test(s.id)) assert.equal(relics[s.id], undefined, `${id}: ${s.id}`);
+      else assert.match(relics[s.id] ?? '', /^item_dark_carnival_relic_[a-z0-9_]+$/, `${id}: ${s.id} sem o nome interno no jogo`);
+    }
+  }
   assert.ok(teams.soloPick.trim() && teams.noBoss.trim());
 });
 

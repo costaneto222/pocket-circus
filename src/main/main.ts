@@ -152,7 +152,8 @@ const RELEASES_URL = 'https://github.com/costaneto222/pocket-circus/releases/lat
 
 /**
  * Builds de jogadores do midwaymadness.org (dica do vídeo do yuhdoto; aprovado pelo Costa em 21/12/2026): o
- * endereço fixo da página na língua da tela, mais o nome do herói como o site escreve (teams.json, `site`).
+ * endereço fixo da página na língua da tela, mais o nome do herói como o site escreve (teams.json, `site`) e, com
+ * uma lembrança marcada, o filtro dela (o nome interno no jogo, de icons.json `relics`).
  */
 const BUILDS_URL: Record<Lang, string> = {
   en: 'https://midwaymadness.org/builds?hero=',
@@ -655,9 +656,11 @@ function registerIpc(): void {
     const source = typeof index === 'number' ? DATA.meta.sources[index] : undefined;
     if (source && source.url.startsWith('https://')) void shell.openExternal(source.url);
   });
-  on(IPC.openBuilds, (heroId) => {
+  on(IPC.openBuilds, (heroId, souvenirId) => {
     const slug = typeof heroId === 'string' ? DATA.teams.heroes[heroId]?.site : undefined;
-    if (slug && /^[a-z]+(-[a-z]+)*$/.test(slug)) void shell.openExternal(BUILDS_URL[language().ui] + slug);
+    const relic = typeof heroId === 'string' && typeof souvenirId === 'string' ? DATA.icons.relics[heroId]?.[souvenirId] : undefined;
+    const filter = typeof relic === 'string' && /^item_dark_carnival_relic_[a-z0-9_]+$/.test(relic) ? `&souvenir=${relic}` : '';
+    if (slug && /^[a-z]+(-[a-z]+)*$/.test(slug)) void shell.openExternal(BUILDS_URL[language().ui] + slug + filter);
   });
   on(IPC.openDonate, () => void shell.openExternal(DONATE_URL[language().ui]));
   on(IPC.openReleases, openReleases);

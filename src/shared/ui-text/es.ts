@@ -103,6 +103,7 @@ export const es: UiText = {
     reset: 'Nueva partida',
     partners: (names: string) => `Rinde más con ${names}.`,
     builds: (hero: string) => `Builds de jugadores de ${hero} en midwaymadness.org`,
+    buildsWith: (souvenir: string) => `Builds de jugadores con ${souvenir} en midwaymadness.org`,
     buildsTitle: 'Abre el sitio en tu navegador. Ahí puedes filtrar por el recuerdo que tienes.',
   },
 

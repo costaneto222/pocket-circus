@@ -105,6 +105,7 @@ export const en: UiText = {
     reset: 'New run',
     partners: (names: string) => `Does better with ${names}.`,
     builds: (hero: string) => `${hero} player builds on midwaymadness.org`,
+    buildsWith: (souvenir: string) => `Player builds with ${souvenir} on midwaymadness.org`,
     buildsTitle: 'Opens the site in your browser. There you can filter by the souvenir you have.',
   },
 

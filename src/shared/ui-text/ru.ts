@@ -107,6 +107,7 @@ export const ru: UiText = {
     reset: 'Новый забег',
     partners: (names: string) => `Чаще побеждает с ${names}.`,
     builds: (hero: string) => `Билды игроков: ${hero} на midwaymadness.org`,
+    buildsWith: (souvenir: string) => `Билды игроков с ${souvenir} на midwaymadness.org`,
     buildsTitle: 'Откроет сайт в браузере. Там можно отфильтровать билды по вашему сувениру.',
   },
 

@@ -246,6 +246,8 @@ export interface IconsFile {
   items: Record<string, string>;
   /** Herói -> id da lembrança -> ícones (a linha "pule estas" tem vários). */
   souvenirs: Record<string, Record<string, string[]>>;
+  /** Herói -> id da lembrança -> nome interno no jogo (item_dark_carnival_relic_...), o filtro do site de builds. */
+  relics: Record<string, Record<string, string>>;
 }
 
 /** Ordem de habilidades de uma build. */
@@ -390,7 +392,8 @@ export interface CircoApi {
   quit(): void;
   openSource(index: number): void;
   /** Abre no navegador as builds de jogadores do herói no midwaymadness.org, na língua da tela. */
-  openBuilds(heroId: string): void;
+  /** Builds de jogadores do herói no site; com uma lembrança marcada, já filtradas por ela. */
+  openBuilds(heroId: string, souvenirId?: string): void;
   /** Abre a página de doações do projeto no navegador, na língua da tela. */
   openDonate(): void;
   dragStart(): void;

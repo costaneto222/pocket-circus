@@ -1,6 +1,6 @@
 {
   "note": "Arquivos do modo lidos pela última vez por \"npm run mode -- write\", com o SHA-1 de cada um. Serve para o check dizer o que um patch mudou.",
-  "generatedAt": "2026-12-21T11:41:05.693Z",
+  "generatedAt": "2026-12-21T17:45:50.802Z",
   "inputs": {
     "base-vpk:resource/localization/abilities_brazilian.txt": "cbfc80db1f5f292d36d293a4d14200cdea208916",
     "base-vpk:resource/localization/abilities_english.txt": "3d6c2f4e36adadd04974457b93a821d92ef050ea",

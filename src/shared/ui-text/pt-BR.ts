@@ -122,6 +122,7 @@ export const ptBR = {
     /** `names` já vem junto por common.list. */
     partners: (names: string) => `Ganha mais com ${names}.`,
     builds: (hero: string) => `Builds de jogadores de ${hero} no midwaymadness.org`,
+    buildsWith: (souvenir: string) => `Builds de jogadores com ${souvenir} no midwaymadness.org`,
     buildsTitle: 'Abre o site no navegador. Lá dá para filtrar pela lembrança que você tem.',
   },
 

@@ -5,7 +5,8 @@
 //     -> { manifest, files: Map<nome.png, Buffer>, problems: string[] }
 //
 // manifest (data/icons.json): items { nome em inglês do painel -> arquivo }, recipe (o pergaminho da
-// receita) e souvenirs { herói -> { id da lembrança -> [arquivos] } } (a linha "pule estas" tem vários).
+// receita), souvenirs { herói -> { id da lembrança -> [arquivos] } } (a linha "pule estas" tem vários) e relics
+// { herói -> { id da lembrança -> nome interno no jogo } } (o filtro do link "Builds de jogadores" do site usa).
 // Os PNGs vão para assets/items/. Lembranças vêm em 128x128 e ficam com 64x64 (o app mostra pequeno).
 // Este arquivo fica fora de src/: o app só recebe os PNGs prontos.
 
@@ -66,8 +67,10 @@ export function buildIcons({ mode, chosen, recipes, heroesData, findSouvenir, im
   if (!recipeRel) problems.push('o jogo não tem o ícone da receita (recipe)');
 
   const souvenirs = {};
+  const relics = {};
   for (const id of heroesData.order) {
     const out = {};
+    const names = {};
     // As duas builds: a mesma lembrança tem o mesmo id; a linha "pule estas" da "Forte sozinho" é "skip-solo".
     const h = heroesData.heroes[id];
     const ids = new Set((h.souvenirs ?? []).map((s) => s.id));
@@ -77,6 +80,7 @@ export function buildIcons({ mode, chosen, recipes, heroesData, findSouvenir, im
       for (const part of parts) {
         const relic = [...findSouvenir(part)].sort()[0];
         if (!relic) continue; // o check já aponta lembrança que o modo não tem
+        if (!/^skip(-|$)/.test(s.id)) names[s.id] = relic;
         const rec = relicByName.get(relic);
         const rel = images.iconPath(rec?.texture) ?? images.iconPath(relic);
         if (!rel) {
@@ -89,6 +93,7 @@ export function buildIcons({ mode, chosen, recipes, heroesData, findSouvenir, im
       if (list.length) out[s.id] = list;
     }
     souvenirs[id] = out;
+    relics[id] = names;
   }
 
   const manifest = {
@@ -96,6 +101,7 @@ export function buildIcons({ mode, chosen, recipes, heroesData, findSouvenir, im
     recipe,
     items,
     souvenirs,
+    relics,
   };
   return { manifest, files, problems };
 }

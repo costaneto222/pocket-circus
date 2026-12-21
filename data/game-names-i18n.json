@@ -3877,6 +3877,13 @@
       "es-419": "Grebas del Guardián",
       "ru": "Guardian Greaves"
     },
+    "item_unwavering_condition": {
+      "en": "Unwavering Condition",
+      "pt-BR": "Condicionamento Inabalável",
+      "es-ES": "Condición Inquebrantable",
+      "es-419": "Condición Inquebrantable",
+      "ru": "Unwavering Condition"
+    },
     "juggernaut_healing_ward": {
       "en": "Healing Ward",
       "pt-BR": "Sentinela de Cura",
