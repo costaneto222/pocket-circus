@@ -26,7 +26,7 @@ import type { IpcMainEvent, IpcMainInvokeEvent } from 'electron';
 import { appendFileSync, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { DATA } from '../shared/data';
+import { DATA, heroGameName } from '../shared/data';
 import { guessAct, readGame } from '../shared/game';
 import { isLangChoice, nameLang, pickLang, type Lang, type LangChoice, type NameLang } from '../shared/i18n';
 import { IPC } from '../shared/ipc';
@@ -657,10 +657,10 @@ function registerIpc(): void {
     if (source && source.url.startsWith('https://')) void shell.openExternal(source.url);
   });
   on(IPC.openBuilds, (heroId, souvenirId) => {
-    const slug = typeof heroId === 'string' ? DATA.teams.heroes[heroId]?.site : undefined;
+    const slug = typeof heroId === 'string' ? heroGameName(heroId) : '';
     const relic = typeof heroId === 'string' && typeof souvenirId === 'string' ? DATA.icons.relics[heroId]?.[souvenirId] : undefined;
     const filter = typeof relic === 'string' && /^item_dark_carnival_relic_[a-z0-9_]+$/.test(relic) ? `&souvenir=${relic}` : '';
-    if (slug && /^[a-z]+(-[a-z]+)*$/.test(slug)) void shell.openExternal(BUILDS_URL[language().ui] + slug + filter);
+    if (slug && /^[a-z]+(_[a-z]+)*$/.test(slug)) void shell.openExternal(BUILDS_URL[language().ui] + slug + filter);
   });
   on(IPC.openDonate, () => void shell.openExternal(DONATE_URL[language().ui]));
   on(IPC.openReleases, openReleases);

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { allSouvenirs, DATA, pt } from '../../src/shared/data';
+import { allSouvenirs, DATA, heroGameName, pt } from '../../src/shared/data';
 import type { Tip, TipEntry } from '../../src/shared/types';
 
 const { heroes, recipes, ptBr, teams, perks, tips, bosses, meta, gameNames } = DATA;
@@ -119,10 +119,13 @@ test('Troca Estranha, chefes e fontes têm o mínimo esperado', () => {
   for (const g of bosses.guide) for (const tip of g.tips) assert.ok(tip.trim() && !tip.includes('**'), `${g.title}: dica vazia ou com negrito`);
 });
 
-test('composição: cada herói tem o nome do endereço das builds de jogadores, e os avisos do time existem', () => {
-  for (const [id, h] of Object.entries(teams.heroes)) assert.match(h.site ?? '', /^[a-z]+(-[a-z]+)*$/, `${id}: nome no site`);
-  const sites = Object.values(teams.heroes).map((h) => h.site);
-  assert.equal(new Set(sites).size, sites.length, 'dois heróis com o mesmo nome no site');
+test('composição: cada herói tem o nome do filtro das builds de jogadores, e os avisos do time existem', () => {
+  // O site filtra pelo nome interno do herói no jogo (com sublinhado; com hífen, o filtro não pega).
+  const names = heroes.order.map(heroGameName);
+  for (const [i, name] of names.entries()) assert.match(name, /^[a-z]+(_[a-z]+)*$/, `${heroes.order[i]}: nome no jogo`);
+  assert.equal(new Set(names).size, names.length, 'dois heróis com o mesmo nome no jogo');
+  assert.deepEqual(['lc', 'timber', 'wr', 'kotl'].map(heroGameName), ['legion_commander', 'shredder', 'windrunner', 'keeper_of_the_light']);
+  assert.equal(heroGameName('nobody'), '');
   // O filtro do link pela lembrança marcada: o nome interno no jogo, de cada lembrança (menos "pule estas").
   for (const id of heroes.order) {
     const relics = DATA.icons.relics[id] ?? {};

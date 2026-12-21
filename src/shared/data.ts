@@ -101,6 +101,15 @@ export function allSouvenirs(heroId: string): Souvenir[] {
   return [...hero.souvenirs, ...(hero.solo?.souvenirs ?? []).filter((s) => !ids.has(s.id))];
 }
 
+/**
+ * O nome interno do herói no jogo, sem o "npc_dota_hero_" (legion_commander, shredder): é o nome que o
+ * midwaymadness.org usa no filtro das builds de jogadores. Vazio se o herói não está na tabela do jogo.
+ */
+export function heroGameName(heroId: string): string {
+  const entry = Object.entries(DATA.gameNames.heroes).find(([, h]) => h.id === heroId);
+  return entry ? entry[0].replace(/^npc_dota_hero_/, '') : '';
+}
+
 /** Dicas da build: a "Forte sozinho" sem dicas próprias usa as do time (a build dela muda pouco). */
 export function heroTips(heroId: string, kind: BuildKind): TipEntry[] {
   return (kind === 'solo' ? DATA.tips.solo?.[heroId] : undefined) ?? DATA.tips.heroes[heroId] ?? [];

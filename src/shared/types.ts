@@ -94,8 +94,6 @@ export interface TeamHero {
   strength?: number;
   /** Com quem o herói mais ganha (id e vitória do time, em %). */
   partners?: { id: string; winRate: number }[];
-  /** Nome do herói no endereço das builds de jogadores do midwaymadness.org (só letras e hífen). */
-  site?: string;
 }
 
 export interface TeamsFile {

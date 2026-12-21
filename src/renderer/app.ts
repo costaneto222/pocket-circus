@@ -1,5 +1,5 @@
 /** Tela do overlay: modo compacto e modo completo sobre o mesmo estado. */
-import { allSouvenirs, BUILDS, DATA, heroBuild, isBuildKind, STAGES, fmt as formatNumber, pt } from '../shared/data';
+import { allSouvenirs, BUILDS, DATA, heroBuild, heroGameName, isBuildKind, STAGES, fmt as formatNumber, pt } from '../shared/data';
 import type { Build } from '../shared/data';
 import {
   addItem,
@@ -618,7 +618,7 @@ function buildsSouvenir(): Souvenir | undefined {
 /** O link das builds de jogadores do herói no midwaymadness.org, logo abaixo da linha de compra. */
 function renderBuildsLink(): void {
   const link = $('player-builds');
-  link.hidden = !DATA.teams.heroes[state.hero]?.site;
+  link.hidden = !heroGameName(state.hero);
   const souvenir = buildsSouvenir();
   link.textContent = souvenir ? t.run.buildsWith(souvenir.name) : t.run.builds(hero().name);
   link.title = t.run.buildsTitle;
