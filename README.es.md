@@ -98,8 +98,9 @@ es el que elige el consejo de daño. En la cuadrícula de héroes, cada uno mues
 Cura), con los que le faltan al equipo en dorado. Con cuatro héroes y ninguno que mate jefes, la app avisa que la
 partida suele morir en Cogliacci. La pestaña **Jefes** tiene la chuleta de cada jefe, el plan de Cogliacci paso a
 paso y los **Consejos para la partida** (equipo, oro y tienda, objetos, durante la partida, rondas extra). En
-**Objetos de la build**, justo debajo de la línea de compra, un enlace abre en el navegador las **builds de jugadores**
-de tu héroe en midwaymadness.org, ya filtradas por el recuerdo que marcaste.
+**Objetos de la build**, justo debajo de la línea de compra, el botón **Build en midwaymadness.org** abre en el
+navegador el asistente de partida del sitio: ahí eliges tu héroe y, si quieres, usas la ventana flotante del propio
+sitio.
 
 Arrastra la ventana por la barra roja de arriba y cambia su tamaño desde los bordes. El engranaje abre las opciones:
 opacidad del fondo, dejar pasar los clics, foco, autocompletado, grabar lo que envía el juego, idioma, ayuda y un

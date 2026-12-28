@@ -39,17 +39,21 @@ outro programa.
   em "O que fazer agora", só a dica do ato, do papel (`when.role`) e da mochila (`tips.json` `general`). O
   dourado das peças só aparece quando o ouro paga **o item inteiro**; antes, "Guarde o ouro… faltam X". A
   Composição avisa quando o time de 4 não tem matador de chefe (`teams.json` `noBoss`, `soloPick`).
-  **midwaymadness.org**: os termos do site proíbem extrair dados dele para outra ferramenta. O app só abre o link
-  "Builds de jogadores" do herói, em "Itens da build" nos dois modos (0.13.1), filtrado pelo nome interno do herói no
-  jogo (`heroGameName`) e pela lembrança marcada (`icons.json` `relics`); nada do site entra nos dados.
+  **midwaymadness.org**: os termos do site proíbem extrair dados dele para outra ferramenta, e o site respondeu por
+  escrito (dez/2026): citar os guias por herói com o crédito e o link que já estão no README e na página **pode**
+  (esse crédito não sai); arquivo de dados ou o site embutido em outro app, **não**. O app só abre no navegador o
+  Guia em Partida do site: o botão "Build" em "Itens da build", nos dois modos (0.14.0, pedido do Costa em
+  28/12/2026; a janela flutuante é a do próprio site). Endereço fixo por língua, sem herói: o site ainda não lê
+  herói nem lembrança do endereço (`heroGameName` e `icons.json` `relics` ficam conferidos para quando ler). Nada do
+  site entra nos dados.
 - Aviso de versão nova **sem internet** (`src/shared/update.ts`): o app guarda o dia da montagem
   (`scripts/build.mjs`, `CIRCO_BUILT_ON`); a partir de 4 dias, o modo completo mostra uma barra na base com "Ver
   versões" e "Depois" (volta 4 dias depois; o Costa pediu de 3 a 5). "Procurar versão nova" fica na bandeja (na
   engrenagem não cabe: o menu passaria da altura do modo compacto). Testes fingem o dia com `CIRCO_TEST_TODAY` (só com `CIRCO_TEST=1`).
 - Links que o app abre no navegador: as fontes dos dados (`meta.json`), a página de doações (`DONATE_URL` em
-  `src/main/main.ts`, 4 endereços fixos), a página de versões (`RELEASES_URL`, mesmo arquivo) e as builds de
-  jogadores do herói no midwaymadness.org (`BUILDS_URL`, uma por língua, mais o nome do herói e da lembrança no jogo).
-  O teste de segurança trava os quatro.
+  `src/main/main.ts`, 4 endereços fixos), a página de versões (`RELEASES_URL`, mesmo arquivo) e o Guia em
+  Partida do midwaymadness.org (`ADVISOR_URL`, um endereço fixo por língua, sem nada variável). O teste de segurança
+  trava os quatro.
 - O instalador (`build/installer.nsh`) acha o Dota pelo Steam e **pergunta** se instala a integração (mostra o
   caminho exato). Atualização mantém a integração sem perguntar; desinstalar remove o `.cfg` e o `gsi.json`.
   Teste sem tocar no Steam de verdade: `CIRCO_TEST_STEAM`, `CIRCO_TEST_INTEGRATION=yes|no` e `CIRCO_USER_DATA`.
