@@ -119,14 +119,15 @@ test('Troca Estranha, chefes e fontes têm o mínimo esperado', () => {
   for (const g of bosses.guide) for (const tip of g.tips) assert.ok(tip.trim() && !tip.includes('**'), `${g.title}: dica vazia ou com negrito`);
 });
 
-test('composição: cada herói tem o nome do filtro das builds de jogadores, e os avisos do time existem', () => {
-  // O site filtra pelo nome interno do herói no jogo (com sublinhado; com hífen, o filtro não pega).
+test('composição: cada herói e lembrança tem o nome que o midwaymadness.org usa, e os avisos do time existem', () => {
+  // O site filtra pelo nome interno do herói no jogo (com sublinhado; com hífen, o filtro não pega). O botão
+  // "Build" ainda não manda herói nem lembrança (o site não lê do endereço); os nomes ficam conferidos para isso.
   const names = heroes.order.map(heroGameName);
   for (const [i, name] of names.entries()) assert.match(name, /^[a-z]+(_[a-z]+)*$/, `${heroes.order[i]}: nome no jogo`);
   assert.equal(new Set(names).size, names.length, 'dois heróis com o mesmo nome no jogo');
   assert.deepEqual(['lc', 'timber', 'wr', 'kotl'].map(heroGameName), ['legion_commander', 'shredder', 'windrunner', 'keeper_of_the_light']);
   assert.equal(heroGameName('nobody'), '');
-  // O filtro do link pela lembrança marcada: o nome interno no jogo, de cada lembrança (menos "pule estas").
+  // O nome interno no jogo de cada lembrança (menos "pule estas"): é o filtro de lembrança que o site usa.
   for (const id of heroes.order) {
     const relics = DATA.icons.relics[id] ?? {};
     for (const s of allSouvenirs(id)) {

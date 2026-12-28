@@ -106,9 +106,8 @@ export const ru: UiText = {
     title: (hero: string) => `Ваш забег за ${hero}`,
     reset: 'Новый забег',
     partners: (names: string) => `Чаще побеждает с ${names}.`,
-    builds: (hero: string) => `Билды игроков: ${hero} на midwaymadness.org`,
-    buildsWith: (souvenir: string) => `Билды игроков с ${souvenir} на midwaymadness.org`,
-    buildsTitle: 'Откроет сайт в браузере. Там можно отфильтровать билды по вашему сувениру.',
+    siteBuild: 'Билд на midwaymadness.org ↗',
+    siteBuildTitle: 'Откроет в браузере помощник по забегу на сайте. Выберите там героя и включите плавающее окно.',
   },
 
   tips: {

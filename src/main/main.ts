@@ -26,7 +26,7 @@ import type { IpcMainEvent, IpcMainInvokeEvent } from 'electron';
 import { appendFileSync, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { DATA, heroGameName } from '../shared/data';
+import { DATA } from '../shared/data';
 import { guessAct, readGame } from '../shared/game';
 import { isLangChoice, nameLang, pickLang, type Lang, type LangChoice, type NameLang } from '../shared/i18n';
 import { IPC } from '../shared/ipc';
@@ -135,7 +135,8 @@ function displayRects(kind: 'bounds' | 'workArea'): Rect[] {
 
 /**
  * Página de doações do projeto, na língua da tela. Endereços fixos: o app não abre nenhum outro além das
- * fontes dos dados, da página de versões e das builds de jogadores (tests/unit/safety.test.ts confere).
+ * fontes dos dados, da página de versões e do Guia em Partida do midwaymadness.org (tests/unit/safety.test.ts
+ * confere).
  */
 const DONATE_URL: Record<Lang, string> = {
   'pt-BR': 'https://costaneto222.github.io/pocket-circus/pt-br/#donate',
@@ -151,15 +152,16 @@ const DONATE_URL: Record<Lang, string> = {
 const RELEASES_URL = 'https://github.com/costaneto222/pocket-circus/releases/latest';
 
 /**
- * Builds de jogadores do midwaymadness.org (dica do vídeo do yuhdoto; aprovado pelo Costa em 21/12/2026): o
- * endereço fixo da página na língua da tela, mais o nome do herói como o site escreve (teams.json, `site`) e, com
- * uma lembrança marcada, o filtro dela (o nome interno no jogo, de icons.json `relics`).
+ * Guia em Partida (Run Advisor) do midwaymadness.org, na língua da tela (pedido do Costa em 28/12/2026): o botão
+ * "Build" só abre a página no navegador, e a janela flutuante é a do próprio site. Endereço fixo, sem herói nem
+ * lembrança: o site ainda não lê nada disso do endereço (respondeu que vai avaliar). O site aceita o link que
+ * abre no navegador e não aceita ser embutido em outro app.
  */
-const BUILDS_URL: Record<Lang, string> = {
-  en: 'https://midwaymadness.org/builds?hero=',
-  'pt-BR': 'https://midwaymadness.org/pt/builds?hero=',
-  es: 'https://midwaymadness.org/es/builds?hero=',
-  ru: 'https://midwaymadness.org/ru/builds?hero=',
+const ADVISOR_URL: Record<Lang, string> = {
+  en: 'https://midwaymadness.org/run-advisor',
+  'pt-BR': 'https://midwaymadness.org/pt/run-advisor',
+  es: 'https://midwaymadness.org/es/run-advisor',
+  ru: 'https://midwaymadness.org/ru/run-advisor',
 };
 
 /** Dia em que este app foi montado (scripts/build.mjs). */
@@ -656,12 +658,7 @@ function registerIpc(): void {
     const source = typeof index === 'number' ? DATA.meta.sources[index] : undefined;
     if (source && source.url.startsWith('https://')) void shell.openExternal(source.url);
   });
-  on(IPC.openBuilds, (heroId, souvenirId) => {
-    const slug = typeof heroId === 'string' ? heroGameName(heroId) : '';
-    const relic = typeof heroId === 'string' && typeof souvenirId === 'string' ? DATA.icons.relics[heroId]?.[souvenirId] : undefined;
-    const filter = typeof relic === 'string' && /^item_dark_carnival_relic_[a-z0-9_]+$/.test(relic) ? `&souvenir=${relic}` : '';
-    if (slug && /^[a-z]+(_[a-z]+)*$/.test(slug)) void shell.openExternal(BUILDS_URL[language().ui] + slug + filter);
-  });
+  on(IPC.openAdvisor, () => void shell.openExternal(ADVISOR_URL[language().ui]));
   on(IPC.openDonate, () => void shell.openExternal(DONATE_URL[language().ui]));
   on(IPC.openReleases, openReleases);
   on(IPC.updateLater, () => {

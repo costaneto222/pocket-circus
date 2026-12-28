@@ -389,9 +389,8 @@ export interface CircoApi {
   hide(): void;
   quit(): void;
   openSource(index: number): void;
-  /** Abre no navegador as builds de jogadores do herói no midwaymadness.org, na língua da tela. */
-  /** Builds de jogadores do herói no site; com uma lembrança marcada, já filtradas por ela. */
-  openBuilds(heroId: string, souvenirId?: string): void;
+  /** Abre no navegador o Guia em Partida do midwaymadness.org, na língua da tela (o botão "Build"). */
+  openAdvisor(): void;
   /** Abre a página de doações do projeto no navegador, na língua da tela. */
   openDonate(): void;
   dragStart(): void;

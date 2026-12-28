@@ -6,7 +6,8 @@
 //
 // manifest (data/icons.json): items { nome em inglês do painel -> arquivo }, recipe (o pergaminho da
 // receita), souvenirs { herói -> { id da lembrança -> [arquivos] } } (a linha "pule estas" tem vários) e relics
-// { herói -> { id da lembrança -> nome interno no jogo } } (o filtro do link "Builds de jogadores" do site usa).
+// { herói -> { id da lembrança -> nome interno no jogo } } (o filtro de lembrança do midwaymadness.org usa; o
+// app não usa hoje, fica pronto para o botão "Build").
 // Os PNGs vão para assets/items/. Lembranças vêm em 128x128 e ficam com 64x64 (o app mostra pequeno).
 // Este arquivo fica fora de src/: o app só recebe os PNGs prontos.
 

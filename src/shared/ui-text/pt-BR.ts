@@ -121,9 +121,9 @@ export const ptBR = {
     reset: 'Nova run',
     /** `names` já vem junto por common.list. */
     partners: (names: string) => `Ganha mais com ${names}.`,
-    builds: (hero: string) => `Builds de jogadores de ${hero} no midwaymadness.org`,
-    buildsWith: (souvenir: string) => `Builds de jogadores com ${souvenir} no midwaymadness.org`,
-    buildsTitle: 'Abre o site no navegador. Lá dá para filtrar pela lembrança que você tem.',
+    /** O botão que abre o Guia em Partida do site no navegador (a janela flutuante é a do site). */
+    siteBuild: 'Build no midwaymadness.org ↗',
+    siteBuildTitle: 'Abre o Guia em Partida do site no navegador. Lá, escolha o herói e use a "Janela flutuante".',
   },
 
   /** O que fazer agora. */

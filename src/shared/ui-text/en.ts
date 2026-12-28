@@ -104,9 +104,8 @@ export const en: UiText = {
     title: (hero: string) => `Your ${hero} run`,
     reset: 'New run',
     partners: (names: string) => `Does better with ${names}.`,
-    builds: (hero: string) => `${hero} player builds on midwaymadness.org`,
-    buildsWith: (souvenir: string) => `Player builds with ${souvenir} on midwaymadness.org`,
-    buildsTitle: 'Opens the site in your browser. There you can filter by the souvenir you have.',
+    siteBuild: 'Build on midwaymadness.org ↗',
+    siteBuildTitle: "Opens the site's Run Advisor in your browser. Pick your hero there and use its floating window.",
   },
 
   tips: {

@@ -1,5 +1,5 @@
 /** Tela do overlay: modo compacto e modo completo sobre o mesmo estado. */
-import { allSouvenirs, BUILDS, DATA, heroBuild, heroGameName, isBuildKind, STAGES, fmt as formatNumber, pt } from '../shared/data';
+import { allSouvenirs, BUILDS, DATA, heroBuild, isBuildKind, STAGES, fmt as formatNumber, pt } from '../shared/data';
 import type { Build } from '../shared/data';
 import {
   addItem,
@@ -39,7 +39,6 @@ import type {
   ProbeStatus,
   ResizeEdge,
   GameText,
-  Souvenir,
   Stage,
   UiSettings,
 } from '../shared/types';
@@ -605,25 +604,6 @@ function treeNode(n: TreeNode, fromGame: boolean, gold: number): HTMLElement {
   return h('li', null, row, h('ul', null, ...n.children.map((c) => treeNode(c, fromGame, gold)), recipe()));
 }
 
-/**
- * A lembrança marcada que filtra o link das builds de jogadores: a primeira, na ordem da lista da build, que o
- * site sabe filtrar. Sem lembrança marcada, o link abre todas as builds do herói.
- */
-function buildsSouvenir(): Souvenir | undefined {
-  const r = run();
-  const relics = DATA.icons.relics[state.hero] ?? {};
-  return [...build().souvenirs, ...allSouvenirs(state.hero)].find((s) => r.have[s.id] && relics[s.id]);
-}
-
-/** O link das builds de jogadores do herói no midwaymadness.org, logo abaixo da linha de compra. */
-function renderBuildsLink(): void {
-  const link = $('player-builds');
-  link.hidden = !heroGameName(state.hero);
-  const souvenir = buildsSouvenir();
-  link.textContent = souvenir ? t.run.buildsWith(souvenir.name) : t.run.builds(hero().name);
-  link.title = t.run.buildsTitle;
-}
-
 function renderInfo(): void {
   const d = build();
   const who = hero();
@@ -650,7 +630,6 @@ function renderRun(): void {
   part('hits', [query, state.hero, state.build, r.inv, r.have, r.pins, items], renderHits);
   part('souv', [state.hero, state.build, r.have, r.extra], renderSouvenirs);
   part('info', [state.hero, state.build], renderInfo);
-  part('builds', [state.hero, state.build, r.have], renderBuildsLink);
   const gold = input('gold');
   const fromGame = liveGold();
   gold.readOnly = fromGame;
@@ -1375,7 +1354,7 @@ const actions: Record<string, (d: DOMStringMap) => void> = {
     commit();
   },
   source: (d) => api.openSource(Number(d.i)),
-  'player-builds': () => api.openBuilds(state.hero, buildsSouvenir()?.id),
+  'site-build': () => api.openAdvisor(),
   'click-through': () => {
     setMenu(false);
     api.setClickThrough(true);

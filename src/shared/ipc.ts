@@ -13,7 +13,7 @@ export const IPC = {
   hide: 'win:hide',
   quit: 'app:quit',
   openSource: 'open:source',
-  openBuilds: 'open:builds',
+  openAdvisor: 'open:advisor',
   openDonate: 'open:donate',
   openReleases: 'open:releases',
   updateLater: 'update:later',

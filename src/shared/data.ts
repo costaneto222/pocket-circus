@@ -103,7 +103,9 @@ export function allSouvenirs(heroId: string): Souvenir[] {
 
 /**
  * O nome interno do herói no jogo, sem o "npc_dota_hero_" (legion_commander, shredder): é o nome que o
- * midwaymadness.org usa no filtro das builds de jogadores. Vazio se o herói não está na tabela do jogo.
+ * midwaymadness.org usa nos endereços dele. O app não usa hoje (o botão "Build" abre o Guia em Partida sem
+ * herói); fica conferido para quando o site passar a ler herói e lembrança do endereço, como respondeu que vai
+ * avaliar. Vazio se o herói não está na tabela do jogo.
  */
 export function heroGameName(heroId: string): string {
   const entry = Object.entries(DATA.gameNames.heroes).find(([, h]) => h.id === heroId);

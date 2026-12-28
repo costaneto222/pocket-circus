@@ -185,7 +185,7 @@ describe('uso normal, da primeira abertura até reabrir', () => {
       module: 'undefined',
       api: [
         'boot', 'dismissTip', 'dragEnd', 'dragMove', 'dragStart', 'hide', 'keyboard', 'onGame', 'onProbe', 'onSettings', 'onShowHelp',
-        'openBuilds', 'openDonate', 'openReleases', 'openSource', 'quit', 'resizeEnd', 'resizeMove', 'resizeStart', 'saveState', 'setClickThrough', 'setKeepGameFocus',
+        'openAdvisor', 'openDonate', 'openReleases', 'openSource', 'quit', 'resizeEnd', 'resizeMove', 'resizeStart', 'saveState', 'setClickThrough', 'setKeepGameFocus',
         'setLang', 'setLive', 'setMode', 'setOpacity', 'setProbe', 'updateLater',
       ],
     });
@@ -563,30 +563,18 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     await page.waitForFunction(() => document.getElementById('app')!.dataset.mode === 'compact');
   });
 
-  test('dicas do guia: link das builds de jogadores, time sem matador de chefe e as Dicas da run na aba Chefes', async () => {
+  test('dicas do guia: botão Build do site, time sem matador de chefe e as Dicas da run na aba Chefes', async () => {
     const page = run.page;
     await page.click('#b-mode');
     await page.waitForFunction(() => document.getElementById('app')!.dataset.mode === 'full');
     await page.click('#tabs [data-id="run"]');
-    // O link só mostra o texto: tocar abriria o navegador do Windows (o endereço é conferido no teste de segurança).
-    // Fica logo abaixo da linha de compra; com uma lembrança marcada, o texto diz qual filtra a página.
-    assert.equal(await page.isVisible('#player-builds'), true);
-    assert.equal(await page.evaluate(() => document.getElementById('player-builds')?.previousElementSibling?.id), 'buynow');
-    const marked = await page.$$eval('#souv .ck[aria-pressed=true]', (els) => els.length);
-    const builds = (await page.textContent('#player-builds')) ?? '';
-    if (marked) assert.match(builds, /^Builds de jogadores com .+ no midwaymadness\.org$/);
-    else assert.match(builds, /^Builds de jogadores de .+ no midwaymadness\.org$/);
-    // Desmarcar todas as lembranças volta para as builds do herói; marcar de novo volta o filtro.
-    const on = await page.$$eval('#souv .ck[aria-pressed=true]', (els) => els.map((e) => (e as HTMLElement).dataset.id ?? ''));
-    const toggle = (id: string): Promise<void> =>
-      page.evaluate((sid) => document.querySelector<HTMLElement>(`#souv [data-act="souv"][data-id="${sid}"]`)!.click(), id);
-    for (const id of on) await toggle(id);
-    assert.match((await page.textContent('#player-builds')) ?? '', /^Builds de jogadores de .+ no midwaymadness\.org$/);
-    const first = await page.$eval('#souv .ck', (e) => (e as HTMLElement).dataset.id ?? '');
-    await toggle(first);
-    assert.match((await page.textContent('#player-builds')) ?? '', /^Builds de jogadores com .+ no midwaymadness\.org$/);
-    await toggle(first);
-    for (const id of on) await toggle(id);
+    // O botão só mostra o texto: tocar abriria o navegador do Windows (o endereço é conferido no teste de segurança).
+    // Fica logo abaixo da linha de compra e o texto é sempre o mesmo: o endereço não leva herói nem lembrança.
+    assert.equal(await page.isVisible('#site-build'), true);
+    assert.equal(await page.evaluate(() => document.getElementById('site-build')?.previousElementSibling?.id), 'buynow');
+    assert.equal(await page.textContent('#site-build'), 'Build no midwaymadness.org ↗');
+    assert.match((await page.getAttribute('#site-build', 'title')) ?? '', /Guia em Partida.+navegador.+Janela flutuante/);
+    assert.equal(await page.locator('#player-builds').count(), 0, 'o link antigo das builds de jogadores saiu');
 
     await page.click('#tabs [data-id="time"]');
     assert.match((await page.textContent('#team-solo')) ?? '', /fila solo/);
@@ -613,7 +601,7 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     await page.click('#tabs [data-id="run"]');
     await page.click('#b-mode');
     await page.waitForFunction(() => document.getElementById('app')!.dataset.mode === 'compact');
-    assert.equal(await page.isVisible('#player-builds'), true, 'no modo compacto o link também aparece');
+    assert.equal(await page.isVisible('#site-build'), true, 'no modo compacto o botão também aparece');
     assert.deepEqual(run.errors, []);
   });
 
