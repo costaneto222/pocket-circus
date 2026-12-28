@@ -159,34 +159,23 @@ test('exceção aprovada: só escuta, só neste PC, só com a integração insta
   }
 });
 
-test('o app só abre, no navegador do usuário, uma fonte de dados em https, a página de doações, a de versões do projeto ou as builds de jogadores do herói', () => {
+test('o app só abre, no navegador do usuário, uma fonte de dados em https, a página de doações, a de versões do projeto ou o Guia em Partida do midwaymadness.org', () => {
   const all = codeFiles.map((f) => stripComments(read(f))).join('\n');
   assert.equal(all.match(/openExternal/g)?.length, 4, 'openExternal aparece quatro vezes só');
-  // Builds de jogadores (aprovado pelo Costa em 21/12/2026): o app não lê nada do midwaymadness.org (os termos do
-  // site proíbem), só abre no navegador a página de builds do herói: um endereço fixo por língua mais o nome do
-  // herói nos arquivos do jogo (só letras minúsculas e sublinhado) e, com uma lembrança marcada (0.13.1), o nome
-  // dela no jogo, que só pode ser item_dark_carnival_relic_ seguido de letras minúsculas, números e sublinhado.
-  assert.match(
-    all,
-    /const\s+filter\s*=\s*typeof\s+relic\s*===\s*["']string["']\s*&&\s*\/\^item_dark_carnival_relic_\[a-z0-9_\]\+\$\/\.test\(relic\)\s*\?\s*`&souvenir=\$\{relic\}`\s*:\s*["']["'];/,
-  );
-  assert.match(
-    all,
-    /if\s*\(slug\s*&&\s*\/\^\[a-z\]\+\(_\[a-z\]\+\)\*\$\/\.test\(slug\)\)\s*void\s+shell\.openExternal\(BUILDS_URL\[language\(\)\.ui\]\s*\+\s*slug\s*\+\s*filter\)/,
-  );
-  const icons = JSON.parse(read(join(root, 'data', 'icons.json'))) as { relics: Record<string, Record<string, string>> };
-  for (const hero of Object.values(icons.relics)) {
-    for (const relic of Object.values(hero)) assert.match(relic, /^item_dark_carnival_relic_[a-z0-9_]+$/);
-  }
-  const buildsBlock = read(join(root, 'src', 'main', 'main.ts')).match(/const BUILDS_URL: Record<Lang, string> = \{([^}]*)\};/)?.[1] ?? '';
-  const buildsUrls = buildsBlock.match(/['"][^'"]*:\/\/[^'"]*['"]/g)?.map((u) => u.slice(1, -1)) ?? [];
-  assert.deepEqual(buildsUrls.sort(), [
-    'https://midwaymadness.org/builds?hero=',
-    'https://midwaymadness.org/es/builds?hero=',
-    'https://midwaymadness.org/pt/builds?hero=',
-    'https://midwaymadness.org/ru/builds?hero=',
+  // Botão "Build" (pedido do Costa em 28/12/2026; entrou no lugar do link das builds de jogadores de 21/12): o app
+  // não lê nada do midwaymadness.org (os termos do site proíbem, e o site respondeu que não aceita ser embutido em
+  // outro app), só abre no navegador o Guia em Partida do site. É um endereço fixo por língua e nada mais: sem
+  // herói, sem lembrança, sem nenhuma parte que venha da tela ou do jogo.
+  assert.match(all, /void\s+shell\.openExternal\(ADVISOR_URL\[language\(\)\.ui\]\)/);
+  const advisorBlock = read(join(root, 'src', 'main', 'main.ts')).match(/const ADVISOR_URL: Record<Lang, string> = \{([^}]*)\};/)?.[1] ?? '';
+  const advisorUrls = advisorBlock.match(/['"][^'"]*:\/\/[^'"]*['"]/g)?.map((u) => u.slice(1, -1)) ?? [];
+  assert.deepEqual(advisorUrls.sort(), [
+    'https://midwaymadness.org/es/run-advisor',
+    'https://midwaymadness.org/pt/run-advisor',
+    'https://midwaymadness.org/ru/run-advisor',
+    'https://midwaymadness.org/run-advisor',
   ]);
-  assert.doesNotMatch(buildsBlock.replace(/['"][^'"]*['"]/g, ''), /[^\s:,'"a-zA-Z-]/, 'só endereços fixos, sem variável');
+  assert.doesNotMatch(advisorBlock.replace(/['"][^'"]*['"]/g, ''), /[^\s:,'"a-zA-Z-]/, 'só endereços fixos, sem variável');
   assert.match(all, /source\.url\.startsWith\(["']https:\/\/["']\)\)\s*void\s+shell\.openExternal\(source\.url\)/);
   assert.match(all, /void\s+shell\.openExternal\(DONATE_URL\[language\(\)\.ui\]\)/);
   // Aviso de versão nova (aprovado pelo Costa em 17/12/2026): o app não consulta a rede, só abre no navegador
