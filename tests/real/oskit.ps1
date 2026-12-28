@@ -13,6 +13,9 @@ public static class OsKit {
 }
 "@
 [OsKit]::SetProcessDPIAware() | Out-Null
+# Sem isto a saída passa pela página de código do console: um título de janela com aspas curvas (“ ”) virava
+# aspas retas e quebrava o JSON do 'fg' em quem lê (lib.cjs lê como UTF-8).
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $VK = @{ ctrl = 0x11; shift = 0x10; alt = 0x12; ENTER = 0x0D; ESC = 0x1B; TAB = 0x09; BACK = 0x08 }
 function Vk([string]$t) { if ($VK.ContainsKey($t)) { return [byte]$VK[$t] } return [byte][char]($t.ToUpper()[0]) }
 switch ($cmd) {
