@@ -7,6 +7,8 @@
 //   Cada nome vem em en/ptBr e também em `names`, nas 5 línguas do app (en, pt-BR, es-ES, es-419, ru).
 //   opts.mentionText (os textos do app) e opts.mentionSingleWords: acham as habilidades de fora do
 //   modo que as dicas citam (`mentioned`).
+//   O objeto traz também `itemTexts` (fora do dump): source(nome interno) e text(língua, chave), os
+//   números e os textos crus de um item para scripts/mode/item-info.mjs montar data/item-info.json.
 //
 //   modeDir  .../dota 2 beta/game/dota_addons/dark_carnival
 //   baseDir  .../dota 2 beta/game/dota, ou null para usar só a pasta do modo. Itens básicos,
@@ -379,7 +381,7 @@ function loadTree(reader, rel, seen = new Set()) {
     for (const [k, e] of sub.children) {
       const prev = out.children.get(k);
       out.children.set(k, prev && isObj(prev.value) && isObj(e.value)
-        ? { value: mergeObj(prev.value, e.value), file: e.file }
+        ? { value: mergeObj(prev.value, e.value), file: e.file, parts: [...prev.parts, ...e.parts] }
         : e);
     }
   }
@@ -390,12 +392,52 @@ function loadTree(reader, rel, seen = new Set()) {
     for (const [k, v] of rv) {
       const value = Array.isArray(v) ? toObj(v) : v;
       const prev = out.children.get(k);
+      // parts: o que cada arquivo escreveu, sem juntar (os números dos itens são juntados à parte, mais abaixo)
       out.children.set(k, prev && isObj(prev.value) && isObj(value)
-        ? { value: mergeObj(prev.value, value), file: label }
-        : { value, file: label });
+        ? { value: mergeObj(prev.value, value), file: label, parts: [...prev.parts, value] }
+        : { value, file: label, parts: [value] });
     }
   }
   return out;
+}
+
+// AbilityValues de um item: a camada de cima vence, mas o número simples de baixo ("9 8 7") não se perde
+// para um bloco de cima que não traz "value" ({ apply_active_bonus 1 }), e um número simples de cima
+// entra no "value" do bloco de baixo. mergeObj trocaria um pelo outro. Chaves sem diferenciar maiúsculas.
+function mergeValues(lower, upper) {
+  const o = Object.create(null);
+  const at = new Map();
+  for (const k in lower) {
+    o[k] = lower[k];
+    at.set(k.toLowerCase(), k);
+  }
+  for (const k in upper) {
+    const key = at.get(k.toLowerCase()) ?? k;
+    at.set(k.toLowerCase(), key);
+    const lo = o[key];
+    const up = upper[k];
+    if (isObj(lo) && isObj(up)) o[key] = mergeObj(lo, up);
+    else if (isObj(up) && typeof lo === 'string' && gv(up, 'value') === undefined) o[key] = mergeObj({ value: lo }, up);
+    else if (isObj(lo) && typeof up === 'string') {
+      const block = mergeObj(lo, Object.create(null));
+      for (const bk of Object.keys(block)) if (bk.toLowerCase() === 'value') delete block[bk];
+      block.value = up;
+      o[key] = block;
+    } else o[key] = up;
+  }
+  return o;
+}
+
+// Junta duas camadas de um item para ler os números: como mergeDef, com AbilityValues por mergeValues.
+function mergeItemValues(lower, upper) {
+  const o = mergeDef(lower, upper);
+  const lo = gv(lower, 'AbilityValues');
+  const up = gv(upper, 'AbilityValues');
+  if (isObj(lo) && isObj(up)) {
+    for (const k of Object.keys(o)) if (k.toLowerCase() === 'abilityvalues') delete o[k];
+    o.AbilityValues = mergeValues(lo, up);
+  }
+  return o;
 }
 
 function loadLoc(reader, rel) {
@@ -730,6 +772,58 @@ export function extractMode(modeDirArg, baseDirArg, opts = {}) {
   }
 
   const items = [...itemSet].sort().map(itemRecord);
+
+  // O que cada item faz (data/item-info.json; scripts/mode/item-info.mjs monta o texto). Os números do
+  // item saem das mesmas camadas de effective(), juntadas de novo das partes cruas com mergeItemValues:
+  // effective() perde o número do jogo base quando o modo só acrescenta um bloco sem "value". Nada do
+  // que o resto do leitor devolve passa por aqui.
+  const valuesCache = new Map();
+  function itemValueDef(name, depth = 0) {
+    if (valuesCache.has(name)) return valuesCache.get(name);
+    let def = null;
+    for (const tree of [T.baseItems, T.abilitiesOverride, T.itemsCustom]) {
+      const e = tree.children.get(name);
+      if (!e || !isObj(e.value)) continue;
+      let d = e.parts.filter(isObj).reduce((a, b) => (a ? mergeItemValues(a, b) : b), null);
+      const b = gv(d, '_base');
+      if (b && b !== name && depth < 6) {
+        const bd = itemValueDef(b, depth + 1);
+        if (bd) d = mergeItemValues(bd, d);
+      }
+      def = def ? mergeItemValues(def, d) : d;
+    }
+    valuesCache.set(name, def);
+    return def;
+  }
+  /**
+   * Números crus de um item, pelo nome interno: `values` (AbilityValues na ordem do jogo, cada um como o
+   * texto do número, "9 8 7") e `root` (as chaves soltas do item, em minúsculas: abilitycooldown,
+   * abilityhealthcost...). null se o jogo não tem o item.
+   */
+  function itemSource(name) {
+    const def = itemValueDef(name);
+    if (!def) return null;
+    const values = [];
+    const vals = gv(def, 'AbilityValues');
+    if (isObj(vals)) {
+      for (const k of Object.keys(vals)) {
+        const v = isObj(vals[k]) ? gv(vals[k], 'value') : vals[k];
+        if (typeof v === 'string') values.push([k, v]);
+      }
+    }
+    const root = {};
+    for (const k of Object.keys(def)) if (typeof def[k] === 'string') root[k.toLowerCase()] = def[k];
+    return { name, values, root };
+  }
+  /**
+   * O texto de uma chave de localização numa língua do app ('pt-BR', 'ru'...), sem queda para o inglês:
+   * { text, level } ou null. level é a posição do arquivo na ordem de L (0 = o arquivo solto do modo; os
+   * do jogo base vêm depois): diz se a tradução é do modo ou um texto mais velho do jogo base.
+   */
+  const itemLocText = (lang, key) => {
+    const hit = locFind(LOC_KEY[lang] ?? lang, [key]);
+    return hit ? { text: hit.text, level: L[LOC_KEY[lang] ?? lang].findIndex((s) => s.file === hit.file) } : null;
+  };
 
   const disabledRecipes = [...allItemNames]
     .filter((n) => n.startsWith('item_recipe_'))
@@ -1169,5 +1263,7 @@ export function extractMode(modeDirArg, baseDirArg, opts = {}) {
     inputs: [...new Map(inputs.map((x) => [x.file, x])).values()],
     warnings,
   };
+  // Fora do dump (não enumerável): funções para scripts/mode/item-info.mjs ler um item a pedido.
+  Object.defineProperty(out, 'itemTexts', { value: { source: itemSource, text: itemLocText }, enumerable: false });
   return out;
 }

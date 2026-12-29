@@ -14,3 +14,14 @@ They were converted from the files installed with the game (read only) by `npm r
 screenshot of the game's shop used only by the tests. If Valve asks for their removal, delete this folder,
 `data/icons.json` and that screenshot: the app keeps working with names only, and "Look at the shop" stops
 recognizing items.
+
+## Item texts
+
+`data/item-info.json` holds what each item does (its attribute lines and the description of its active and
+passive abilities) in the five languages the game ships, **as Valve wrote them**, © Valve Corporation. Like the
+icons, this text is **not** covered by the MIT license of this project. It is shown in a balloon when the player
+rests the mouse on an item, so they read the same words the game's shop shows.
+
+It was read from the files installed with the game (read only) by `npm run mode -- write` and
+`npm run mode -- info` (`scripts/mode/item-info.mjs`). If Valve asks for its removal, empty the `items` object of
+that file: the app keeps working, and the balloon shows only the item's name and price.

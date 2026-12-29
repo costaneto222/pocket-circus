@@ -11,9 +11,14 @@
 //                                                         e os ícones dos itens e das lembranças: data/icons.json
 //                                                         e assets/items/*.png (arte da Valve: assets/items/NOTICE.md)
 //                                                         e data/shop.json (os itens da loja que nenhuma build usa)
+//                                                         e data/item-info.json (o que cada item faz)
 //   npm run mode -- shop  [--dota "<pasta do Dota 2>"]   grava só data/shop.json e os ícones dele: o desenho e o
 //                                                         nome dos itens que a loja do mercador pode oferecer e
 //                                                         nenhuma build usa (o app reconhece a loja por eles)
+//   npm run mode -- info  [--dota "<pasta do Dota 2>"]   grava só data/item-info.json: o que cada item faz (as
+//                                                         linhas de atributo e a descrição, com os números do
+//                                                         modo), nas 5 línguas do app. Texto da Valve, montado
+//                                                         por scripts/mode/item-info.mjs
 //   npm run mode -- dump  [--dota "<pasta do Dota 2>"]   imprime tudo o que foi lido (JSON grande)
 //   npm run mode -- acts [--write]   quanto o palpite de ato acertou nas partidas guardadas; com
 //                                    --write, junta os pontos delas em data/acts.json
@@ -29,6 +34,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { join, resolve } from 'node:path';
 import { extractMode, openItemImages } from './mode/extract.mjs';
 import { buildIcons, ICON_DIR } from './mode/icons.mjs';
+import { buildItemInfo, infoCoverage } from './mode/item-info.mjs';
 
 // Mesma regra do app (src/main/data-dir.ts): a pasta nova, a não ser que só exista a do nome antigo.
 function appDataDir() {
@@ -47,6 +53,7 @@ const treeFile = join(dataDir, 'tree.json');
 const i18nFile = join(dataDir, 'game-names-i18n.json');
 const iconsFile = join(dataDir, 'icons.json');
 const shopFile = join(dataDir, 'shop.json');
+const infoFile = join(dataDir, 'item-info.json');
 const iconDir = join(root, ...ICON_DIR.split('/'));
 const userDir = resolve(process.env.CIRCO_USER_DATA ?? appDataDir());
 
@@ -470,6 +477,72 @@ function shopChanges(shop) {
   return lines;
 }
 
+/**
+ * Os itens de data/item-info.json: nome em inglês do app -> nome interno no jogo. O item das builds é o mesmo
+ * que a tabela de nomes escolhe (chosen); o que só a loja vende, o mesmo de data/shop.json (shopPool).
+ */
+function infoPicks(mode, chosen, recipeNames, shopNames) {
+  const pool = shopPool(mode);
+  const picks = new Map();
+  for (const en of recipeNames) picks.set(en, chosen[en] ?? null);
+  for (const en of shopNames) if (!picks.has(en)) picks.set(en, pool.get(en)?.name ?? null);
+  return picks;
+}
+
+/** O que o write (ou o info) muda em data/item-info.json. */
+function infoChanges(info) {
+  const old = readJson(infoFile, null);
+  if (JSON.stringify(old) === JSON.stringify(info)) return [];
+  const o = old?.items ?? {};
+  const n = info.items;
+  const lines = [];
+  const list = (names) => `${names.slice(0, 12).join(', ')}${names.length > 12 ? '…' : ''}`;
+  const added = Object.keys(n).filter((k) => !(k in o));
+  const gone = Object.keys(o).filter((k) => !(k in n));
+  const changed = Object.keys(n).filter((k) => k in o && JSON.stringify(o[k]) !== JSON.stringify(n[k]));
+  if (added.length) lines.push(`${added.length} item(ns) novo(s): ${list(added)}`);
+  if (gone.length) lines.push(`${gone.length} item(ns) saiu(saíram): ${list(gone)}`);
+  for (const field of ['stats', 'desc']) {
+    const label = field === 'stats' ? 'atributos' : 'descrição';
+    for (const l of info.langs) {
+      const hit = changed.filter((k) => JSON.stringify(o[k]?.[field]?.[l]) !== JSON.stringify(n[k][field]?.[l]));
+      if (hit.length) lines.push(`${label} em ${l}: ${hit.length} item(ns) com texto diferente: ${list(hit)}`);
+    }
+  }
+  if (!lines.length) lines.push('data/item-info.json muda (cabeçalho ou ordem)');
+  return lines;
+}
+
+/** Quantos itens têm atributos e descrição em cada língua, e o que ficou de fora (para o fim do write e do info). */
+function infoSummary({ info, report }) {
+  const count = infoCoverage(info);
+  const total = Object.keys(info.items).length;
+  const per = (field) => info.langs.map((l) => `${l} ${count[field][l]}`).join(', ');
+  const lines = [
+    `${total} de ${report.total} itens: ${count.stats.en} com atributos, ${count.desc.en} com descrição.`,
+    `Atributos por língua: ${per('stats')}.`,
+    `Descrição por língua: ${per('desc')}.`,
+  ];
+  if (report.empty.length) lines.push(`Sem atributo nem descrição no jogo (ficam de fora): ${report.empty.join(', ')}.`);
+  const REASON = {
+    missing: 'o jogo não tem o texto nessa língua',
+    older: 'o modo reescreveu o inglês e a língua só tem o texto do jogo base',
+    hole: 'sobrou variável sem número ou marcação',
+  };
+  const FIELD = { stats: 'atributos', desc: 'descrição' };
+  for (const field of ['stats', 'desc']) {
+    for (const l of info.langs) {
+      for (const reason of Object.keys(REASON)) {
+        const hit = report.dropped.filter((d) => d.field === field && d.lang === l && d.reason === reason);
+        if (!hit.length) continue;
+        const names = hit.map((d) => (reason === 'hole' && d.detail ? `${d.item} (${d.detail})` : d.item));
+        lines.push(`Fica em inglês, ${FIELD[field]} em ${l} (${REASON[reason]}): ${names.join(', ')}.`);
+      }
+    }
+  }
+  return lines;
+}
+
 /** Acha a lembrança do modo pelo nome que o painel usa (português, inglês, a habilidade que ela copia). */
 function souvenirFinder(mode) {
   const index = new Map();
@@ -661,8 +734,8 @@ if (command === 'acts') {
   actsReport(rest.includes('--write'));
   process.exit(0);
 }
-if (!['check', 'write', 'shop', 'dump'].includes(command)) {
-  fail('Uso: npm run mode -- check | write | shop | dump [--dota "<pasta do Dota 2>"]  ou  npm run mode -- acts [--write]');
+if (!['check', 'write', 'shop', 'info', 'dump'].includes(command)) {
+  fail('Uso: npm run mode -- check | write | shop | info | dump [--dota "<pasta do Dota 2>"]  ou  npm run mode -- acts [--write]');
 }
 const dotaInput = option('--dota') ?? DEFAULT_DOTA;
 const folders = gameFolders(dotaInput);
@@ -749,6 +822,7 @@ const treeChanges = treeFindings(tree);
 const treeStale = !tree || treeChanges.length > 0;
 
 const { added: newRecipes, notes: recipeNotes } = recipeAdditions(mode);
+const recipesOnDisk = Object.keys(recipes);
 Object.assign(recipes, newRecipes);
 const { names, chosen, byName } = buildNames(mode);
 const oldNames = readJson(namesFile, null);
@@ -769,8 +843,11 @@ const icons = buildIcons({
 const iconChangeLines = iconChanges(icons);
 const shop = buildShop(shopPool(mode), icons.shop);
 const shopChangeLines = shopChanges(shop);
-const stale =
+const itemInfo = buildItemInfo({ picks: infoPicks(mode, chosen, Object.keys(recipes), Object.keys(shop.items)), texts: mode.itemTexts, langs: LANGS });
+const infoChangeLines = infoChanges(itemInfo.info);
+const staleTable =
   nameChanges.length || missing.length || Object.keys(newRecipes).length || treeStale || i18nChanges.length || iconChangeLines.length || shopChangeLines.length;
+const stale = staleTable || infoChangeLines.length;
 
 say(`Modo lido de: ${folders.mode}`);
 say(`${mode.counts.items} itens, ${mode.counts.heroes} heróis, ${mode.counts.souvenirs} lembranças, ${mode.counts.bosses} chefes.`);
@@ -801,6 +878,8 @@ section('Nomes nas 5 línguas do app (data/game-names-i18n.json): o que "write" 
 section(`Ícones (data/icons.json e ${ICON_DIR}): o que "write" muda`, iconChangeLines);
 section('Ícones que faltam', icons.problems);
 section('Itens da loja fora das builds (data/shop.json): o que "write" ou "shop" muda', shopChangeLines);
+section('O que cada item faz (data/item-info.json): o que "write" ou "info" muda', infoChangeLines);
+section('O que cada item faz: texto em inglês com buraco, a linha saiu (só aviso; confira o item no jogo)', itemInfo.report.holes);
 {
   const count = (o) => LANGS.filter((l) => l !== 'en').map((l) => `${l} ${o[l] ?? 0}`).join(', ');
   section('Nomes que o jogo não traduz e ficam em inglês (só aviso)', [
@@ -833,6 +912,8 @@ if (command === 'write') {
   writeFileSync(sourceFile, `${JSON.stringify(source, null, 2)}\n`);
   say(`\nGravei ${namesFile}, ${i18nFile}${tree ? `, ${treeFile}` : ''}, ${iconsFile} (${icons.files.size} ícones em ${ICON_DIR}) e ${sourceFile}${Object.keys(newRecipes).length ? ` e acrescentei ${Object.keys(newRecipes).length} item(ns) a ${recipesFile}` : ''}.`);
   writeFileSync(shopFile, `${JSON.stringify(shop, null, 2)}\n`);
+  writeFileSync(infoFile, `${JSON.stringify(itemInfo.info, null, 2)}\n`);
+  say(`Gravei ${infoFile}: ${infoSummary(itemInfo).join('\n  ')}`);
   say('Agora rode "npm test" e "npm run test:migration".');
 } else if (command === 'shop') {
   // Só os itens da loja que nenhuma build usa: grava data/shop.json e os ícones deles, e não toca em mais nada
@@ -850,8 +931,19 @@ if (command === 'write') {
   }
   say(`\nGravei ${shopFile} (${Object.keys(shop.items).length} itens) e ${written} ícone(s) em ${ICON_DIR}.`);
   say('Agora rode "npm test".');
-} else if (stale) {
+} else if (command === 'info') {
+  // Só o que cada item faz: grava data/item-info.json e não toca em mais nada. Com patch novo à espera do
+  // write, fica nos itens que data/recipes.json e data/shop.json já têm no disco (o write acerta o resto).
+  const shopOnDisk = Object.keys(readJson(shopFile, { items: {} }).items ?? {});
+  const onDisk = buildItemInfo({ picks: infoPicks(mode, chosen, recipesOnDisk, shopOnDisk), texts: mode.itemTexts, langs: LANGS });
+  const text = `${JSON.stringify(onDisk.info, null, 2)}\n`;
+  writeFileSync(infoFile, text);
+  say(`\nGravei ${infoFile} (${Math.round(Buffer.byteLength(text) / 1024)} KB): ${infoSummary(onDisk).join('\n  ')}`);
+  say('Agora rode "npm test".');
+} else if (staleTable) {
   say('\nA tabela está desatualizada: rode "npm run mode -- write".');
+} else if (stale) {
+  say('\nSó data/item-info.json está desatualizado: rode "npm run mode -- info" (ou "write").');
 }
 
 console.log(out.join('\n'));
