@@ -43,7 +43,12 @@ const pick = (table: Names | undefined, key: string): string | undefined => tabl
 /** Nomes do jogo na língua do jogador; sem tradução, o nome em português (o que o app mostrava). */
 export const gameName = {
   /** Item pelo nome em inglês do painel (como em recipes.json). */
-  item: (en: string, ptName: string): string => (current.names === 'pt-BR' ? ptName : (pick(NAMES.items, en) ?? en)),
+  item: (en: string, ptName: string): string => {
+    if (current.names === 'pt-BR') return ptName;
+    // Item só da loja (nenhuma build usa): o nome vem de data/shop.json.
+    const shop = DATA.shop.items[en]?.names;
+    return pick(NAMES.items, en) ?? shop?.[current.names] ?? shop?.en ?? en;
+  },
   /** Habilidade pelo nome interno. */
   ability: (internal: string, ptName: string): string =>
     current.names === 'pt-BR' ? ptName : (pick(NAMES.abilities, internal) ?? pick(NAMES.mentioned, internal) ?? ptName),

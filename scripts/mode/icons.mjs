@@ -1,13 +1,15 @@
 // Ícones dos itens e das lembranças, tirados dos arquivos do jogo (só leitura) para o app mostrar ao lado
 // dos nomes. Usado por scripts/mode-data.mjs: o check diz o que mudou, o write grava.
 //
-//   buildIcons({ mode, chosen, recipes, heroesData, findSouvenir, images })
-//     -> { manifest, files: Map<nome.png, Buffer>, problems: string[] }
+//   buildIcons({ mode, chosen, recipes, heroesData, findSouvenir, images, shopItems })
+//     -> { manifest, files: Map<nome.png, Buffer>, problems: string[], shop: { nome em inglês -> arquivo } }
 //
 // manifest (data/icons.json): items { nome em inglês do painel -> arquivo }, recipe (o pergaminho da
 // receita), souvenirs { herói -> { id da lembrança -> [arquivos] } } (a linha "pule estas" tem vários) e relics
 // { herói -> { id da lembrança -> nome interno no jogo } } (o filtro de lembrança do midwaymadness.org usa; o
 // app não usa hoje, fica pronto para o botão "Build").
+// shop: os outros itens que a loja do mercador pode oferecer e nenhuma build usa (shopItems: nome em inglês ->
+// registro do modo). O app compara esses desenhos com a foto da loja ("Olhar a loja"); vão para data/shop.json.
 // Os PNGs vão para assets/items/. Lembranças vêm em 128x128 e ficam com 64x64 (o app mostra pequeno).
 // Este arquivo fica fora de src/: o app só recebe os PNGs prontos.
 
@@ -24,7 +26,7 @@ function png(images, rel) {
   return encodePng(img.width, img.height, img.rgba);
 }
 
-export function buildIcons({ mode, chosen, recipes, heroesData, findSouvenir, images }) {
+export function buildIcons({ mode, chosen, recipes, heroesData, findSouvenir, images, shopItems = new Map() }) {
   const byName = new Map(mode.items.map((i) => [i.name, i]));
   const relicByName = new Map(mode.souvenirs.map((s) => [s.name, s]));
   const problems = [];
@@ -97,6 +99,15 @@ export function buildIcons({ mode, chosen, recipes, heroesData, findSouvenir, im
     relics[id] = names;
   }
 
+  // Itens da loja que nenhuma build usa. Sem ícone no jogo, o item só fica de fora (o app não o reconhece).
+  const shop = {};
+  for (const [en, item] of shopItems) {
+    const rel = images.iconPath(item.texture) ?? images.iconPath(item.name.replace(/^item_/, ''));
+    if (!rel) continue;
+    const file = take(rel, `loja: ${en}`);
+    if (file) shop[en] = file;
+  }
+
   const manifest = {
     note: 'Ícones dos itens e das lembranças (arte da Valve, fora da licença MIT: assets/items/NOTICE.md). Gerado por "npm run mode -- write" a partir dos arquivos do jogo. Não edite à mão.',
     recipe,
@@ -104,5 +115,5 @@ export function buildIcons({ mode, chosen, recipes, heroesData, findSouvenir, im
     souvenirs,
     relics,
   };
-  return { manifest, files, problems };
+  return { manifest, files, problems, shop };
 }

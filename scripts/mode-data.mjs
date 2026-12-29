@@ -10,6 +10,10 @@
 //                                                         (e acrescenta a data/recipes.json o que as builds usam)
 //                                                         e os ícones dos itens e das lembranças: data/icons.json
 //                                                         e assets/items/*.png (arte da Valve: assets/items/NOTICE.md)
+//                                                         e data/shop.json (os itens da loja que nenhuma build usa)
+//   npm run mode -- shop  [--dota "<pasta do Dota 2>"]   grava só data/shop.json e os ícones dele: o desenho e o
+//                                                         nome dos itens que a loja do mercador pode oferecer e
+//                                                         nenhuma build usa (o app reconhece a loja por eles)
 //   npm run mode -- dump  [--dota "<pasta do Dota 2>"]   imprime tudo o que foi lido (JSON grande)
 //   npm run mode -- acts [--write]   quanto o palpite de ato acertou nas partidas guardadas; com
 //                                    --write, junta os pontos delas em data/acts.json
@@ -42,6 +46,7 @@ const sourceFile = join(dataDir, 'mode-source.json');
 const treeFile = join(dataDir, 'tree.json');
 const i18nFile = join(dataDir, 'game-names-i18n.json');
 const iconsFile = join(dataDir, 'icons.json');
+const shopFile = join(dataDir, 'shop.json');
 const iconDir = join(root, ...ICON_DIR.split('/'));
 const userDir = resolve(process.env.CIRCO_USER_DATA ?? appDataDir());
 
@@ -405,12 +410,64 @@ function recipeDiffs(chosen, byName) {
   return lines;
 }
 
+/** Coisas do modo que o arquivo marca como compráveis e não são item de loja (tomos, poções, papel de aprimoramento...). */
+const NOT_SHOP_ITEM = /tome|pickup|potion|bag_of_gold|socket_tool|enchantment_paper|egg|tombstone|stuffed/i;
+
 function newShopItems(mode, chosen) {
   const used = new Set(Object.values(chosen).filter(Boolean));
   return mode.items
     .filter((i) => !used.has(i.name) && i.modeDefines && i.purchasable && !i.obsolete && !i.neutral && i.en)
-    .filter((i) => !i.name.startsWith('item_recipe_') && !/tome|pickup|potion|bag_of_gold|socket_tool|enchantment_paper|egg|tombstone|stuffed/i.test(i.name))
+    .filter((i) => !i.name.startsWith('item_recipe_') && !NOT_SHOP_ITEM.test(i.name))
     .map((i) => `${i.ptBr ?? i.en} (${i.en}, ${i.totalCost ?? i.cost ?? '?'} de ouro${i.antique ? ', antiguidade' : ''})`);
+}
+
+/**
+ * Itens que a loja do mercador pode oferecer e nenhuma build usa: todo item comprável do modo que não está em
+ * recipes.json. O app precisa do desenho e do nome deles para reconhecer a loja na foto ("Olhar a loja").
+ * Devolve nome em inglês -> registro do modo, em ordem alfabética.
+ */
+function shopPool(mode) {
+  const panel = new Set(Object.keys(recipes).map(norm));
+  const best = new Map();
+  for (const i of mode.items) {
+    if (!i.en || i.name.startsWith('item_recipe_') || !i.purchasable || i.neutral || i.obsolete || NOT_SHOP_ITEM.test(i.name)) continue;
+    const k = norm(i.en);
+    if (panel.has(k)) continue;
+    if (!best.has(k) || itemScore(i) > itemScore(best.get(k))) best.set(k, i);
+  }
+  return new Map([...best.values()].sort((a, b) => a.en.localeCompare(b.en)).map((i) => [i.en, i]));
+}
+
+/** data/shop.json: o ícone e o nome, nas 5 línguas do app, de cada item da loja que nenhuma build usa. */
+function buildShop(pool, iconOf) {
+  const items = {};
+  for (const [en, i] of pool) {
+    if (!iconOf[en]) continue;
+    const names = {};
+    for (const l of LANGS) names[l] = (l === 'pt-BR' ? i.ptBr : null) ?? i.names?.[l] ?? i.en;
+    items[en] = { icon: iconOf[en], names };
+  }
+  return {
+    note: 'Itens que a loja do mercador pode oferecer e nenhuma build do painel usa: o ícone (em assets/items) e o nome oficial nas 5 línguas do app. Serve para o app reconhecer a loja na foto ("Olhar a loja"). Gerado por "npm run mode -- write" (ou "npm run mode -- shop", que só grava isto) a partir dos arquivos do modo instalados com o Dota. Não edite à mão.',
+    items,
+  };
+}
+
+/** O que o write (ou o shop) muda em data/shop.json. */
+function shopChanges(shop) {
+  const old = readJson(shopFile, null);
+  if (JSON.stringify(old) === JSON.stringify(shop)) return [];
+  const o = old?.items ?? {};
+  const n = shop.items;
+  const lines = [];
+  const added = Object.keys(n).filter((k) => !(k in o));
+  const gone = Object.keys(o).filter((k) => !(k in n));
+  if (added.length) lines.push(`${added.length} item(ns) novo(s): ${added.slice(0, 12).join(', ')}${added.length > 12 ? '…' : ''}`);
+  if (gone.length) lines.push(`${gone.length} item(ns) saiu(saíram): ${gone.slice(0, 12).join(', ')}${gone.length > 12 ? '…' : ''}`);
+  const changed = Object.keys(n).filter((k) => k in o && JSON.stringify(o[k]) !== JSON.stringify(n[k]));
+  if (changed.length) lines.push(`${changed.length} item(ns) com nome ou ícone diferente: ${changed.slice(0, 12).join(', ')}${changed.length > 12 ? '…' : ''}`);
+  if (!lines.length) lines.push('data/shop.json muda');
+  return lines;
 }
 
 /** Acha a lembrança do modo pelo nome que o painel usa (português, inglês, a habilidade que ela copia). */
@@ -604,8 +661,8 @@ if (command === 'acts') {
   actsReport(rest.includes('--write'));
   process.exit(0);
 }
-if (!['check', 'write', 'dump'].includes(command)) {
-  fail('Uso: npm run mode -- check | write | dump [--dota "<pasta do Dota 2>"]  ou  npm run mode -- acts [--write]');
+if (!['check', 'write', 'shop', 'dump'].includes(command)) {
+  fail('Uso: npm run mode -- check | write | shop | dump [--dota "<pasta do Dota 2>"]  ou  npm run mode -- acts [--write]');
 }
 const dotaInput = option('--dota') ?? DEFAULT_DOTA;
 const folders = gameFolders(dotaInput);
@@ -707,9 +764,13 @@ const icons = buildIcons({
   heroesData,
   findSouvenir: souvenirFinder(mode),
   images: openItemImages(folders.mode, mode.baseGameUsed ? folders.base : null),
+  shopItems: shopPool(mode),
 });
 const iconChangeLines = iconChanges(icons);
-const stale = nameChanges.length || missing.length || Object.keys(newRecipes).length || treeStale || i18nChanges.length || iconChangeLines.length;
+const shop = buildShop(shopPool(mode), icons.shop);
+const shopChangeLines = shopChanges(shop);
+const stale =
+  nameChanges.length || missing.length || Object.keys(newRecipes).length || treeStale || i18nChanges.length || iconChangeLines.length || shopChangeLines.length;
 
 say(`Modo lido de: ${folders.mode}`);
 say(`${mode.counts.items} itens, ${mode.counts.heroes} heróis, ${mode.counts.souvenirs} lembranças, ${mode.counts.bosses} chefes.`);
@@ -739,6 +800,7 @@ section('Árvore da Troca Estranha (data/tree.json): o que "write" muda', treeCh
 section('Nomes nas 5 línguas do app (data/game-names-i18n.json): o que "write" muda', i18nChanges);
 section(`Ícones (data/icons.json e ${ICON_DIR}): o que "write" muda`, iconChangeLines);
 section('Ícones que faltam', icons.problems);
+section('Itens da loja fora das builds (data/shop.json): o que "write" ou "shop" muda', shopChangeLines);
 {
   const count = (o) => LANGS.filter((l) => l !== 'en').map((l) => `${l} ${o[l] ?? 0}`).join(', ');
   section('Nomes que o jogo não traduz e ficam em inglês (só aviso)', [
@@ -770,7 +832,24 @@ if (command === 'write') {
   };
   writeFileSync(sourceFile, `${JSON.stringify(source, null, 2)}\n`);
   say(`\nGravei ${namesFile}, ${i18nFile}${tree ? `, ${treeFile}` : ''}, ${iconsFile} (${icons.files.size} ícones em ${ICON_DIR}) e ${sourceFile}${Object.keys(newRecipes).length ? ` e acrescentei ${Object.keys(newRecipes).length} item(ns) a ${recipesFile}` : ''}.`);
+  writeFileSync(shopFile, `${JSON.stringify(shop, null, 2)}\n`);
   say('Agora rode "npm test" e "npm run test:migration".');
+} else if (command === 'shop') {
+  // Só os itens da loja que nenhuma build usa: grava data/shop.json e os ícones deles, e não toca em mais nada
+  // (nomes, árvore, receitas e os outros ícones ficam como estão, mesmo com patch novo à espera do write).
+  writeFileSync(shopFile, `${JSON.stringify(shop, null, 2)}\n`);
+  mkdirSync(iconDir, { recursive: true });
+  let written = 0;
+  for (const file of new Set(Object.values(icons.shop))) {
+    const buf = icons.files.get(`${file}.png`);
+    const p = join(iconDir, `${file}.png`);
+    if (buf && (!existsSync(p) || !readFileSync(p).equals(buf))) {
+      writeFileSync(p, buf);
+      written++;
+    }
+  }
+  say(`\nGravei ${shopFile} (${Object.keys(shop.items).length} itens) e ${written} ícone(s) em ${ICON_DIR}.`);
+  say('Agora rode "npm test".');
 } else if (stale) {
   say('\nA tabela está desatualizada: rode "npm run mode -- write".');
 }

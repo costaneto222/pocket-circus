@@ -12,6 +12,7 @@ import acts from '../../data/acts.json';
 import tree from '../../data/tree.json';
 import icons from '../../data/icons.json';
 import survey from '../../data/survey.json';
+import shop from '../../data/shop.json';
 import type {
   ActsFile,
   BossesFile,
@@ -24,6 +25,7 @@ import type {
   PerksFile,
   PtBrFile,
   Recipes,
+  ShopFile,
   SkillPlan,
   SkillsFile,
   Souvenir,
@@ -55,7 +57,14 @@ export const DATA = {
   icons: icons as IconsFile,
   /** Levantamento próprio das partidas públicas (gerado por `npm run survey`): força, parceiros e times. */
   survey: survey as SurveyFile,
+  /** Itens da loja do mercador que nenhuma build usa, com ícone e nome (gerado por `npm run mode -- write`). */
+  shop: shop as ShopFile,
 };
+
+/** O ícone do item (arquivo em assets/items, sem o ".png"): o da build ou, para item só da loja, o da loja. */
+export function itemIconFile(name: string): string | undefined {
+  return DATA.icons.items[name] ?? DATA.shop.items[name]?.icon;
+}
 
 /** Posição do herói pela força no levantamento (1 = o mais forte); 0 se o herói não está nele. */
 export function surveyRank(heroId: string): number {
@@ -149,7 +158,7 @@ export function setItemNamer(namer: (en: string, ptName: string) => string): voi
  * painel original; senão o próprio nome. Com outra língua escolhida, o nome oficial nela.
  */
 export function pt(name: string): string {
-  const ptName = DATA.gameNames.ptBr[name] ?? DATA.ptBr.items[name] ?? name;
+  const ptName = DATA.gameNames.ptBr[name] ?? DATA.ptBr.items[name] ?? DATA.shop.items[name]?.names['pt-BR'] ?? name;
   return itemNamer ? itemNamer(name, ptName) : ptName;
 }
 

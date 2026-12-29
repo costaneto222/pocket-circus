@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { allSouvenirs, DATA } from '../../src/shared/data';
 
 const dir = join(process.cwd(), 'assets', 'items');
-const { icons, recipes, heroes } = DATA;
+const { icons, recipes, heroes, shop } = DATA;
 
 /** Largura e altura de um PNG, pelo cabeçalho. */
 function pngSize(file: string): { w: number; h: number } {
@@ -30,8 +30,26 @@ test('toda lembrança das duas builds tem ícone (a linha "pule estas", um por l
   }
 });
 
+test('os itens que só a loja vende têm ícone e nome, e nenhum repete um item das builds', () => {
+  const list = Object.entries(shop.items);
+  assert.ok(list.length > 30, `itens da loja: ${list.length}`);
+  for (const [name, item] of list) {
+    assert.equal(recipes[name], undefined, `${name} já é um item das builds (rode "npm run mode -- shop")`);
+    assert.match(item.icon, /^[a-z0-9_]+$/, name);
+    assert.equal(item.names.en, name);
+    for (const lang of ['pt-BR', 'es-ES', 'es-419', 'ru'] as const) assert.ok(item.names[lang], `${name} sem nome em ${lang}`);
+  }
+  const files = [...Object.values(icons.items), ...list.map(([, item]) => item.icon)];
+  assert.equal(new Set(files).size, files.length, 'dois itens com o mesmo desenho: a loja não saberia qual é qual');
+});
+
 test('cada ícone citado existe, é pequeno, e não sobra imagem sem uso', () => {
-  const used = new Set([icons.recipe!, ...Object.values(icons.items), ...Object.values(icons.souvenirs).flatMap((h) => Object.values(h).flat())]);
+  const used = new Set([
+    icons.recipe!,
+    ...Object.values(icons.items),
+    ...Object.values(icons.souvenirs).flatMap((h) => Object.values(h).flat()),
+    ...Object.values(shop.items).map((item) => item.icon),
+  ]);
   for (const file of used) {
     assert.match(file, /^[a-z0-9_]+$/, `nome de arquivo estranho: ${file}`);
     assert.ok(existsSync(join(dir, `${file}.png`)), `falta ${file}.png`);

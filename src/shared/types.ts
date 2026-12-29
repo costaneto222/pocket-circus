@@ -277,6 +277,16 @@ export interface IconsFile {
   relics: Record<string, Record<string, string>>;
 }
 
+/**
+ * Itens que a loja do mercador pode oferecer e nenhuma build usa (data/shop.json), tirados dos arquivos do jogo
+ * por `npm run mode`. Servem para o app reconhecer a loja na foto ("Olhar a loja").
+ */
+export interface ShopFile {
+  note: string;
+  /** Nome do item em inglês -> ícone (arquivo em assets/items, sem o ".png") e nome oficial em cada língua. */
+  items: Record<string, { icon: string; names: Partial<Record<NameLang, string>> }>;
+}
+
 /** Ordem de habilidades de uma build. */
 export interface SkillPlan {
   order: string[];

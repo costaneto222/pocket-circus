@@ -5,8 +5,12 @@ Valve are trademarks of Valve Corporation. Pocket Circus is a fan-made tool and 
 endorsed by Valve.
 
 These images are **not** covered by the MIT license of this project. They are shown next to the item names
-only so players can recognize, at a glance, the same picture they see in the game's shop.
+only so players can recognize, at a glance, the same picture they see in the game's shop. The optional "Look at
+the shop" feature compares the same pictures with a picture of the screen, to tell which items the merchant is
+offering.
 
-They were converted from the files installed with the game (read only) by `npm run mode -- write`
-(`scripts/mode/icons.mjs`). If Valve asks for their removal, delete this folder and `data/icons.json`: the app
-keeps working with names only.
+They were converted from the files installed with the game (read only) by `npm run mode -- write` and
+`npm run mode -- shop` (`scripts/mode/icons.mjs`). The same applies to `tests/fixtures/shop-1600x900.png`, a cropped
+screenshot of the game's shop used only by the tests. If Valve asks for their removal, delete this folder,
+`data/icons.json` and that screenshot: the app keeps working with names only, and "Look at the shop" stops
+recognizing items.
