@@ -3,7 +3,7 @@
 import { contextBridge, ipcRenderer } from 'electron';
 import { IPC } from '../shared/ipc';
 import type { LangChoice } from '../shared/i18n';
-import type { AppState, BootInfo, CircoApi, GameInfo, Mode, ProbeStatus, ResizeEdge, UiSettings } from '../shared/types';
+import type { AppState, BootInfo, CircoApi, GameInfo, Mode, ProbeStatus, ResizeEdge, ShopNews, UiSettings } from '../shared/types';
 
 const api: CircoApi = {
   boot: () => ipcRenderer.invoke(IPC.boot) as Promise<BootInfo>,
@@ -14,6 +14,8 @@ const api: CircoApi = {
   setKeepGameFocus: (on: boolean) => ipcRenderer.send(IPC.keepGameFocus, on),
   setProbe: (on: boolean) => ipcRenderer.send(IPC.probeSet, on),
   setLive: (on: boolean) => ipcRenderer.send(IPC.liveSet, on),
+  setShopEye: (on: boolean) => ipcRenderer.send(IPC.shopEyeSet, on),
+  lookAtShop: () => ipcRenderer.send(IPC.shopLook),
   setLang: (lang: LangChoice) => ipcRenderer.send(IPC.lang, lang),
   dismissTip: () => ipcRenderer.send(IPC.dismissTip),
   hide: () => ipcRenderer.send(IPC.hide),
@@ -41,6 +43,9 @@ const api: CircoApi = {
   },
   onGame: (cb: (info: GameInfo) => void) => {
     ipcRenderer.on(IPC.game, (_event, info: GameInfo) => cb(info));
+  },
+  onShop: (cb: (news: ShopNews) => void) => {
+    ipcRenderer.on(IPC.shop, (_event, news: ShopNews) => cb(news));
   },
 };
 

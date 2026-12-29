@@ -184,9 +184,9 @@ describe('uso normal, da primeira abertura até reabrir', () => {
       process: 'undefined',
       module: 'undefined',
       api: [
-        'boot', 'dismissTip', 'dragEnd', 'dragMove', 'dragStart', 'hide', 'keyboard', 'onGame', 'onProbe', 'onSettings', 'onShowHelp',
+        'boot', 'dismissTip', 'dragEnd', 'dragMove', 'dragStart', 'hide', 'keyboard', 'lookAtShop', 'onGame', 'onProbe', 'onSettings', 'onShop', 'onShowHelp',
         'openAdvisor', 'openDonate', 'openReleases', 'openSource', 'quit', 'resizeEnd', 'resizeMove', 'resizeStart', 'saveState', 'setClickThrough', 'setKeepGameFocus',
-        'setLang', 'setLive', 'setMode', 'setOpacity', 'setProbe', 'updateLater',
+        'setLang', 'setLive', 'setMode', 'setOpacity', 'setProbe', 'setShopEye', 'updateLater',
       ],
     });
 
@@ -935,6 +935,191 @@ describe('a página não sai do app', () => {
       assert.ok(after.tips >= 1);
     } finally {
       server.close();
+      await close(run);
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('"Olhar a loja": a foto da tela a pedido (desligado por padrão)', () => {
+  type Sight = { offers: { name: string; pieces: string[] }[]; deals: string[]; loose: string[] };
+  /** O que o processo principal mandaria depois de ler a foto: só nomes de itens. */
+  const pushShop = (app: ElectronApplication, news: unknown): Promise<void> =>
+    app.evaluate((_electron, n) => {
+      (globalThis as unknown as { __circoTest: { shop: (news: unknown) => void } }).__circoTest.shop(n);
+    }, news);
+  const keyOn = (app: ElectronApplication): Promise<boolean> => app.evaluate(({ globalShortcut }) => globalShortcut.isRegistered('Control+Shift+L'));
+  const card = (page: Page) =>
+    page.evaluate(() => {
+      const el = document.getElementById('eye')!;
+      return {
+        shown: !el.hidden,
+        cls: el.className,
+        verdict: el.querySelector('.eye-v')?.textContent ?? '',
+        text: el.textContent ?? '',
+        lines: [...el.querySelectorAll('.eye-l li')].map((li) => ({
+          name: li.querySelector('.eye-n')?.textContent ?? '',
+          tags: [...li.querySelectorAll('.tag')].map((t) => t.textContent ?? ''),
+          icon: Boolean(li.querySelector('img')),
+        })),
+      };
+    });
+  /** A loja da captura do guia: Maelstrom, Perseverança e Crystalys, com o Fragmento de Aghanim em oferta. */
+  const GUIDE: Sight = {
+    offers: [
+      { name: 'Maelstrom', pieces: ['Mithril Hammer', 'Gloves of Haste'] },
+      { name: 'Perseverance', pieces: ['Ring of Health', 'Void Stone'] },
+      { name: 'Crystalys', pieces: ['Claymore', 'Blades of Attack'] },
+    ],
+    deals: ["Aghanim's Shard"],
+    loose: [],
+  };
+
+  test('vem desligado: sem botão, sem atalho, e pedir para olhar não faz nada; ligar explica e cria o atalho; desligar tira', async () => {
+    const dir = newDataDir();
+    writeFileSync(join(dir, 'window.json'), JSON.stringify({ v: 2, tipSeen: true, lang: 'pt-BR' }));
+    const run = await launch(dir);
+    try {
+      const { app, page } = run;
+      const menu = () =>
+        page.evaluate(() => ({
+          on: document.getElementById('mi-eye')!.getAttribute('aria-checked'),
+          line: document.getElementById('eye-line')!.textContent ?? '',
+          button: !document.getElementById('eye-look')!.hidden,
+          keys: [...document.querySelectorAll('#keys li')].map((li) => li.textContent ?? ''),
+        }));
+      const off = await menu();
+      assert.equal(off.on, 'false');
+      assert.equal(off.button, false);
+      assert.equal(off.keys.length, 3);
+      assert.equal(await keyOn(app), false, 'desligado, o atalho não existe');
+      // Desligado, nem um pedido da página faz o app olhar a tela, e um resultado que chegasse não apareceria.
+      await page.evaluate(() => window.circo.lookAtShop());
+      await pushShop(app, { state: 'seen', sight: GUIDE, covered: false });
+      await sleep(700);
+      assert.equal((await card(page)).shown, false);
+
+      await page.click('#b-menu');
+      await page.click('#mi-eye');
+      await page.waitForFunction(() => document.getElementById('mi-eye')!.getAttribute('aria-checked') === 'true');
+      const on = await menu();
+      assert.equal(on.button, true);
+      assert.match(on.line, /Ctrl\+Shift\+L/);
+      assert.equal(on.keys.length, 4);
+      assert.ok(on.keys.some((k) => k.includes('Ctrl+Shift+L') && k.includes('Olhar a loja')));
+      assert.equal(await keyOn(app), true);
+      const intro = await card(page);
+      assert.equal(intro.shown, true);
+      assert.match(intro.text, /não é guardada e não sai do PC/);
+      // O menu continua cabendo no modo compacto (o apoio ao projeto e o sair ficam à vista).
+      const fits = await page.evaluate(() => {
+        const m = document.getElementById('menu')!;
+        return m.scrollHeight <= m.clientHeight;
+      });
+      assert.equal(fits, true, 'o menu da engrenagem passou da altura do modo compacto');
+      await sleep(600);
+      assert.equal((JSON.parse(readFileSync(join(dir, 'window.json'), 'utf8')) as { shopEye: boolean }).shopEye, true);
+
+      await page.click('#mi-eye');
+      await page.waitForFunction(() => document.getElementById('mi-eye')!.getAttribute('aria-checked') === 'false');
+      assert.equal(await keyOn(app), false);
+      assert.equal((await menu()).button, false);
+      assert.equal((await card(page)).shown, false);
+      assert.deepEqual(run.errors, []);
+    } finally {
+      await close(run);
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test('o cartão "Loja" diz guardar, comprar ou pular, acompanha o ouro e some ao fechar ou trocar de herói', async () => {
+    const dir = newDataDir();
+    writeFileSync(join(dir, 'window.json'), JSON.stringify({ v: 2, tipSeen: true, lang: 'pt-BR', shopEye: true }));
+    writeFileSync(join(dir, 'state.json'), JSON.stringify({ hero: 'kez', build: 'solo', runs: { kez: { have: {}, extra: [], inv: {}, gold: 967, stage: 1 } } }));
+    const run = await launch(dir);
+    try {
+      const { app, page } = run;
+      assert.equal(await keyOn(app), true, 'ligado de antes, o atalho já existe ao abrir');
+      assert.equal((await card(page)).shown, false, 'nada aparece antes de o jogador pedir');
+
+      await pushShop(app, { state: 'looking' });
+      await page.waitForFunction(() => !document.getElementById('eye')!.hidden);
+      assert.match((await card(page)).verdict, /Olhando a loja/);
+
+      // 967 de ouro: Crystalys é peça do Daedalus (o 2º da fila do Kez) e ainda não cabe no ouro.
+      await pushShop(app, { state: 'seen', sight: GUIDE, covered: false });
+      await page.waitForFunction(() => document.getElementById('eye')!.classList.contains('v-save'));
+      const save = await card(page);
+      assert.ok(save.verdict.includes(`Guarde o ouro para ${pt('Crystalys')}, peça de ${pt('Daedalus')}`), save.verdict);
+      assert.match(save.verdict, /1\.033/);
+      assert.deepEqual(
+        save.lines.map((l) => [l.name, l.tags]),
+        [
+          [pt('Maelstrom'), ['fora da build']],
+          [pt('Perseverance'), ['fora da build']],
+          [pt('Crystalys'), [`peça de ${pt('Daedalus')}`]],
+          [pt("Aghanim's Shard"), ['oferta', 'fora da build']],
+        ],
+      );
+      assert.ok(save.lines.every((l) => l.icon), 'cada item oferecido aparece com o desenho dele');
+      assert.match(save.text, new RegExp(`Peças de ${pt('Treads of Ermacor')} à venda nesta loja: ${pt('Gloves of Haste')}`));
+      assert.match(save.text, /Preços da tabela/);
+
+      // O ouro subiu: o mesmo cartão passa a mandar comprar, sem olhar a tela de novo.
+      await page.fill('#gold', '2400');
+      await page.waitForFunction(() => document.getElementById('eye')!.classList.contains('v-buy'));
+      const buy = await card(page);
+      assert.ok(buy.verdict.includes(`Compre ${pt('Crystalys')} agora: é peça de ${pt('Daedalus')}`), buy.verdict);
+      // O cabeçalho ocupa a largura toda: o fechar fica na ponta direita do cartão.
+      const gap = await page.evaluate(() => {
+        const box = document.getElementById('eye')!.getBoundingClientRect();
+        const x = document.querySelector('.eye-x')!.getBoundingClientRect();
+        return box.right - x.right;
+      });
+      assert.ok(gap >= 0 && gap < 16, `fechar a ${gap}px da borda direita`);
+
+      await pushShop(app, { state: 'seen', sight: { offers: [{ name: 'Maelstrom', pieces: [] }], deals: [], loose: [] }, covered: true });
+      await page.waitForFunction(() => document.getElementById('eye')!.classList.contains('v-skip'));
+      const skip = await card(page);
+      assert.match(skip.verdict, /Nada da sua build nesta loja\. Pule\./);
+      assert.match(skip.text, /por cima de parte da loja/);
+
+      await pushShop(app, { state: 'none' });
+      await page.waitForFunction(() => document.getElementById('eye')!.classList.contains('v-bad'));
+      assert.match((await card(page)).verdict, /Não achei a loja do mercador/);
+
+      await page.click('.eye-x');
+      assert.equal((await card(page)).shown, false);
+
+      await pushShop(app, { state: 'seen', sight: GUIDE, covered: false });
+      await page.waitForFunction(() => !document.getElementById('eye')!.hidden);
+      await page.evaluate(() => document.querySelector<HTMLElement>('#heroes [data-id="gyro"]')!.click());
+      await page.waitForFunction(() => document.getElementById('eye')!.hidden);
+      assert.deepEqual(run.errors, []);
+    } finally {
+      await close(run);
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test('uma olhada de verdade termina com uma resposta e não deixa nenhuma imagem na pasta de dados', async () => {
+    const dir = newDataDir();
+    writeFileSync(join(dir, 'window.json'), JSON.stringify({ v: 2, tipSeen: true, lang: 'pt-BR', shopEye: true }));
+    const run = await launch(dir);
+    try {
+      const { page } = run;
+      await page.click('#eye-look');
+      // O que estiver na tela do PC de teste: a resposta é um conselho ou um aviso, nunca fica "olhando".
+      await page.waitForFunction(() => /\bv-(buy|save|skip|bad)\b/.test(document.getElementById('eye')!.className), null, { timeout: 30_000 });
+      const files = readdirSync(dir, { recursive: true }).map(String);
+      assert.deepEqual(
+        files.filter((f) => /\.(png|jpe?g|bmp|gif|webp|raw|bin)$/i.test(f)),
+        [],
+        'a foto da tela não vai para o disco',
+      );
+      assert.equal(existsSync(join(dir, 'error.log')), false);
+      assert.deepEqual(run.errors, []);
+    } finally {
       await close(run);
       rmSync(dir, { recursive: true, force: true });
     }

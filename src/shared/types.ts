@@ -1,5 +1,6 @@
 /** Formato dos arquivos em data/ e do estado salvo. */
 import type { Lang, LangChoice, NameLang } from './i18n';
+import type { ShopSight } from './shop-vision';
 
 export type Tag = 'n' | 'b' | 't' | 'e';
 
@@ -363,7 +364,21 @@ export interface UiSettings {
   shortcuts: ShortcutStatus[];
   /** Aviso de versão nova: o dia em que o app foi montado e se o aviso está na vez (src/shared/update.ts). */
   update: { builtOn: string; due: boolean };
+  /** "Olhar a loja" ligado: o app pode tirar uma foto da tela quando o jogador pede (desligado por padrão). */
+  shopEye: boolean;
+  /** O atalho de "Olhar a loja" (só existe com a opção ligada). */
+  shopKey: { accelerator: string; ok: boolean };
 }
+
+/**
+ * O que "Olhar a loja" conta à tela. Só nomes de itens: a foto fica no processo principal e é jogada fora.
+ * looking = tirando e lendo a foto; seen = a loja e o que ela oferece (`covered`: o painel estava por cima de
+ * parte dela, pode faltar item); none = a foto não mostra a loja; unsupported = tela de um tamanho que o app não
+ * mede; error = o Windows não entregou a foto.
+ */
+export type ShopNews =
+  | { state: 'looking' | 'none' | 'unsupported' | 'error' }
+  | { state: 'seen'; sight: ShopSight; covered: boolean };
 
 /**
  * Situação da gravação do que o jogo envia:
@@ -418,6 +433,10 @@ export interface CircoApi {
   setProbe(on: boolean): void;
   /** Liga ou desliga o preenchimento automático com o que o jogo envia. */
   setLive(on: boolean): void;
+  /** Liga ou desliga "Olhar a loja" (a foto da tela a pedido). */
+  setShopEye(on: boolean): void;
+  /** Pede uma foto da tela para ler a loja do mercador (só faz algo com "Olhar a loja" ligado). */
+  lookAtShop(): void;
   /** Troca o idioma da tela ('auto' segue o Windows). */
   setLang(lang: LangChoice): void;
   dismissTip(): void;
@@ -445,4 +464,6 @@ export interface CircoApi {
   onProbe(cb: (status: ProbeStatus) => void): void;
   /** O que o jogo enviou, já traduzido (só com "Preencher sozinho" ligado). */
   onGame(cb: (info: GameInfo) => void): void;
+  /** O que "Olhar a loja" viu: só nomes de itens. */
+  onShop(cb: (news: ShopNews) => void): void;
 }

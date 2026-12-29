@@ -142,3 +142,11 @@ test('redimensionar: nunca passa do mínimo e a borda oposta não sai do lugar',
   assert.equal(b.x + b.width, start.x + start.width, 'a borda direita fica parada');
   assert.equal(b.y + b.height, start.y + start.height, 'a borda de baixo fica parada');
 });
+
+test('"Olhar a loja" vem desligado e só liga com um verdadeiro de verdade', () => {
+  assert.equal(defaultSettings().shopEye, false);
+  for (const raw of [{}, { v: 2, shopEye: 1 }, { v: 2, shopEye: 'true' }, { v: 2, shopEye: null }]) {
+    assert.equal(sanitizeSettings(raw).shopEye, false, JSON.stringify(raw));
+  }
+  assert.equal(sanitizeSettings({ v: 2, shopEye: true }).shopEye, true);
+});

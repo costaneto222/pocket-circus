@@ -147,6 +147,42 @@ export const en: UiText = {
       `Save your gold to finish **${item}** at once: ${short} to go. The shop sometimes sells the whole item at a discount.`,
   },
 
+  eye: {
+    option: 'Look at the shop',
+    on: (key: string) => `On. In the shop, press ${key}.`,
+    onNoKey: 'On. Shortcut taken: use the panel button.',
+    off: 'A screen picture, only when you ask.',
+    about:
+      "When on, the app takes a picture of the screen when you press the shortcut or the button, reads the merchant's shop and throws the picture away: it is not saved and never leaves your PC. When off, the app never looks at the screen.",
+    intro: (key: string) =>
+      `**Look at the shop** is on. With the merchant's shop open, press **${key}** or the button above. The app takes a picture of the screen, tells you what to buy and throws the picture away: it is not saved and never leaves your PC.`,
+    introNoKey: (key: string) =>
+      `**Look at the shop** is on, but another program is using ${key}: with the merchant's shop open, use the button above. The app takes a picture of the screen, tells you what to buy and throws the picture away: it is not saved and never leaves your PC.`,
+    lookTitle: (key: string) => `Takes a picture of the screen and tells you what to buy in the merchant's shop (${key})`,
+    title: 'Shop',
+    close: 'Close',
+    looking: 'Looking at the shop…',
+    none: "I could not find the merchant's shop on the screen. Open the shop and press again. If the panel covers the shop items, drag it aside or use compact mode.",
+    unsupported: 'I cannot read a screen of this size yet.',
+    error: 'Windows did not hand over the picture of the screen. Try again.',
+    buy: (item: string, gold: string) => `Buy **${item}** now (about ${gold}).`,
+    buyPart: (item: string, goal: string, gold: string) => `Buy **${item}** now: it is a piece of ${goal} (about ${gold}).`,
+    save: (item: string, short: string) => `Save your gold for **${item}**: about ${short} short.`,
+    savePart: (item: string, goal: string, short: string) =>
+      `Save your gold for **${item}**, a piece of ${goal}: about ${short} short.`,
+    skip: 'Nothing from your build in this shop. **Skip it.**',
+    tight: 'Your gold barely covers it: check the price in the shop before you buy.',
+    covered: 'The panel is over part of the shop: I may have missed some items.',
+    pieces: (goal: string, list: string) => `Pieces of **${goal}** on sale in this shop: ${list}.`,
+    current: 'next up',
+    place: (place: number) => `${ordinal(place)} in line`,
+    partOf: (goal: string) => `piece of ${goal}`,
+    have: 'you have it',
+    outside: 'not in the build',
+    deal: 'offer',
+    prices: 'List prices: a discount or an Augment changes the price in the shop.',
+  },
+
   shop: {
     recipeOf: (item: string) => `${item} recipe`,
   },
@@ -330,5 +366,6 @@ export const en: UiText = {
     toggle: 'Show or hide',
     clickThrough: 'Click-through (click the game through the panel)',
     mode: 'Compact or full mode',
+    shop: "Look at the shop (one picture of the screen to read the merchant's shop)",
   },
 };

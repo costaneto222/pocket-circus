@@ -42,6 +42,10 @@
       <b><span data-t="menu.live"></span> <span class="sw" aria-hidden="true"></span></b>
       <small id="live-line"></small>
     </button>
+    <button class="mi" type="button" data-act="eye" id="mi-eye" role="switch" aria-checked="false">
+      <b><span data-t="eye.option"></span> <span class="sw" aria-hidden="true"></span></b>
+      <small id="eye-line"></small>
+    </button>
     <button class="mi" type="button" data-act="probe" id="mi-probe" role="switch" aria-checked="false">
       <b><span data-t="menu.record"></span> <span class="sw" aria-hidden="true"></span></b>
       <small id="probe-line"></small>
@@ -50,9 +54,11 @@
       <b><span data-t="menu.language"></span> <span class="lang-cur" id="lang-cur"></span></b>
     </button>
     <div class="lang-o" id="lang-opts" role="group" data-t-aria="menu.language" hidden></div>
-    <button class="mi" type="button" data-act="help"><b data-t="menu.help"></b></button>
     <button class="mi" type="button" data-act="donate" id="mi-donate" data-t-title="menu.donateHint"><b data-t="menu.donate"></b></button>
-    <button class="mi" type="button" data-act="quit"><b data-t="menu.quit"></b></button>
+    <div class="mi-pair">
+      <button class="mi" type="button" data-act="help"><b data-t="menu.help"></b></button>
+      <button class="mi" type="button" data-act="quit"><b data-t="menu.quit"></b></button>
+    </div>
   </div>
 
   <div class="through" id="through" data-t="through" hidden></div>
@@ -139,7 +145,11 @@
 
       <aside class="col-side">
         <section class="sec s-tips" aria-live="polite">
-          <h2 data-t="tips.title"></h2>
+          <div class="row">
+            <h2 data-t="tips.title"></h2>
+            <button class="btn ghost eye-btn" type="button" id="eye-look" data-act="eye-look" data-t="eye.option" hidden></button>
+          </div>
+          <div class="eye" id="eye" role="status" hidden></div>
           <ol class="tips" id="tips"></ol>
           <button class="more" id="tips-more" type="button" data-act="tips-more" hidden></button>
         </section>

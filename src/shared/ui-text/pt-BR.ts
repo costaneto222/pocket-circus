@@ -178,6 +178,51 @@ export const ptBR = {
       `Guarde o ouro para fechar **${item}** de uma vez: faltam ${short}. A loja às vezes vende o item inteiro com desconto.`,
   },
 
+  /** "Olhar a loja": uma foto da tela a pedido, para dizer o que comprar na loja do mercador. */
+  eye: {
+    /** Nome da opção no menu e do botão no alto de "O que fazer agora". (página) */
+    option: 'Olhar a loja',
+    /** Linha da opção no menu: curta, para o menu caber no modo compacto. `key`: o atalho. */
+    on: (key: string) => `Ligado. Na loja, aperte ${key}.`,
+    onNoKey: 'Ligado. Atalho ocupado: use o botão do painel.',
+    off: 'Foto da tela a pedido, para ler a loja.',
+    /** A explicação inteira: aparece ao passar o mouse na opção. */
+    about:
+      'Ligado, o app tira uma foto da tela quando você aperta o atalho ou o botão, lê a loja do mercador e joga a foto fora: ela não é guardada e não sai do PC. Desligado, o app nunca olha a tela.',
+    /** Cartão que aparece ao ligar a opção. */
+    intro: (key: string) =>
+      `**Olhar a loja** está ligado. Com a loja do mercador aberta, aperte **${key}** ou o botão acima. O app tira uma foto da tela, diz o que comprar e joga a foto fora: ela não é guardada e não sai do PC.`,
+    introNoKey: (key: string) =>
+      `**Olhar a loja** está ligado, mas outro programa usa o atalho ${key}: com a loja do mercador aberta, use o botão acima. O app tira uma foto da tela, diz o que comprar e joga a foto fora: ela não é guardada e não sai do PC.`,
+    lookTitle: (key: string) => `Tira uma foto da tela e diz o que comprar na loja do mercador (${key})`,
+    /** Título do cartão. */
+    title: 'Loja',
+    close: 'Fechar',
+    looking: 'Olhando a loja…',
+    none: 'Não achei a loja do mercador na tela. Abra a loja e aperte de novo. Se o painel cobre os itens da loja, arraste-o para o lado ou use o modo compacto.',
+    unsupported: 'Ainda não sei ler uma tela deste tamanho.',
+    error: 'O Windows não entregou a foto da tela. Tente de novo.',
+    /** O veredito. `gold` e `short` já vêm formatados. */
+    buy: (item: string, gold: string) => `Compre **${item}** agora (cerca de ${gold}).`,
+    buyPart: (item: string, goal: string, gold: string) => `Compre **${item}** agora: é peça de ${goal} (cerca de ${gold}).`,
+    save: (item: string, short: string) => `Guarde o ouro para **${item}**: faltam cerca de ${short}.`,
+    savePart: (item: string, goal: string, short: string) =>
+      `Guarde o ouro para **${item}**, peça de ${goal}: faltam cerca de ${short}.`,
+    skip: 'Nada da sua build nesta loja. **Pule.**',
+    tight: 'O ouro passa por pouco: confira o preço na loja antes de comprar.',
+    covered: 'O painel está por cima de parte da loja: posso não ter visto todos os itens.',
+    /** Peças do item da vez vendidas nas colunas de outros itens. `list` vem de common.list. */
+    pieces: (goal: string, list: string) => `Peças de **${goal}** à venda nesta loja: ${list}.`,
+    /** Marcas de cada item oferecido. `place`: lugar na fila (2 = o segundo). */
+    current: 'da vez',
+    place: (place: number) => `${place}º da fila`,
+    partOf: (goal: string) => `peça de ${goal}`,
+    have: 'já tem',
+    outside: 'fora da build',
+    deal: 'oferta',
+    prices: 'Preços da tabela: desconto e aprimoramento mudam o valor na loja.',
+  },
+
   /** Peças da loja. */
   shop: {
     recipeOf: (item: string) => `receita de ${item}`,
@@ -394,6 +439,7 @@ export const ptBR = {
     toggle: 'Mostrar ou esconder',
     clickThrough: 'Clique atravessa (clicar no jogo através do painel)',
     mode: 'Modo compacto ou completo',
+    shop: 'Olhar a loja (uma foto da tela para ler a loja do mercador)',
   },
 };
 

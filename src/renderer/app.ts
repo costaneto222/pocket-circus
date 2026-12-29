@@ -1,5 +1,5 @@
 /** Tela do overlay: modo compacto e modo completo sobre o mesmo estado. */
-import { allSouvenirs, BUILDS, DATA, heroBuild, isBuildKind, STAGES, fmt as formatNumber, pt, surveyRank } from '../shared/data';
+import { allSouvenirs, BUILDS, DATA, heroBuild, isBuildKind, itemIconFile, STAGES, fmt as formatNumber, pt, surveyRank } from '../shared/data';
 import type { Build } from '../shared/data';
 import {
   addItem,
@@ -26,6 +26,7 @@ import type { ItemRow, TipOut, TreeNode } from '../shared/engine';
 import { applyDataLang, gameName, gameText, ptText } from '../shared/data-i18n';
 import { ActTracker, inventoryOf, nextSkill } from '../shared/game';
 import { isLangChoice, LANG_NAMES, LANGS, pickLang, type Lang, type LangChoice } from '../shared/i18n';
+import { shopAdvice, type ShopLine } from '../shared/shop-advice';
 import { currentRun, emptyRun, LIMITS, toggleRoshan } from '../shared/state';
 import { uiText, type UiText } from '../shared/ui-text';
 import type {
@@ -39,6 +40,7 @@ import type {
   ProbeStatus,
   ResizeEdge,
   GameText,
+  ShopNews,
   Stage,
   UiSettings,
 } from '../shared/types';
@@ -64,6 +66,10 @@ const FOLDS = ['f-souv', 'f-info'];
 const UNDO_MS = 10_000;
 /** No modo compacto aparecem só as dicas mais importantes; o resto abre com um toque. */
 const TIP_LIMIT = 4;
+/** Quanto tempo o cartão "Loja" fica na tela: o conselho, e um aviso (olhando, não achei, erro). */
+const EYE_MS = { seen: 120_000, note: 12_000, intro: 45_000 };
+/** O que o cartão "Loja" mostra: o que veio do processo principal ou a explicação de quando a opção é ligada. */
+type EyeCard = ShopNews | { state: 'intro' };
 
 const api = window.circo;
 /** Textos da tela no idioma em uso. */
@@ -113,6 +119,9 @@ let game: GameInfo | undefined;
 /** Partida nova vista, esperando saber o herói para zerar a run dele. */
 let pendingReset = false;
 const acts = new ActTracker(DATA.acts);
+/** O que "Olhar a loja" viu por último (só nomes de itens), até fechar, trocar de herói ou passar o tempo. */
+let eyeNews: EyeCard | undefined;
+let eyeTimer = 0;
 /** Com o botão do mouse apertado, a tela não é refeita (o clique não se perde). */
 let holding = false;
 let renderPending = false;
@@ -128,7 +137,7 @@ const isSouvenir = (id: string | undefined): id is string => Boolean(id) && allS
 const input = (id: string): HTMLInputElement => $<HTMLInputElement>(id);
 
 /** Ícone do item (nome em inglês do painel), para reconhecer pelo desenho, como na loja do jogo. */
-const itemIcon = (name: string, cls = 'ico'): HTMLImageElement | null => icon(DATA.icons.items[name], cls);
+const itemIcon = (name: string, cls = 'ico'): HTMLImageElement | null => icon(itemIconFile(name), cls);
 const recipeIcon = (cls = 'ico'): HTMLImageElement | null => icon(DATA.icons.recipe, cls);
 /** Ícones de uma lembrança do herói (a linha "pule estas" tem vários). */
 const souvenirIcons = (heroId: string, id: string): string[] => DATA.icons.souvenirs[heroId]?.[id] ?? [];
@@ -359,6 +368,98 @@ function renderTips(): void {
   more.hidden = ui.mode !== 'compact' || all.length <= TIP_LIMIT;
   more.textContent = hidden > 0 ? t.tips.showMore(hidden) : t.tips.showLess;
   more.setAttribute('aria-expanded', String(hidden === 0));
+}
+
+/** Guarda (ou apaga) o que "Olhar a loja" viu; o cartão some sozinho depois de um tempo. */
+function setEye(news: EyeCard | undefined): void {
+  window.clearTimeout(eyeTimer);
+  eyeNews = news;
+  if (!news) return;
+  eyeTimer = window.setTimeout(
+    () => {
+      eyeNews = undefined;
+      renderGame();
+    },
+    news.state === 'seen' ? EYE_MS.seen : news.state === 'intro' ? EYE_MS.intro : EYE_MS.note,
+  );
+}
+
+/**
+ * O cartão "Loja", no alto de "O que fazer agora": o que a loja do mercador oferece e o que fazer (comprar,
+ * guardar o ouro ou pular). A conta é refeita quando o ouro, a mochila ou a fila mudam.
+ */
+function renderEye(): void {
+  const box = $('eye');
+  const news = ui.shopEye ? eyeNews : undefined;
+  box.hidden = !news;
+  if (!news) {
+    box.replaceChildren();
+    return;
+  }
+  const head = h(
+    'div',
+    { class: 'eye-h' },
+    h('span', null, t.eye.title),
+    h('button', { type: 'button', class: 'eye-x', 'data-act': 'eye-close', 'aria-label': t.eye.close, title: t.eye.close }, '×'),
+  );
+  if (news.state === 'intro') {
+    const key = ui.shopKey.accelerator;
+    box.className = 'eye';
+    box.replaceChildren(head, h('p', { class: 'eye-i' }, ...rich(ui.shopKey.ok ? t.eye.intro(key) : t.eye.introNoKey(key))));
+    return;
+  }
+  if (news.state !== 'seen') {
+    box.className = news.state === 'looking' ? 'eye' : 'eye v-bad';
+    box.replaceChildren(head, h('p', { class: 'eye-v' }, t.eye[news.state]));
+    return;
+  }
+  const r = run();
+  const advice = shopAdvice(news.sight, state.hero, state.build, r);
+  // Cada nome leva o ícone dele (marca no texto que rich() troca pela imagem).
+  const icons: (HTMLElement | null)[] = [];
+  const named = (name: string): string => {
+    const img = itemIcon(name, 'ico inl');
+    return (img ? iconMark(icons.push(img) - 1) : '') + pt(name);
+  };
+  const pick = advice.pick;
+  let verdict = t.eye.skip;
+  if (pick) {
+    const goal = pick.use === 'part' && pick.goal ? pt(pick.goal) : '';
+    if (advice.verdict === 'buy') {
+      verdict = goal ? t.eye.buyPart(named(pick.name), goal, fmt(pick.missing)) : t.eye.buy(named(pick.name), fmt(pick.missing));
+    } else {
+      const short = fmt(Math.max(0, pick.missing - r.gold));
+      verdict = goal ? t.eye.savePart(named(pick.name), goal, short) : t.eye.save(named(pick.name), short);
+    }
+  }
+  const tag = (l: ShopLine): { text: string; cls: string } =>
+    l.use === 'target' ? { text: l.rank ? t.eye.place(l.rank + 1) : t.eye.current, cls: 't-n' }
+    : l.use === 'part' ? { text: t.eye.partOf(pt(l.goal ?? '')), cls: 't-b' }
+    : { text: l.use === 'have' ? t.eye.have : t.eye.outside, cls: 't-t' };
+  const lines = advice.lines.map((l) => {
+    const mark = tag(l);
+    return h(
+      'li',
+      { class: l === pick ? 'pick' : l.use === 'have' || l.use === 'none' ? 'off' : null },
+      itemIcon(l.name),
+      h('span', { class: 'eye-n' }, pt(l.name)),
+      l.deal ? h('span', { class: 'tag t-e' }, t.eye.deal) : null,
+      h('span', { class: `tag ${mark.cls}` }, mark.text),
+    );
+  });
+  const pieces = advice.pieces.names;
+  // O prefixo evita esbarrar em classes que já existem (.buy é a linha de compra).
+  box.className = `eye v-${advice.verdict}`;
+  const body: (HTMLElement | null)[] = [
+    head,
+    h('p', { class: 'eye-v' }, ...rich(verdict, icons)),
+    advice.tight ? h('p', { class: 'eye-t' }, t.eye.tight) : null,
+    news.covered ? h('p', { class: 'eye-t' }, t.eye.covered) : null,
+    h('ul', { class: 'eye-l' }, ...lines),
+    pieces.length ? h('p', { class: 'eye-p' }, ...rich(t.eye.pieces(pt(advice.pieces.goal), t.common.list(pieces.map((n) => `**${pt(n)}**`))))) : null,
+    pick ? h('p', { class: 'eye-f' }, t.eye.prices) : null,
+  ];
+  box.replaceChildren(...body.filter((el) => el !== null));
 }
 
 /** Alfinete que fixa o item no topo da fila (ou desfixa). */
@@ -687,6 +788,7 @@ function renderRun(): void {
   const rows = queueRows(state.hero, state.build, r);
   const items = liveItems();
   const skill = skillTip()?.text;
+  part('eye', [ui.shopEye ? eyeNews : null, state.hero, state.build, r.inv, r.gold, r.pins, langKey], renderEye);
   part('tips', [state.hero, state.build, r.have, r.extra, r.inv, r.stage, tipsExpanded, ui.mode, skill, state.team], renderTips);
   part('near', [state.hero, state.build, r.inv, r.gold, r.pins, cardsSeen, items], () => renderNear(rows));
   part('bag', [r.inv, items], renderBag);
@@ -923,14 +1025,21 @@ function renderStatic(): void {
     t.foot.tail(meta.otherSources.join(' · '), meta.dataDate, boot.version),
   );
 
-  $('keys').replaceChildren(
-    ...ui.shortcuts.map((s) =>
-      h('li', null, h('kbd', null, s.accelerator), h('span', { class: s.ok ? null : 'bad' }, s.ok ? s.label : t.help.keyBusy(s.label))),
-    ),
-  );
+  renderKeys();
 
   // O aviso aparece uma vez, na abertura (init); aqui só o texto acompanha o idioma.
   if (boot.stateRecovered !== 'ok') $('notice').textContent = t.notice[boot.stateRecovered];
+}
+
+/** Atalhos na ajuda. A lista muda sem trocar de idioma: o de "Olhar a loja" só existe com a opção ligada. */
+function renderKeys(): void {
+  part('keys', [ui.shortcuts, langKey], () =>
+    $('keys').replaceChildren(
+      ...ui.shortcuts.map((s) =>
+        h('li', null, h('kbd', null, s.accelerator), h('span', { class: s.ok ? null : 'bad' }, s.ok ? s.label : t.help.keyBusy(s.label))),
+      ),
+    ),
+  );
 }
 
 /** Texto de uma chave do dicionário ("menu.opacity"). Chave que não existe fica vazia. */
@@ -1022,6 +1131,14 @@ function applyUi(): void {
   $('opacity-out').textContent = pctText;
   if (!sliding) input('opacity').value = String(Math.round(ui.opacity * 100));
   $('mi-focus').setAttribute('aria-checked', String(ui.keepGameFocus));
+  // "Olhar a loja": a linha do menu diz o que a opção faz; o botão só existe com ela ligada.
+  const key = ui.shopKey.accelerator;
+  $('mi-eye').setAttribute('aria-checked', String(ui.shopEye));
+  $('eye-line').textContent = !ui.shopEye ? t.eye.off : ui.shopKey.ok ? t.eye.on(key) : t.eye.onNoKey;
+  $('mi-eye').title = t.eye.about;
+  $('eye-look').hidden = !ui.shopEye;
+  $('eye-look').title = t.eye.lookTitle(key);
+  renderKeys();
   $('help').hidden = !(helpOpen || !ui.tipSeen);
 
   const full = ui.mode === 'full';
@@ -1153,6 +1270,7 @@ function resetRun(message?: string): void {
   const id = state.hero;
   const backup = structuredClone(run());
   state.runs[id] = emptyRun();
+  setEye(undefined);
   // Ouro e itens continuam vindo do jogo.
   if (liveRun() && game) applyGameToRun(game);
   resetCards();
@@ -1174,6 +1292,7 @@ function resetRun(message?: string): void {
 /** Troca o herói do painel (toque do jogador ou herói que o jogo mandou). */
 function switchHero(id: string): void {
   state.hero = id;
+  setEye(undefined);
   query = '';
   input('q').value = '';
   scrollBeforeSearch = undefined;
@@ -1494,6 +1613,12 @@ const actions: Record<string, (d: DOMStringMap) => void> = {
   'keep-focus': () => api.setKeepGameFocus(!ui.keepGameFocus),
   probe: () => api.setProbe(!probe.on),
   live: () => api.setLive(!probe.live),
+  eye: () => api.setShopEye(!ui.shopEye),
+  'eye-look': () => api.lookAtShop(),
+  'eye-close': () => {
+    setEye(undefined);
+    renderRun();
+  },
   'lang-menu': () => {
     langOpen = !langOpen;
     renderLangMenu();
@@ -1720,8 +1845,16 @@ async function init(): Promise<void> {
     else renderLive();
   });
   api.onGame(applyGame);
+  api.onShop((news) => {
+    setEye(news);
+    renderGame();
+  });
   api.onSettings((next) => {
+    const was = ui.shopEye;
     ui = next;
+    // Opção desligada: o que foi visto some junto. Ligada agora: o cartão explica como usar.
+    if (!ui.shopEye) setEye(undefined);
+    else if (!was) setEye({ state: 'intro' });
     if (applyLang()) renderStatic();
     applyUi();
     render();

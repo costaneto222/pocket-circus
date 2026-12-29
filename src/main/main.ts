@@ -9,6 +9,11 @@
  * gsi.json), o app escuta em 127.0.0.1 (só este PC) o que o próprio Dota envia pelo canal
  * oficial de integração, para preencher herói, ouro e itens. Desliga pela opção
  * "Preencher sozinho". Nunca liga para fora. Ver gsi.ts.
+ *
+ * Única exceção de tela (aprovada pelo Costa em 29/12/2026): com a opção "Olhar a loja" ligada (vem
+ * desligada), o app tira uma foto da tela quando o jogador pede, para reconhecer os itens da loja do
+ * mercador. A foto é lida na memória e jogada fora: não vira arquivo, não vai para a página e não sai do PC.
+ * Ver shop-eye.ts.
  */
 import {
   app,
@@ -41,13 +46,16 @@ import type {
   ProbeState,
   ProbeStatus,
   ResizeEdge,
+  ShopNews,
   ShortcutStatus,
   UiSettings,
 } from '../shared/types';
+import type { IconBitmap } from '../shared/shop-vision';
 import { chooseDataDir } from './data-dir';
 import { GsiReceiver, loadGsiConfig } from './gsi';
 import { JsonFile, loadJson, type LoadSource } from './json-store';
 import { RouteLog } from './routes';
+import { loadIcons, lookAtShop } from './shop-eye';
 import {
   clampOpacity,
   fitBounds,
@@ -101,6 +109,11 @@ let routes: RouteLog | undefined;
 let gameLatest: GameInfo | undefined;
 let gameSent = '';
 let gamePush: ReturnType<typeof setTimeout> | undefined;
+/** "Olhar a loja": o atalho só existe com a opção ligada; uma foto de cada vez. */
+const SHOP_KEY = 'Control+Shift+L';
+let shopKeyOk = false;
+let shopLooking = false;
+let shopIcons: IconBitmap[] | undefined;
 
 /** Sem pacote por este tempo, o painel volta a dizer que está esperando o Dota. */
 const PROBE_QUIET_MS = 45_000;
@@ -192,9 +205,16 @@ function text(): UiText {
   return uiText(language().ui);
 }
 
+function shopKey(): { accelerator: string; ok: boolean } {
+  return { accelerator: SHOP_KEY.replace('Control', 'Ctrl'), ok: shopKeyOk };
+}
+
 function shortcutStatus(): ShortcutStatus[] {
   const labels = text().shortcuts;
-  return shortcuts.map((s) => ({ accelerator: s.accelerator, label: labels[s.id], ok: s.ok }));
+  const list = shortcuts.map((s) => ({ accelerator: s.accelerator, label: labels[s.id], ok: s.ok }));
+  // O atalho de "Olhar a loja" só existe (e só aparece na ajuda) com a opção ligada.
+  if (settings.shopEye) list.push({ ...shopKey(), label: labels.shop });
+  return list;
 }
 
 function uiSettings(): UiSettings {
@@ -210,6 +230,8 @@ function uiSettings(): UiSettings {
     nameLang: lang.names,
     shortcuts: shortcutStatus(),
     update: { builtOn: BUILT_ON, due: updateDue(BUILT_ON, today(), settings.updateLaterOn) },
+    shopEye: settings.shopEye,
+    shopKey: shopKey(),
   };
 }
 
@@ -509,6 +531,99 @@ function setLive(on: boolean): void {
   if (on) pushGame();
 }
 
+/* ---- "Olhar a loja": uma foto da tela a pedido (desligado por padrão) ---- */
+
+function pushShop(news: ShopNews): void {
+  if (win && !win.isDestroyed()) win.webContents.send(IPC.shop, news);
+}
+
+/**
+ * Uma foto da tela onde o painel está, lida e jogada fora (shop-eye.ts). Só com a opção ligada, só a pedido do
+ * jogador (atalho ou botão) e uma de cada vez. Para a página vão só nomes de itens.
+ */
+async function lookShop(): Promise<void> {
+  if (!settings.shopEye || shopLooking || !win || win.isDestroyed()) return;
+  shopLooking = true;
+  try {
+    const visible = win.isVisible();
+    const bounds = win.getBounds();
+    const display = screen.getDisplayMatching(bounds);
+    const area = display.bounds;
+    if (visible) pushShop({ state: 'looking' });
+    shopIcons ??= loadIcons(join(__dirname, 'assets', 'items'), shopIconFiles());
+    const look = await lookAtShop(
+      {
+        id: String(display.id),
+        width: Math.round(area.width * display.scaleFactor),
+        height: Math.round(area.height * display.scaleFactor),
+      },
+      shopIcons,
+      // O painel mostra os mesmos desenhos: a parte da tela que ele cobre fica de fora da busca.
+      visible
+        ? {
+            x: (bounds.x - area.x) / area.width,
+            y: (bounds.y - area.y) / area.height,
+            width: bounds.width / area.width,
+            height: bounds.height / area.height,
+          }
+        : undefined,
+    );
+    // O painel estava escondido: aparece agora, com a resposta (e sem ter entrado na foto).
+    showWindow();
+    pushShop(look);
+  } catch (err) {
+    logError('olhar a loja', err);
+    pushShop({ state: 'error' });
+  } finally {
+    shopLooking = false;
+  }
+}
+
+function shopIconFiles(): Record<string, string> {
+  return {
+    ...Object.fromEntries(Object.entries(DATA.shop.items).map(([name, item]) => [name, item.icon])),
+    ...DATA.icons.items,
+  };
+}
+
+/** Com a opção ligada, deixa os desenhos dos itens prontos para a primeira olhada sair depressa. */
+function warmShop(): void {
+  if (!settings.shopEye) return;
+  setTimeout(() => {
+    try {
+      if (settings.shopEye) shopIcons ??= loadIcons(join(__dirname, 'assets', 'items'), shopIconFiles());
+    } catch (err) {
+      logError('desenhos da loja', err);
+    }
+  }, 1500);
+}
+
+/** O atalho de "Olhar a loja" existe só enquanto a opção está ligada. */
+function syncShopKey(): void {
+  if (!settings.shopEye) {
+    if (shopKeyOk) globalShortcut.unregister(SHOP_KEY);
+    shopKeyOk = false;
+    return;
+  }
+  if (shopKeyOk) return;
+  try {
+    shopKeyOk = globalShortcut.register(SHOP_KEY, () => void lookShop());
+  } catch (err) {
+    logError(`atalho ${SHOP_KEY}`, err);
+  }
+}
+
+function setShopEye(on: boolean): void {
+  if (on === settings.shopEye) return;
+  settings.shopEye = on;
+  saveSettings();
+  syncShopKey();
+  // Desligado, os desenhos saem da memória.
+  if (!on) shopIcons = undefined;
+  else warmShop();
+  pushSettings();
+}
+
 function recenter(): void {
   if (!win || win.isDestroyed()) return;
   delete settings.bounds[settings.mode];
@@ -577,7 +692,7 @@ function createTray(): void {
   refreshTray();
   // Só nos testes automáticos: dá acesso ao ícone e ao menu da bandeja.
   if (process.env.CIRCO_TEST === '1') {
-    (globalThis as Record<string, unknown>).__circoTest = { tray: () => tray, menu: trayTemplate };
+    (globalThis as Record<string, unknown>).__circoTest = { tray: () => tray, menu: trayTemplate, shop: pushShop };
   }
 }
 
@@ -644,6 +759,8 @@ function registerIpc(): void {
   on(IPC.keepGameFocus, (value) => setKeepGameFocus(value === true));
   on(IPC.probeSet, (value) => setProbe(value === true));
   on(IPC.liveSet, (value) => setLive(value === true));
+  on(IPC.shopEyeSet, (value) => setShopEye(value === true));
+  on(IPC.shopLook, () => void lookShop());
   on(IPC.lang, (value) => {
     if (isLangChoice(value)) setLang(value);
   });
@@ -792,6 +909,8 @@ function start(): void {
   registerIpc();
   createWindow();
   registerShortcuts();
+  syncShopKey();
+  warmShop();
   createTray();
   routes = new RouteLog(join(dir, 'trajetos'), logError);
   if (wantReceiver()) runProbe();

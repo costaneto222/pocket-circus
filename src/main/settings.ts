@@ -27,6 +27,11 @@ export interface Settings {
   gsiLive: boolean;
   /** Grava em arquivo tudo o que o Dota envia, para estudar um patch novo (desligado por padrão). */
   gsiProbe: boolean;
+  /**
+   * "Olhar a loja": com isto ligado, o app tira uma foto da tela quando o jogador aperta o atalho ou o botão,
+   * para reconhecer os itens da loja do mercador. Desligado por padrão (src/main/shop-eye.ts).
+   */
+  shopEye: boolean;
   /** Idioma da tela: 'auto' segue o Windows. */
   lang: LangChoice;
   /** Dia ("AAAA-MM-DD") do último "Depois" no aviso de versão nova (src/shared/update.ts). */
@@ -55,6 +60,7 @@ export function defaultSettings(): Settings {
     keepGameFocus: true,
     gsiLive: true,
     gsiProbe: false,
+    shopEye: false,
     lang: 'auto',
   };
 }
@@ -94,6 +100,7 @@ export function sanitizeSettings(raw: unknown): Settings {
   // Na versão 1, "gsiProbe" era a sonda que precedeu o preenchimento. Ao atualizar, a gravação
   // em arquivo começa desligada: o preenchimento não precisa dela.
   if (raw.v === 2 && typeof raw.gsiProbe === 'boolean') s.gsiProbe = raw.gsiProbe;
+  if (typeof raw.shopEye === 'boolean') s.shopEye = raw.shopEye;
   if (isLangChoice(raw.lang)) s.lang = raw.lang;
   if (isDay(raw.updateLaterOn)) s.updateLaterOn = raw.updateLaterOn;
   return s;

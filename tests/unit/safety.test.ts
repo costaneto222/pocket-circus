@@ -12,6 +12,13 @@
  * ligado, mas só escuta no PC onde a integração foi instalada (o app só lê o gsi.json,
  * nunca o cria). Gravar em arquivo continua desligado por padrão, e o texto do chat nunca
  * é guardado nem chega à tela.
+ *
+ * Exceção aprovada pelo Costa em 29/12/2026 ("Olhar a loja"): um único arquivo,
+ * src/main/shop-eye.ts, pode tirar UMA foto da tela inteira (a captura de tela do Windows,
+ * nunca a janela do jogo), e só quando o jogador aperta o atalho ou o botão, com a opção
+ * "Olhar a loja" ligada (ela vem desligada). A foto é lida na memória e largada: não vira
+ * arquivo, não vai para a página e não sai do PC. Olhar sozinho, em sequência, a janela do
+ * jogo ou por outro caminho continua proibido em todo o app.
  */
 import { transformSync } from 'esbuild';
 import assert from 'node:assert/strict';
@@ -36,6 +43,11 @@ const read = (f: string): string => readFileSync(f, 'utf8');
 /** O único arquivo que pode usar o módulo de rede do Node, e a única forma permitida de importar. */
 const PROBE_FILE = 'src/main/gsi.ts';
 const PROBE_IMPORT = /import\s*\{\s*createServer\s*\}\s*from\s*["']node:http["'];?/;
+
+/** O único arquivo que pode usar o capturador de tela, a única forma de importar e a única chamada (de tela). */
+const EYE_FILE = 'src/main/shop-eye.ts';
+const EYE_IMPORT = /import\s*\{\s*desktopCapturer\s*,\s*nativeImage\s*\}\s*from\s*["']electron["'];?/;
+const EYE_CALL = /desktopCapturer\.getSources\(\{\s*types:\s*\[["']screen["']\]\s*,\s*thumbnailSize:/;
 
 /**
  * Código sem comentários e sem tipos, para a busca não tropeçar em explicações.
@@ -71,22 +83,25 @@ test('o código só importa o Electron, arquivos do projeto e três módulos de 
   assert.ok(found.some(([spec]) => spec === 'node:fs'), 'a busca achou os imports');
 });
 
-test('do Electron, só as peças de janela, atalho, bandeja e ponte são usadas', () => {
+test('do Electron, só as peças de janela, atalho, bandeja e ponte são usadas (o capturador de tela, só no olho da loja)', () => {
   const allowed = new Set([
     'app', 'BrowserWindow', 'globalShortcut', 'ipcMain', 'Menu', 'nativeImage', 'screen', 'session', 'shell', 'Tray',
     'contextBridge', 'ipcRenderer', 'IpcMainEvent', 'IpcMainInvokeEvent',
   ]);
   const used = new Set<string>();
+  const capturer: string[] = [];
   for (const file of codeFiles) {
     for (const m of stripComments(read(file)).matchAll(/import\s+(?:type\s+)?\{([^}]+)\}\s+from\s+['"]electron['"]/g)) {
       for (const name of m[1]!.split(',')) {
         const clean = name.replace(/\btype\b/, '').trim().split(/\s+as\s+/)[0]!;
-        if (clean) used.add(clean);
+        if (clean === 'desktopCapturer') capturer.push(rel(file));
+        else if (clean) used.add(clean);
       }
     }
   }
   assert.ok(used.has('BrowserWindow'), 'a busca achou os imports');
   assert.deepEqual([...used].filter((n) => !allowed.has(n)), []);
+  assert.deepEqual(capturer, [EYE_FILE], 'o capturador de tela entra num arquivo só');
 });
 
 test('nada de processo externo, memória de outro processo, módulo nativo, rede ou código montado em texto', () => {
@@ -107,6 +122,9 @@ test('nada de processo externo, memória de outro processo, módulo nativo, rede
     let code = stripComments(read(file));
     // Na sonda, sai da busca só a linha que importa o receptor. Qualquer outro uso de rede ali continua barrado.
     if (rel(file) === PROBE_FILE) code = code.replace(PROBE_IMPORT, '');
+    // No olho da loja, saem da busca só a linha que importa o capturador e a única chamada, de tela inteira.
+    // Um segundo uso ali, ou qualquer uso em outro arquivo, continua barrado.
+    if (rel(file) === EYE_FILE) code = code.replace(EYE_IMPORT, '').replace(EYE_CALL, '');
     for (const [what, re] of forbidden) {
       const m = re.exec(code);
       if (m) hits.push(`${rel(file)}: ${what} (${m[0]})`);
@@ -157,6 +175,66 @@ test('exceção aprovada: só escuta, só neste PC, só com a integração insta
   for (const file of codeFiles) {
     assert.doesNotMatch(stripComments(read(file)), /writeFile[^;\n]*gsi\.json/, `${rel(file)} não cria o arquivo da integração`);
   }
+});
+
+test('exceção aprovada: uma foto da tela por pedido do jogador, só com "Olhar a loja" ligada (vem desligada); a foto não vira arquivo, não vai para a página e não sai do PC', () => {
+  const eye = stripComments(read(join(root, EYE_FILE)));
+  // Só este arquivo conhece o capturador, e nele há o import e uma chamada só.
+  for (const file of codeFiles.filter((f) => rel(f) !== EYE_FILE)) {
+    assert.doesNotMatch(stripComments(read(file)), /desktopCapturer|getSources|thumbnail/, `${rel(file)} não tira foto da tela`);
+  }
+  assert.match(eye, EYE_IMPORT);
+  assert.equal(eye.match(/desktopCapturer/g)?.length, 2, 'o import e uma chamada');
+  assert.equal(eye.match(/getSources/g)?.length, 1);
+  // A tela inteira, como o Windows entrega a qualquer programa. Nunca a janela do jogo.
+  assert.match(eye, EYE_CALL);
+  assert.doesNotMatch(eye, /["']window["']/);
+  // Uma foto por chamada: nada ali repete a foto nem marca hora para outra.
+  assert.doesNotMatch(eye, /setInterval|setTimeout|\bwhile\s*\(/);
+
+  // A foto fica na memória. O arquivo não grava em disco, não fala com a página e não a transforma em imagem
+  // que se possa guardar ou enviar; e o app inteiro não tem como fazer isso.
+  const imports = [...eye.matchAll(/\bfrom\s+["']([^"']+)["']/g)].map((m) => m[1]!).sort();
+  assert.deepEqual(imports, ['../shared/shop-vision', 'electron', 'node:path']);
+  assert.doesNotMatch(eye, /writeFile|appendFile|createWriteStream|webContents|ipcMain|\.send\s*\(|\bglobalThis\b|\bprocess\./);
+  for (const file of codeFiles) {
+    assert.doesNotMatch(stripComments(read(file)), /toPNG|toJPEG|toDataURL|createFromBitmap|createFromBuffer/, `${rel(file)} não transforma nada em arquivo de imagem`);
+  }
+  // Quem recebe a foto é uma conta pura: sem nenhum import, não tem disco, rede nem ponte.
+  const vision = stripComments(read(join(root, 'src', 'shared', 'shop-vision.ts')));
+  assert.doesNotMatch(vision, /\bimport\b|\brequire\s*\(/, 'a leitura da foto não importa nada');
+  // Do olho saem só os nomes lidos e um sim ou não. A foto não é devolvida.
+  assert.match(eye, /return sight \? \{ state: ["']seen["'], sight, covered \} : \{ state: ["']none["'] \};/);
+  assert.doesNotMatch(eye, /return[^;]*\b(frame|thumbnail|source|sources)\b/);
+
+  const settings = stripComments(read(join(root, 'src', 'main', 'settings.ts')));
+  assert.match(settings, /shopEye:\s*false/, 'olhar a loja vem desligado');
+  assert.doesNotMatch(settings, /shopEye:\s*true/);
+
+  const main = stripComments(read(join(root, 'src', 'main', 'main.ts')));
+  // Um caminho só até a foto. Ele para na porta com a opção desligada ou com uma olhada em andamento.
+  assert.equal(main.match(/lookAtShop\(/g)?.length, 1);
+  assert.match(
+    main,
+    /async function lookShop\(\) \{\s*if \(!settings\.shopEye \|\| shopLooking \|\| !win \|\| win\.isDestroyed\(\)\)\s*return;\s*shopLooking = true;/,
+  );
+  // Quem pede a foto: o atalho e o botão da página. Nenhum relógio e nenhum pacote do jogo.
+  assert.equal(main.match(/\blookShop\b/g)?.length, 3, 'a função e dois chamadores');
+  assert.match(main, /globalShortcut\.register\(SHOP_KEY, \(\) => void lookShop\(\)\)/);
+  assert.match(main, /on\(IPC\.shopLook, \(\) => void lookShop\(\)\)/);
+  // O atalho só existe com a opção ligada, e sai quando ela é desligada.
+  assert.equal(main.match(/globalShortcut\.register\(SHOP_KEY/g)?.length, 1);
+  assert.match(
+    main,
+    /function syncShopKey\(\) \{\s*if \(!settings\.shopEye\) \{\s*if \(shopKeyOk\) globalShortcut\.unregister\(SHOP_KEY\);\s*shopKeyOk = false;\s*return;\s*\}/,
+  );
+  // Só o jogador liga a opção: um lugar só muda o valor, pelo interruptor da tela, e exige um "sim" de verdade.
+  assert.equal(main.match(/settings\.shopEye\s*=[^=]/g)?.length, 1);
+  assert.match(main, /on\(IPC\.shopEyeSet, \(value\) => setShopEye\(value === true\)\)/);
+
+  // A página só pede a olhada; pela ponte não passa imagem em nenhum sentido.
+  const preload = stripComments(read(join(root, 'src', 'preload', 'preload.ts')));
+  assert.match(preload, /lookAtShop: \(\) => ipcRenderer\.send\(IPC\.shopLook\)/);
 });
 
 test('o app só abre, no navegador do usuário, uma fonte de dados em https, a página de doações, a de versões do projeto ou o Guia em Partida do midwaymadness.org', () => {

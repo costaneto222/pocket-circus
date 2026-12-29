@@ -8,6 +8,8 @@ export const IPC = {
   keepGameFocus: 'ui:keep-game-focus',
   probeSet: 'probe:set',
   liveSet: 'live:set',
+  shopEyeSet: 'shop:set',
+  shopLook: 'shop:look',
   lang: 'ui:lang',
   dismissTip: 'ui:dismiss-tip',
   hide: 'win:hide',
@@ -29,4 +31,5 @@ export const IPC = {
   help: 'help',
   probe: 'probe',
   game: 'game',
+  shop: 'shop',
 } as const;

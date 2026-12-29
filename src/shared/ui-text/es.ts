@@ -145,6 +145,42 @@ export const es: UiText = {
       `Guarda el oro para completar **${item}** de una vez: faltan ${short}. La tienda a veces vende el objeto entero con descuento.`,
   },
 
+  eye: {
+    option: 'Mirar la tienda',
+    on: (key: string) => `Activado. En la tienda, pulsa ${key}.`,
+    onNoKey: 'Activado. Atajo ocupado: usa el botón del panel.',
+    off: 'Una foto de la pantalla, solo si la pides.',
+    about:
+      'Activado, la app toma una foto de la pantalla cuando pulsas el atajo o el botón, lee la tienda del mercader y tira la foto: no se guarda y no sale de tu PC. Desactivado, la app nunca mira la pantalla.',
+    intro: (key: string) =>
+      `**Mirar la tienda** está activado. Con la tienda del mercader abierta, pulsa **${key}** o el botón de arriba. La app toma una foto de la pantalla, dice qué comprar y tira la foto: no se guarda y no sale de tu PC.`,
+    introNoKey: (key: string) =>
+      `**Mirar la tienda** está activado, pero otro programa usa el atajo ${key}: con la tienda del mercader abierta, usa el botón de arriba. La app toma una foto de la pantalla, dice qué comprar y tira la foto: no se guarda y no sale de tu PC.`,
+    lookTitle: (key: string) => `Toma una foto de la pantalla y dice qué comprar en la tienda del mercader (${key})`,
+    title: 'Tienda',
+    close: 'Cerrar',
+    looking: 'Mirando la tienda…',
+    none: 'No encontré la tienda del mercader en la pantalla. Abre la tienda y pulsa de nuevo. Si el panel tapa los objetos de la tienda, arrástralo a un lado o usa el modo compacto.',
+    unsupported: 'Todavía no sé leer una pantalla de este tamaño.',
+    error: 'Windows no entregó la foto de la pantalla. Inténtalo de nuevo.',
+    buy: (item: string, gold: string) => `Compra **${item}** ahora (unos ${gold}).`,
+    buyPart: (item: string, goal: string, gold: string) => `Compra **${item}** ahora: es pieza de ${goal} (unos ${gold}).`,
+    save: (item: string, short: string) => `Guarda el oro para **${item}**: faltan unos ${short}.`,
+    savePart: (item: string, goal: string, short: string) =>
+      `Guarda el oro para **${item}**, pieza de ${goal}: faltan unos ${short}.`,
+    skip: 'Nada de tu build en esta tienda. **Pasa.**',
+    tight: 'El oro alcanza por poco: revisa el precio en la tienda antes de comprar.',
+    covered: 'El panel está encima de parte de la tienda: puede que no haya visto todos los objetos.',
+    pieces: (goal: string, list: string) => `Piezas de **${goal}** a la venta en esta tienda: ${list}.`,
+    current: 'el que toca',
+    place: (place: number) => `${place}.º de la cola`,
+    partOf: (goal: string) => `pieza de ${goal}`,
+    have: 'ya lo tienes',
+    outside: 'fuera de la build',
+    deal: 'oferta',
+    prices: 'Precios de la tabla: un descuento o un aumento cambian el precio en la tienda.',
+  },
+
   shop: {
     recipeOf: (item: string) => `receta de ${item}`,
   },
@@ -329,5 +365,6 @@ export const es: UiText = {
     toggle: 'Mostrar u ocultar',
     clickThrough: 'Clic a través (hacer clic en el juego a través del panel)',
     mode: 'Modo compacto o completo',
+    shop: 'Mirar la tienda (una foto de la pantalla para leer la tienda del mercader)',
   },
 };
