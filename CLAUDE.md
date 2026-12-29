@@ -11,7 +11,7 @@ em `https://costaneto222.github.io/pocket-circus/`. Uso e instalação: `README.
 ## Regra número 1: nada de ban
 O app é **só uma janela por cima**. Ele não lê memória, não injeta código, não abre nem inspeciona o processo
 do Dota e não toca em arquivo do jogo. Não se conecta a nada, não usa módulo nativo nem roda outro programa. Não
-olha a tela, com uma única exceção, desligada por padrão (abaixo).
+olha a tela, com uma única exceção, que só acontece a pedido do jogador (abaixo).
 
 - `tests/unit/safety.test.ts` trava isso (lista fechada de imports e de APIs do Electron). **Não afrouxe esse
   teste sem o Costa aprovar.**
@@ -23,7 +23,9 @@ olha a tela, com uma única exceção, desligada por padrão (abaixo).
   guardado. O teste de segurança descreve e trava essa exceção.
 - **Única exceção de tela** (aprovada pelo Costa em 29/12/2026): `src/main/shop-eye.ts` tira **uma foto da tela**
   quando o jogador aperta `Ctrl+Shift+L` ou o botão "Olhar a loja", e só com a opção "Olhar a loja" ligada
-  (desligada por padrão; o atalho só existe com ela ligada). É a captura de tela do Windows (a tela inteira, nunca
+  (**ligada por padrão**, decisão do Costa em 29/12/2026, depois de aprovar a exceção; quem desligar continua
+  desligado, o atalho só existe com ela ligada e, na primeira abertura, o cartão "Loja" explica a opção e como
+  desligar). É a captura de tela do Windows (a tela inteira, nunca
   a janela do jogo), lida na memória e jogada fora: não vira arquivo, não vai para a página (pela ponte passam só
   nomes de itens) e não sai do PC. Nunca olha sozinho nem em sequência. O minijogo das caixas fica de fora
   (decisão do Costa). O teste de segurança descreve e trava essa exceção.
@@ -72,6 +74,18 @@ olha a tela, com uma única exceção, desligada por padrão (abaixo).
   línguas (README, página, legendas); **a fala do vídeo ainda diz "never captures your screen"** até o Costa
   regravar. O menu da engrenagem tem de caber no modo compacto em pt-BR (o teste de ponta a ponta confere): por
   isso a linha da opção é curta, e "Ajuda e atalhos" e "Sair do app" ficam lado a lado.
+- Ainda na 0.15.0 (pedidos do Costa em 29/12/2026): **modo compacto mais enxuto**, **o que cada item faz** e
+  **"Olhar a loja" ligado por padrão**. No compacto, herói, atos e busca ficam presos no topo (`#top`, fora da
+  rolagem: `placeTop` em `app.ts` leva as três partes para lá e devolve no completo, que não mudou de desenho; os
+  resultados da busca abrem ali) e "O que fazer agora" abre só com a habilidade a subir (pelo jogo ou, sem ele, a
+  ordem da build numa linha, `skillOrderText`) e o botão "Olhar a loja"; "Ver N dicas" abre o resto. Parar o mouse
+  num item (lista, peças, busca, mochila, cartão "Loja") abre um balão com preço, atributos e ativas e passivas
+  **como o jogo escreve** em cada língua (item sem texto na língua aparece em inglês; nos itens da build, o porquê
+  no fim). "Olhar a loja" vem ligado (`settings.ts`: `shopEye: true`; `shopSeen` faz o cartão de explicação
+  aparecer uma vez só), e os textos públicos dizem "vem ligado, só olha quando você aperta, dá para desligar".
+  **Ficou para uma entrega separada** (o Costa escolheu): ordem de habilidades **por lembrança inicial**, que
+  pede pesquisa nova dos 31 heróis; hoje a ordem é a da build escolhida, e com o jogo ligado o nível real de cada
+  habilidade já entra na conta.
 - Aviso de versão nova **sem internet** (`src/shared/update.ts`): o app guarda o dia da montagem
   (`scripts/build.mjs`, `CIRCO_BUILT_ON`); a partir de 4 dias, o modo completo mostra uma barra na base com "Ver
   versões" e "Depois" (volta 4 dias depois; o Costa pediu de 3 a 5). "Procurar versão nova" fica na bandeja (na
@@ -116,6 +130,10 @@ olha a tela, com uma única exceção, desligada por padrão (abaixo).
   `data/shop.json` (os itens que só a loja vende, com ícone e nome; gerado) e `src/main/shop-eye.ts` (a foto).
   Testes: `tests/fixtures/shop-1600x900.png` (recorte da captura do guia, sem nomes de jogadores) e
   `tests/unit/png.ts` (leitor de PNG só dos testes). Medidas e limites: `docs/desenvolvimento.md`.
+- O que cada item faz: `data/item-info.json` (gerado; atributos e descrição de cada item nas 5 línguas do jogo,
+  texto da Valve, com os números do modo já no lugar), `itemInfo` em `src/shared/data-i18n.ts` e o balão em
+  `src/renderer/tooltip.ts` (qualquer elemento com `data-tip` = nome do item; `data-tip-foot` acrescenta uma
+  linha do painel no fim). O extrator fica em `scripts/mode/item-info.mjs`.
 - Línguas: `src/shared/i18n.ts` (escolha da língua), `src/shared/ui-text/` (textos da tela; `pt-BR.ts` é a fonte,
   en/es/ru com as mesmas chaves), `data/i18n/<língua>.json` (textos dos dados, com o hash do português de cada
   um), `src/shared/text-keys.ts` (quais campos dos dados são texto) e `src/shared/data-i18n.ts` (troca os textos
@@ -176,7 +194,7 @@ olha a tela, com uma única exceção, desligada por padrão (abaixo).
 - `npm run mode -- check`: compara nomes, receitas, habilidades, lembranças e chefes com os arquivos do modo e
   lista o que o jogo mandou e a tabela não conhece. `npm run mode -- acts`: acerto do palpite de ato.
   `npm run mode -- shop`: regrava só `data/shop.json` e os ícones dos itens que só a loja vende, sem mexer no
-  resto da tabela.
+  resto da tabela. `npm run mode -- info`: regrava só `data/item-info.json` (o que cada item faz).
 - Depois de um `npm ci`, o npm 11 não roda scripts de instalação: baixe o Electron com
   `npx --no-install install-electron`.
 

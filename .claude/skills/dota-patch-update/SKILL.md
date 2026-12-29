@@ -25,7 +25,7 @@ O check sai com código 1 quando a tabela de nomes está desatualizada. Leia cad
 | Seção | O que fazer |
 |---|---|
 | Arquivos do jogo que mudaram | Se for "nada", o patch não mexeu no modo: pule para o passo 3. |
-| Tabela de nomes | `npm run mode -- write` regrava `data/game-names.json` (itens, heróis, habilidades, nomes oficiais em português) e `data/mode-source.json` (SHA-1 de cada arquivo lido). |
+| Tabela de nomes | `npm run mode -- write` regrava `data/game-names.json` (itens, heróis, habilidades, nomes oficiais em português), `data/item-info.json` (o que cada item faz, nas 5 línguas do jogo: é o balão que aparece ao passar o mouse num item) e `data/mode-source.json` (SHA-1 de cada arquivo lido). |
 | Itens que as builds e dicas usam e recipes.json ainda não tem | O `write` acrescenta a `data/recipes.json`, com peças e custo tirados do modo (custo = peças + receita). |
 | Heróis jogáveis sem dados no painel | O patch trouxe herói novo: faça o passo 4 só para ele. |
 | Itens do painel sem nome interno | O item saiu ou mudou de nome no modo. Atualize `data/recipes.json` e as builds em `data/heroes.json` (pergunte ao Costa o substituto). |

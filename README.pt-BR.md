@@ -9,15 +9,17 @@
 
 Uma janelinha que fica **por cima do Dota 2** enquanto você joga o Circo da Loucura (Midway of Madness) e diz o
 que fazer agora: dicas para o seu herói e o ato, como dar mais dano em chefe e em área, os itens da build com as
-peças de cada um, o que dá para comprar com o seu ouro, o que comprar ou pular na loja do mercador (se você ligar
-essa opção), a próxima habilidade, a composição do time e a cola dos chefes. Vale para os 31 heróis do modo.
+peças de cada um e o que cada item faz, o que dá para comprar com o seu ouro, o que comprar ou pular na loja do
+mercador (quando você aperta a tecla dela), a próxima habilidade, a composição do time e a cola dos chefes. Vale
+para os 31 heróis do modo.
 
 Feito para quem só tem tempo para uma ou duas partidas por semana e quer aprender rápido e se divertir.
 
 > É só uma janela: **não lê a memória do jogo, não altera arquivos do jogo e não usa a internet.** Só olha a tela
-> se você ligar essa opção e apertar a tecla dela. Ferramenta feita por fã, sem vínculo com a Valve. O app fala
-> português, inglês, espanhol e russo (segue a língua do Windows; troque no menu da engrenagem), com os nomes de
-> itens, habilidades e lembranças como o jogo escreve.
+> quando você aperta a tecla ou o botão do **Olhar a loja**: essa opção vem ligada, e dá para desligar na
+> engrenagem. Ferramenta feita por fã, sem vínculo com a Valve. O app fala português, inglês, espanhol e russo
+> (segue a língua do Windows; troque no menu da engrenagem), com os nomes de itens, habilidades e lembranças como
+> o jogo escreve.
 
 ## Apoie o projeto
 
@@ -55,14 +57,15 @@ escolha **Janela sem borda**. Em tela cheia exclusiva o jogo toma a tela inteira
 | `Ctrl+Shift+O` | Mostra ou esconde o painel |
 | `Ctrl+Shift+M` | Alterna entre o modo compacto e o completo |
 | `Ctrl+Shift+C` | Liga ou desliga o **clique atravessa** (clicar no jogo através do painel) |
-| `Ctrl+Shift+L` | **Olhar a loja**: uma foto da tela para ler a loja do mercador. Só funciona com a opção ligada ([como usar](#olhar-a-loja-opcional)) |
+| `Ctrl+Shift+L` | **Olhar a loja**: uma foto da tela para ler a loja do mercador. A opção vem ligada; se você desligar, o atalho deixa de existir ([como usar](#olhar-a-loja-opcional)) |
 
 O ícone da tenda na bandeja do Windows (perto do relógio; às vezes dentro da setinha `^`) também mostra,
 esconde, troca o modo e fecha o app.
 
 ## Como usar
 
-**Modo compacto** (coluna estreita, para deixar aberto durante a partida):
+**Modo compacto** (coluna estreita, para deixar aberto durante a partida). O herói, o ato e a busca **ficam presos
+no topo**: não somem quando você rola o painel.
 
 - **Herói**: escolha na grade com os 31, separados em grátis e "para liberar". Com o preenchimento automático,
   o herói vem do jogo.
@@ -71,15 +74,21 @@ esconde, troca o modo e fecha o app.
 - **Duas builds por herói**: **Forte sozinho** (a que abre) deixa o seu herói o mais forte possível em dano e
   sobrevivência, sem contar com o time; **Para o time** é a build dos números de vitória, que conta com um time que
   aproveita auras e ajudas. Uma linha embaixo da escolha diz o que muda naquele herói. A lista de itens, as dicas,
-  a ordem de habilidades e a Troca Estranha seguem a build escolhida.
-- **O que fazer agora**: as dicas mudam conforme o ato, o papel do herói, as lembranças marcadas e os itens da mochila. Em
-  vermelho, o que é urgente. A primeira dica, com os dados do jogo, é o **próximo ponto de habilidade**.
+  a ordem de habilidades e a Troca Estranha seguem a build escolhida. A escolha fica logo abaixo do topo preso e
+  rola com o resto do painel.
+- **O que fazer agora** abre resumido no modo compacto: uma linha só com o **próximo ponto de habilidade** (com os
+  dados do jogo) ou, sem eles, a ordem de habilidades da build ("Suba nesta ordem: A › B › C. Ult sempre que
+  puder."), mais o botão **Olhar a loja**. Toque em **Ver 9 dicas** (o botão diz quantas são) para abrir as dicas:
+  elas mudam conforme o ato, o papel do herói, as lembranças marcadas e os itens da mochila, com as urgentes em
+  vermelho. **Esconder as dicas** fecha. No modo completo a lista aparece inteira e, com os dados do jogo, a
+  primeira dica é o próximo ponto de habilidade.
 - **Dano em chefe e em área**: cada herói tem uma dica de como dar mais dano nos chefes e outra de dano em área
   (limpar as ondas). Uma delas aparece logo depois da primeira dica do herói: a do que falta no time marcado na
   aba Composição ou, se não falta nada, a do papel do seu herói. No Cogliacci, uma dica lembra que magia e dano
   puro batem cerca de 3x mais que ataque (ele tem 65 de armadura).
-- **Olhar a loja** (opcional, vem desligado): com a loja do mercador aberta, aperte `Ctrl+Shift+L` e o cartão
-  **Loja**, no alto de **O que fazer agora**, diz numa linha o que comprar ou se é para pular. Veja
+- **Olhar a loja** (vem ligado; se não quiser, desligue na engrenagem): com a loja do mercador aberta, aperte
+  `Ctrl+Shift+L` ou o botão **Olhar a loja**, e o cartão **Loja**, no alto de **O que fazer agora**, diz numa linha
+  o que comprar ou se é para pular. O app só tira a foto da tela quando você aperta a tecla ou o botão. Veja
   [Olhar a loja](#olhar-a-loja-opcional).
 - **Itens da build**: uma lista só, igual nos dois modos, com a build inteira na ordem. No alto, **Ouro agora** e
   uma linha sobre o item da vez: enquanto o ouro não paga o item inteiro, quanto falta (guarde: a loja às vezes
@@ -87,10 +96,17 @@ esconde, troca o modo e fecha o app.
   porquê, o custo total e a árvore de peças. Os outros mostram quanto falta (em % e em ouro); toque
   para abrir a árvore. Os prontos ficam numa linha no fim. Cada item e cada lembrança aparece com **o ícone do
   jogo**, para você achar na loja de bate-pronto.
+- **O que cada item faz**: pare o mouse em cima de qualquer item (em **Itens da build**, nas peças da árvore, nos
+  resultados da busca, na mochila ou no cartão **Loja**) e um balão mostra o preço da tabela, os atributos
+  (+Força, +dano…) e as ativas e passivas do item, **com as palavras do próprio jogo**, na língua do app. Quando o
+  jogo não tem o texto de um item nessa língua, ele aparece em inglês. Nos itens da build, o balão também diz por
+  que o item está na build. Vale nos dois modos e ajuda a decidir o que fixar e o que comprar. Os textos vêm dos
+  arquivos do jogo e vão dentro do instalador: o app continua sem internet e sem ler nada do jogo enquanto roda.
 - **Fixar um item** no topo da lista quando você quer fazer ele antes; os fixados seguem a ordem em que você
   fixou. A busca acha qualquer item que o app conhece, mesmo fora da build, e fixa também. O item fixado sai do
   topo sozinho quando fica pronto.
-- **Buscar item ou lembrança** (aceita nome em português ou inglês, sem acento).
+- **Buscar item ou lembrança** (aceita nome em português ou inglês, sem acento): a busca fica no topo, junto do
+  herói e do ato, e os resultados abrem ali mesmo.
 - **Nova run** zera só o herói atual, com 10 segundos para **Desfazer**.
 - **Lista do Bebê Roshan**: o desafio pede vencer o Cogliacci no Rei Boneco ou acima com todos os heróis, e o
   jogo não conta para o app quais você já fez; por isso você marca. Com a grade de heróis aberta, **Marcar** faz
@@ -140,12 +156,16 @@ aquele arquivo da pasta do Dota.
 
 O jogo não envia o que a loja do mercador está oferecendo; para saber, o app precisa olhar a tela. Com o tempo
 correndo e o time esperando, é fácil deixar passar o item de que você precisava: o cartão diz numa linha o que
-comprar ou se é para pular. Vem **desligado**. Para usar:
+comprar ou se é para pular.
 
-1. Na engrenagem, ligue **Olhar a loja**.
-2. Na partida, abra a loja do mercador.
-3. Aperte `Ctrl+Shift+L` (ou o botão **Olhar a loja**, no alto de **O que fazer agora**).
-4. Leia o cartão **Loja**, no alto de **O que fazer agora**. A primeira linha é o veredito: "Compre X agora (cerca
+A opção vem **ligada**, mas o app só tira a foto quando você aperta a tecla ou o botão: ele nunca olha sozinho. Na
+primeira vez que você abre o app, um cartão **Loja** no painel explica o que a opção faz e como desligar; ele
+aparece uma vez e fica até você fechar. Não quer? Na engrenagem, desligue **Olhar a loja**: aí o app nunca olha a
+tela e o atalho `Ctrl+Shift+L` deixa de existir. Para usar:
+
+1. Na partida, abra a loja do mercador.
+2. Aperte `Ctrl+Shift+L` (ou o botão **Olhar a loja**, no alto de **O que fazer agora**).
+3. Leia o cartão **Loja**, no alto de **O que fazer agora**. A primeira linha é o veredito: "Compre X agora (cerca
    de N)." (um item oferecido está na sua build e o seu ouro paga), "Guarde o ouro para X: faltam cerca de N."
    (está na build, mas o ouro não dá) ou "Nada da sua build nesta loja. Pule." Embaixo, cada item oferecido vem
    com uma marca: "da vez", "3º da fila", "peça de X", "já tem", "fora da build" ou "oferta" (a oferta por tempo
@@ -177,11 +197,12 @@ O Pocket Circus foi feito para ficar longe de tudo o que a Valve pune:
 - **É só uma janela.** Não lê a memória do jogo, não injeta código, não abre nem inspeciona o processo do Dota e
   não altera nenhum arquivo do jogo. Em fevereiro de 2023 a Valve baniu 40 mil contas que usavam programas para
   ler dados escondidos na memória do cliente do Dota. O Pocket Circus não faz nada parecido.
-- **Só olha a tela se você mandar.** "Olhar a loja" vem desligado. Se você ligar, o app tira **uma foto da tela**
-  cada vez que você aperta `Ctrl+Shift+L` (ou o botão), compara com os desenhos dos itens para dizer o que a loja
-  do mercador está oferecendo e joga a foto fora: ela nunca vira arquivo e nunca sai do seu PC. É a mesma captura
-  de tela do Windows que o Discord e o OBS usam para transmitir, e não encosta no processo do Dota. Com a opção
-  desligada, o app nunca olha a tela.
+- **Só olha a tela se você mandar.** "Olhar a loja" vem ligado, mas nada é fotografado enquanto você não aperta
+  `Ctrl+Shift+L` (ou o botão). A cada aperto, o app tira **uma foto da tela**, compara com os desenhos dos itens
+  para dizer o que a loja do mercador está oferecendo e joga a foto fora: ela nunca vira arquivo e nunca sai do seu
+  PC. O app nunca olha sozinho nem fica olhando sem parar. É a mesma captura de tela do Windows que o Discord e o
+  OBS usam para transmitir, e não encosta no processo do Dota. Não quer? Desligue a opção na engrenagem: desligada,
+  o app nunca olha a tela e o atalho deixa de existir.
 - **O preenchimento automático usa um recurso oficial da Valve**, o Game State Integration: o próprio Dota envia
   os dados do seu herói (coisas que já estão na sua tela), e só se você ligar. Ferramentas de transmissão,
   teclados com luz RGB e apps de treino usam isso há anos.
@@ -271,5 +292,6 @@ Fontes Inter e Rye sob a SIL Open Font License.
 
 Código sob a [licença MIT](LICENSE). O Pocket Circus é uma ferramenta feita por fã, sem vínculo com a Valve nem
 endossada por ela. Dota 2 é marca registrada da Valve Corporation. Os ícones de itens e lembranças em
-`assets/items` são da Valve Corporation, convertidos dos arquivos do jogo, e ficam fora da licença MIT
+`assets/items` e os textos dos itens em `data/item-info.json` (o que cada item faz, como o jogo escreve) são da
+Valve Corporation, tirados dos arquivos do jogo, e ficam fora da licença MIT
 ([`assets/items/NOTICE.md`](assets/items/NOTICE.md)).

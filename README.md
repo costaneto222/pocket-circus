@@ -8,16 +8,17 @@
 <p align="center"><b><a href="https://costaneto222.github.io/pocket-circus/guide/">Step-by-step guide with screenshots</a></b>: install it in about 2 minutes and learn every part of the panel.</p>
 
 A small window that sits **on top of Dota 2** while you play Midway of Madness and tells you what to do now: tips
-for your hero and act, how to deal more boss and area damage, the items of your build with the pieces of each one,
-what your gold can buy, what to buy or skip in the merchant's shop (if you turn that on), your next skill point,
-team composition and a bosses cheat sheet. All 31 heroes of the mode.
+for your hero and act, how to deal more boss and area damage, the items of your build with the pieces of each one
+and what each item does, what your gold can buy, what to buy or skip in the merchant's shop (when you press its
+key), your next skill point, team composition and a bosses cheat sheet. All 31 heroes of the mode.
 
 Made for people who only get to play one or two matches a week and still want to learn fast and have fun.
 
 > It is only a window: **it never reads the game's memory, never changes game files and never goes online.** It
-> only looks at the screen if you turn that option on and press its key. Fan-made, not affiliated with Valve. The
-> app speaks English, Brazilian Portuguese, Spanish and Russian (it follows the Windows language; change it in the
-> gear menu), with item, ability and souvenir names as the game writes them.
+> only looks at the screen when you press the **Look at the shop** key or button: that option comes turned on, and
+> you can turn it off under the gear. Fan-made, not affiliated with Valve. The app speaks English, Brazilian
+> Portuguese, Spanish and Russian (it follows the Windows language; change it in the gear menu), with item, ability
+> and souvenir names as the game writes them.
 
 ## Support the project
 
@@ -54,14 +55,15 @@ In Dota: **Settings**, **Video** tab, turn on the advanced settings and set the 
 | `Ctrl+Shift+O` | Show or hide the panel |
 | `Ctrl+Shift+M` | Switch between compact and full mode |
 | `Ctrl+Shift+C` | Turn **click-through** on or off (click the game through the panel) |
-| `Ctrl+Shift+L` | **Look at the shop**: one picture of the screen to read the merchant's shop. Only works with the option turned on ([how to use it](#look-at-the-shop-optional)) |
+| `Ctrl+Shift+L` | **Look at the shop**: one picture of the screen to read the merchant's shop. The option comes turned on; if you turn it off, this shortcut no longer exists ([how to use it](#look-at-the-shop-optional)) |
 
 The tent icon in the Windows tray (next to the clock, sometimes inside the `^` arrow) also shows, hides,
 switches mode and closes the app.
 
 ## How to use
 
-**Compact mode** (a narrow column to keep open during the match):
+**Compact mode** (a narrow column to keep open during the match). The hero, the act and the search **stay fixed
+at the top**: they do not go away when you scroll the panel.
 
 - **Hero**: pick from a grid of the 31 heroes, split into free and "to unlock". With auto-fill, the hero comes
   from the game.
@@ -70,26 +72,39 @@ switches mode and closes the app.
 - **Two builds per hero**: **Solo power** (the default) makes your own hero as strong as possible in damage and
   survival, without counting on the team; **Team play** is the build from the win rates, which counts on teammates
   who make use of auras and support. One line under the switch says what changes for that hero. The item list,
-  tips, skill order and Strange Exchange follow the build you pick.
-- **What to do now**: tips change with the act, your hero's role, the souvenirs you marked and the items in your bag. Urgent ones
-  in red. With game data, the first tip is your **next skill point**.
+  tips, skill order and Strange Exchange follow the build you pick. The switch sits right below the fixed top and
+  scrolls with the rest of the panel.
+- **What to do now** opens short in compact mode: one line with your **next skill point** (with game data) or,
+  without it, the skill order of your build ("Level in this order: A › B › C. Ult whenever you can."), plus the
+  **Look at the shop** button. Tap **Show 9 tips** (the button says how many there are) to open the tips: they
+  change with the act, your hero's role, the souvenirs you marked and the items in your bag, with the urgent ones
+  in red. **Hide the tips** closes them. Full mode shows the whole list and, with game data, the first tip is your
+  next skill point.
 - **Boss and area damage**: each hero has a tip on dealing the most damage to bosses and one on area damage
   (clearing waves). One of them shows right after the hero's first tip: the one your team (marked on the Team tab) is
   missing or, if nothing is missing, the one for your hero's role. On Cogliacci, a tip reminds you that magic and
   pure damage hit about 3x harder than attacks (he has 65 armor).
-- **Look at the shop** (optional, it comes turned off): with the merchant's shop open, press `Ctrl+Shift+L` and a
-  **Shop** card at the top of **What to do now** says in one line what to buy or to skip. See
-  [Look at the shop](#look-at-the-shop-optional).
+- **Look at the shop** (it comes turned on; turn it off under the gear if you do not want it): with the merchant's
+  shop open, press `Ctrl+Shift+L` or the **Look at the shop** button, and a **Shop** card at the top of **What to
+  do now** says in one line what to buy or to skip. The app only takes the picture of the screen when you press
+  the key or the button. See [Look at the shop](#look-at-the-shop-optional).
 - **Build items**: a single list, the same in both modes, with the whole build in order. At the top, **Gold now**
-  one line about the next item: until your gold pays for all of it, how much is missing (save it: the shop
+  and one line about the next item: until your gold pays for all of it, how much is missing (save it: the shop
   sometimes sells the whole item at a discount); once it does, the pieces to buy, in gold. The next item comes open
   with why you buy it, its total cost and its tree of pieces. The others show how much is missing (in % and
   gold); tap one to open its tree. Ready items go into one line at the end. Every item and souvenir shows **its
   icon from the game**, so you spot it in the shop at a glance.
+- **What each item does**: hover the mouse over any item (in **Build items**, in the pieces of a tree, in the
+  search results, in the bag or on the **Shop** card) and a small box shows its list price, its attributes
+  (+Strength, +damage…) and its actives and passives, **in the game's own words**, in the app's language. When the
+  game has no text for an item in that language, it shows in English. On build items, the box also says why the
+  item is in the build. It works in both modes and helps you decide what to pin and what to buy. The texts come
+  from the game files and ship inside the installer: the app still never goes online and reads nothing from the
+  game while it runs.
 - **Pin an item** to the top of the list when you want to build it first; pinned items go in the order you pin
   them. The search finds any item the app knows, even outside your build, and pins it too. A pinned item leaves
   the top on its own once it is built.
-- **Item or souvenir search**.
+- **Item or souvenir search**: it stays at the top with the hero and the act, and the results open right there.
 - **New run** resets only the current hero, with 10 seconds to **Undo**.
 - **Baby Roshan list**: the challenge asks you to defeat Cogliacci on Puppet King or higher with every hero, and
   the game does not tell the app which ones you have done, so you tick them yourself. With the hero grid open,
@@ -137,12 +152,16 @@ Circus also removes that file from the Dota folder.
 
 The game does not send what the merchant's shop is offering, so the app can only know by looking at the screen.
 With the clock running and the team waiting, it is easy to miss the item you needed: the card says in one line
-what to buy or to skip. It comes **turned off**. To use it:
+what to buy or to skip.
 
-1. Under the gear, turn on **Look at the shop**.
-2. In the match, open the merchant's shop.
-3. Press `Ctrl+Shift+L` (or the **Look at the shop** button at the top of **What to do now**).
-4. Read the **Shop** card at the top of **What to do now**. Its first line is the verdict: "Buy X now (about N)."
+The option comes **turned on**, but the app only takes the picture when you press the key or the button: it never
+looks by itself. The first time you open the app, a **Shop** card in the panel explains what the option does and
+how to turn it off; it shows once and stays until you close it. Do not want it? Under the gear, turn off **Look at
+the shop**: then the app never looks at the screen and the `Ctrl+Shift+L` shortcut no longer exists. To use it:
+
+1. In the match, open the merchant's shop.
+2. Press `Ctrl+Shift+L` (or the **Look at the shop** button at the top of **What to do now**).
+3. Read the **Shop** card at the top of **What to do now**. Its first line is the verdict: "Buy X now (about N)."
    (an offered item is in your build and your gold pays for it), "Save your gold for X: about N short." (it is in
    your build, but the gold is short) or "Nothing from your build in this shop. Skip it." Below, each offered item
    has a tag: "next up", "3rd in line", "piece of X", "you have it", "not in the build" or "offer" (the limited
@@ -174,11 +193,13 @@ Pocket Circus is built to stay away from everything Valve punishes:
 - **It is just a window.** It does not read the game's memory, inject code, open or inspect the Dota process or
   change any game file. In February 2023 Valve banned 40,000 accounts that used programs to read hidden data from
   the Dota client's memory. Pocket Circus does nothing like that.
-- **It only looks at the screen if you tell it to.** "Look at the shop" comes turned off. If you turn it on, the
-  app takes **one picture of the screen** each time you press `Ctrl+Shift+L` (or the button), compares it with the
-  item pictures to tell what the merchant's shop is offering, and throws the picture away: it never becomes a file
-  and never leaves your PC. It is the same Windows screen capture that Discord and OBS use to share the screen,
-  and it does not touch the Dota process. With the option off, the app never looks at the screen.
+- **It only looks at the screen if you tell it to.** "Look at the shop" comes turned on, but nothing is
+  photographed until you press `Ctrl+Shift+L` (or the button). Each press takes **one picture of the screen**,
+  compares it with the item pictures to tell what the merchant's shop is offering, and throws the picture away: it
+  never becomes a file and never leaves your PC. The app never looks by itself and never keeps watching. It is the
+  same Windows screen capture that Discord and OBS use to share the screen, and it does not touch the Dota
+  process. Do not want it? Turn the option off under the gear: with it off, the app never looks at the screen and
+  the shortcut no longer exists.
 - **Auto-fill uses an official Valve feature**, Game State Integration: Dota itself sends your own hero's data
   (things already on your screen), and only if you turn it on. Streaming tools, RGB keyboards and coaching apps
   have used it for years.
@@ -269,6 +290,6 @@ a player or a match (`npm run survey`).
 Inter and Rye fonts under the SIL Open Font License.
 
 Code under the [MIT license](LICENSE). Pocket Circus is a fan-made tool, not affiliated with or endorsed by Valve.
-Dota 2 is a registered trademark of Valve Corporation. The item and souvenir icons in `assets/items` are © Valve
-Corporation, converted from the game files, and are not covered by the MIT license
-([`assets/items/NOTICE.md`](assets/items/NOTICE.md)).
+Dota 2 is a registered trademark of Valve Corporation. The item and souvenir icons in `assets/items` and the item
+texts in `data/item-info.json` (what each item does, as the game writes it) are © Valve Corporation, taken from the
+game files, and are not covered by the MIT license ([`assets/items/NOTICE.md`](assets/items/NOTICE.md)).

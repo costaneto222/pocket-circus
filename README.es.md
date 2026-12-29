@@ -9,16 +9,17 @@
 
 Una ventana pequeña que se queda **encima de Dota 2** mientras juegas la Calle de la Locura (en España, Circo de la
 Locura) y te dice qué hacer ahora: consejos para tu héroe y el acto, cómo hacer más daño a jefes y en área, los
-objetos de tu build con las piezas de cada uno, lo que puedes comprar con tu oro, qué comprar o saltarte en la
-tienda del mercader (si activas esa opción), tu próximo punto de habilidad, la composición del equipo y una guía
-rápida de los jefes. Incluye los 31 héroes del modo.
+objetos de tu build con las piezas de cada uno y lo que hace cada objeto, lo que puedes comprar con tu oro, qué
+comprar o saltarte en la tienda del mercader (cuando presionas su tecla), tu próximo punto de habilidad, la
+composición del equipo y una guía rápida de los jefes. Incluye los 31 héroes del modo.
 
 Hecho para quienes solo pueden jugar una o dos partidas por semana y aun así quieren aprender rápido y divertirse.
 
 > Es solo una ventana: **nunca lee la memoria del juego, nunca cambia archivos del juego y nunca se conecta a
-> internet.** Solo mira la pantalla si activas esa opción y presionas su tecla. Hecho por fans, no está afiliado a
-> Valve. La app habla español, inglés, portugués de Brasil y ruso (sigue el idioma de Windows; cámbialo en el menú
-> del engranaje), con los nombres de objetos, habilidades y Recuerdos como los escribe el juego.
+> internet.** Solo mira la pantalla cuando presionas la tecla o el botón de **Mirar la tienda**: esa opción viene
+> activada, y puedes desactivarla en el engranaje. Hecho por fans, no está afiliado a Valve. La app habla español,
+> inglés, portugués de Brasil y ruso (sigue el idioma de Windows; cámbialo en el menú del engranaje), con los
+> nombres de objetos, habilidades y Recuerdos como los escribe el juego.
 
 ## Apoya el proyecto
 
@@ -57,14 +58,15 @@ encima.
 | `Ctrl+Shift+O` | Muestra u oculta el panel |
 | `Ctrl+Shift+M` | Cambia entre el modo compacto y el completo |
 | `Ctrl+Shift+C` | Activa o desactiva **dejar pasar los clics** (hacer clic en el juego a través del panel) |
-| `Ctrl+Shift+L` | **Mirar la tienda**: una foto de la pantalla para leer la tienda del mercader. Solo funciona con la opción activada ([cómo usarlo](#mirar-la-tienda-opcional)) |
+| `Ctrl+Shift+L` | **Mirar la tienda**: una foto de la pantalla para leer la tienda del mercader. La opción viene activada; si la desactivas, el atajo deja de existir ([cómo usarlo](#mirar-la-tienda-opcional)) |
 
 El ícono de la carpa en la bandeja del sistema de Windows (junto al reloj, a veces dentro de la flecha `^`) también
 muestra, oculta, cambia de modo y cierra la app.
 
 ## Cómo usarlo
 
-**Modo compacto** (una columna estrecha para dejar abierta durante la partida):
+**Modo compacto** (una columna estrecha para dejar abierta durante la partida). El héroe, el acto y la búsqueda
+**quedan fijos arriba**: no desaparecen cuando te desplazas por el panel.
 
 - **Héroe**: elígelo en una cuadrícula con los 31 héroes, separados en gratis y "por desbloquear". Con el
   autocompletado, el héroe llega desde el juego.
@@ -73,26 +75,39 @@ muestra, oculta, cambia de modo y cierra la app.
 - **Dos builds por héroe**: **Fuerte solo** (la que se abre) hace a tu héroe lo más fuerte posible en daño y
   supervivencia, sin contar con el equipo; **Para el equipo** es la build de las tasas de victoria, que cuenta con
   un equipo que aprovecha auras y ayudas. Una línea debajo de la elección dice qué cambia en ese héroe. La lista de
-  objetos, los consejos, el orden de habilidades y el Intercambio extraño siguen la build elegida.
-- **Qué hacer ahora**: los consejos cambian según el acto, el rol de tu héroe, los recuerdos que marcaste y los objetos de tu
-  inventario. Los urgentes, en rojo. Con los datos del juego, el primer consejo es tu **próximo punto de habilidad**.
+  objetos, los consejos, el orden de habilidades y el Intercambio extraño siguen la build elegida. La elección
+  queda justo debajo de la parte fija y se desplaza con el resto del panel.
+- **Qué hacer ahora** se abre resumido en el modo compacto: una sola línea con tu **próximo punto de habilidad**
+  (con los datos del juego) o, sin ellos, el orden de habilidades de la build ("Sube en este orden: A › B › C. La
+  ulti, siempre que puedas."), más el botón **Mirar la tienda**. Toca **Ver 9 consejos** (el botón dice cuántos
+  hay) para abrir los consejos: cambian según el acto, el rol de tu héroe, los recuerdos que marcaste y los objetos
+  de tu inventario, con los urgentes en rojo. **Ocultar los consejos** los cierra. En el modo completo la lista
+  aparece entera y, con los datos del juego, el primer consejo es tu próximo punto de habilidad.
 - **Daño a jefes y en área**: cada héroe tiene un consejo para hacer el mayor daño posible a los jefes y otro de
   daño en área (limpiar las oleadas). Uno de ellos aparece justo después del primer consejo del héroe: el que le
   falta al equipo marcado en la pestaña Composición o, si no falta nada, el del rol de tu héroe. Contra Cogliacci,
   un consejo te recuerda que la magia y el daño puro pegan unas 3 veces más que los ataques (tiene 65 de armadura).
-- **Mirar la tienda** (opcional, viene desactivado): con la tienda del mercader abierta, presiona `Ctrl+Shift+L` y
-  la tarjeta **Tienda**, arriba de **Qué hacer ahora**, dice en una línea qué comprar o si conviene saltarla. Más
-  abajo: [Mirar la tienda](#mirar-la-tienda-opcional).
+- **Mirar la tienda** (viene activado; si no lo quieres, desactívalo en el engranaje): con la tienda del mercader
+  abierta, presiona `Ctrl+Shift+L` o el botón **Mirar la tienda**, y la tarjeta **Tienda**, arriba de **Qué hacer
+  ahora**, dice en una línea qué comprar o si conviene saltarla. La app solo toma la foto de la pantalla cuando
+  presionas la tecla o el botón. Más abajo: [Mirar la tienda](#mirar-la-tienda-opcional).
 - **Objetos de la build**: una sola lista, igual en los dos modos, con toda la build en orden. Arriba, **Oro
   ahora** y una línea sobre el objeto que toca: mientras tu oro no paga el objeto entero, cuánto falta (guárdalo:
   la tienda a veces vende el objeto entero con descuento); cuando lo paga, las piezas que comprar, en dorado. El
   objeto que toca viene abierto, con el porqué, su costo total y su árbol de piezas. Los demás muestran cuánto falta (en % y
   en oro); toca uno para abrir su árbol. Los listos quedan en una línea al final. Cada objeto y cada recuerdo lleva
   **su icono del juego**, para encontrarlo en la tienda de un vistazo.
+- **Qué hace cada objeto**: deja el mouse encima de cualquier objeto (en **Objetos de la build**, en las piezas
+  del árbol, en los resultados de la búsqueda, en el inventario o en la tarjeta **Tienda**) y un recuadro muestra
+  el precio de la tabla, los atributos (+Fuerza, +daño…) y las activas y pasivas del objeto, **con las palabras
+  del propio juego**, en el idioma de la app. Cuando el juego no tiene el texto de un objeto en ese idioma, aparece
+  en inglés. En los objetos de la build, el recuadro también dice por qué el objeto está en la build. Funciona en
+  los dos modos y ayuda a decidir qué fijar y qué comprar. Los textos vienen de los archivos del juego y van dentro
+  del instalador: la app sigue sin conectarse a internet y sin leer nada del juego mientras funciona.
 - **Fijar un objeto** arriba de la lista cuando quieres hacerlo antes; los fijados siguen el orden en que los
   fijaste. La búsqueda encuentra cualquier objeto que la app conoce, aunque no esté en tu build, y también lo fija.
   El objeto fijado sale solo de arriba de la lista cuando está listo.
-- **Búsqueda de objetos o recuerdos**.
+- **Búsqueda de objetos o recuerdos**: queda arriba, junto al héroe y al acto, y los resultados se abren ahí mismo.
 - **Nueva partida** reinicia solo el héroe actual, con 10 segundos para **Deshacer**.
 - **Lista del Roshan Bebé**: el desafío pide vencer a Cogliacci en Rey de las Marionetas o superior con todos
   los héroes, y el juego no le cuenta a la app cuáles ya hiciste; por eso los marcas tú. Con la cuadrícula de héroes
@@ -145,12 +160,16 @@ Pocket Circus también quita ese archivo de la carpeta de Dota.
 
 El juego no envía lo que ofrece la tienda del mercader; para saberlo, la app tiene que mirar la pantalla. Con el
 tiempo corriendo y el equipo esperando, es fácil dejar pasar el objeto que necesitabas: la tarjeta dice en una línea
-qué comprar o si conviene saltar la tienda. Viene **desactivado**. Para usarlo:
+qué comprar o si conviene saltar la tienda.
 
-1. En el engranaje, activa **Mirar la tienda**.
-2. En la partida, abre la tienda del mercader.
-3. Presiona `Ctrl+Shift+L` (o el botón **Mirar la tienda**, arriba de **Qué hacer ahora**).
-4. Lee la tarjeta **Tienda**, arriba de **Qué hacer ahora**. La primera línea es el veredicto: "Compra X ahora
+La opción viene **activada**, pero la app solo toma la foto cuando presionas la tecla o el botón: nunca mira sola.
+La primera vez que abres la app, una tarjeta **Tienda** en el panel explica qué hace la opción y cómo desactivarla;
+aparece una vez y se queda hasta que la cierras. ¿No la quieres? En el engranaje, desactiva **Mirar la tienda**:
+así la app nunca mira la pantalla y el atajo `Ctrl+Shift+L` deja de existir. Para usarlo:
+
+1. En la partida, abre la tienda del mercader.
+2. Presiona `Ctrl+Shift+L` (o el botón **Mirar la tienda**, arriba de **Qué hacer ahora**).
+3. Lee la tarjeta **Tienda**, arriba de **Qué hacer ahora**. La primera línea es el veredicto: "Compra X ahora
    (unos N)." (un objeto ofrecido está en tu build y tu oro lo paga), "Guarda el oro para X: faltan unos N." (está
    en tu build, pero el oro no alcanza) o "Nada de tu build en esta tienda. Pasa." Debajo, cada objeto ofrecido
    lleva una marca: "el que toca", "3.º de la cola", "pieza de X", "ya lo tienes", "fuera de la build" u "oferta"
@@ -183,11 +202,13 @@ Pocket Circus está hecho para mantenerse lejos de todo lo que Valve castiga:
 - **Es solo una ventana.** No lee la memoria del juego, no inyecta código, no abre ni inspecciona el proceso de
   Dota y no cambia ningún archivo del juego. En febrero de 2023, Valve baneó 40 mil cuentas que usaban programas
   para leer datos ocultos de la memoria del cliente de Dota. Pocket Circus no hace nada parecido.
-- **Solo mira la pantalla si tú se lo pides.** "Mirar la tienda" viene desactivado. Si lo activas, la app toma
-  **una foto de la pantalla** cada vez que presionas `Ctrl+Shift+L` (o el botón), la compara con los dibujos de los
-  objetos para decir qué ofrece la tienda del mercader y tira la foto: nunca se guarda en un archivo y nunca sale
-  de tu PC. Es la misma captura de pantalla de Windows que Discord y OBS usan para transmitir, y no toca el proceso
-  de Dota. Con la opción desactivada, la app nunca mira la pantalla.
+- **Solo mira la pantalla si tú se lo pides.** "Mirar la tienda" viene activado, pero no se toma ninguna foto
+  hasta que presionas `Ctrl+Shift+L` (o el botón). Cada vez que presionas, la app toma **una foto de la pantalla**,
+  la compara con los dibujos de los objetos para decir qué ofrece la tienda del mercader y tira la foto: nunca se
+  guarda en un archivo y nunca sale de tu PC. La app nunca mira sola ni se queda mirando la pantalla. Es la misma
+  captura de pantalla de Windows que Discord y OBS usan para transmitir, y no toca el proceso de Dota. ¿No lo
+  quieres? Desactiva la opción en el engranaje: desactivada, la app nunca mira la pantalla y el atajo deja de
+  existir.
 - **El autocompletado usa una función oficial de Valve**, Game State Integration: el mismo Dota envía los datos de
   tu propio héroe (cosas que ya están en tu pantalla), y solo si tú lo activas. Las herramientas de streaming, los
   teclados RGB y las apps de coaching lo usan desde hace años.
@@ -283,5 +304,6 @@ Fuentes Inter y Rye bajo la SIL Open Font License.
 
 Código bajo la [licencia MIT](LICENSE). Pocket Circus es una herramienta hecha por fans, no está afiliada a Valve ni
 cuenta con su respaldo. Dota 2 es una marca registrada de Valve Corporation. Los iconos de objetos y recuerdos en
-`assets/items` son de Valve Corporation, convertidos de los archivos del juego, y no están bajo la licencia MIT
+`assets/items` y los textos de los objetos en `data/item-info.json` (qué hace cada objeto, como lo escribe el
+juego) son de Valve Corporation, tomados de los archivos del juego, y no están bajo la licencia MIT
 ([`assets/items/NOTICE.md`](assets/items/NOTICE.md)).

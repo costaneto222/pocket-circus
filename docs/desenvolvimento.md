@@ -50,7 +50,7 @@ O que cada teste garante:
 Roteiro completo: `.claude/skills/dota-patch-update/SKILL.md` (no Claude Code, peça "saiu patch do Dota,
 atualize o Pocket Circus"). Primeiro passo: `npm run mode -- check`, que lê os arquivos do modo instalados com
 o Dota (só leitura) e diz o que mudou; `npm run mode -- write` regrava `data/game-names.json` (nomes internos do
-jogo e nomes oficiais em português) e acrescenta a `data/recipes.json` os itens que as builds usam e ainda não
+jogo e nomes oficiais em português) e `data/item-info.json` (o que cada item faz) e acrescenta a `data/recipes.json` os itens que as builds usam e ainda não
 estavam lá. Herói novo ou builds velhas: a skill tem o passo das builds (`npm run heroes`), com pesquisa em
 paralelo nas duas fontes.
 
@@ -63,7 +63,9 @@ atualize a data em `data/meta.json` e rode `npm run dist`.
 
 ## Olhar a loja (foto da tela)
 
-Opção da engrenagem, desligada por padrão. Com ela ligada, `Ctrl+Shift+L` (o atalho só existe enquanto a opção
+Opção da engrenagem, **ligada por padrão** (decisão do Costa em 29/12/2026; quem desligar continua desligado).
+Na primeira abertura o cartão "Loja" explica o que ela faz e como desligar, uma vez só (`shopSeen` em
+`window.json`). Com ela ligada, `Ctrl+Shift+L` (o atalho só existe enquanto a opção
 está ligada) ou o botão no alto de "O que fazer agora" tira **uma** foto da tela em que o painel está, reconhece o
 que a loja do mercador oferece (os 3 ou 4 itens e a oferta por tempo limitado) e mostra o cartão "Loja". Se o
 painel estava escondido, ele aparece com a resposta. O cartão fecha no X, na troca de herói, numa run nova ou
@@ -96,12 +98,38 @@ o corte é 0,82.
 
 Sem nenhum item oferecido reconhecido (o ícone grande do alto de uma coluna), a foto não conta como loja. Se o
 painel está por cima do lugar dos itens (`coversShop`), a parte coberta fica fora da busca e o cartão avisa que
-pode faltar item; o modo completo cobre a loja inteira. Ao ligar a opção, o cartão explica como usar.
+pode faltar item; o modo completo cobre a loja inteira. Ao ligar a opção, o cartão explica como usar e como
+desligar.
 
 Limites conhecidos: os preços são os da tabela (um desconto ou um aprimoramento que vem junto muda o preço na
 loja); o Dota precisa estar em "Janela sem borda"; loja com um item oferecido a mais (nó da Troca Estranha) ainda
 não foi testada; aprimoramentos e vidas da loja ainda não entram no veredito. O minijogo das caixas
 (Embaralhamento Misterioso) fica de fora por decisão do projeto.
+
+## Modo compacto: topo fixo e resumo
+
+No modo compacto, herói, atos e busca ficam fora da rolagem, num bloco no alto (`#top`). É a mesma página dos dois
+modos: `placeTop` (`src/renderer/app.ts`) leva as três partes para o topo e deixa uma marca no lugar de cada uma;
+no modo completo elas voltam para a marca, e a tela é a de sempre. Os resultados da busca abrem dentro do topo
+(com muitos, rolam ali), então o painel não sai de onde está.
+
+"O que fazer agora" abre resumido no compacto: a linha da habilidade (`#skill-next`: a próxima a subir pelo que o
+jogo envia ou, sem ele, a ordem da build, `skillOrderText`), o botão "Olhar a loja" e o botão que abre as dicas.
+No completo a lista vem inteira e a habilidade é a primeira dica, como antes.
+
+## O que cada item faz (balão ao passar o mouse)
+
+Qualquer elemento com `data-tip="<nome do item em inglês>"` ganha o balão (`src/renderer/tooltip.ts`): aparece
+depois de 250 ms com o mouse parado, fica dentro da janela, não recebe clique e some ao sair, clicar, rolar ou
+teclar (e só volta quando o mouse anda de verdade). `data-tip-foot` acrescenta uma linha do painel no fim (o
+porquê do item na build; à mão, o que o toque na peça faz). O conteúdo é montado por `itemTip` em `app.ts`.
+
+O texto vem de `data/item-info.json`: as linhas de atributo e a descrição (ativas e passivas) de cada item, como o
+jogo escreve em inglês, português, espanhol (dois) e russo, com os números do modo já no lugar. Sai de
+`npm run mode -- info` (grava só isto) ou de `npm run mode -- write`; não edite à mão. Língua que o jogo não tem
+para um item fica de fora e o app mostra em inglês (`itemInfo` em `src/shared/data-i18n.ts`). É texto da Valve,
+como os nomes e os ícones. `tests/unit/item-info.test.ts` trava o formato e que não sobra marcação nem número
+sem preencher.
 
 ## Instalador e versões públicas
 
