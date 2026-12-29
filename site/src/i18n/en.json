@@ -2,7 +2,7 @@
   "meta.title": "Pocket Circus: a free pocket guide for Dota 2's Midway of Madness",
   "meta.description": "A small window on top of Dota 2 that tells you what to do in Midway of Madness: tips for your hero and act, your build, what you can buy now and your next skill. Free, open source, no memory reading.",
   "meta.imageAlt": "Pocket Circus: the small panel on top of Dota 2 with tips, your build and what to buy now",
-  "social.safe": "Only Valve's official Game State Integration · Never reads game memory",
+  "social.safe": "Valve's official Game State Integration · Never reads game memory",
   "lang.name": "English",
   "nav.label": "Sections",
   "nav.how": "How to use",
@@ -28,6 +28,7 @@
     "**Team composition:** the best partners for your hero and, for each role your team is missing, the heroes who cover it, strongest first.",
     "**Upgrade tree for your hero:** say how many points you have and it lights up how the between-runs tree should look, with the next goal. Plus a bosses cheat sheet.",
     "**Run tips:** the team you can't do without, gold and the shop, what to sell before the final boss, the bonus rounds and the plan against Cogliacci, from [yuhdoto's 9-tips video](https://www.youtube.com/watch?v=-OPXmsXD-No), checked against the game files. And, in the item list, a **Build** button that opens the Run Advisor on midwaymadness.org in your browser, where the site has its own floating window.",
+    "**Look at the shop (optional, comes turned off):** turn it on under the gear, open the merchant's shop and press `Ctrl+Shift+L`. The app takes one picture of the screen, finds the offered items and says in one line what to buy now, to save your gold or to skip the shop. With the clock running and the team waiting, it is easy to miss the item you needed. Prices are list prices: a discount changes them, so check the total in the shop.",
     "**Fills in by itself:** with Dota's official integration turned on, hero, gold, items and act come straight from the game."
   ],
   "what.appLanguage": "The app speaks English, Brazilian Portuguese, Spanish and Russian. It follows the Windows language, and you can change it in the gear menu. Item, ability and souvenir names appear as the game writes them.",
@@ -71,11 +72,13 @@
   "how.keys.o": "Show or hide the panel",
   "how.keys.m": "Switch between compact and full mode",
   "how.keys.c": "Click-through: clicks go straight to the game",
+  "how.keys.l": "Look at the shop: one picture of the screen (only with the option turned on)",
   "how.keys.note": "Clicking the panel does not take focus away from Dota: your keys keep going to the game. The tent icon in the Windows tray also shows, hides and closes the app.",
   "ban.title": "Can I get banned?",
   "ban.lead": "Pocket Circus is built to stay away from everything Valve punishes. Here is exactly what it does and does not do:",
   "ban.items": [
-    "**It is just a window.** It does not read the game's memory, inject code, open or inspect the Dota process, capture the screen or change any game file. In February 2023 Valve banned 40,000 accounts that used programs to read hidden data from the Dota client's memory. Pocket Circus does nothing like that.",
+    "**It is just a window.** It does not read the game's memory, inject code, open or inspect the Dota process or change any game file. In February 2023 Valve banned 40,000 accounts that used programs to read hidden data from the Dota client's memory. Pocket Circus does nothing like that.",
+    "**It only looks at the screen if you tell it to.** \"Look at the shop\" comes turned off. If you turn it on, the app takes **one picture of the screen** each time you press `Ctrl+Shift+L` (or the button), compares it with the item pictures to tell what the merchant's shop is offering, and throws the picture away: it never becomes a file and never leaves your PC. It is the same Windows screen capture that Discord and OBS use to share the screen, and it does not touch the Dota process. With the option off, the app never looks at the screen.",
     "**Auto-fill uses an official Valve feature.** With Game State Integration, Dota itself sends your own hero's data (things already on your screen) to a program on your PC, and only if you turn it on. Streaming tools, RGB keyboards and coaching apps have used it for years.",
     "**The tips are a guide**, the same kind Valve itself shows in the game: builds, skill order and advice. Nothing is automated: you still play every click.",
     "**Midway of Madness is co-op against the computer.** Nobody gains an edge over another player.",
@@ -110,7 +113,7 @@
     ],
     [
       "Does it collect any data?",
-      "No. Your runs and settings stay on your PC, in `%APPDATA%\\Pocket Circus`. There is no telemetry and the app never goes online."
+      "No. Your runs and settings stay on your PC, in `%APPDATA%\\Pocket Circus`. There is no telemetry and the app never goes online. If you turn on **Look at the shop**, the picture of the screen is used on the spot and thrown away: it is never saved and never leaves your PC."
     ],
     [
       "Does it update by itself?",
@@ -215,6 +218,7 @@
     "**Solo power or Team play.** Right under the hero: **Solo power** (the panel opens on it) makes your hero as strong as possible in damage and survival, without counting on the team; **Team play** is the build from the win rates, which counts on teammates who make use of auras and support. The line underneath says what changes for your hero, and the build items, tips and Strange Exchange follow the one you pick.",
     "**The search field** finds any item or souvenir (more on it below).",
     "**What to do now:** short tips for your hero, the act and what you already have. Urgent ones are red. With auto-fill, the first tip is your next skill point. A tip that sends you after a souvenir has a **Got it** button: click it once you have that souvenir, and the tips move on.",
+    "**Look at the shop** is optional and comes turned off. Turn it on under the gear, open the merchant's shop and press `Ctrl+Shift+L`, or click the **Look at the shop** button at the top of **What to do now**. A **Shop** card then says in one line what to buy now, to save your gold or to skip the shop, and tags each offered item. If the panel is hidden, it shows itself with the answer, and the card closes by itself after 2 minutes. Prices are list prices: a discount or an augment that comes with the item changes the price, so check the total in the shop.",
     "**The damage tip** comes right after the hero's first tip, opened in gold. If the team marked on the **Team** tab (with your hero in it) has no boss killer or lacks area damage, it starts with **Your team has no boss killer.** or **Your team lacks area damage.** If nothing is missing, it shows **Boss damage:** or **Area damage:**, following your hero's role. On Cogliacci (65 armor), magic and pure damage hit about 3x harder than attacks."
   ],
   "guide.panel.queue.alt": "Build items: gold from the game, the buy box, the next item open with its tree of pieces and the other items below",
@@ -274,6 +278,7 @@
   "guide.safe.items": [
     "**Free, for real.** No paid features and no account. The app never asks for money, a login or a password, and never asks for your Steam account. Donations are optional, exist only on [the project page]({home}#donate) and change nothing in the app.",
     "**Just a window.** It does not read the game's memory, does not inject anything and does not change game files. Auto-fill uses Dota's official Game State Integration, and only if you said Yes.",
+    "**It only looks at the screen if you tell it to.** \"Look at the shop\" comes turned off. With it on, each press of `Ctrl+Shift+L` (or of the button) takes one picture of the screen, finds the merchant's items in it and throws the picture away: it never becomes a file and never leaves your PC. With the option off, the app never looks at the screen.",
     "**Offline.** It never goes online. It only listens, inside your PC, to what Dota itself sends.",
     "**Open source.** Anyone can read the code, and an automated test blocks anything Valve punishes from entering it.",
     "**Check your download.** Compare its fingerprint (SHA-256) with `SHA256SUMS.txt` on the release, check the build attestation, or scan it on VirusTotal. Step by step: [How to check it is safe]({home}#safe)."

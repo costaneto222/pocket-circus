@@ -94,7 +94,7 @@ It's just a window: it never reads the game's memory, never changes game files,
 
 24
 00:01:30.717 --> 00:01:33.860
-never captures your screen, never goes online.
+never looks at your screen unless you ask, never goes online.
 
 25
 00:01:33.899 --> 00:01:37.962

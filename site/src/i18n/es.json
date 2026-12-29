@@ -2,7 +2,7 @@
   "meta.title": "Pocket Circus: una guía de bolsillo gratis para la Calle de la Locura (Midway of Madness) de Dota 2",
   "meta.description": "Una ventana pequeña encima de Dota 2 que te dice qué hacer en la Calle de la Locura (Midway of Madness): consejos para tu héroe y el acto, tu build, lo que puedes comprar ahora y tu próxima habilidad. Gratis, de código abierto y sin leer la memoria del juego.",
   "meta.imageAlt": "Pocket Circus: el panel pequeño encima de Dota 2 con consejos, tu build y lo que puedes comprar ahora",
-  "social.safe": "Solo la integración oficial de Valve (Game State Integration) · Nunca lee la memoria del juego",
+  "social.safe": "Integración oficial de Valve (Game State Integration) · Nunca lee la memoria del juego",
   "lang.name": "Español",
   "nav.label": "Secciones",
   "nav.how": "Cómo usarlo",
@@ -28,6 +28,7 @@
     "**Composición del equipo:** los mejores compañeros para tu héroe y, para cada rol que le falta al equipo, quién lo cubre, del más fuerte al más débil.",
     "**Árbol de mejoras para tu héroe:** dile cuántos puntos tienes y te muestra cómo debería quedar el árbol entre partidas, con la siguiente meta. Y una guía rápida de los jefes.",
     "**Consejos para la partida:** el equipo que no puede faltar, el oro y la tienda, qué vender antes del jefe final, las rondas de bonificación y el plan contra Cogliacci, del [video de 9 consejos de yuhdoto](https://www.youtube.com/watch?v=-OPXmsXD-No), comprobado en los archivos del juego. Y, en la lista de objetos, un botón **Build** que abre en el navegador el asistente de partida de midwaymadness.org, que tiene su propia ventana flotante.",
+    "**Mirar la tienda (opcional, viene desactivado):** actívalo en el engranaje, abre la tienda del mercader y presiona `Ctrl+Shift+L`. La app toma una foto de la pantalla, encuentra los objetos ofrecidos y dice en una línea qué comprar ahora, si conviene guardar el oro o saltar la tienda. Con el tiempo corriendo y el equipo esperando, es fácil dejar pasar el objeto que necesitabas. Los precios son los de la tabla: un descuento los cambia, así que revisa el total en la tienda.",
     "**Se completa solo:** con la integración oficial de Dota activada, el héroe, el oro, los objetos y el acto llegan directo del juego."
   ],
   "what.appLanguage": "La app habla español, inglés, portugués de Brasil y ruso. Sigue el idioma de Windows y puedes cambiarlo en el menú del engranaje. Los nombres de objetos, habilidades y Recuerdos aparecen como los escribe el juego.",
@@ -71,11 +72,13 @@
   "how.keys.o": "Muestra u oculta el panel",
   "how.keys.m": "Cambia entre el modo compacto y el completo",
   "how.keys.c": "Deja pasar los clics: van directo al juego",
+  "how.keys.l": "Mirar la tienda: una foto de la pantalla (solo con la opción activada)",
   "how.keys.note": "Hacer clic en el panel no le quita el foco a Dota: tus teclas siguen yendo al juego. El ícono de la carpa en la bandeja del sistema de Windows también muestra, oculta y cierra la app.",
   "ban.title": "¿Me pueden banear?",
   "ban.lead": "Pocket Circus está hecho para mantenerse lejos de todo lo que Valve castiga. Esto es exactamente lo que hace y lo que no hace:",
   "ban.items": [
-    "**Es solo una ventana.** No lee la memoria del juego, no inyecta código, no abre ni inspecciona el proceso de Dota, no captura la pantalla y no cambia ningún archivo del juego. En febrero de 2023, Valve baneó 40 mil cuentas que usaban programas para leer datos ocultos de la memoria del cliente de Dota. Pocket Circus no hace nada parecido.",
+    "**Es solo una ventana.** No lee la memoria del juego, no inyecta código, no abre ni inspecciona el proceso de Dota y no cambia ningún archivo del juego. En febrero de 2023, Valve baneó 40 mil cuentas que usaban programas para leer datos ocultos de la memoria del cliente de Dota. Pocket Circus no hace nada parecido.",
+    "**Solo mira la pantalla si tú se lo pides.** \"Mirar la tienda\" viene desactivado. Si lo activas, la app toma **una foto de la pantalla** cada vez que presionas `Ctrl+Shift+L` (o el botón), la compara con los dibujos de los objetos para decir qué ofrece la tienda del mercader y tira la foto: nunca se guarda en un archivo y nunca sale de tu PC. Es la misma captura de pantalla de Windows que Discord y OBS usan para transmitir, y no toca el proceso de Dota. Con la opción desactivada, la app nunca mira la pantalla.",
     "**El autocompletado usa una función oficial de Valve.** Con Game State Integration, el mismo Dota envía los datos de tu propio héroe (cosas que ya están en tu pantalla) a un programa en tu PC, y solo si tú lo activas. Las herramientas de streaming, los teclados RGB y las apps de coaching lo usan desde hace años.",
     "**Los consejos son una guía**, del mismo tipo que la propia Valve muestra en el juego: builds, orden de habilidades y recomendaciones. Nada está automatizado: cada clic sigue siendo tuyo.",
     "**La Calle de la Locura es un modo cooperativo contra la computadora.** Nadie obtiene ventaja sobre otro jugador.",
@@ -110,7 +113,7 @@
     ],
     [
       "¿Recopila algún dato?",
-      "No. Tus partidas y tu configuración se quedan en tu PC, en `%APPDATA%\\Pocket Circus`. No hay telemetría y la app nunca se conecta a internet."
+      "No. Tus partidas y tu configuración se quedan en tu PC, en `%APPDATA%\\Pocket Circus`. No hay telemetría y la app nunca se conecta a internet. Si activas **Mirar la tienda**, la foto de la pantalla se usa en el momento y se tira: nunca se guarda y nunca sale de tu PC."
     ],
     [
       "¿Se actualiza solo?",
@@ -215,6 +218,7 @@
     "**Fuerte solo o Para el equipo.** Justo debajo del héroe: **Fuerte solo** (el panel se abre en ella) hace a tu héroe lo más fuerte posible en daño y supervivencia, sin contar con el equipo; **Para el equipo** es la build de las tasas de victoria, que cuenta con un equipo que aprovecha auras y ayudas. La línea de abajo dice qué cambia en tu héroe, y los objetos de la build, los consejos y el Intercambio extraño siguen la que elijas.",
     "**El campo de búsqueda** encuentra cualquier objeto o Recuerdo (más abajo te explicamos).",
     "**Qué hacer ahora:** consejos cortos para tu héroe, el acto y lo que ya tienes. Los urgentes van en rojo. Con el autocompletado, el primer consejo es tu próximo punto de habilidad. Un consejo que te manda a buscar un Recuerdo tiene el botón **Lo tengo**: haz clic cuando lo tengas, y los consejos avanzan.",
+    "**Mirar la tienda** es opcional y viene desactivado. Actívalo en el engranaje, abre la tienda del mercader y presiona `Ctrl+Shift+L`, o haz clic en el botón **Mirar la tienda**, arriba de **Qué hacer ahora**. La tarjeta **Tienda** dice en una línea qué comprar ahora, si conviene guardar el oro o saltar la tienda, y pone una marca en cada objeto ofrecido. Si el panel está oculto, aparece solo con la respuesta, y la tarjeta se cierra sola después de 2 minutos. Los precios son los de la tabla: un descuento o un aumento que viene con el objeto cambia el precio, así que revisa el total en la tienda.",
     "**El consejo de daño** aparece justo después del primer consejo del héroe, abierto en dorado. Si al equipo marcado en la pestaña **Composición** (con tu héroe en él) le falta quien mate jefes o daño en área, empieza con **Tu equipo no tiene quien mate jefes.** o **A tu equipo le falta daño en área.** Si no falta nada, muestra **Daño a jefes:** o **Daño en área:**, según el rol de tu héroe. Contra Cogliacci (65 de armadura), la magia y el daño puro pegan unas 3 veces más que los ataques."
   ],
   "guide.panel.queue.alt": "Objetos de la build: el oro que viene del juego, el cuadro de compra, el objeto que toca abierto con su árbol de piezas y los demás objetos debajo",
@@ -274,6 +278,7 @@
   "guide.safe.items": [
     "**Gratis de verdad.** Nada de pago y ninguna cuenta. La app nunca pide dinero, inicio de sesión ni contraseña, y nunca pide tu cuenta de Steam. Las donaciones son opcionales, solo están en la [página del proyecto]({home}#donate) y no cambian nada en la app.",
     "**Es solo una ventana.** No lee la memoria del juego, no inyecta nada y no cambia archivos del juego. El autocompletado usa Game State Integration, una función oficial de Dota, y solo si dijiste Sí.",
+    "**Solo mira la pantalla si tú se lo pides.** \"Mirar la tienda\" viene desactivado. Con la opción activada, cada vez que presionas `Ctrl+Shift+L` (o el botón) toma una foto de la pantalla, busca en ella los objetos del mercader y tira la foto: nunca se guarda en un archivo y nunca sale de tu PC. Con la opción desactivada, la app nunca mira la pantalla.",
     "**Sin internet.** Nunca se conecta. Solo escucha, dentro de tu PC, lo que envía el propio Dota.",
     "**Código abierto.** Cualquiera puede leer el código, y una prueba automática impide que entre en él cualquier cosa que Valve castigue.",
     "**Revisa tu descarga.** Compara su huella digital (SHA-256) con el `SHA256SUMS.txt` de la versión, comprueba la atestación de compilación o analízalo en VirusTotal. Paso a paso: [Cómo comprobar que es seguro]({home}#safe)."
