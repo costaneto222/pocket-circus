@@ -116,18 +116,32 @@ andaram, não refaça a pesquisa: compare e mude só o que os números mudaram.
 
 ## 4d. Dicas de dano em chefe e em área (herói novo, patch de balanço ou "as dicas de dano estão velhas")
 Cada herói tem duas dicas de dano em `tips.json` `damage` (`boss`: como o herói bate mais no chefe; `aoe`: como
-limpa a onda) e, em `teams.json`, os papéis (`tank`, `aoe`, `boss`, `heal`) e a força (`strength`, o número do
-dotacounterpick). O app escolhe a dica pelo que falta no time marcado na aba Composição e mostra quem cobre cada
-papel que falta, do mais forte para o mais fraco.
+limpa a onda) e, em `teams.json`, os papéis (`tank`, `aoe`, `boss`, `heal`). O app escolhe a dica pelo que falta no
+time marcado na aba Composição e mostra quem cobre cada papel que falta, do mais forte para o mais fraco (a força
+vem do levantamento, passo 4e; o `strength` que os ajudantes ainda anotam não é mais gravado).
 1. `npm run heroes -- ref "<scratchpad>/dmg"` e uma pasta `research` vazia ao lado. Copie
    `damage-research.md` para a pasta trocando `WORK` e dispare ajudantes em paralelo (5 a 6 heróis cada).
 2. `npm run heroes -- damage "<scratchpad>/dmg" --dry` confere nome em negrito que não é item, habilidade nem
    lembrança do herói, texto acima de 200 caracteres e papel desconhecido. Sem `--dry`, grava `tips.json`
-   `damage` e os papéis e forças de `teams.json` (diz o que mudou de papel).
+   `damage` e os papéis de `teams.json` (diz o que mudou de papel).
 3. `npm run mode -- write` (os itens citados em negrito entram em `recipes.json`), traduções (passo 5) e
    `npm test` (`tests/unit/data.test.ts`, "dicas de dano").
 4. Leia o `unsure` e o `conflicts` de cada arquivo: papel novo, item fora das builds e número que a ferramenta não
    confirma vão para o Costa.
+
+
+## 4e. Números de vitória: o nosso levantamento (depois de um patch de balanço, ou a cada poucas semanas)
+Força de cada herói, parceiros e os times que mais venceram ficam em `data/survey.json`, medidos nas partidas
+públicas do modo (OpenDota, sem chave). `teams.json` não guarda mais esses números, e os `partners` e `presets`
+da pesquisa (passo 4) são ignorados na junção.
+1. `npm run survey -- --dry` baixa os últimos 7 dias inteiros (uns 2 minutos; os dias ficam em `.cache/survey/`)
+   e mostra a força dos 31, os melhores times e a **conferência dos conselhos da Composição** (vitória por
+   quantidade de cada papel no time). Sem `--dry`, grava `data/survey.json`.
+2. Logo depois de um patch, espere uns dias: a conta mistura partidas de antes e de depois.
+3. Todos os níveis entram juntos (o jogo não informa o nível) e nada é ajustado pela medalha do jogador: herói
+   grátis, que iniciante joga, aparece mais fraco do que é. Por isso **o levantamento não reescreve vereditos**
+   (`heroes.json` `rating`, `teams.json` `rule`): número que contraria um conselho vai para o Costa, caso a caso.
+4. `npm test` e olhar a aba Composição e a linha de números embaixo do nome do herói.
 
 ## 5. Traduções (en, es, ru)
 Os textos dos dados (dicas, notas dos heróis, chefes, composição, Troca Estranha) têm tradução em

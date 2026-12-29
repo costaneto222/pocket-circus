@@ -86,6 +86,10 @@ switches mode and closes the app.
   the top on its own once it is built.
 - **Item or souvenir search**.
 - **New run** resets only the current hero, with 10 seconds to **Undo**.
+- **Baby Roshan list**: the challenge asks you to defeat Cogliacci on Puppet King or higher with every hero, and
+  the game does not tell the app which ones you have done, so you tick them yourself. With the hero grid open,
+  **Tick** turns each tap into a mark, the counter shows how many of the 31 are done and the filter hides the
+  ticked ones, so you see who is left while you pick. The button next to **New run** ticks the hero you are playing.
 
 **Full mode** (a large window to study between matches): current run, team composition, between-runs upgrades
 (how the upgrade tree should look for your hero and the points you have) and bosses. On the **Team** tab, mark
@@ -96,6 +100,11 @@ and no boss killer, it warns that the run usually dies at Cogliacci. The **Bosse
 boss, the step-by-step plan for Cogliacci and the **Run tips** (team, gold and shop, items, during the run, bonus
 rounds). In **Build items**, right under the buy line, the **Build on midwaymadness.org** button opens the site's Run
 Advisor in your browser: pick your hero there and, if you like, use the site's own floating window.
+
+Under the hero's name, the full mode shows **its numbers in public runs**: win rate, how many points the hero adds
+to (or takes off) the team's win chance, its place among the 31 and the partners it wins most with. The **Team**
+tab lists the **teams that won the most** and has the Baby Roshan list too. All difficulties are counted together
+(the game does not tell each run's difficulty), and the app shows the dates and how many runs were counted.
 
 Drag the window by the red bar at the top and resize it from the edges. The gear opens the options: background
 opacity, click-through, focus, auto-fill, recording what the game sends, language, help and a link to support the
@@ -208,6 +217,9 @@ Builds and tips are based on public statistics and guides from
 [midwaymadness.org](https://midwaymadness.org/heroes), checked against the game files on December 16, 2026. The
 run tips come from [yuhdoto's 9-tips video](https://www.youtube.com/watch?v=-OPXmsXD-No), in our own words, checked against the game files on December 21,
 2026.
+The win numbers (hero strength, partners and the teams that won the most) come from our own count of public
+Midway of Madness runs through [OpenDota](https://www.opendota.com): totals per team only, nothing that identifies
+a player or a match (`npm run survey`).
 Inter and Rye fonts under the SIL Open Font License.
 
 Code under the [MIT license](LICENSE). Pocket Circus is a fan-made tool, not affiliated with or endorsed by Valve.

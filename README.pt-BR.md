@@ -87,6 +87,10 @@ esconde, troca o modo e fecha o app.
   topo sozinho quando fica pronto.
 - **Buscar item ou lembrança** (aceita nome em português ou inglês, sem acento).
 - **Nova run** zera só o herói atual, com 10 segundos para **Desfazer**.
+- **Lista do Bebê Roshan**: o desafio pede vencer o Cogliacci no Rei Boneco ou acima com todos os heróis, e o
+  jogo não conta para o app quais você já fez; por isso você marca. Com a grade de heróis aberta, **Marcar** faz
+  cada toque virar uma marca, o contador mostra quantos dos 31 já foram e o filtro esconde os marcados, para você
+  ver quem falta na hora de escolher. O botão ao lado de **Nova run** marca o herói que você está jogando.
 
 **Modo completo** (janela grande, para estudar entre partidas): run atual, composição, Troca Estranha
 (como a árvore de melhorias deve ficar para o seu herói e os pontos que você tem) e chefes. Na **Composição**,
@@ -97,6 +101,11 @@ quatro heróis e nenhum matador de chefe, o app avisa que a run costuma morrer n
 cola de cada chefe, o plano do Cogliacci passo a passo e as **Dicas da run** (time, ouro e loja, itens, durante a
 run, rodadas bônus). Em **Itens da build**, logo abaixo da linha de compra, o botão **Build no midwaymadness.org** abre
 no navegador o Guia em Partida do site: lá você escolhe o herói e, se quiser, usa a janela flutuante do próprio site.
+
+Embaixo do nome do herói, o modo completo mostra **os números dele nas partidas públicas**: taxa de vitória, quantos
+pontos o herói soma (ou tira) da chance do time, a posição entre os 31 e os parceiros com que mais ganha. A aba
+**Composição** traz os **times que mais venceram** e também a lista do Bebê Roshan. Todos os níveis de dificuldade
+entram juntos (o jogo não diz o nível de cada partida), e o app mostra as datas e quantas partidas entraram na conta.
 
 Arraste a janela pela barra vermelha do topo e redimensione pelas bordas. A engrenagem abre as opções:
 opacidade do fundo, clique atravessa, foco, preencher sozinho, gravação do que o jogo envia, idioma, ajuda e um link
@@ -207,7 +216,11 @@ Builds e dicas se baseiam em estatísticas e guias públicos do
 [dotacounterpick.com](https://dotacounterpick.com/midway-of-madness) e do
 [midwaymadness.org](https://midwaymadness.org/heroes), conferidos com os arquivos do jogo em 16 de dezembro de
 2026. As dicas da run vêm do [vídeo de 9 dicas do yuhdoto](https://www.youtube.com/watch?v=-OPXmsXD-No), em palavras nossas, conferidas com os arquivos do
-jogo em 21 de dezembro de 2026. Fontes Inter e Rye sob a SIL Open Font License.
+jogo em 21 de dezembro de 2026.
+Os números de vitória (força de cada herói, parceiros e times que mais venceram) vêm do nosso próprio levantamento
+das partidas públicas do Circo da Loucura pelo [OpenDota](https://www.opendota.com): só somas por time, nada que
+identifique jogador ou partida (`npm run survey`).
+Fontes Inter e Rye sob a SIL Open Font License.
 
 Código sob a [licença MIT](LICENSE). O Pocket Circus é uma ferramenta feita por fã, sem vínculo com a Valve nem
 endossada por ela. Dota 2 é marca registrada da Valve Corporation. Os ícones de itens e lembranças em

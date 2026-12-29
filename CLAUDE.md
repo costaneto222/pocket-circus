@@ -46,6 +46,16 @@ outro programa.
   28/12/2026; a janela flutuante é a do próprio site). Endereço fixo por língua, sem herói: o site ainda não lê
   herói nem lembrança do endereço (`heroGameName` e `icons.json` `relics` ficam conferidos para quando ler). Nada do
   site entra nos dados.
+- 0.15.0 (pedidos do Costa em 28/12/2026): **números de vitória do nosso próprio levantamento** e a **lista do
+  Bebê Roshan**. `npm run survey` (fora do app, à mão) soma por time as partidas públicas do modo pelo OpenDota e
+  grava `data/survey.json`: força de cada herói, parceiros e os times que mais venceram, com datas e total de
+  partidas. O app só lê esse arquivo embutido (não vai à internet). **Todos os níveis entram juntos**: o jogo e o
+  OpenDota não dizem o nível da partida, e a tela avisa. Os vereditos escritos (`heroes.json` `rating`, do
+  dotacounterpick) e a regra do time (`teams.json` `rule`) **não mudam por causa do levantamento sem o Costa
+  decidir caso a caso**. Lista do Bebê Roshan: `state.roshan` (heróis vencidos no Rei Boneco ou acima, marcados à
+  mão; o jogo não envia o nível), com contador, modo "Marcar" e filtro "Só os que faltam" na grade de heróis e na
+  Composição, e um botão do herói atual ao lado de "Nova run". O levantamento **não vai para a página do projeto**
+  por enquanto (decisão do Costa).
 - Aviso de versão nova **sem internet** (`src/shared/update.ts`): o app guarda o dia da montagem
   (`scripts/build.mjs`, `CIRCO_BUILT_ON`); a partir de 4 dias, o modo completo mostra uma barra na base com "Ver
   versões" e "Depois" (volta 4 dias depois; o Costa pediu de 3 a 5). "Procurar versão nova" fica na bandeja (na
@@ -76,8 +86,8 @@ outro programa.
   `heroBuild` (`src/shared/data.ts`) junta as duas; tudo no motor recebe a build (`state.build`). A mesma
   lembrança tem o mesmo id nas duas (a linha "pule estas" diferente vira `skip-solo`). Pesquisa e junção:
   `npm run heroes -- solo <pasta>` (passo 4b da skill `dota-patch-update`, `solo-research.md`).
-- Dicas de dano: `tips.json` `damage` (`boss` e `aoe` por herói) e, em `teams.json`, papéis e força (`strength`,
-  o número do dotacounterpick). `damageAdvice`, `damageGaps` e `teamCovers` em `engine.ts`. Pesquisa e junção:
+- Dicas de dano: `tips.json` `damage` (`boss` e `aoe` por herói) e, em `teams.json`, os papéis. A força que ordena
+  "Quem cobre" vem de `data/survey.json`. `damageAdvice`, `damageGaps` e `teamCovers` em `engine.ts`. Pesquisa e junção:
   `npm run heroes -- damage <pasta>` (passo 4d da skill, `damage-research.md`).
   `recipes.json` segue o jogo onde o modo difere do painel original (Broquel e Anel de Basílio sem receita).
 - Planejador da Troca Estranha (aba do modo completo): `treePlan` em `engine.ts` segue a ordem de compra de
@@ -99,6 +109,13 @@ outro programa.
   (`scripts/mode/kv3.mjs` + `tree.mjs`). Os ícones saem das texturas do jogo (`scripts/mode/vtex.mjs` +
   `icons.mjs`) para `assets/items/*.png`: arte da Valve, fora da licença MIT (`assets/items/NOTICE.md`); o app
   só mostra os PNGs embutidos. Patch novo: skill `dota-patch-update`.
+- `scripts/survey.mjs` + `scripts/lib/survey.mjs` (contas puras, com teste): `npm run survey [-- --days N] [-- --dry]`
+  baixa do OpenDota as partidas públicas do modo **já somadas por time** (nada de jogador nem de partida), tira
+  time incompleto e time de robô (repetido 200+ vezes no dia com menos de 5% de vitória), calcula a força por
+  regressão (quanto o herói muda a chance do time ao lado de três heróis médios) e grava `data/survey.json`.
+  Guarda os dias baixados em `.cache/survey/`. No fim imprime a conferência dos conselhos da Composição com os
+  números. `teams.json` não guarda mais parceiros, força nem composições: uma junção da pesquisa não apaga o
+  levantamento.
 - `scripts/hero-data.mjs`: `npm run heroes -- ref | merge | solo | damage <pasta>`, o material e a junção da pesquisa
   das builds (roteiro e instruções dos ajudantes na skill `dota-patch-update`, `hero-research.md`,
   `solo-research.md` e `damage-research.md`).
@@ -130,6 +147,8 @@ outro programa.
   `package.json`, escreva `docs/release-notes/<versão>.md` e empurre a tag `v<versão>`; o
   `.github/workflows/release.yml` monta, gera `SHA256SUMS.txt`, a atestação de origem e publica o release.
 - `npm run gsi -- status`: mostra se a integração com o Dota está instalada e quantas sessões foram gravadas.
+- `npm run survey`: refaz `data/survey.json` com os últimos 7 dias inteiros de partidas públicas (OpenDota, sem
+  chave; leva uns 2 minutos). Só roda à mão; depois, `npm test` e olhar a aba Composição.
 - `npm run stats`: guarda por dia os números do GitHub (downloads, estrelas, visitas) **fora do repositório**, em
   `Documentos\Pocket Circus stats`, e mostra um resumo. Só roda à mão; nada identifica quem baixou ou visitou.
 - `npm run mode -- check`: compara nomes, receitas, habilidades, lembranças e chefes com os arquivos do modo e

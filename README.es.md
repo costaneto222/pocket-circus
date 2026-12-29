@@ -89,6 +89,10 @@ muestra, oculta, cambia de modo y cierra la app.
   El objeto fijado sale solo de arriba de la lista cuando está listo.
 - **Búsqueda de objetos o recuerdos**.
 - **Nueva partida** reinicia solo el héroe actual, con 10 segundos para **Deshacer**.
+- **Lista del Roshan Bebé**: el desafío pide vencer a Cogliacci en Rey de las Marionetas o superior con todos
+  los héroes, y el juego no le cuenta a la app cuáles ya hiciste; por eso los marcas tú. Con la cuadrícula de héroes
+  abierta, **Marcar** convierte cada toque en una marca, el contador muestra cuántos de los 31 ya están y el filtro
+  oculta los marcados, para ver quién falta al elegir. El botón junto a **Nueva partida** marca el héroe que estás jugando.
 
 **Modo completo** (una ventana grande para estudiar entre partidas): partida actual, composición del equipo, mejoras
 entre partidas (cómo debería quedar el árbol de mejoras para tu héroe y los puntos que tienes) y jefes. En
@@ -101,6 +105,12 @@ paso y los **Consejos para la partida** (equipo, oro y tienda, objetos, durante 
 **Objetos de la build**, justo debajo de la línea de compra, el botón **Build en midwaymadness.org** abre en el
 navegador el asistente de partida del sitio: ahí eliges tu héroe y, si quieres, usas la ventana flotante del propio
 sitio.
+
+Debajo del nombre del héroe, el modo completo muestra **sus números en partidas públicas**: tasa de victorias, cuántos
+puntos suma (o quita) el héroe a la probabilidad de ganar del equipo, su puesto entre los 31 y los compañeros con los
+que más gana. La pestaña **Composición** trae los **equipos que más ganaron** y también la lista del Roshan Bebé.
+Todas las dificultades se cuentan juntas (el juego no dice la dificultad de cada partida), y la app muestra las fechas
+y cuántas partidas se contaron.
 
 Arrastra la ventana por la barra roja de arriba y cambia su tamaño desde los bordes. El engranaje abre las opciones:
 opacidad del fondo, dejar pasar los clics, foco, autocompletado, grabar lo que envía el juego, idioma, ayuda y un
@@ -219,7 +229,11 @@ Las builds y los consejos se basan en estadísticas y guías públicas de
 [dotacounterpick.com](https://dotacounterpick.com/midway-of-madness) y
 [midwaymadness.org](https://midwaymadness.org/heroes), verificados con los archivos del juego el 16 de diciembre de
 2026. Los consejos para la partida vienen del [video de 9 consejos de yuhdoto](https://www.youtube.com/watch?v=-OPXmsXD-No), con nuestras palabras,
-verificados con los archivos del juego el 21 de diciembre de 2026. Fuentes Inter y Rye bajo la SIL Open Font License.
+verificados con los archivos del juego el 21 de diciembre de 2026.
+Los números de victorias (fuerza de cada héroe, compañeros y equipos que más ganaron) vienen de nuestro propio
+conteo de partidas públicas de la Calle de la Locura a través de [OpenDota](https://www.opendota.com): solo sumas por
+equipo, nada que identifique a un jugador o una partida (`npm run survey`).
+Fuentes Inter y Rye bajo la SIL Open Font License.
 
 Código bajo la [licencia MIT](LICENSE). Pocket Circus es una herramienta hecha por fans, no está afiliada a Valve ni
 cuenta con su respaldo. Dota 2 es una marca registrada de Valve Corporation. Los iconos de objetos y recuerdos en
