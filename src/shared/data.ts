@@ -11,6 +11,7 @@ import skills from '../../data/skills.json';
 import acts from '../../data/acts.json';
 import tree from '../../data/tree.json';
 import icons from '../../data/icons.json';
+import survey from '../../data/survey.json';
 import type {
   ActsFile,
   BossesFile,
@@ -27,6 +28,7 @@ import type {
   SkillsFile,
   Souvenir,
   Stage,
+  SurveyFile,
   TeamsFile,
   TipEntry,
   TipsFile,
@@ -51,7 +53,17 @@ export const DATA = {
   tree: tree as TreeFile,
   /** Ícones dos itens e das lembranças (gerados dos arquivos do jogo por `npm run mode -- write`). */
   icons: icons as IconsFile,
+  /** Levantamento próprio das partidas públicas (gerado por `npm run survey`): força, parceiros e times. */
+  survey: survey as SurveyFile,
 };
+
+/** Posição do herói pela força no levantamento (1 = o mais forte); 0 se o herói não está nele. */
+export function surveyRank(heroId: string): number {
+  const heroes = DATA.survey.heroes;
+  const mine = heroes[heroId];
+  if (!mine) return 0;
+  return 1 + Object.values(heroes).filter((h) => h.strength > mine.strength).length;
+}
 
 /** Momentos da run (o texto de cada um está nos textos da tela, em `stages`). */
 export const STAGES: readonly Stage[] = [1, 2, 3, 4];

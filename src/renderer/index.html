@@ -78,6 +78,7 @@
       <div class="seg builds" id="builds" role="group" data-t-aria="build.aria"></div>
       <p class="build-note" id="build-note"></p>
       <div class="seg" id="stages" role="group" data-t-aria="pick.stagesAria"></div>
+      <div class="rosh" id="rosh-pick" hidden></div>
       <div class="hero-grid" id="heroes" role="group" data-t-aria="pick.heroesAria" hidden></div>
       <p class="stage-note" id="stage-note" hidden></p>
     </section>
@@ -89,10 +90,14 @@
         <section class="sec s-head">
           <div class="row">
             <h2 id="run-title"></h2>
-            <button class="btn ghost" type="button" data-act="reset" data-t="run.reset"></button>
+            <span class="head-btns">
+              <button class="btn ghost rosh-me" type="button" id="rosh-me" data-act="rosh-me" aria-pressed="false"></button>
+              <button class="btn ghost" type="button" data-act="reset" data-t="run.reset"></button>
+            </span>
           </div>
           <p class="mut" id="rating"></p>
           <p class="mut" id="partners" hidden></p>
+          <p class="mut" id="survey" hidden></p>
         </section>
 
         <section class="sec s-near">
@@ -157,11 +162,13 @@
       <p class="mut" id="team-solo"></p>
       <div class="team-me" id="team-me"></div>
       <div class="slots" id="slots"></div>
+      <div class="rosh" id="rosh-pool"></div>
       <div class="pool" id="pool" role="group" data-t-aria="team.poolAria"></div>
       <p class="mut" id="team-hint" data-t="team.full" hidden></p>
       <div class="checks" id="checks"></div>
       <p class="warn" id="team-noboss" hidden></p>
       <h3 data-t="team.presets"></h3>
+      <p class="mut" id="team-survey"></p>
       <div class="presets" id="presets"></div>
       <p class="mut" id="team-note"></p>
     </div>

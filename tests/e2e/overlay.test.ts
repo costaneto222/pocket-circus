@@ -605,6 +605,107 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     assert.deepEqual(run.errors, []);
   });
 
+  test('Bebê Roshan: marcar à mão, contador e "só os que faltam" na grade e na Composição; números do levantamento', async () => {
+    const page = run.page;
+    const heroBefore = (await view(page)).hero!;
+    const bar = (where: string) =>
+      page.evaluate((id) => {
+        const el = document.getElementById(id)!;
+        return {
+          shown: !el.hidden && getComputedStyle(el).display !== 'none',
+          count: el.querySelector('.rosh-n')?.textContent ?? '',
+          marking: el.querySelector('[data-act="rosh-mark"]')?.getAttribute('aria-pressed'),
+          left: el.querySelector('[data-act="rosh-left"]')?.getAttribute('aria-pressed'),
+          hint: el.querySelector('.rosh-hint')?.textContent ?? '',
+        };
+      }, where);
+    const done = (list: string): Promise<string[]> =>
+      page.$$eval(`${list} .done`, (els) => els.map((e) => (e as HTMLElement).dataset.id ?? '').sort());
+
+    // Na grade "Trocar herói": a barra só aparece com a grade aberta.
+    assert.equal((await bar('rosh-pick')).shown, false);
+    await page.click('#hero-btn');
+    assert.deepEqual(await bar('rosh-pick'), { shown: true, count: 'Bebê Roshan: 0 de 31', marking: 'false', left: 'false', hint: '' });
+    const axeText = await page.textContent('#heroes [data-id="axe"]');
+    await page.click('#rosh-pick [data-act="rosh-mark"]');
+    assert.match((await bar('rosh-pick')).hint, /já venceu no Rei Boneco ou acima/);
+    // Com "Marcar" ligado, tocar num herói marca: não troca de herói nem fecha a grade.
+    await page.click('#heroes [data-id="axe"]');
+    await page.click('#heroes [data-id="lc"]');
+    assert.equal(await page.isVisible('#heroes'), true);
+    assert.equal((await view(page)).hero, heroBefore);
+    assert.equal((await bar('rosh-pick')).count, 'Bebê Roshan: 2 de 31');
+    assert.deepEqual(await done('#heroes'), ['axe', 'lc']);
+    assert.equal(await page.textContent('#heroes [data-id="axe"]'), axeText, 'a marca é só desenho: o nome não muda');
+    assert.match((await page.getAttribute('#heroes [data-id="axe"]', 'title')) ?? '', /Bebê Roshan feito$/);
+    await page.click('#heroes [data-id="axe"]');
+    assert.equal((await bar('rosh-pick')).count, 'Bebê Roshan: 1 de 31', 'tocar de novo desmarca');
+    await page.click('#heroes [data-id="axe"]');
+    // "Só os que faltam" esconde os marcados; com "Marcar" desligado, tocar volta a trocar de herói.
+    await page.click('#rosh-pick [data-act="rosh-left"]');
+    assert.equal(await page.$$eval('#heroes [data-act="hero"]', (els) => els.length), 29);
+    assert.deepEqual(await done('#heroes'), []);
+    await page.click('#rosh-pick [data-act="rosh-mark"]');
+    await page.click('#heroes [data-id="sniper"]');
+    assert.equal(await page.isVisible('#heroes'), false);
+    assert.equal((await view(page)).hero, 'sniper');
+    // O herói atual tem a marca dele ao lado de "Nova run" (vale também com o herói vindo do jogo).
+    assert.equal(await page.textContent('#rosh-me'), 'Bebê Roshan: marcar Sniper');
+    await page.click('#rosh-me');
+    assert.equal(await page.textContent('#rosh-me'), '✓ Sniper feito no Bebê Roshan');
+    assert.equal(await page.getAttribute('#rosh-me', 'aria-pressed'), 'true');
+    await page.click('#rosh-me');
+    assert.equal(await page.getAttribute('#rosh-me', 'aria-pressed'), 'false');
+
+    // No modo completo: a mesma lista na Composição, com os números do levantamento.
+    await page.click('#b-mode');
+    await page.waitForFunction(() => document.getElementById('app')!.dataset.mode === 'full');
+    assert.match((await page.textContent('#partners')) ?? '', /^Ganha mais com .+ \(\d+,\d%\), .+ \(\d+,\d%\) e .+ \(\d+,\d%\)\.$/);
+    assert.match((await page.textContent('#survey')) ?? '', /^Em [\d.]+ partidas públicas de .+ a .+, todos os níveis juntos: \d+,\d% de vitória\. O herói (soma|tira) \d+,\d pontos (à|da) chance do time \(\d+º de 31\)\.$/);
+    assert.ok((await page.$$eval('#foot [data-act="source"]', (els) => els.map((e) => e.textContent))).includes('OpenDota'), 'a fonte dos números está no rodapé');
+    await page.click('#tabs [data-id="time"]');
+    const pool = await bar('rosh-pool');
+    assert.deepEqual({ count: pool.count, left: pool.left, marking: pool.marking }, { count: 'Bebê Roshan: 2 de 31', left: 'true', marking: 'false' });
+    const slotIds = (): Promise<string[]> => page.$$eval('#pool .poolb[aria-pressed=true]', (els) => els.map((e) => (e as HTMLElement).dataset.id ?? '').sort());
+    const teamBefore = await slotIds();
+    // Com o filtro ligado, herói marcado só continua na lista se estiver no time.
+    for (const id of ['axe', 'lc']) assert.equal(await page.locator(`#pool [data-id="${id}"]`).count(), teamBefore.includes(id) ? 1 : 0, id);
+    await page.click('#rosh-pool [data-act="rosh-left"]');
+    assert.equal(await page.$$eval('#pool .poolb', (els) => els.length), 31);
+    assert.deepEqual(await done('#pool'), ['axe', 'lc']);
+    // "Marcar" na Composição: o toque marca e não mexe no time.
+    await page.click('#rosh-pool [data-act="rosh-mark"]');
+    await page.click('#pool [data-id="cm"]');
+    assert.deepEqual(await done('#pool'), ['axe', 'cm', 'lc']);
+    assert.deepEqual(await slotIds(), teamBefore);
+    await page.click('#pool [data-id="cm"]');
+    await page.click('#rosh-pool [data-act="rosh-mark"]');
+    assert.equal((await bar('rosh-pool')).count, 'Bebê Roshan: 2 de 31');
+
+    // Times que mais venceram: nomes e números montados do levantamento; "Usar" põe os quatro no time.
+    assert.equal(await page.textContent('#v-time h3'), 'Times que mais venceram');
+    assert.match((await page.textContent('#team-survey')) ?? '', /^Números de vitória: [\d.]+ partidas públicas de .+, pelo OpenDota, com todos os níveis de dificuldade juntos .+ No Rei Boneco a ordem pode mudar\.$/);
+    const presets = await page.$$eval('#presets .pre', (els) => els.map((e) => ({ name: e.querySelector('b')?.textContent ?? '', note: e.querySelector('.mut')?.textContent ?? '' })));
+    assert.ok(presets.length >= 3 && presets.length <= 6, JSON.stringify(presets));
+    for (const p of presets) {
+      assert.equal(p.name.split(' + ').length, 4, p.name);
+      assert.match(p.note, /^\d+,\d% de vitória em [\d.]+ partidas$/);
+    }
+    await page.click('#presets [data-act="preset"]');
+    const used = await page.$$eval('#slots [data-act="team-remove"] b', (els) => els.map((e) => e.textContent ?? ''));
+    assert.deepEqual(used, presets[0]!.name.split(' + '));
+    // Devolve o time, o herói e o modo de antes, para os testes seguintes; as duas marcas ficam (o teste de reabrir confere).
+    while ((await page.$$eval('#slots [data-act="team-remove"]', (els) => els.length)) > 0) await page.click('#slots [data-act="team-remove"]');
+    for (const id of teamBefore) await page.click(`#pool [data-id="${id}"]`);
+    assert.deepEqual(await slotIds(), teamBefore);
+    await page.click('#tabs [data-id="run"]');
+    await page.click('#b-mode');
+    await page.waitForFunction(() => document.getElementById('app')!.dataset.mode === 'compact');
+    await pickHero(page, heroBefore);
+    assert.equal((await view(page)).hero, heroBefore);
+    assert.deepEqual(run.errors, []);
+  });
+
   test('a opacidade fica entre 30% e 100% e muda só o fundo', async () => {
     const page = run.page;
     await page.evaluate(() => window.circo.setOpacity(0.01));
@@ -664,9 +765,11 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     const saved = JSON.parse(readFileSync(join(dir, 'state.json'), 'utf8')) as {
       hero: string;
       build: string;
+      roshan: string[];
       runs: Record<string, { gold: number; stage: number; inv: Record<string, number>; have: Record<string, boolean>; pins?: string[] }>;
     };
     assert.equal(saved.hero, 'gyro');
+    assert.deepEqual(saved.roshan, ['lc', 'axe'], 'a lista do Bebê Roshan fica gravada, na ordem dos heróis do app');
     assert.equal(saved.build, 'team', 'a build escolhida fica gravada');
     assert.deepEqual({ gold: saved.runs.gyro?.gold, stage: saved.runs.gyro?.stage }, { gold: 2750, stage: 3 });
     assert.equal(saved.runs.lc?.gold, 1234);
@@ -688,6 +791,10 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     );
     assert.deepEqual((await windowInfo(run.app)).bounds, boundsBefore);
     assert.equal(await run.page.getAttribute('#builds [aria-pressed="true"]', 'data-id'), 'team', 'reabre na build escolhida');
+    await run.page.click('#hero-btn');
+    assert.equal(await run.page.textContent('#rosh-pick .rosh-n'), 'Bebê Roshan: 2 de 31', 'as marcas voltam ao reabrir');
+    assert.equal(await run.page.getAttribute('#rosh-pick [data-act="rosh-left"]', 'aria-pressed'), 'false', 'o filtro não fica ligado de uma vez para a outra');
+    await run.page.keyboard.press('Escape');
     await run.page.click('#builds [data-id="solo"]');
     await pickHero(run.page, 'lc');
     assert.equal((await view(run.page)).bag.length, 1);

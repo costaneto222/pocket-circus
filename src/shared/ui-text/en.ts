@@ -104,6 +104,9 @@ export const en: UiText = {
     title: (hero: string) => `Your ${hero} run`,
     reset: 'New run',
     partners: (names: string) => `Does better with ${names}.`,
+    partner: (name: string, rate: string) => `${name} (${rate}%)`,
+    survey: (p: { runs: string; from: string; to: string; rate: string; points: string; up: boolean; rank: number; total: number }) =>
+      `In ${p.runs} public runs from ${p.from} to ${p.to}, all difficulties together: ${p.rate}% wins. The hero ${p.up ? 'adds' : 'takes'} ${p.points} points ${p.up ? 'to' : 'off'} the team's win chance (${ordinal(p.rank)} of ${p.total}).`,
     siteBuild: 'Build on midwaymadness.org ↗',
     siteBuildTitle: "Opens the site's Run Advisor in your browser. Pick your hero there and use its floating window.",
   },
@@ -205,7 +208,10 @@ export const en: UiText = {
     title: 'Build a team of four',
     poolAria: 'Available heroes',
     full: 'Team full. To swap, click a hero in the team to remove them.',
-    presets: 'Tested team comps',
+    presets: 'Teams that won the most',
+    presetNote: (rate: string, runs: string) => `${rate}% wins in ${runs} runs`,
+    survey: (p: { runs: string; from: string; to: string; source: string; level: string }) =>
+      `Win numbers: ${p.runs} public runs from ${p.from} to ${p.to}, from ${p.source}, with all difficulties together (the game does not tell each run's difficulty). On ${p.level} the order may change.`,
     slot: (n: number) => `Slot ${n}`,
     remove: (name: string) => `Remove ${name} from the team`,
     use: 'Use',
@@ -215,6 +221,22 @@ export const en: UiText = {
     addMe: (hero: string) => `Add ${hero} to the team`,
     meMissing: (hero: string) => `${hero} is not on the team: the damage tips cannot tell what is missing.`,
     meIn: 'The damage tips in What to do now follow what this team is missing.',
+  },
+
+  roshan: {
+    count: (done: number, total: number) => `Baby Roshan: ${done} of ${total}`,
+    help: (level: string) =>
+      `The Baby Roshan challenge asks you to defeat Cogliacci on ${level} or higher with every hero. The game does not tell the app: tick them yourself.`,
+    mark: 'Tick',
+    marking: (level: string) => `Click each hero you have already won with on ${level} or higher. Click again to untick.`,
+    left: 'Only the ones left',
+    leftShort: 'Left',
+    leftTitle: 'Hides the heroes you have ticked.',
+    done: 'Baby Roshan done',
+    none: 'None left: every hero is ticked.',
+    me: (hero: string) => `Baby Roshan: tick ${hero}`,
+    meDone: (hero: string) => `✓ ${hero} done for Baby Roshan`,
+    meTitle: (hero: string, level: string) => `Tick it when you defeat Cogliacci with ${hero} on ${level} or higher. Click again to untick.`,
   },
 
   roles: { tank: 'Tank', aoe: 'Area', boss: 'Boss', heal: 'Heal' },

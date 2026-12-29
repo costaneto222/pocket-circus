@@ -381,7 +381,7 @@ test('composição: quem cobre o que falta vem do mais forte para o mais fraco, 
   assert.ok(covers.length >= 3);
   assert.ok(!covers.includes('lc'), 'quem já está no time não aparece');
   for (const id of covers) assert.ok(DATA.teams.heroes[id]!.roles.includes('boss'), `${id} cobre chefe`);
-  const strength = covers.map((id) => DATA.teams.heroes[id]!.strength ?? 0);
+  const strength = covers.map((id) => DATA.survey.heroes[id]!.strength);
   assert.deepEqual(strength, [...strength].sort((a, b) => b - a), 'do mais forte para o mais fraco');
   assert.equal(teamCovers([], 'aoe').length, 5, 'até 5 por papel');
 });

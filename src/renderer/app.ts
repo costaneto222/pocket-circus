@@ -1,5 +1,5 @@
 /** Tela do overlay: modo compacto e modo completo sobre o mesmo estado. */
-import { allSouvenirs, BUILDS, DATA, heroBuild, isBuildKind, STAGES, fmt as formatNumber, pt } from '../shared/data';
+import { allSouvenirs, BUILDS, DATA, heroBuild, isBuildKind, STAGES, fmt as formatNumber, pt, surveyRank } from '../shared/data';
 import type { Build } from '../shared/data';
 import {
   addItem,
@@ -26,7 +26,7 @@ import type { ItemRow, TipOut, TreeNode } from '../shared/engine';
 import { applyDataLang, gameName, gameText, ptText } from '../shared/data-i18n';
 import { ActTracker, inventoryOf, nextSkill } from '../shared/game';
 import { isLangChoice, LANG_NAMES, LANGS, pickLang, type Lang, type LangChoice } from '../shared/i18n';
-import { currentRun, emptyRun, LIMITS } from '../shared/state';
+import { currentRun, emptyRun, LIMITS, toggleRoshan } from '../shared/state';
 import { uiText, type UiText } from '../shared/ui-text';
 import type {
   AppState,
@@ -99,6 +99,10 @@ let cardsSeen = 0;
 let tipsExpanded = false;
 /** A grade "Trocar herói" está aberta. */
 let heroMenu = false;
+/** Lista do Bebê Roshan: com o modo de marcar ligado, tocar num herói marca ou desmarca (não troca nem põe no time). */
+let roshMarking = false;
+/** Lista do Bebê Roshan: mostrar só os heróis que ainda faltam. */
+let roshLeft = false;
 /** As opções de idioma estão abertas no menu. */
 let langOpen = false;
 const foldOpen: Record<string, boolean> = {};
@@ -187,6 +191,31 @@ function roleMarks(roles: string[], gaps: Set<string>): Child[] {
   return roles.flatMap((role, i) => [i ? ' · ' : null, h('span', { class: gaps.has(role) ? 'gap' : null }, roleShort(role))]);
 }
 
+/** Número com uma casa depois da vírgula (taxas de vitória e força do levantamento). */
+const fmt1 = (n: number): string => n.toLocaleString(numberLocale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+/** Taxa de vitória em pontos percentuais, com uma casa. */
+const winRate = (x: { runs: number; wins: number }): string => fmt1(x.runs ? (x.wins / x.runs) * 100 : 0);
+
+/** O nível Rei Boneco como o jogo escreve na língua dos nomes do jogo. */
+const puppetKing = (): string => gameName.term('difficultyPuppetKing', 'Rei Boneco');
+const roshanDone = (id: string): boolean => state.roshan.includes(id);
+
+/**
+ * Barra da lista do Bebê Roshan (em cima da grade de heróis e da lista da Composição): quantos já foram,
+ * o modo de marcar e o filtro "só os que faltam". O jogo não envia o nível da partida: a marca é à mão.
+ */
+function roshBar(shown: number, short = false): HTMLElement[] {
+  const level = puppetKing();
+  const parts: (HTMLElement | null)[] = [
+    h('span', { class: 'rosh-n', title: t.roshan.help(level) }, t.roshan.count(state.roshan.length, DATA.heroes.order.length)),
+    h('button', { type: 'button', class: 'btn ghost', 'data-act': 'rosh-mark', 'aria-pressed': String(roshMarking), title: t.roshan.marking(level) }, t.roshan.mark),
+    h('button', { type: 'button', class: 'btn ghost', 'data-act': 'rosh-left', 'aria-pressed': String(roshLeft), title: t.roshan.leftTitle }, short ? t.roshan.leftShort : t.roshan.left),
+    roshMarking ? h('p', { class: 'rosh-hint' }, t.roshan.marking(level)) : null,
+    roshLeft && shown === 0 ? h('p', { class: 'rosh-hint' }, t.roshan.none) : null,
+  ];
+  return parts.filter((el): el is HTMLElement => el !== null);
+}
+
 function renderPick(): void {
   const compact = ui.mode === 'compact';
   // Com o jogo mandando o herói, trocar à mão não vale: o próximo pacote trocaria de volta.
@@ -205,30 +234,41 @@ function renderPick(): void {
   btn.title = locked ? t.pick.heroFromGameTitle(d.name) : t.pick.heroTitle(d.name);
   const grid = $('heroes');
   grid.hidden = !heroMenu;
+  grid.classList.toggle('marking', roshMarking);
+  const left = (id: string): boolean => !roshLeft || !roshanDone(id);
+  const bar = $('rosh-pick');
+  bar.hidden = !heroMenu;
+  // No modo compacto a barra cabe numa linha com o nome curto do filtro.
+  bar.replaceChildren(...roshBar(DATA.heroes.order.filter(left).length, compact));
   // Papéis que o resto do time marcado não cobre (só com o seu herói no time): ficam em dourado na grade.
   const rest = state.team.includes(state.hero) ? state.team.filter((id) => id !== state.hero) : [];
   const gaps = new Set(rest.length ? teamChecks(rest).filter((c) => !c.ok).map((c) => c.role) : []);
   grid.replaceChildren(
-    ...heroGroups().flatMap((g) => [
+    ...heroGroups().flatMap((g) => {
+      const ids = g.ids.filter(left);
+      if (!ids.length) return [];
+      return [
       h('p', { class: 'hg' }, g.label === FREE_UNLOCK ? t.pick.free : t.pick.unlock(g.label)),
-      ...g.ids.map((id) => {
+      ...ids.map((id) => {
         const hd = DATA.heroes.heroes[id] as HeroData;
         const roles = DATA.teams.heroes[id]?.roles ?? [];
+        const done = roshanDone(id);
         return h(
           'button',
           {
             type: 'button',
-            class: 'heroc',
+            class: done ? 'heroc done' : 'heroc',
             'data-act': 'hero',
             'data-id': id,
             'aria-pressed': String(id === state.hero),
-            title: [hd.name, ...roles.map((role) => DATA.teams.roles[role] ?? role)].join(' · '),
+            title: [hd.name, ...roles.map((role) => DATA.teams.roles[role] ?? role), done ? t.roshan.done : null].filter(Boolean).join(' · '),
           },
           compact ? hd.short : hd.name,
           roles.length ? h('small', { class: 'rl' }, ...roleMarks(roles, gaps)) : null,
         );
       }),
-    ]),
+      ];
+    }),
   );
   const b = build();
   $('builds').replaceChildren(
@@ -609,10 +649,33 @@ function renderInfo(): void {
   const who = hero();
   $('run-title').textContent = t.run.title(who.name);
   $('rating').textContent = who.rating;
-  const partners = (DATA.teams.heroes[state.hero]?.partners ?? []).map((p) => DATA.teams.heroes[p.id]?.name ?? p.id);
+  // Parceiros e números do herói: do levantamento de partidas públicas (data/survey.json), todos os níveis juntos.
+  const survey = DATA.survey;
+  const partners = (survey.partners[state.hero] ?? []).map((p) => t.run.partner(DATA.teams.heroes[p.id]?.name ?? p.id, winRate(p)));
   const with_ = $('partners');
   with_.hidden = partners.length === 0;
   with_.textContent = partners.length ? t.run.partners(t.common.list(partners)) : '';
+  const mine = survey.heroes[state.hero];
+  const numbers = $('survey');
+  numbers.hidden = !mine;
+  numbers.textContent = mine
+    ? t.run.survey({
+        runs: fmt(mine.runs),
+        from: shortDay(survey.from),
+        to: shortDay(survey.to),
+        rate: winRate(mine),
+        points: fmt1(Math.abs(mine.strength)),
+        up: mine.strength >= 0,
+        rank: surveyRank(state.hero),
+        total: Object.keys(survey.heroes).length,
+      })
+    : '';
+  // Marca do Bebê Roshan do herói atual: um toque depois de vencer (vale também com o herói vindo do jogo).
+  const done = roshanDone(state.hero);
+  const me = $('rosh-me');
+  me.textContent = done ? t.roshan.meDone(who.short) : t.roshan.me(who.short);
+  me.title = t.roshan.meTitle(who.name, puppetKing());
+  me.setAttribute('aria-pressed', String(done));
   $('skills').replaceChildren(...d.skills.map((s) => h('li', null, s)));
   $('skill-note').textContent = d.skillNote;
   $('exch').replaceChildren(...d.exchange.map((x, i) => h('span', null, `${t.common.ordinal(i + 1)} ${exchangeRow(x)}`)));
@@ -629,7 +692,7 @@ function renderRun(): void {
   part('bag', [r.inv, items], renderBag);
   part('hits', [query, state.hero, state.build, r.inv, r.have, r.pins, items], renderHits);
   part('souv', [state.hero, state.build, r.have, r.extra], renderSouvenirs);
-  part('info', [state.hero, state.build], renderInfo);
+  part('info', [state.hero, state.build, state.roshan], renderInfo);
   const gold = input('gold');
   const fromGame = liveGold();
   gold.readOnly = fromGame;
@@ -656,17 +719,30 @@ function renderTeam(): void {
       );
     }),
   );
+  // "Só os que faltam" esconde os já marcados no Bebê Roshan (quem está no time continua à vista).
+  const pool = Object.entries(heroes)
+    .filter(([id]) => !roshLeft || !roshanDone(id) || state.team.includes(id))
+    .sort(([, a], [, b]) => byText(a.name, b.name));
+  $('rosh-pool').replaceChildren(...roshBar(pool.length));
+  $('pool').classList.toggle('marking', roshMarking);
   $('pool').replaceChildren(
-    ...Object.entries(heroes)
-      .sort(([, a], [, b]) => byText(a.name, b.name))
-      .map(([id, d]) => {
-        const on = state.team.includes(id);
-        return h(
-          'button',
-          { type: 'button', class: 'poolb', 'data-act': 'team-toggle', 'data-id': id, 'aria-pressed': String(on), disabled: !on && full },
-          d.name,
-        );
-      }),
+    ...pool.map(([id, d]) => {
+      const on = state.team.includes(id);
+      const done = roshanDone(id);
+      return h(
+        'button',
+        {
+          type: 'button',
+          class: done ? 'poolb done' : 'poolb',
+          'data-act': 'team-toggle',
+          'data-id': id,
+          'aria-pressed': String(on),
+          disabled: !on && full && !roshMarking,
+          title: done ? t.roshan.done : null,
+        },
+        d.name,
+      );
+    }),
   );
   $('team-hint').hidden = !full;
   // Time fechado sem matador de chefe: a run costuma perder no Cogliacci (vale propor recomeçar).
@@ -705,13 +781,27 @@ function renderTeam(): void {
       );
     }),
   );
+  // Os times que mais venceram no levantamento (nomes e números montados na hora: nada para traduzir).
+  const survey = DATA.survey;
+  $('team-survey').textContent = t.team.survey({
+    runs: fmt(survey.runs),
+    from: shortDay(survey.from),
+    to: shortDay(survey.to),
+    source: survey.source.name,
+    level: puppetKing(),
+  });
   $('presets').replaceChildren(
-    ...DATA.teams.presets.map((p, i) =>
+    ...survey.teams.map((p, i) =>
       h(
         'div',
         { class: 'pre' },
-        h('div', null, h('b', null, p.name), h('div', { class: 'mut' }, p.note)),
-        p.winRate ? h('div', { class: 'bar2', 'aria-hidden': 'true' }, h('i', { style: { width: `${p.winRate}%` } })) : null,
+        h(
+          'div',
+          null,
+          h('b', null, p.heroes.map((id) => heroes[id]?.name ?? id).join(' + ')),
+          h('div', { class: 'mut' }, t.team.presetNote(winRate(p), fmt(p.runs))),
+        ),
+        h('div', { class: 'bar2', 'aria-hidden': 'true' }, h('i', { style: { width: `${p.runs ? (p.wins / p.runs) * 100 : 0}%` } })),
         h('button', { type: 'button', class: 'btn ghost', 'data-act': 'preset', 'data-i': String(i) }, t.team.use),
       ),
     ),
@@ -912,7 +1002,7 @@ function renderGame(): void {
     return;
   }
   const r = run();
-  part('pick', [state.hero, state.build, r.stage, r.stageAuto, liveRun(), ui.mode, heroMenu], renderPick);
+  part('pick', [state.hero, state.build, r.stage, r.stageAuto, liveRun(), ui.mode, heroMenu, state.roshan, roshMarking, roshLeft], renderPick);
   renderRun();
   renderLive();
 }
@@ -951,6 +1041,15 @@ function dayText(day: string): string {
   if (!y || !m || !d) return day;
   const style: Intl.DateTimeFormatOptions =
     ui.uiLang === 'ru' ? { day: '2-digit', month: '2-digit', year: 'numeric' } : { day: 'numeric', month: 'long', year: 'numeric' };
+  const locale = ui.uiLang === 'en' ? 'en-GB' : ui.uiLang;
+  return new Intl.DateTimeFormat(locale, { ...style, timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d)));
+}
+
+/** Um dia "AAAA-MM-DD" curto, sem o ano: "22/12" (em russo, "22.12"); em inglês, "22 Dec", que não se lê ao contrário. */
+function shortDay(day: string): string {
+  const [y, m, d] = day.split('-').map(Number);
+  if (!y || !m || !d) return day;
+  const style: Intl.DateTimeFormatOptions = ui.uiLang === 'en' ? { day: 'numeric', month: 'short' } : { day: '2-digit', month: '2-digit' };
   const locale = ui.uiLang === 'en' ? 'en-GB' : ui.uiLang;
   return new Intl.DateTimeFormat(locale, { ...style, timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d)));
 }
@@ -1216,10 +1315,19 @@ const actions: Record<string, (d: DOMStringMap) => void> = {
       return;
     }
     heroMenu = !heroMenu;
+    // Fechou a grade: o modo de marcar não fica ligado escondido.
+    if (!heroMenu) roshMarking = false;
     renderPick();
+    renderTeam();
   },
   hero: (d) => {
-    if (!d.id || !DATA.heroes.heroes[d.id] || liveRun()) return;
+    if (!d.id || !DATA.heroes.heroes[d.id]) return;
+    if (roshMarking) {
+      toggleRoshan(state, d.id);
+      commit();
+      return;
+    }
+    if (liveRun()) return;
     heroMenu = false;
     if (d.id === state.hero) {
       renderPick();
@@ -1249,6 +1357,11 @@ const actions: Record<string, (d: DOMStringMap) => void> = {
     const next = TABS.find((t) => t.id === d.id);
     if (!next) return;
     tab = next.id;
+    if (roshMarking) {
+      roshMarking = false;
+      renderPick();
+      renderTeam();
+    }
     renderTabs();
     $('scroll').scrollTop = 0;
   },
@@ -1318,8 +1431,27 @@ const actions: Record<string, (d: DOMStringMap) => void> = {
     hideToast();
     fn?.();
   },
+  'rosh-mark': () => {
+    roshMarking = !roshMarking;
+    renderPick();
+    renderTeam();
+  },
+  'rosh-left': () => {
+    roshLeft = !roshLeft;
+    renderPick();
+    renderTeam();
+  },
+  'rosh-me': () => {
+    toggleRoshan(state, state.hero);
+    commit();
+  },
   'team-toggle': (d) => {
     if (!d.id || !DATA.teams.heroes[d.id]) return;
+    if (roshMarking && DATA.heroes.heroes[d.id]) {
+      toggleRoshan(state, d.id);
+      commit();
+      return;
+    }
     const at = state.team.indexOf(d.id);
     if (at >= 0) state.team[at] = 'none';
     else {
@@ -1348,7 +1480,7 @@ const actions: Record<string, (d: DOMStringMap) => void> = {
     }
   },
   preset: (d) => {
-    const preset = DATA.teams.presets[Number(d.i)];
+    const preset = DATA.survey.teams[Number(d.i)];
     if (!preset) return;
     state.team = [0, 1, 2, 3].map((i) => preset.heroes[i] ?? 'none');
     commit();
@@ -1483,7 +1615,9 @@ function wire(): void {
     if (e.key === 'Escape' && !$('menu').hidden) setMenu(false);
     else if (e.key === 'Escape' && heroMenu) {
       heroMenu = false;
+      roshMarking = false;
       renderPick();
+      renderTeam();
     }
   });
 

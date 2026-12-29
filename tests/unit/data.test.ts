@@ -82,25 +82,19 @@ test('dicas citam itens e lembranças pelo nome que o jogo mostra', () => {
   }
 });
 
-test('composição: papéis, time padrão e composições testadas são válidos', () => {
+test('composição: papéis e time padrão são válidos; parceiros, força e times ficam no levantamento', () => {
   for (const [id, h] of Object.entries(teams.heroes)) {
     assert.ok(h.name, `${id}: sem nome`);
     for (const role of h.roles) assert.ok(teams.roles[role], `${id}: papel desconhecido "${role}"`);
     assert.ok(h.roles.length > 0, `${id}: sem papel`);
-    for (const p of h.partners ?? []) {
-      assert.ok(teams.heroes[p.id] && p.id !== id, `${id}: parceiro inválido "${p.id}"`);
-      assert.ok(p.winRate > 0 && p.winRate <= 100, `${id}: vitória inválida com ${p.id}`);
-    }
+    // Números de vitória não moram aqui: uma junção da pesquisa (npm run heroes) não pode apagar o levantamento.
+    assert.deepEqual(Object.keys(h).sort(), ['name', 'roles'], `${id}: campo a mais em teams.json`);
   }
+  assert.equal(teams.presets, undefined, 'os times que mais venceram vêm de data/survey.json');
   assert.deepEqual(Object.keys(teams.heroes).sort(), [...heroes.order].sort(), 'a composição tem os mesmos heróis do painel');
   for (const need of teams.needs) assert.ok(teams.roles[need.role], `regra com papel desconhecido "${need.role}"`);
   assert.equal(teams.defaultTeam.length, 4);
   for (const id of teams.defaultTeam) assert.ok(teams.heroes[id], `time padrão com herói desconhecido "${id}"`);
-  for (const p of teams.presets) {
-    assert.ok(p.heroes.length >= 2 && p.heroes.length <= 4, `${p.name}: tamanho inválido`);
-    for (const id of p.heroes) assert.ok(teams.heroes[id], `${p.name}: herói desconhecido "${id}"`);
-    assert.ok(p.winRate === null || (p.winRate > 0 && p.winRate <= 100), `${p.name}: taxa inválida`);
-  }
   for (const id of heroes.order) assert.ok(teams.heroes[id], `herói jogável fora da composição: ${id}`);
 });
 
@@ -157,6 +151,6 @@ test('dicas de dano: todo herói diz como dar dano em chefe e em área, com nome
         assert.ok(known, `${id}: negrito que não é nome do jogo: "${bold}"`);
       }
     }
-    assert.equal(typeof teams.heroes[id]?.strength, 'number', `${id}: sem força para ordenar "quem cobre"`);
+    assert.equal(typeof DATA.survey.heroes[id]?.strength, 'number', `${id}: sem força para ordenar "quem cobre"`);
   }
 });

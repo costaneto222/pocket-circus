@@ -102,6 +102,9 @@ export const es: UiText = {
     title: (hero: string) => `Tu partida con ${hero}`,
     reset: 'Nueva partida',
     partners: (names: string) => `Rinde más con ${names}.`,
+    partner: (name: string, rate: string) => `${name} (${rate} %)`,
+    survey: (p: { runs: string; from: string; to: string; rate: string; points: string; up: boolean; rank: number; total: number }) =>
+      `En ${p.runs} partidas públicas del ${p.from} al ${p.to}, con todas las dificultades juntas: ${p.rate} % de victorias. El héroe ${p.up ? 'suma' : 'quita'} ${p.points} puntos ${p.up ? 'a' : 'de'} la probabilidad de ganar del equipo (${p.rank}.º de ${p.total}).`,
     siteBuild: 'Build en midwaymadness.org ↗',
     siteBuildTitle: 'Abre el asistente de partida del sitio en tu navegador. Ahí elige tu héroe y usa su ventana flotante.',
   },
@@ -203,7 +206,10 @@ export const es: UiText = {
     title: 'Arma el equipo de cuatro',
     poolAria: 'Héroes disponibles',
     full: 'Equipo completo. Para cambiar, toca un héroe del equipo para quitarlo.',
-    presets: 'Composiciones probadas',
+    presets: 'Equipos que más ganaron',
+    presetNote: (rate: string, runs: string) => `${rate} % de victorias en ${runs} partidas`,
+    survey: (p: { runs: string; from: string; to: string; source: string; level: string }) =>
+      `Números de victorias: ${p.runs} partidas públicas del ${p.from} al ${p.to}, de ${p.source}, con todas las dificultades juntas (el juego no dice la dificultad de cada partida). En ${p.level} el orden puede cambiar.`,
     slot: (n: number) => `Lugar ${n}`,
     remove: (name: string) => `Quitar a ${name} del equipo`,
     use: 'Usar',
@@ -213,6 +219,22 @@ export const es: UiText = {
     addMe: (hero: string) => `Poner a ${hero} en el equipo`,
     meMissing: (hero: string) => `${hero} no está en el equipo: los consejos de daño no saben qué falta.`,
     meIn: 'Los consejos de daño en Qué hacer ahora siguen lo que le falta a este equipo.',
+  },
+
+  roshan: {
+    count: (done: number, total: number) => `Roshan Bebé: ${done} de ${total}`,
+    help: (level: string) =>
+      `El desafío del Roshan Bebé pide vencer a Cogliacci en ${level} o superior con todos los héroes. El juego no se lo cuenta a la app: márcalos tú.`,
+    mark: 'Marcar',
+    marking: (level: string) => `Toca cada héroe con el que ya ganaste en ${level} o superior. Toca otra vez para desmarcar.`,
+    left: 'Solo los que faltan',
+    leftShort: 'Faltan',
+    leftTitle: 'Oculta los héroes ya marcados.',
+    done: 'Roshan Bebé hecho',
+    none: 'No falta ninguno: todos los héroes están marcados.',
+    me: (hero: string) => `Roshan Bebé: marcar ${hero}`,
+    meDone: (hero: string) => `✓ ${hero} hecho para el Roshan Bebé`,
+    meTitle: (hero: string, level: string) => `Márcalo cuando venzas a Cogliacci con ${hero} en ${level} o superior. Toca otra vez para desmarcar.`,
   },
 
   roles: { tank: 'Tanque', aoe: 'Área', boss: 'Jefe', heal: 'Cura' },

@@ -121,6 +121,14 @@ export const ptBR = {
     reset: 'Nova run',
     /** `names` já vem junto por common.list. */
     partners: (names: string) => `Ganha mais com ${names}.`,
+    /** Um parceiro com a taxa de vitória da dupla (`rate` já formatado, sem o %). */
+    partner: (name: string, rate: string) => `${name} (${rate}%)`,
+    /**
+     * Os números do herói no levantamento (todos já formatados; `up` diz se a força é positiva).
+     * A força é quanto o herói muda a chance de vitória do time, em pontos.
+     */
+    survey: (p: { runs: string; from: string; to: string; rate: string; points: string; up: boolean; rank: number; total: number }) =>
+      `Em ${p.runs} partidas públicas de ${p.from} a ${p.to}, todos os níveis juntos: ${p.rate}% de vitória. O herói ${p.up ? 'soma' : 'tira'} ${p.points} pontos ${p.up ? 'à' : 'da'} chance do time (${p.rank}º de ${p.total}).`,
     /** O botão que abre o Guia em Partida do site no navegador (a janela flutuante é a do site). */
     siteBuild: 'Build no midwaymadness.org ↗',
     siteBuildTitle: 'Abre o Guia em Partida do site no navegador. Lá, escolha o herói e use a "Janela flutuante".',
@@ -241,7 +249,12 @@ export const ptBR = {
     title: 'Monte o time de quatro',
     poolAria: 'Heróis disponíveis',
     full: 'Time completo. Para trocar, toque num herói do time para tirar.',
-    presets: 'Composições testadas',
+    presets: 'Times que mais venceram',
+    /** Embaixo de cada time da lista (números já formatados). */
+    presetNote: (rate: string, runs: string) => `${rate}% de vitória em ${runs} partidas`,
+    /** De onde vêm os números de vitória (`level` = o nível Rei Boneco como o jogo escreve). */
+    survey: (p: { runs: string; from: string; to: string; source: string; level: string }) =>
+      `Números de vitória: ${p.runs} partidas públicas de ${p.from} a ${p.to}, pelo ${p.source}, com todos os níveis de dificuldade juntos (o jogo não diz o nível de cada partida). No ${p.level} a ordem pode mudar.`,
     slot: (n: number) => `Vaga ${n}`,
     remove: (name: string) => `Tirar ${name} do time`,
     use: 'Usar',
@@ -252,6 +265,28 @@ export const ptBR = {
     addMe: (hero: string) => `Pôr ${hero} no time`,
     meMissing: (hero: string) => `${hero} não está no time: as dicas de dano não sabem o que falta.`,
     meIn: 'As dicas de dano em O que fazer agora seguem o que falta neste time.',
+  },
+
+  /**
+   * Lista do Bebê Roshan: os heróis com que o jogador já venceu no Rei Boneco ou acima, marcados à mão
+   * (o jogo não conta isso para o app). `level` = o nível como o jogo escreve.
+   */
+  roshan: {
+    count: (done: number, total: number) => `Bebê Roshan: ${done} de ${total}`,
+    help: (level: string) =>
+      `O desafio do Bebê Roshan pede vencer o Cogliacci no ${level} ou acima com todos os heróis. O jogo não conta isso para o app: marque você.`,
+    mark: 'Marcar',
+    marking: (level: string) => `Toque em cada herói com que você já venceu no ${level} ou acima. Toque de novo para desmarcar.`,
+    left: 'Só os que faltam',
+    /** O mesmo filtro no modo compacto, onde a barra é estreita. */
+    leftShort: 'Faltam',
+    leftTitle: 'Esconde os heróis já marcados.',
+    /** No fim do nome de um herói marcado (dica ao passar o mouse). */
+    done: 'Bebê Roshan feito',
+    none: 'Não falta nenhum: todos os heróis estão marcados.',
+    me: (hero: string) => `Bebê Roshan: marcar ${hero}`,
+    meDone: (hero: string) => `✓ ${hero} feito no Bebê Roshan`,
+    meTitle: (hero: string, level: string) => `Marque quando vencer o Cogliacci com ${hero} no ${level} ou acima. Toque de novo para desmarcar.`,
   },
 
   /** Marcas curtas dos papéis (grade de heróis). */

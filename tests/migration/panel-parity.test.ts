@@ -140,7 +140,7 @@ test('dados: receitas, nomes em português, chefes, composição e Troca Estranh
     assert.equal(DATA.teams.heroes[id]?.roles.join(' '), roles);
   }
   assert.deepEqual(
-    DATA.teams.presets.map((p) => [p.heroes, p.name, p.winRate, p.note]),
+    (DATA.teams.presets ?? []).map((p) => [p.heroes, p.name, p.winRate, p.note]),
     PRE,
   );
   assert.deepEqual(

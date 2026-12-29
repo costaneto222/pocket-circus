@@ -1,0 +1,762 @@
+{
+  "source": {
+    "name": "OpenDota",
+    "url": "https://www.opendota.com"
+  },
+  "from": "2026-12-22",
+  "to": "2026-12-28",
+  "runs": 7766454,
+  "wins": 3352047,
+  "excluded": {
+    "bots": 32167,
+    "other": 2090
+  },
+  "heroes": {
+    "lc": {
+      "runs": 2071854,
+      "wins": 1067109,
+      "strength": 11.8
+    },
+    "arc": {
+      "runs": 658839,
+      "wins": 290135,
+      "strength": 0.6
+    },
+    "axe": {
+      "runs": 1208494,
+      "wins": 506861,
+      "strength": 0.7
+    },
+    "bex": {
+      "runs": 802790,
+      "wins": 321715,
+      "strength": -3.5
+    },
+    "cm": {
+      "runs": 929867,
+      "wins": 369213,
+      "strength": -4.2
+    },
+    "ds": {
+      "runs": 805559,
+      "wins": 349428,
+      "strength": 1.2
+    },
+    "dawn": {
+      "runs": 830524,
+      "wins": 359964,
+      "strength": 2
+    },
+    "dazzle": {
+      "runs": 683654,
+      "wins": 283578,
+      "strength": -2.3
+    },
+    "gyro": {
+      "runs": 1277698,
+      "wins": 508200,
+      "strength": -4.5
+    },
+    "hood": {
+      "runs": 1004055,
+      "wins": 430254,
+      "strength": -1
+    },
+    "invoker": {
+      "runs": 822480,
+      "wins": 307599,
+      "strength": -6.7
+    },
+    "kotl": {
+      "runs": 627756,
+      "wins": 278439,
+      "strength": 0.9
+    },
+    "kez": {
+      "runs": 1037498,
+      "wins": 476332,
+      "strength": 2.5
+    },
+    "kunkka": {
+      "runs": 1329069,
+      "wins": 554128,
+      "strength": -0.9
+    },
+    "largo": {
+      "runs": 573792,
+      "wins": 260903,
+      "strength": 3.5
+    },
+    "lina": {
+      "runs": 1469631,
+      "wins": 577680,
+      "strength": -5.4
+    },
+    "marci": {
+      "runs": 699712,
+      "wins": 336973,
+      "strength": 5.8
+    },
+    "mars": {
+      "runs": 899340,
+      "wins": 403261,
+      "strength": 3.6
+    },
+    "mirana": {
+      "runs": 723605,
+      "wins": 313438,
+      "strength": -0.4
+    },
+    "muerta": {
+      "runs": 1093172,
+      "wins": 438017,
+      "strength": -4.5
+    },
+    "oracle": {
+      "runs": 638668,
+      "wins": 288041,
+      "strength": 1.5
+    },
+    "snap": {
+      "runs": 1547989,
+      "wins": 675286,
+      "strength": -1.7
+    },
+    "sniper": {
+      "runs": 1852166,
+      "wins": 769146,
+      "strength": -3.5
+    },
+    "sb": {
+      "runs": 949685,
+      "wins": 339315,
+      "strength": -7.3
+    },
+    "techies": {
+      "runs": 686472,
+      "wins": 283111,
+      "strength": -2.4
+    },
+    "timber": {
+      "runs": 1145493,
+      "wins": 515023,
+      "strength": 3.8
+    },
+    "troll": {
+      "runs": 1048716,
+      "wins": 473085,
+      "strength": 2.1
+    },
+    "ursa": {
+      "runs": 825855,
+      "wins": 346888,
+      "strength": -0.5
+    },
+    "veno": {
+      "runs": 826255,
+      "wins": 359910,
+      "strength": -0.1
+    },
+    "void": {
+      "runs": 852580,
+      "wins": 388158,
+      "strength": 2.9
+    },
+    "wr": {
+      "runs": 1142548,
+      "wins": 536998,
+      "strength": 3
+    }
+  },
+  "partners": {
+    "lc": [
+      {
+        "id": "marci",
+        "runs": 135392,
+        "wins": 79909
+      },
+      {
+        "id": "largo",
+        "runs": 85133,
+        "wins": 49365
+      },
+      {
+        "id": "arc",
+        "runs": 124972,
+        "wins": 71931
+      }
+    ],
+    "arc": [
+      {
+        "id": "lc",
+        "runs": 124972,
+        "wins": 71931
+      },
+      {
+        "id": "mars",
+        "runs": 72601,
+        "wins": 35095
+      },
+      {
+        "id": "marci",
+        "runs": 49243,
+        "wins": 23793
+      }
+    ],
+    "axe": [
+      {
+        "id": "lc",
+        "runs": 185765,
+        "wins": 89428
+      },
+      {
+        "id": "oracle",
+        "runs": 76951,
+        "wins": 36321
+      },
+      {
+        "id": "marci",
+        "runs": 76957,
+        "wins": 36013
+      }
+    ],
+    "bex": [
+      {
+        "id": "lc",
+        "runs": 153721,
+        "wins": 79457
+      },
+      {
+        "id": "wr",
+        "runs": 88118,
+        "wins": 40324
+      },
+      {
+        "id": "marci",
+        "runs": 61758,
+        "wins": 27768
+      }
+    ],
+    "cm": [
+      {
+        "id": "lc",
+        "runs": 194223,
+        "wins": 95783
+      },
+      {
+        "id": "marci",
+        "runs": 70492,
+        "wins": 31491
+      },
+      {
+        "id": "wr",
+        "runs": 101931,
+        "wins": 45369
+      }
+    ],
+    "ds": [
+      {
+        "id": "lc",
+        "runs": 139581,
+        "wins": 73986
+      },
+      {
+        "id": "marci",
+        "runs": 56227,
+        "wins": 27538
+      },
+      {
+        "id": "wr",
+        "runs": 99502,
+        "wins": 48542
+      }
+    ],
+    "dawn": [
+      {
+        "id": "lc",
+        "runs": 108513,
+        "wins": 59252
+      },
+      {
+        "id": "wr",
+        "runs": 107107,
+        "wins": 51970
+      },
+      {
+        "id": "marci",
+        "runs": 57994,
+        "wins": 27942
+      }
+    ],
+    "dazzle": [
+      {
+        "id": "lc",
+        "runs": 134421,
+        "wins": 72841
+      },
+      {
+        "id": "marci",
+        "runs": 58404,
+        "wins": 27840
+      },
+      {
+        "id": "troll",
+        "runs": 82742,
+        "wins": 37856
+      }
+    ],
+    "gyro": [
+      {
+        "id": "lc",
+        "runs": 318235,
+        "wins": 153944
+      },
+      {
+        "id": "marci",
+        "runs": 80209,
+        "wins": 35733
+      },
+      {
+        "id": "largo",
+        "runs": 75829,
+        "wins": 32716
+      }
+    ],
+    "hood": [
+      {
+        "id": "lc",
+        "runs": 236620,
+        "wins": 124289
+      },
+      {
+        "id": "marci",
+        "runs": 68036,
+        "wins": 32909
+      },
+      {
+        "id": "largo",
+        "runs": 61853,
+        "wins": 28725
+      }
+    ],
+    "invoker": [
+      {
+        "id": "lc",
+        "runs": 156418,
+        "wins": 77563
+      },
+      {
+        "id": "wr",
+        "runs": 89923,
+        "wins": 38250
+      },
+      {
+        "id": "troll",
+        "runs": 93773,
+        "wins": 39690
+      }
+    ],
+    "kotl": [
+      {
+        "id": "lc",
+        "runs": 114471,
+        "wins": 64186
+      },
+      {
+        "id": "marci",
+        "runs": 53868,
+        "wins": 26839
+      },
+      {
+        "id": "wr",
+        "runs": 71018,
+        "wins": 35142
+      }
+    ],
+    "kez": [
+      {
+        "id": "lc",
+        "runs": 247098,
+        "wins": 137459
+      },
+      {
+        "id": "wr",
+        "runs": 107263,
+        "wins": 53741
+      },
+      {
+        "id": "marci",
+        "runs": 63959,
+        "wins": 31731
+      }
+    ],
+    "kunkka": [
+      {
+        "id": "lc",
+        "runs": 286777,
+        "wins": 145062
+      },
+      {
+        "id": "marci",
+        "runs": 84438,
+        "wins": 39940
+      },
+      {
+        "id": "kez",
+        "runs": 152073,
+        "wins": 70112
+      }
+    ],
+    "largo": [
+      {
+        "id": "lc",
+        "runs": 85133,
+        "wins": 49365
+      },
+      {
+        "id": "wr",
+        "runs": 71813,
+        "wins": 36847
+      },
+      {
+        "id": "marci",
+        "runs": 46359,
+        "wins": 23428
+      }
+    ],
+    "lina": [
+      {
+        "id": "lc",
+        "runs": 381737,
+        "wins": 176945
+      },
+      {
+        "id": "marci",
+        "runs": 92626,
+        "wins": 40899
+      },
+      {
+        "id": "largo",
+        "runs": 82737,
+        "wins": 35649
+      }
+    ],
+    "marci": [
+      {
+        "id": "lc",
+        "runs": 135392,
+        "wins": 79909
+      },
+      {
+        "id": "wr",
+        "runs": 75726,
+        "wins": 39593
+      },
+      {
+        "id": "largo",
+        "runs": 46359,
+        "wins": 23428
+      }
+    ],
+    "mars": [
+      {
+        "id": "lc",
+        "runs": 132444,
+        "wins": 70159
+      },
+      {
+        "id": "marci",
+        "runs": 63348,
+        "wins": 32010
+      },
+      {
+        "id": "wr",
+        "runs": 127402,
+        "wins": 63176
+      }
+    ],
+    "mirana": [
+      {
+        "id": "lc",
+        "runs": 147382,
+        "wins": 80631
+      },
+      {
+        "id": "marci",
+        "runs": 55887,
+        "wins": 26969
+      },
+      {
+        "id": "wr",
+        "runs": 68791,
+        "wins": 32863
+      }
+    ],
+    "muerta": [
+      {
+        "id": "lc",
+        "runs": 271364,
+        "wins": 129926
+      },
+      {
+        "id": "largo",
+        "runs": 78306,
+        "wins": 35030
+      },
+      {
+        "id": "marci",
+        "runs": 72295,
+        "wins": 31848
+      }
+    ],
+    "oracle": [
+      {
+        "id": "lc",
+        "runs": 126271,
+        "wins": 71135
+      },
+      {
+        "id": "marci",
+        "runs": 55354,
+        "wins": 27875
+      },
+      {
+        "id": "troll",
+        "runs": 76712,
+        "wins": 38624
+      }
+    ],
+    "snap": [
+      {
+        "id": "lc",
+        "runs": 490167,
+        "wins": 249836
+      },
+      {
+        "id": "marci",
+        "runs": 109604,
+        "wins": 54183
+      },
+      {
+        "id": "largo",
+        "runs": 89355,
+        "wins": 43079
+      }
+    ],
+    "sniper": [
+      {
+        "id": "lc",
+        "runs": 550484,
+        "wins": 264172
+      },
+      {
+        "id": "marci",
+        "runs": 113671,
+        "wins": 52833
+      },
+      {
+        "id": "oracle",
+        "runs": 104614,
+        "wins": 48355
+      }
+    ],
+    "sb": [
+      {
+        "id": "lc",
+        "runs": 153213,
+        "wins": 70614
+      },
+      {
+        "id": "wr",
+        "runs": 120326,
+        "wins": 49818
+      },
+      {
+        "id": "marci",
+        "runs": 70259,
+        "wins": 28485
+      }
+    ],
+    "techies": [
+      {
+        "id": "lc",
+        "runs": 123707,
+        "wins": 65255
+      },
+      {
+        "id": "wr",
+        "runs": 75446,
+        "wins": 35453
+      },
+      {
+        "id": "marci",
+        "runs": 57021,
+        "wins": 26684
+      }
+    ],
+    "timber": [
+      {
+        "id": "lc",
+        "runs": 188342,
+        "wins": 96512
+      },
+      {
+        "id": "marci",
+        "runs": 74423,
+        "wins": 37510
+      },
+      {
+        "id": "largo",
+        "runs": 46158,
+        "wins": 22969
+      }
+    ],
+    "troll": [
+      {
+        "id": "lc",
+        "runs": 241650,
+        "wins": 129603
+      },
+      {
+        "id": "oracle",
+        "runs": 76712,
+        "wins": 38624
+      },
+      {
+        "id": "largo",
+        "runs": 65459,
+        "wins": 32840
+      }
+    ],
+    "ursa": [
+      {
+        "id": "lc",
+        "runs": 144618,
+        "wins": 75488
+      },
+      {
+        "id": "wr",
+        "runs": 89476,
+        "wins": 41098
+      },
+      {
+        "id": "marci",
+        "runs": 49194,
+        "wins": 22462
+      }
+    ],
+    "veno": [
+      {
+        "id": "lc",
+        "runs": 178004,
+        "wins": 91931
+      },
+      {
+        "id": "marci",
+        "runs": 62338,
+        "wins": 30410
+      },
+      {
+        "id": "wr",
+        "runs": 94065,
+        "wins": 44698
+      }
+    ],
+    "void": [
+      {
+        "id": "lc",
+        "runs": 163793,
+        "wins": 89964
+      },
+      {
+        "id": "wr",
+        "runs": 100594,
+        "wins": 50422
+      },
+      {
+        "id": "marci",
+        "runs": 56806,
+        "wins": 28280
+      }
+    ],
+    "wr": [
+      {
+        "id": "lc",
+        "runs": 301046,
+        "wins": 164701
+      },
+      {
+        "id": "marci",
+        "runs": 75726,
+        "wins": 39593
+      },
+      {
+        "id": "largo",
+        "runs": 71813,
+        "wins": 36847
+      }
+    ]
+  },
+  "teams": [
+    {
+      "heroes": [
+        "lc",
+        "kez",
+        "kunkka",
+        "wr"
+      ],
+      "runs": 1834,
+      "wins": 1118
+    },
+    {
+      "heroes": [
+        "lc",
+        "kez",
+        "marci",
+        "snap"
+      ],
+      "runs": 2390,
+      "wins": 1407
+    },
+    {
+      "heroes": [
+        "lc",
+        "kez",
+        "mars",
+        "snap"
+      ],
+      "runs": 3274,
+      "wins": 1909
+    },
+    {
+      "heroes": [
+        "lc",
+        "kez",
+        "snap",
+        "timber"
+      ],
+      "runs": 2312,
+      "wins": 1352
+    },
+    {
+      "heroes": [
+        "lc",
+        "dawn",
+        "snap",
+        "wr"
+      ],
+      "runs": 1577,
+      "wins": 923
+    },
+    {
+      "heroes": [
+        "lc",
+        "dawn",
+        "kez",
+        "snap"
+      ],
+      "runs": 1505,
+      "wins": 879
+    }
+  ]
+}

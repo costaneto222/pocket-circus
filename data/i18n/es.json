@@ -4834,40 +4834,8 @@
       "text": "Sin asesino de jefes, la run suele llegar a Cogliacci y perder. Conviene proponer rehacer la partida muriendo a propósito en la primera fase."
     },
     "teams.note": {
-      "src": "e2642a1e",
-      "text": "Los roles de cada héroe son una aproximación mía a partir de las guías. Las tasas de victoria vienen de los sitios citados al pie y cambian con cada parche."
-    },
-    "teams.presets.0.note": {
-      "src": "4c251d85",
-      "text": "63,1%, el mejor equipo desde el 10/12 (promedio 35,0%)"
-    },
-    "teams.presets.1.note": {
-      "src": "9533733e",
-      "text": "61,9%"
-    },
-    "teams.presets.2.note": {
-      "src": "354a356d",
-      "text": "61,2%"
-    },
-    "teams.presets.3.note": {
-      "src": "de96f716",
-      "text": "60,8%"
-    },
-    "teams.presets.4.note": {
-      "src": "ba39a50a",
-      "text": "60,2%, el mejor sin Legion"
-    },
-    "teams.presets.5.note": {
-      "src": "da178e42",
-      "text": "51,1%, la dupla con más victorias (con los otros dos en el promedio)"
-    },
-    "teams.presets.6.note": {
-      "src": "f83479dd",
-      "text": "47,3%, la mejor dupla solo de héroes gratis"
-    },
-    "teams.presets.7.note": {
-      "src": "f6d401f4",
-      "text": "50,3%, el mejor equipo solo de héroes gratis"
+      "src": "a0c3ae8f",
+      "text": "Los roles de cada héroe son una aproximación mía a partir de las guías."
     },
     "teams.roles.aoe": {
       "src": "dd1ce926",

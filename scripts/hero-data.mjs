@@ -213,15 +213,14 @@ function merge(dry) {
       out.skills.heroes[id] = { order: r.skills.order, ...(r.skills.ult ? { ult: r.skills.ult } : {}), ...(same ? { same } : {}), ...(solo ? { solo } : {}) };
       if (!r.skills.ult) problems.push(`${id}: sem ult de pontos (confira se é o caso do herói)`);
     } else problems.push(`${id}: sem ordem de habilidades`);
-    const partners = (r.team?.partners ?? []).filter((p) => p.id !== id && order.includes(p.id)).slice(0, 3).map(({ id: pid, winRate }) => ({ id: pid, winRate }));
-    out.teamHeroes[id] = { name: h.name, roles: r.team?.roles ?? [], ...(partners.length ? { partners } : {}) };
+    // Parceiros, força e melhores times não vêm mais da pesquisa: saem das partidas (npm run survey, data/survey.json).
+    out.teamHeroes[id] = { name: h.name, roles: r.team?.roles ?? [] };
   }
-  const presets = (meta.presets ?? teams.presets).filter((p) => p.heroes.every((id) => out.teamHeroes[id]));
   const defaultTeam = (meta.defaultTeam ?? teams.defaultTeam).every((id) => out.teamHeroes[id]) ? meta.defaultTeam ?? teams.defaultTeam : teams.defaultTeam;
-  const outTeams = { ...teams, heroes: out.teamHeroes, defaultTeam, presets };
+  const outTeams = { ...teams, heroes: out.teamHeroes, defaultTeam };
 
   console.log(problems.length ? `Conferir:\n- ${problems.join('\n- ')}` : 'Nada a conferir.');
-  console.log(`${order.length} heróis, ${Object.keys(out.skills.heroes).length} com ordem de habilidades, ${presets.length} composições.`);
+  console.log(`${order.length} heróis, ${Object.keys(out.skills.heroes).length} com ordem de habilidades.`);
   if (dry) return;
   const write = (f, v) => writeFileSync(dataFile(f), `${JSON.stringify(v, null, 2)}\n`);
   write('heroes.json', out.heroes);
@@ -427,8 +426,7 @@ function mergeDamage(dry) {
       if (roles.join() !== team.roles.join()) report.push(`${id}: papéis ${team.roles.join('+')} -> ${roles.join('+')}`);
       team.roles = roles;
     } else say(`papéis inválidos: ${JSON.stringify(r.roles)}`);
-    if (typeof r.strength === 'number' && Number.isFinite(r.strength)) team.strength = r.strength;
-    else say('sem força do dotacounterpick');
+    // A ordem de "Quem cobre" vem da força medida nas partidas (data/survey.json), não desta pesquisa.
   }
   console.log(report.length ? report.join('\n') : 'Papéis iguais aos de antes.');
   console.log(problems.length ? `Conferir:\n- ${problems.join('\n- ')}` : 'Nada a conferir.');

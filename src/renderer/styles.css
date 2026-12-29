@@ -324,6 +324,26 @@ span.nd .b:empty{display:none}
 .heroc .rl{display:block;margin-top:-2px;font-size:11.5px;font-weight:600;color:var(--mut);overflow:hidden;text-overflow:ellipsis}
 .heroc .rl .gap{color:#ffd76a}
 .heroc[aria-pressed=true] .rl{color:rgb(200 40 60/.8)}
+/* Lista do Bebê Roshan: barra (quantos já foram, marcar, só os que faltam) e a marca nos heróis já vencidos. */
+.rosh{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.rosh[hidden]{display:none}
+.rosh-n{margin-right:auto;font-weight:700;font-size:14px}
+.rosh .btn{min-height:34px;padding:0 12px;font-size:13.5px}
+.btn.ghost[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--red);text-shadow:none}
+.rosh-hint{flex-basis:100%;margin:0;color:var(--teal);font-size:13px;font-weight:600;line-height:1.35}
+.pool+.rosh,#rosh-pool{margin-top:12px}
+#rosh-pool+.pool{margin-top:8px}
+.heroc.done,.poolb.done{position:relative;border-color:var(--teal)}
+.heroc.done{padding-right:20px}
+.poolb.done{padding-right:28px}
+.heroc.done::after,.poolb.done::after{content:"✓";position:absolute;top:1px;right:6px;color:var(--teal);font-size:12px;font-weight:700;line-height:1.3}
+.poolb.done::after{top:50%;right:11px;transform:translateY(-50%);font-size:13px}
+.heroc.done[aria-pressed=true]::after,.poolb.done[aria-pressed=true]::after{color:#0a7d6c}
+/* O herói atual já marcado: contorno verde, sem o branco de botão escolhido (fica ao lado de "Nova run"). */
+.btn.ghost.rosh-me[aria-pressed=true]{background:transparent;border-color:var(--teal);color:var(--teal)}
+.marking .heroc,.pool.marking .poolb{border-style:dashed}
+.head-btns{display:flex;flex-wrap:wrap;gap:8px}
+#survey{margin-top:4px}
 .presets{display:grid;gap:8px;margin-bottom:12px}
 .pre{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px;border:1.5px solid var(--line);border-radius:12px}
 .pre>div:first-child{flex:1 1 260px}
@@ -407,6 +427,7 @@ span.nd .b:empty{display:none}
 .app[data-mode=compact] #run-title,
 .app[data-mode=compact] #rating,
 .app[data-mode=compact] #partners,
+.app[data-mode=compact] #survey,
 .app[data-mode=compact] .fold>.mut{display:none}
 .app[data-mode=compact] #v-run{display:flex;flex-direction:column;gap:10px}
 .app[data-mode=compact] .col-main,
@@ -421,6 +442,11 @@ span.nd .b:empty{display:none}
 .app[data-mode=compact] .items-help{display:none}
 .app[data-mode=compact] .s-head .row{margin:0}
 .app[data-mode=compact] .s-head .btn{width:100%}
+.app[data-mode=compact] .head-btns{flex:1 1 100%;flex-direction:column;gap:6px}
+.app[data-mode=compact] .heroc.done{padding-right:6px}
+.app[data-mode=compact] .rosh{gap:4px 6px}
+.app[data-mode=compact] .rosh-n{font-size:13px}
+.app[data-mode=compact] .rosh .btn{padding:0 9px;font-size:13px}
 .app[data-mode=compact] .it{grid-template-columns:44px minmax(0,1fr)}
 .app[data-mode=compact] .hero-grid{grid-template-columns:repeat(3,minmax(0,1fr));padding:6px}
 .app[data-mode=compact] .heroc{min-height:38px;padding:0 6px;font-size:13px;text-align:center}

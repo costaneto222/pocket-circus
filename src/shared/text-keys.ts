@@ -84,7 +84,7 @@ export function collectTexts(d: TextSources): TextSlot[] {
   }
   tipList('tips.general', tips.general);
 
-  // teams.json: regra, nota, papéis e notas das composições testadas.
+  // teams.json: regra, nota e papéis (as notas de composições só existem nos dados do painel original).
   const teams = isObj(d.teams) ? d.teams : {};
   field('teams.rule', teams, 'rule');
   field('teams.note', teams, 'note');

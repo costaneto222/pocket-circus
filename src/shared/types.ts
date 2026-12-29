@@ -90,10 +90,33 @@ export interface BossesFile {
 export interface TeamHero {
   name: string;
   roles: string[];
-  /** Força no dotacounterpick (pontos acima ou abaixo da média): ordena quem cobre o que falta no time. */
-  strength?: number;
-  /** Com quem o herói mais ganha (id e vitória do time, em %). */
-  partners?: { id: string; winRate: number }[];
+}
+
+/** Partidas e vitórias de um herói, de uma dupla ou de um time no levantamento. */
+export interface SurveyTally {
+  runs: number;
+  wins: number;
+}
+
+/**
+ * Levantamento próprio das partidas públicas do modo (data/survey.json, gerado por `npm run survey`): força de
+ * cada herói, parceiros e melhores times. Todos os níveis de dificuldade juntos: o jogo não informa o nível.
+ */
+export interface SurveyFile {
+  source: { name: string; url: string };
+  /** Primeiro e último dia das partidas (UTC), AAAA-MM-DD. */
+  from: string;
+  to: string;
+  runs: number;
+  wins: number;
+  /** Partidas fora da conta: times repetidos que quase nunca ganham (robôs) e times incompletos. */
+  excluded: { bots: number; other: number };
+  /** `strength`: pontos de vitória a mais (ou a menos) que um herói médio, com três companheiros médios. */
+  heroes: Record<string, SurveyTally & { strength: number }>;
+  /** Com quem cada herói mais ganha (vitória da dupla). */
+  partners: Record<string, (SurveyTally & { id: string })[]>;
+  /** Os times de quatro que mais ganharam. */
+  teams: (SurveyTally & { heroes: string[] })[];
 }
 
 export interface TeamsFile {
@@ -107,7 +130,8 @@ export interface TeamsFile {
   needs: { role: string; min: number; label: string }[];
   heroes: Record<string, TeamHero>;
   defaultTeam: string[];
-  presets: { heroes: string[]; name: string; winRate: number | null; note: string }[];
+  /** Só nos dados do painel original (teste de migração): os times do app vêm de survey.json. */
+  presets?: { heroes: string[]; name: string; winRate: number | null; note: string }[];
 }
 
 /** Um passo da ordem de compra: linha da árvore (ou "#1".."#3", as linhas que o herói prioriza) e até que nó. */
@@ -215,6 +239,11 @@ export interface AppState {
   team: string[];
   /** Pontos que o jogador tem na Troca Estranha (o planejador sugere onde pôr). */
   points: number;
+  /**
+   * Heróis com que o jogador já derrotou o Cogliacci no Rei Boneco ou acima (a conquista do Baby Roshan pede os
+   * 31). Marcado à mão: o jogo não informa a dificuldade. Na ordem dos heróis do app.
+   */
+  roshan: string[];
   /** Última partida vista pelo preenchimento automático (para perceber partida nova). */
   lastMatch?: string;
 }

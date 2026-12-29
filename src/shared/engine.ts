@@ -485,14 +485,15 @@ export interface TeamCheck {
 }
 
 /**
- * Heróis que cobrem o papel e ainda não estão no time, do mais forte para o mais fraco (força do
- * dotacounterpick; empate, ordem alfabética).
+ * Heróis que cobrem o papel e ainda não estão no time, do mais forte para o mais fraco (força no nosso
+ * levantamento, data/survey.json; empate, ordem alfabética).
  */
 export function teamCovers(team: string[], role: string, limit = 5): string[] {
   const heroes = DATA.teams.heroes;
+  const strength = (id: string): number => DATA.survey.heroes[id]?.strength ?? 0;
   return Object.keys(heroes)
     .filter((id) => !team.includes(id) && heroes[id]!.roles.includes(role))
-    .sort((a, b) => (heroes[b]!.strength ?? 0) - (heroes[a]!.strength ?? 0) || heroes[a]!.name.localeCompare(heroes[b]!.name))
+    .sort((a, b) => strength(b) - strength(a) || heroes[a]!.name.localeCompare(heroes[b]!.name))
     .slice(0, limit);
 }
 

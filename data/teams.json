@@ -1,6 +1,6 @@
 {
   "rule": "A regra que mais ganha: dois heróis de dano em área, um tanque ou disabler e um matador de chefe. Um curandeiro ajuda muito nas dificuldades altas.",
-  "note": "Os papéis de cada herói são uma aproximação minha a partir dos guias. As taxas de vitória vêm dos sites citados no rodapé e mudam a cada patch.",
+  "note": "Os papéis de cada herói são uma aproximação minha a partir dos guias.",
   "soloPick": "Na fila solo, escolha por último e cubra o que o time não tem.",
   "noBoss": "Sem matador de chefe, a run costuma chegar ao Cogliacci e perder. Vale propor recomeçar: morrer de propósito na primeira fase.",
   "roles": {
@@ -37,664 +37,199 @@
       "roles": [
         "tank",
         "boss"
-      ],
-      "partners": [
-        {
-          "id": "marci",
-          "winRate": 51.1
-        },
-        {
-          "id": "oracle",
-          "winRate": 49.5
-        },
-        {
-          "id": "arc",
-          "winRate": 49.3
-        }
-      ],
-      "strength": 8.7
+      ]
     },
     "arc": {
       "name": "Arc Warden",
       "roles": [
         "boss"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 49.3
-        },
-        {
-          "id": "largo",
-          "winRate": 42.9
-        },
-        {
-          "id": "marci",
-          "winRate": 41.8
-        }
-      ],
-      "strength": 1.3
+      ]
     },
     "axe": {
       "name": "Axe",
       "roles": [
         "tank",
         "aoe"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 43.8
-        },
-        {
-          "id": "oracle",
-          "winRate": 42.7
-        },
-        {
-          "id": "timber",
-          "winRate": 40.4
-        }
-      ],
-      "strength": 0.2
+      ]
     },
     "bex": {
       "name": "Bex & Bogg",
       "roles": [
         "aoe"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 43.6
-        },
-        {
-          "id": "marci",
-          "winRate": 39.6
-        },
-        {
-          "id": "timber",
-          "winRate": 37.8
-        }
-      ],
-      "strength": -1.8
+      ]
     },
     "cm": {
       "name": "Crystal Maiden",
       "roles": [
         "aoe"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 40.9
-        },
-        {
-          "id": "marci",
-          "winRate": 37.3
-        },
-        {
-          "id": "timber",
-          "winRate": 36.8
-        }
-      ],
-      "strength": -2.6
+      ]
     },
     "ds": {
       "name": "Dark Seer",
       "roles": [
         "aoe",
         "tank"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 46.1
-        },
-        {
-          "id": "oracle",
-          "winRate": 43.7
-        },
-        {
-          "id": "marci",
-          "winRate": 43.1
-        }
-      ],
-      "strength": 4.2
+      ]
     },
     "dawn": {
       "name": "Dawnbreaker",
       "roles": [
         "tank",
         "heal"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 47.4
-        },
-        {
-          "id": "marci",
-          "winRate": 43.3
-        },
-        {
-          "id": "oracle",
-          "winRate": 43.2
-        }
-      ],
-      "strength": 1
+      ]
     },
     "dazzle": {
       "name": "Dazzle",
       "roles": [
         "heal"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 45.2
-        },
-        {
-          "id": "marci",
-          "winRate": 40.3
-        },
-        {
-          "id": "timber",
-          "winRate": 39.3
-        }
-      ],
-      "strength": -0.8
+      ]
     },
     "gyro": {
       "name": "Gyrocopter",
       "roles": [
         "aoe",
         "boss"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 44
-        },
-        {
-          "id": "largo",
-          "winRate": 37.8
-        },
-        {
-          "id": "oracle",
-          "winRate": 37.6
-        }
-      ],
-      "strength": 0.3
+      ]
     },
     "hood": {
       "name": "Hoodwink",
       "roles": [
         "boss"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 47.2
-        },
-        {
-          "id": "largo",
-          "winRate": 40.6
-        },
-        {
-          "id": "oracle",
-          "winRate": 39.9
-        }
-      ],
-      "strength": 1.4
+      ]
     },
     "invoker": {
       "name": "Invoker",
       "roles": [
         "aoe"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 38.1
-        },
-        {
-          "id": "marci",
-          "winRate": 35
-        },
-        {
-          "id": "timber",
-          "winRate": 32.5
-        }
-      ],
-      "strength": -5.8
+      ]
     },
     "kotl": {
       "name": "Keeper of the Light",
       "roles": [
         "aoe",
         "heal"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 47.4
-        },
-        {
-          "id": "marci",
-          "winRate": 45.2
-        },
-        {
-          "id": "timber",
-          "winRate": 43.6
-        }
-      ],
-      "strength": 2.4
+      ]
     },
     "kez": {
       "name": "Kez",
       "roles": [
         "boss"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 48.6
-        },
-        {
-          "id": "largo",
-          "winRate": 42.6
-        },
-        {
-          "id": "marci",
-          "winRate": 41.9
-        }
-      ],
-      "strength": 0
+      ]
     },
     "kunkka": {
       "name": "Kunkka",
       "roles": [
         "tank",
         "aoe"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 45.7
-        },
-        {
-          "id": "marci",
-          "winRate": 40.7
-        },
-        {
-          "id": "oracle",
-          "winRate": 40.7
-        }
-      ],
-      "strength": 0.2
+      ]
     },
     "largo": {
       "name": "Largo",
       "roles": [
         "heal"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 48.4
-        },
-        {
-          "id": "timber",
-          "winRate": 46.5
-        },
-        {
-          "id": "marci",
-          "winRate": 46.4
-        }
-      ],
-      "strength": 7.3
+      ]
     },
     "lina": {
       "name": "Lina",
       "roles": [
         "aoe",
         "boss"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 41
-        },
-        {
-          "id": "largo",
-          "winRate": 36.3
-        },
-        {
-          "id": "timber",
-          "winRate": 35.5
-        }
-      ],
-      "strength": -1.5
+      ]
     },
     "marci": {
       "name": "Marci",
       "roles": [
         "boss"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 51.1
-        },
-        {
-          "id": "oracle",
-          "winRate": 46.8
-        },
-        {
-          "id": "largo",
-          "winRate": 46.4
-        }
-      ],
-      "strength": 5.4
+      ]
     },
     "mars": {
       "name": "Mars",
       "roles": [
         "tank",
         "aoe"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 45
-        },
-        {
-          "id": "marci",
-          "winRate": 41.2
-        },
-        {
-          "id": "arc",
-          "winRate": 40.4
-        }
-      ],
-      "strength": 0.2
+      ]
     },
     "mirana": {
       "name": "Mirana",
       "roles": [
         "boss"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 48.2
-        },
-        {
-          "id": "marci",
-          "winRate": 42.6
-        },
-        {
-          "id": "largo",
-          "winRate": 40.7
-        }
-      ],
-      "strength": 2.1
+      ]
     },
     "muerta": {
       "name": "Muerta",
       "roles": [
         "aoe",
         "boss"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 41.5
-        },
-        {
-          "id": "largo",
-          "winRate": 37.8
-        },
-        {
-          "id": "ds",
-          "winRate": 35.9
-        }
-      ],
-      "strength": -1.2
+      ]
     },
     "oracle": {
       "name": "Oracle",
       "roles": [
         "heal"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 49.5
-        },
-        {
-          "id": "marci",
-          "winRate": 46.8
-        },
-        {
-          "id": "timber",
-          "winRate": 46.3
-        }
-      ],
-      "strength": 5
+      ]
     },
     "snap": {
       "name": "Snapfire",
       "roles": [
         "aoe",
         "boss"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 44
-        },
-        {
-          "id": "largo",
-          "winRate": 39.4
-        },
-        {
-          "id": "timber",
-          "winRate": 37.5
-        }
-      ],
-      "strength": -1.6
+      ]
     },
     "sniper": {
       "name": "Sniper",
       "roles": [
         "boss"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 42.8
-        },
-        {
-          "id": "oracle",
-          "winRate": 37.5
-        },
-        {
-          "id": "largo",
-          "winRate": 36.9
-        }
-      ],
-      "strength": 0.1
+      ]
     },
     "sb": {
       "name": "Spirit Breaker",
       "roles": [
         "tank"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 36.6
-        },
-        {
-          "id": "marci",
-          "winRate": 32.6
-        },
-        {
-          "id": "timber",
-          "winRate": 31.3
-        }
-      ],
-      "strength": -7.9
+      ]
     },
     "techies": {
       "name": "Techies",
       "roles": [
         "aoe"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 45
-        },
-        {
-          "id": "marci",
-          "winRate": 41.6
-        },
-        {
-          "id": "largo",
-          "winRate": 40.5
-        }
-      ],
-      "strength": -0.7
+      ]
     },
     "timber": {
       "name": "Timbersaw",
       "roles": [
         "tank",
         "aoe"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 47.3
-        },
-        {
-          "id": "largo",
-          "winRate": 46.5
-        },
-        {
-          "id": "oracle",
-          "winRate": 46.3
-        }
-      ],
-      "strength": 3.5
+      ]
     },
     "troll": {
       "name": "Troll Warlord",
       "roles": [
         "boss"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 44
-        },
-        {
-          "id": "oracle",
-          "winRate": 39.8
-        },
-        {
-          "id": "largo",
-          "winRate": 38.7
-        }
-      ],
-      "strength": -2.8
+      ]
     },
     "ursa": {
       "name": "Ursa",
       "roles": [
         "boss"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 43.6
-        },
-        {
-          "id": "largo",
-          "winRate": 38.6
-        },
-        {
-          "id": "oracle",
-          "winRate": 38
-        }
-      ],
-      "strength": -3
+      ]
     },
     "veno": {
       "name": "Venomancer",
       "roles": [
         "aoe"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 43.4
-        },
-        {
-          "id": "marci",
-          "winRate": 40.4
-        },
-        {
-          "id": "timber",
-          "winRate": 39.6
-        }
-      ],
-      "strength": 3.1
+      ]
     },
     "void": {
       "name": "Void Spirit",
       "roles": [
         "boss",
         "aoe"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 45.7
-        },
-        {
-          "id": "largo",
-          "winRate": 43.2
-        },
-        {
-          "id": "oracle",
-          "winRate": 42.4
-        }
-      ],
-      "strength": -0.5
+      ]
     },
     "wr": {
       "name": "Windranger",
       "roles": [
         "boss"
-      ],
-      "partners": [
-        {
-          "id": "lc",
-          "winRate": 49.1
-        },
-        {
-          "id": "largo",
-          "winRate": 44.1
-        },
-        {
-          "id": "timber",
-          "winRate": 42.4
-        }
-      ],
-      "strength": 2.1
+      ]
     }
   },
   "defaultTeam": [
@@ -702,91 +237,5 @@
     "timber",
     "ds",
     "hood"
-  ],
-  "presets": [
-    {
-      "heroes": [
-        "lc",
-        "oracle",
-        "dawn",
-        "marci"
-      ],
-      "name": "Legion + Oracle + Dawnbreaker + Marci",
-      "winRate": 63.1,
-      "note": "63,1%, o melhor time desde 10/12 (média 35,0%)"
-    },
-    {
-      "heroes": [
-        "mirana",
-        "lc",
-        "dawn",
-        "marci"
-      ],
-      "name": "Mirana + Legion + Dawnbreaker + Marci",
-      "winRate": 61.9,
-      "note": "61,9%"
-    },
-    {
-      "heroes": [
-        "timber",
-        "lc",
-        "oracle",
-        "marci"
-      ],
-      "name": "Timbersaw + Legion + Oracle + Marci",
-      "winRate": 61.2,
-      "note": "61,2%"
-    },
-    {
-      "heroes": [
-        "lc",
-        "arc",
-        "marci",
-        "largo"
-      ],
-      "name": "Legion + Arc Warden + Marci + Largo",
-      "winRate": 60.8,
-      "note": "60,8%"
-    },
-    {
-      "heroes": [
-        "timber",
-        "oracle",
-        "marci",
-        "largo"
-      ],
-      "name": "Timbersaw + Oracle + Marci + Largo",
-      "winRate": 60.2,
-      "note": "60,2%, o melhor sem a Legion"
-    },
-    {
-      "heroes": [
-        "lc",
-        "marci"
-      ],
-      "name": "Legion + Marci",
-      "winRate": 51.1,
-      "note": "51,1%, a dupla com mais vitórias (com os outros dois na média)"
-    },
-    {
-      "heroes": [
-        "lc",
-        "timber"
-      ],
-      "name": "Legion + Timbersaw",
-      "winRate": 47.3,
-      "note": "47,3%, a melhor dupla só de heróis grátis"
-    },
-    {
-      "heroes": [
-        "lc",
-        "timber",
-        "ds",
-        "hood"
-      ],
-      "name": "Legion + Timbersaw + Dark Seer + Hoodwink",
-      "winRate": 50.3,
-      "note": "50,3%, o melhor time só de heróis grátis"
-    }
   ]
 }

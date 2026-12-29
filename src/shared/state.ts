@@ -33,7 +33,16 @@ export function defaultState(): AppState {
     runs,
     team: [...DATA.teams.defaultTeam],
     points: 0,
+    roshan: [],
   };
+}
+
+/** Marca ou desmarca um herói na lista do Baby Roshan (a lista fica na ordem dos heróis do app). */
+export function toggleRoshan(state: AppState, heroId: string): void {
+  if (!DATA.heroes.order.includes(heroId)) return;
+  const done = new Set(state.roshan);
+  if (!done.delete(heroId)) done.add(heroId);
+  state.roshan = DATA.heroes.order.filter((id) => done.has(id));
 }
 
 function pointsFromCogs(cogs: number): number {
@@ -122,6 +131,10 @@ export function sanitizeState(raw: unknown): AppState {
 
   // Até a 0.5 o app guardava as Engrenagens gastas; vira o número de pontos que elas compram.
   state.points = int(raw.points, 0, LIMITS.points, pointsFromCogs(int(raw.cogs, 0, LIMITS.cogs, 0)));
+  if (Array.isArray(raw.roshan)) {
+    const done = new Set(raw.roshan.filter((id): id is string => typeof id === 'string'));
+    state.roshan = DATA.heroes.order.filter((id) => done.has(id));
+  }
   if (typeof raw.lastMatch === 'string' && /^[0-9A-Za-z_-]{1,40}$/.test(raw.lastMatch)) state.lastMatch = raw.lastMatch;
   return state;
 }

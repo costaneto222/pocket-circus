@@ -4834,40 +4834,8 @@
       "text": "Without a boss killer, the run usually reaches Cogliacci and loses. It's worth suggesting a remake: die on purpose in the first stage."
     },
     "teams.note": {
-      "src": "e2642a1e",
-      "text": "The roles of each hero are my own approximation based on the guides. The win rates come from the sites cited in the footer and change with every patch."
-    },
-    "teams.presets.0.note": {
-      "src": "4c251d85",
-      "text": "63.1%, the best team since Dec 10 (average 35.0%)"
-    },
-    "teams.presets.1.note": {
-      "src": "9533733e",
-      "text": "61.9%"
-    },
-    "teams.presets.2.note": {
-      "src": "354a356d",
-      "text": "61.2%"
-    },
-    "teams.presets.3.note": {
-      "src": "de96f716",
-      "text": "60.8%"
-    },
-    "teams.presets.4.note": {
-      "src": "ba39a50a",
-      "text": "60.2%, the best without Legion"
-    },
-    "teams.presets.5.note": {
-      "src": "da178e42",
-      "text": "51.1%, the pair with the most wins (with the other two being average)"
-    },
-    "teams.presets.6.note": {
-      "src": "f83479dd",
-      "text": "47.3%, the best pair of free heroes only"
-    },
-    "teams.presets.7.note": {
-      "src": "f6d401f4",
-      "text": "50.3%, the best team of free heroes only"
+      "src": "a0c3ae8f",
+      "text": "The roles of each hero are my own approximation based on the guides."
     },
     "teams.roles.aoe": {
       "src": "dd1ce926",

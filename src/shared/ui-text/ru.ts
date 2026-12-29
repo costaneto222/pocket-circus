@@ -106,6 +106,9 @@ export const ru: UiText = {
     title: (hero: string) => `Ваш забег за ${hero}`,
     reset: 'Новый забег',
     partners: (names: string) => `Чаще побеждает с ${names}.`,
+    partner: (name: string, rate: string) => `${name} (${rate} %)`,
+    survey: (p: { runs: string; from: string; to: string; rate: string; points: string; up: boolean; rank: number; total: number }) =>
+      `Публичные забеги с ${p.from} по ${p.to}, все сложности вместе: ${p.runs} забегов, ${p.rate} % побед. Герой ${p.up ? 'добавляет' : 'отнимает'} ${p.points} п. п. ${p.up ? 'к шансу' : 'от шанса'} команды на победу (место ${p.rank} из ${p.total}).`,
     siteBuild: 'Билд на midwaymadness.org ↗',
     siteBuildTitle: 'Откроет в браузере помощник по забегу на сайте. Выберите там героя и включите плавающее окно.',
   },
@@ -207,7 +210,10 @@ export const ru: UiText = {
     title: 'Соберите команду из четырёх',
     poolAria: 'Доступные герои',
     full: 'Команда собрана. Для замены нажмите на героя в команде, чтобы убрать его.',
-    presets: 'Проверенные составы',
+    presets: 'Самые побеждающие команды',
+    presetNote: (rate: string, runs: string) => `${rate} % побед, забегов: ${runs}`,
+    survey: (p: { runs: string; from: string; to: string; source: string; level: string }) =>
+      `Цифры побед: публичные забеги с ${p.from} по ${p.to} (всего ${p.runs}), данные ${p.source}, все сложности вместе (игра не сообщает сложность забега). На сложности «${p.level}» порядок может быть другим.`,
     slot: (n: number) => `Место ${n}`,
     remove: (name: string) => `Убрать ${name} из команды`,
     use: 'Выбрать',
@@ -217,6 +223,22 @@ export const ru: UiText = {
     addMe: (hero: string) => `Добавить ${hero} в команду`,
     meMissing: (hero: string) => `${hero} нет в команде: советы по урону не знают, чего не хватает.`,
     meIn: 'Советы по урону в «Что делать сейчас» учитывают, чего не хватает этой команде.',
+  },
+
+  roshan: {
+    count: (done: number, total: number) => `Кроха Рошан: ${done} из ${total}`,
+    help: (level: string) =>
+      `Для Крохи Рошана нужно победить Кольяччи на сложности «${level}» или выше каждым героем. Игра не сообщает это приложению: отмечайте сами.`,
+    mark: 'Отметить',
+    marking: (level: string) => `Нажмите на каждого героя, которым уже победили на сложности «${level}» или выше. Нажмите ещё раз, чтобы снять отметку.`,
+    left: 'Только оставшиеся',
+    leftShort: 'Остались',
+    leftTitle: 'Скрывает уже отмеченных героев.',
+    done: 'Кроха Рошан: готово',
+    none: 'Никого не осталось: все герои отмечены.',
+    me: (hero: string) => `Кроха Рошан: отметить ${hero}`,
+    meDone: (hero: string) => `✓ ${hero}: готово для Крохи Рошана`,
+    meTitle: (hero: string, level: string) => `Отметьте, когда победите Кольяччи за ${hero} на сложности «${level}» или выше. Нажмите ещё раз, чтобы снять отметку.`,
   },
 
   roles: { tank: 'Танк', aoe: 'Площадь', boss: 'Босс', heal: 'Лечение' },

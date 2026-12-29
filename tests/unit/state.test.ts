@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { DATA } from '../../src/shared/data';
-import { currentRun, defaultState, LIMITS, sanitizeState } from '../../src/shared/state';
+import { currentRun, defaultState, LIMITS, sanitizeState, toggleRoshan } from '../../src/shared/state';
 
 test('estado padrão: um run vazio por herói', () => {
   const s = defaultState();
@@ -9,6 +9,24 @@ test('estado padrão: um run vazio por herói', () => {
   assert.deepEqual(Object.keys(s.runs), DATA.heroes.order);
   assert.deepEqual(s.runs.lc, { have: {}, extra: [], inv: {}, gold: 0, stage: 1 });
   assert.deepEqual(s.team, DATA.teams.defaultTeam);
+  assert.deepEqual(s.roshan, [], 'a lista do Bebê Roshan começa vazia');
+});
+
+test('lista do Bebê Roshan: marca e desmarca, na ordem dos heróis do app, e sobrevive à gravação', () => {
+  const s = defaultState();
+  toggleRoshan(s, 'gyro');
+  toggleRoshan(s, 'lc');
+  toggleRoshan(s, 'herói-que-não-existe');
+  assert.deepEqual(s.roshan, ['lc', 'gyro'], 'na ordem do app, sem herói desconhecido');
+  toggleRoshan(s, 'lc');
+  assert.deepEqual(s.roshan, ['gyro']);
+  assert.deepEqual(sanitizeState(JSON.parse(JSON.stringify(s))).roshan, ['gyro']);
+  // Estado gravado por uma versão antiga (sem a lista) ou com lixo dentro.
+  const old = JSON.parse(JSON.stringify(defaultState())) as Record<string, unknown>;
+  delete old.roshan;
+  assert.deepEqual(sanitizeState(old).roshan, []);
+  assert.deepEqual(sanitizeState({ ...old, roshan: ['gyro', 7, 'pudge', 'gyro', 'lc', null] }).roshan, ['lc', 'gyro']);
+  assert.deepEqual(sanitizeState({ ...old, roshan: 'lc' }).roshan, []);
 });
 
 test('lixo vira estado padrão', () => {
