@@ -9,15 +9,16 @@
 
 Una ventana pequeña que se queda **encima de Dota 2** mientras juegas la Calle de la Locura (en España, Circo de la
 Locura) y te dice qué hacer ahora: consejos para tu héroe y el acto, cómo hacer más daño a jefes y en área, los
-objetos de tu build con las piezas de cada uno, lo que puedes comprar con tu oro, tu próximo punto de habilidad, la
-composición del equipo y una guía rápida de los jefes. Incluye los 31 héroes del modo.
+objetos de tu build con las piezas de cada uno, lo que puedes comprar con tu oro, qué comprar o saltarte en la
+tienda del mercader (si activas esa opción), tu próximo punto de habilidad, la composición del equipo y una guía
+rápida de los jefes. Incluye los 31 héroes del modo.
 
 Hecho para quienes solo pueden jugar una o dos partidas por semana y aun así quieren aprender rápido y divertirse.
 
 > Es solo una ventana: **nunca lee la memoria del juego, nunca cambia archivos del juego y nunca se conecta a
-> internet.** Hecho por fans, no está afiliado a Valve. La app habla español, inglés, portugués de Brasil y ruso
-> (sigue el idioma de Windows; cámbialo en el menú del engranaje), con los nombres de objetos, habilidades y
-> Recuerdos como los escribe el juego.
+> internet.** Solo mira la pantalla si activas esa opción y presionas su tecla. Hecho por fans, no está afiliado a
+> Valve. La app habla español, inglés, portugués de Brasil y ruso (sigue el idioma de Windows; cámbialo en el menú
+> del engranaje), con los nombres de objetos, habilidades y Recuerdos como los escribe el juego.
 
 ## Apoya el proyecto
 
@@ -56,6 +57,7 @@ encima.
 | `Ctrl+Shift+O` | Muestra u oculta el panel |
 | `Ctrl+Shift+M` | Cambia entre el modo compacto y el completo |
 | `Ctrl+Shift+C` | Activa o desactiva **dejar pasar los clics** (hacer clic en el juego a través del panel) |
+| `Ctrl+Shift+L` | **Mirar la tienda**: una foto de la pantalla para leer la tienda del mercader. Solo funciona con la opción activada ([cómo usarlo](#mirar-la-tienda-opcional)) |
 
 El ícono de la carpa en la bandeja del sistema de Windows (junto al reloj, a veces dentro de la flecha `^`) también
 muestra, oculta, cambia de modo y cierra la app.
@@ -78,6 +80,9 @@ muestra, oculta, cambia de modo y cierra la app.
   daño en área (limpiar las oleadas). Uno de ellos aparece justo después del primer consejo del héroe: el que le
   falta al equipo marcado en la pestaña Composición o, si no falta nada, el del rol de tu héroe. Contra Cogliacci,
   un consejo te recuerda que la magia y el daño puro pegan unas 3 veces más que los ataques (tiene 65 de armadura).
+- **Mirar la tienda** (opcional, viene desactivado): con la tienda del mercader abierta, presiona `Ctrl+Shift+L` y
+  la tarjeta **Tienda**, arriba de **Qué hacer ahora**, dice en una línea qué comprar o si conviene saltarla. Más
+  abajo: [Mirar la tienda](#mirar-la-tienda-opcional).
 - **Objetos de la build**: una sola lista, igual en los dos modos, con toda la build en orden. Arriba, **Oro
   ahora** y una línea sobre el objeto que toca: mientras tu oro no paga el objeto entero, cuánto falta (guárdalo:
   la tienda a veces vende el objeto entero con descuento); cuando lo paga, las piezas que comprar, en dorado. El
@@ -113,8 +118,8 @@ Todas las dificultades se cuentan juntas (el juego no dice la dificultad de cada
 y cuántas partidas se contaron.
 
 Arrastra la ventana por la barra roja de arriba y cambia su tamaño desde los bordes. El engranaje abre las opciones:
-opacidad del fondo, dejar pasar los clics, foco, autocompletado, grabar lo que envía el juego, idioma, ayuda y un
-enlace para apoyar el proyecto.
+opacidad del fondo, dejar pasar los clics, foco, autocompletado, mirar la tienda, grabar lo que envía el juego,
+idioma, ayuda y un enlace para apoyar el proyecto.
 
 **Hacer clic en el panel no le quita el foco a Dota**: tus teclas siguen yendo al juego. Cuando haces clic en un
 campo de texto, el panel toma el teclado solo mientras escribes; `Enter`, `Esc` o un clic en el juego lo devuelven.
@@ -136,14 +141,53 @@ En una partida, la barra delgada de arriba indica que los datos vienen del juego
 mano (el juego no envía cuáles elegiste). Para desactivarlo, desmarca el autocompletado en el engranaje; desinstalar
 Pocket Circus también quita ese archivo de la carpeta de Dota.
 
+## Mirar la tienda (opcional)
+
+El juego no envía lo que ofrece la tienda del mercader; para saberlo, la app tiene que mirar la pantalla. Con el
+tiempo corriendo y el equipo esperando, es fácil dejar pasar el objeto que necesitabas: la tarjeta dice en una línea
+qué comprar o si conviene saltar la tienda. Viene **desactivado**. Para usarlo:
+
+1. En el engranaje, activa **Mirar la tienda**.
+2. En la partida, abre la tienda del mercader.
+3. Presiona `Ctrl+Shift+L` (o el botón **Mirar la tienda**, arriba de **Qué hacer ahora**).
+4. Lee la tarjeta **Tienda**, arriba de **Qué hacer ahora**. La primera línea es el veredicto: "Compra X ahora
+   (unos N)." (un objeto ofrecido está en tu build y tu oro lo paga), "Guarda el oro para X: faltan unos N." (está
+   en tu build, pero el oro no alcanza) o "Nada de tu build en esta tienda. Pasa." Debajo, cada objeto ofrecido
+   lleva una marca: "el que toca", "3.º de la cola", "pieza de X", "ya lo tienes", "fuera de la build" u "oferta"
+   (la oferta por tiempo limitado).
+
+El veredicto sigue la lista de la build, los objetos fijados y tu oro (el oro y los objetos llegan del juego cuando
+el autocompletado está activado). Cada vez que presionas, la app toma **una foto de la pantalla** donde está el
+panel, busca en ella los 3 o 4 objetos ofrecidos y la oferta por tiempo limitado y tira la foto. Nunca se queda
+mirando la pantalla ([detalles](#me-pueden-banear)). Deja el panel en la misma pantalla que el juego y sin tapar
+los objetos de la tienda.
+
+Para tener en cuenta:
+
+- Si el panel está oculto cuando presionas la tecla, aparece solo con la respuesta. La tarjeta se cierra con su X,
+  cuando cambias de héroe o empiezas una partida nueva, o sola después de 2 minutos.
+- El atajo solo existe mientras la opción está activada.
+- **Los precios son los de la tabla.** Un descuento o un aumento que viene con el objeto cambia el precio en la
+  tienda: revisa el total ahí.
+- Dota tiene que estar en **Ventana sin bordes** (el panel ya lo pide).
+- Se midió en pantallas de 1920x1080 y 1600x900. Otras pantallas de forma parecida (16:9), de 700 a 2200 píxeles de
+  alto, deberían funcionar.
+- Una tienda con un objeto ofrecido de más (un nodo del Intercambio extraño) todavía no se probó.
+- Los aumentos y las vidas que vende la tienda todavía no entran en el veredicto.
+- No sigue el minijuego de las cajas (Mezcla Misteriosa), y no lo va a hacer.
+
 ## ¿Me pueden banear?
 
 Pocket Circus está hecho para mantenerse lejos de todo lo que Valve castiga:
 
 - **Es solo una ventana.** No lee la memoria del juego, no inyecta código, no abre ni inspecciona el proceso de
-  Dota, no captura la pantalla y no cambia ningún archivo del juego. En febrero de 2023, Valve baneó 40 mil cuentas
-  que usaban programas para leer datos ocultos de la memoria del cliente de Dota. Pocket Circus no hace nada
-  parecido.
+  Dota y no cambia ningún archivo del juego. En febrero de 2023, Valve baneó 40 mil cuentas que usaban programas
+  para leer datos ocultos de la memoria del cliente de Dota. Pocket Circus no hace nada parecido.
+- **Solo mira la pantalla si tú se lo pides.** "Mirar la tienda" viene desactivado. Si lo activas, la app toma
+  **una foto de la pantalla** cada vez que presionas `Ctrl+Shift+L` (o el botón), la compara con los dibujos de los
+  objetos para decir qué ofrece la tienda del mercader y tira la foto: nunca se guarda en un archivo y nunca sale
+  de tu PC. Es la misma captura de pantalla de Windows que Discord y OBS usan para transmitir, y no toca el proceso
+  de Dota. Con la opción desactivada, la app nunca mira la pantalla.
 - **El autocompletado usa una función oficial de Valve**, Game State Integration: el mismo Dota envía los datos de
   tu propio héroe (cosas que ya están en tu pantalla), y solo si tú lo activas. Las herramientas de streaming, los
   teclados RGB y las apps de coaching lo usan desde hace años.
@@ -155,6 +199,8 @@ Pocket Circus está hecho para mantenerse lejos de todo lo que Valve castiga:
 Valve no certifica herramientas de terceros, así que nadie más que Valve puede prometer riesgo cero. Lo que sí
 podemos prometer es transparencia: el código es público y una prueba automática
 ([`tests/unit/safety.test.ts`](tests/unit/safety.test.ts)) impide que entre en él cualquier cosa que Valve castigue.
+La misma prueba deja fija la foto de la pantalla: un solo archivo del código puede tomarla, solo con la tecla o el
+botón, solo con la opción activada, y la foto nunca va al disco.
 
 ## Cómo comprobar que es seguro
 
@@ -180,8 +226,8 @@ Para reportar un problema de seguridad en privado, consulta [SECURITY.md](SECURI
 `%APPDATA%\Pocket Circus` (pégalo en la barra de direcciones del Explorador de archivos): la partida de cada héroe,
 la posición y las opciones de la ventana, el puerto y la clave de la integración (`gsi.json`), el recorrido de tu
 héroe en las últimas 10 partidas (sin nombre ni identificadores) y, si activas la grabación, lo que envió el juego.
-Tu nombre, tus identificadores de Steam y el texto del chat nunca llegan al disco. Nada sale de tu PC. Desinstalar
-no borra esta carpeta.
+Tu nombre, tus identificadores de Steam y el texto del chat nunca llegan al disco. La foto de **Mirar la tienda**
+nunca se guarda. Nada sale de tu PC. Desinstalar no borra esta carpeta.
 
 ## Solución de problemas
 

@@ -9,14 +9,15 @@
 
 A small window that sits **on top of Dota 2** while you play Midway of Madness and tells you what to do now: tips
 for your hero and act, how to deal more boss and area damage, the items of your build with the pieces of each one,
-what your gold can buy, your next skill point, team composition and a bosses cheat sheet. All 31 heroes of the
-mode.
+what your gold can buy, what to buy or skip in the merchant's shop (if you turn that on), your next skill point,
+team composition and a bosses cheat sheet. All 31 heroes of the mode.
 
 Made for people who only get to play one or two matches a week and still want to learn fast and have fun.
 
-> It is only a window: **it never reads the game's memory, never changes game files and never goes online.**
-> Fan-made, not affiliated with Valve. The app speaks English, Brazilian Portuguese, Spanish and Russian (it follows
-> the Windows language; change it in the gear menu), with item, ability and souvenir names as the game writes them.
+> It is only a window: **it never reads the game's memory, never changes game files and never goes online.** It
+> only looks at the screen if you turn that option on and press its key. Fan-made, not affiliated with Valve. The
+> app speaks English, Brazilian Portuguese, Spanish and Russian (it follows the Windows language; change it in the
+> gear menu), with item, ability and souvenir names as the game writes them.
 
 ## Support the project
 
@@ -53,6 +54,7 @@ In Dota: **Settings**, **Video** tab, turn on the advanced settings and set the 
 | `Ctrl+Shift+O` | Show or hide the panel |
 | `Ctrl+Shift+M` | Switch between compact and full mode |
 | `Ctrl+Shift+C` | Turn **click-through** on or off (click the game through the panel) |
+| `Ctrl+Shift+L` | **Look at the shop**: one picture of the screen to read the merchant's shop. Only works with the option turned on ([how to use it](#look-at-the-shop-optional)) |
 
 The tent icon in the Windows tray (next to the clock, sometimes inside the `^` arrow) also shows, hides,
 switches mode and closes the app.
@@ -75,6 +77,9 @@ switches mode and closes the app.
   (clearing waves). One of them shows right after the hero's first tip: the one your team (marked on the Team tab) is
   missing or, if nothing is missing, the one for your hero's role. On Cogliacci, a tip reminds you that magic and
   pure damage hit about 3x harder than attacks (he has 65 armor).
+- **Look at the shop** (optional, it comes turned off): with the merchant's shop open, press `Ctrl+Shift+L` and a
+  **Shop** card at the top of **What to do now** says in one line what to buy or to skip. See
+  [Look at the shop](#look-at-the-shop-optional).
 - **Build items**: a single list, the same in both modes, with the whole build in order. At the top, **Gold now**
   one line about the next item: until your gold pays for all of it, how much is missing (save it: the shop
   sometimes sells the whole item at a discount); once it does, the pieces to buy, in gold. The next item comes open
@@ -107,8 +112,8 @@ tab lists the **teams that won the most** and has the Baby Roshan list too. All 
 (the game does not tell each run's difficulty), and the app shows the dates and how many runs were counted.
 
 Drag the window by the red bar at the top and resize it from the edges. The gear opens the options: background
-opacity, click-through, focus, auto-fill, recording what the game sends, language, help and a link to support the
-project.
+opacity, click-through, focus, auto-fill, Look at the shop, recording what the game sends, language, help and a
+link to support the project.
 
 **Clicking the panel does not take focus away from Dota**: your keys keep going to the game. When you click a text
 field, the panel takes the keyboard only while you type; `Enter`, `Esc` or a click on the game gives it back.
@@ -128,13 +133,52 @@ In a match, the thin bar at the top says the data comes from the game. Souvenirs
 game does not send which ones you picked). To turn it off, uncheck auto-fill under the gear; uninstalling Pocket
 Circus also removes that file from the Dota folder.
 
+## Look at the shop (optional)
+
+The game does not send what the merchant's shop is offering, so the app can only know by looking at the screen.
+With the clock running and the team waiting, it is easy to miss the item you needed: the card says in one line
+what to buy or to skip. It comes **turned off**. To use it:
+
+1. Under the gear, turn on **Look at the shop**.
+2. In the match, open the merchant's shop.
+3. Press `Ctrl+Shift+L` (or the **Look at the shop** button at the top of **What to do now**).
+4. Read the **Shop** card at the top of **What to do now**. Its first line is the verdict: "Buy X now (about N)."
+   (an offered item is in your build and your gold pays for it), "Save your gold for X: about N short." (it is in
+   your build, but the gold is short) or "Nothing from your build in this shop. Skip it." Below, each offered item
+   has a tag: "next up", "3rd in line", "piece of X", "you have it", "not in the build" or "offer" (the limited
+   time offer).
+
+The verdict follows your build list, your pinned items and your gold (gold and items come from the game when
+auto-fill is on). Each press takes **one picture of the screen** the panel is on, finds in it the 3 or 4 offered
+items and the limited time offer, and throws the picture away. The app never keeps watching the screen
+([details](#can-i-get-banned)). Keep the panel on the same screen as the game and off the shop's items.
+
+Good to know:
+
+- If the panel is hidden when you press the key, it shows itself with the answer. The card closes on its X, when
+  you change hero or start a new run, or by itself after 2 minutes.
+- The shortcut only exists while the option is on.
+- **Prices are list prices.** A discount or an augment that comes with the item changes the price in the
+  shop: check the total there.
+- Dota must be in **Borderless window** (the panel already needs it).
+- It was measured on 1920x1080 and 1600x900 screens. Other screens of a similar shape (16:9), from 700 to 2200
+  pixels tall, should work.
+- A shop with one extra offered item (a Strange Exchange node) was not tested yet.
+- Augments and lives sold in the shop are not judged yet.
+- It does not follow the boxes minigame (Mystery Shuffle), and it will not.
+
 ## Can I get banned?
 
 Pocket Circus is built to stay away from everything Valve punishes:
 
-- **It is just a window.** It does not read the game's memory, inject code, open or inspect the Dota process,
-  capture the screen or change any game file. In February 2023 Valve banned 40,000 accounts that used programs to
-  read hidden data from the Dota client's memory. Pocket Circus does nothing like that.
+- **It is just a window.** It does not read the game's memory, inject code, open or inspect the Dota process or
+  change any game file. In February 2023 Valve banned 40,000 accounts that used programs to read hidden data from
+  the Dota client's memory. Pocket Circus does nothing like that.
+- **It only looks at the screen if you tell it to.** "Look at the shop" comes turned off. If you turn it on, the
+  app takes **one picture of the screen** each time you press `Ctrl+Shift+L` (or the button), compares it with the
+  item pictures to tell what the merchant's shop is offering, and throws the picture away: it never becomes a file
+  and never leaves your PC. It is the same Windows screen capture that Discord and OBS use to share the screen,
+  and it does not touch the Dota process. With the option off, the app never looks at the screen.
 - **Auto-fill uses an official Valve feature**, Game State Integration: Dota itself sends your own hero's data
   (things already on your screen), and only if you turn it on. Streaming tools, RGB keyboards and coaching apps
   have used it for years.
@@ -145,7 +189,8 @@ Pocket Circus is built to stay away from everything Valve punishes:
 
 Valve does not certify third-party tools, so no one but Valve can promise zero risk. What we can promise is
 transparency: the code is public and an automated test ([`tests/unit/safety.test.ts`](tests/unit/safety.test.ts))
-blocks anything Valve punishes from entering it.
+blocks anything Valve punishes from entering it. The same test pins down the screen picture: one single file of
+the code may take it, only on the key or the button, only with the option on, and the picture never goes to disk.
 
 ## How to check it is safe
 
@@ -170,7 +215,8 @@ To report a security problem privately, see [SECURITY.md](SECURITY.md).
 `%APPDATA%\Pocket Circus` (paste it in the File Explorer address bar): each hero's run, window position and
 options, the integration's port and key (`gsi.json`), your hero's path in the last 10 matches (no name or IDs)
 and, if you turn recording on, what the game sent. Your name, your Steam IDs and chat text never reach the disk.
-Nothing leaves your PC. Uninstalling does not delete this folder.
+The picture taken by **Look at the shop** is never saved. Nothing leaves your PC. Uninstalling does not delete this
+folder.
 
 ## Troubleshooting
 

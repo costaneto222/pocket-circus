@@ -20,6 +20,7 @@ npm run dist                        # gera o instalador em release/
 npm run gsi -- status               # confere a integração com o Dota (install e remove escrevem na pasta do jogo)
 npm run mode -- check               # compara a tabela de nomes e as receitas com os arquivos do modo
 npm run mode -- acts                # quanto o palpite de ato acertou nas partidas guardadas
+npm run mode -- shop                # regrava só data/shop.json e os ícones dele (itens da loja fora das builds)
 npm run heroes -- ref <pasta>       # material de referência para refazer as builds (roteiro na skill)
 npm run heroes -- merge <pasta>     # junta a pesquisa das builds em data/
 npm run stats                       # guarda os números do GitHub fora do repositório e mostra um resumo
@@ -59,6 +60,48 @@ referência histórica: `npm run extract` não passa por cima dos heróis revisa
 
 Depois: `npm test` (acusa receita com custo errado, item sem tradução, dica citando item que não existe),
 atualize a data em `data/meta.json` e rode `npm run dist`.
+
+## Olhar a loja (foto da tela)
+
+Opção da engrenagem, desligada por padrão. Com ela ligada, `Ctrl+Shift+L` (o atalho só existe enquanto a opção
+está ligada) ou o botão no alto de "O que fazer agora" tira **uma** foto da tela em que o painel está, reconhece o
+que a loja do mercador oferece (os 3 ou 4 itens e a oferta por tempo limitado) e mostra o cartão "Loja". Se o
+painel estava escondido, ele aparece com a resposta. O cartão fecha no X, na troca de herói, numa run nova ou
+sozinho depois de 2 minutos. O app nunca fica olhando a tela: é uma foto por aperto.
+
+É a única exceção à regra "não olha a tela", e o teste de segurança trava: um único arquivo pode tirar a foto, só
+na tecla ou no botão, só com a opção ligada, e a foto nunca vai para o disco nem para a página (só saem nomes de
+itens).
+
+- `src/main/shop-eye.ts`: o único arquivo que tira a foto. Usa a captura de tela comum do Windows (a mesma do
+  Discord e do OBS): pede a imagem da tela inteira, não procura nem abre a janela do jogo e não encosta no processo
+  do Dota. A imagem morre ali.
+- `src/shared/shop-vision.ts`: o reconhecimento, conta pura (recebe os pontos da imagem e os desenhos dos itens e
+  devolve só nomes). A busca tem dois passos: um resumo grosso de cada ponto da região, que descarta quase tudo
+  depressa, e a comparação ponto a ponto só nos candidatos. Na loja, o ícone aparece em dois tamanhos em relação ao
+  arquivo de 88x64, numa tela de 1080 de altura: 0,875 (item oferecido, no alto da coluna) e 0,70 (peças e oferta
+  por tempo limitado). A interface do Dota cresce com a altura da tela e fica centrada; por isso as medidas valem
+  para outras telas de formato parecido (16:9), de 700 a 2200 pontos de altura.
+- `src/shared/shop-advice.ts`: o veredito ("Compre X agora", "Guarde o ouro para X", "Nada da sua build nesta
+  loja") e a marca de cada item oferecido, a partir da fila da build, dos itens fixados e do ouro.
+- `data/shop.json`: o ícone e o nome oficial dos 62 itens que a loja pode oferecer e nenhuma build usa. Sai de
+  `npm run mode -- shop` (grava só isto e os ícones) ou de `npm run mode -- write`. Não edite à mão.
+
+Medido em duas capturas reais (1920x1080 e 1600x900): todos os itens achados e nenhum item falso; uma tela de luta
+não devolve nada. A busca leva de 0,3 a 0,5 s no PC de desenvolvimento; com a foto, cerca de 1 s do aperto ao
+cartão (a primeira olhada depois de abrir o app leva o dobro). Conferido também com o app de verdade por cima de
+uma janela de tela cheia mostrando a captura: tecla e botão, painel escondido e foco do "jogo" mantido. Na comparação ponto a ponto, o ícone certo fica de
+0,91 para cima em capturas JPEG (0,84 com um balão do jogo cobrindo um pedaço), o engano mais alto ficou em 0,79 e
+o corte é 0,82.
+
+Sem nenhum item oferecido reconhecido (o ícone grande do alto de uma coluna), a foto não conta como loja. Se o
+painel está por cima do lugar dos itens (`coversShop`), a parte coberta fica fora da busca e o cartão avisa que
+pode faltar item; o modo completo cobre a loja inteira. Ao ligar a opção, o cartão explica como usar.
+
+Limites conhecidos: os preços são os da tabela (um desconto ou um aprimoramento que vem junto muda o preço na
+loja); o Dota precisa estar em "Janela sem borda"; loja com um item oferecido a mais (nó da Troca Estranha) ainda
+não foi testada; aprimoramentos e vidas da loja ainda não entram no veredito. O minijogo das caixas
+(Embaralhamento Misterioso) fica de fora por decisão do projeto.
 
 ## Instalador e versões públicas
 
@@ -131,7 +174,9 @@ painel parte por parte, atalhos, segurança e problemas comuns. Os nomes de bot�
   `<en|pt-br|es|ru>.vtt` por língua. A página abre com a legenda da sua língua ligada e o menu do vídeo troca ou
   desliga. O vídeo é montado fora do repositório (gravação da partida, voz e cartões); trocou o vídeo, troque as
   quatro legendas juntas. Por causa dele, o CSP do guia tem `media-src 'self'`. A montagem recusa arquivo
-  faltando e legenda que não começa com `WEBVTT`.
+  faltando e legenda que não começa com `WEBVTT`. A fala do vídeo é de antes do "Olhar a loja" e ainda diz "never
+  captures your screen" (legenda 24, 01:30,717): as quatro legendas já dizem que o app só olha a tela se você
+  mandar. Ao refazer o vídeo, acerte a fala.
 
 ## Números do GitHub (`npm run stats`)
 

@@ -10,8 +10,8 @@ em `https://costaneto222.github.io/pocket-circus/`. Uso e instalação: `README.
 
 ## Regra número 1: nada de ban
 O app é **só uma janela por cima**. Ele não lê memória, não injeta código, não abre nem inspeciona o processo
-do Dota, não captura a tela e não toca em arquivo do jogo. Não se conecta a nada, não usa módulo nativo nem roda
-outro programa.
+do Dota e não toca em arquivo do jogo. Não se conecta a nada, não usa módulo nativo nem roda outro programa. Não
+olha a tela, com uma única exceção, desligada por padrão (abaixo).
 
 - `tests/unit/safety.test.ts` trava isso (lista fechada de imports e de APIs do Electron). **Não afrouxe esse
   teste sem o Costa aprovar.**
@@ -21,6 +21,12 @@ outro programa.
   integração está instalada (o app lê `gsi.json`, nunca cria; quem cria é o instalador, se o jogador aceitar) e com "Preencher sozinho" (ligado por padrão) ou
   "Gravar o que o jogo envia" (desligado por padrão) ligado. Nunca liga para fora. O texto do chat nunca é
   guardado. O teste de segurança descreve e trava essa exceção.
+- **Única exceção de tela** (aprovada pelo Costa em 29/12/2026): `src/main/shop-eye.ts` tira **uma foto da tela**
+  quando o jogador aperta `Ctrl+Shift+L` ou o botão "Olhar a loja", e só com a opção "Olhar a loja" ligada
+  (desligada por padrão; o atalho só existe com ela ligada). É a captura de tela do Windows (a tela inteira, nunca
+  a janela do jogo), lida na memória e jogada fora: não vira arquivo, não vai para a página (pela ponte passam só
+  nomes de itens) e não sai do PC. Nunca olha sozinho nem em sequência. O minijogo das caixas fica de fora
+  (decisão do Costa). O teste de segurança descreve e trava essa exceção.
 - Estado (0.13.0): **preenchimento automático pronto** (herói, ouro, itens, ato por palpite, partida nova,
   próxima habilidade, fila da build e "dá para comprar agora"), **os 31 heróis do modo** com build, dicas e
   parceiros (pesquisa de 16/12/2026), o app **em 4 línguas** (pt-BR, en, es, ru; segue o Windows ou o menu
@@ -56,6 +62,16 @@ outro programa.
   mão; o jogo não envia o nível), com contador, modo "Marcar" e filtro "Só os que faltam" na grade de heróis e na
   Composição, e um botão do herói atual ao lado de "Nova run". O levantamento **não vai para a página do projeto**
   por enquanto (decisão do Costa).
+- Ainda na 0.15.0 (pedido do Costa em 29/12/2026): **Olhar a loja**. O jogo não envia o que a loja do mercador
+  oferece; com a opção ligada, a foto da tela é comparada com os ícones de `assets/items` (`shop-vision.ts`) e o
+  cartão "Loja", no alto de "O que fazer agora", diz comprar, guardar o ouro ou pular (`shop-advice.ts`: a ordem
+  da fila, item inteiro antes de peça, e só manda comprar o que o ouro paga inteiro; preços da tabela). Lê os
+  itens oferecidos, as peças e a oferta por tempo limitado. Ficaram para depois: preço com desconto,
+  aprimoramentos, vidas, a loja de 4 itens (não testada) e "a lembrança X muda o item". Com o painel por cima da
+  loja, o cartão avisa (o modo completo cobre a loja: use o compacto). A promessa pública foi reescrita nas 4
+  línguas (README, página, legendas); **a fala do vídeo ainda diz "never captures your screen"** até o Costa
+  regravar. O menu da engrenagem tem de caber no modo compacto em pt-BR (o teste de ponta a ponta confere): por
+  isso a linha da opção é curta, e "Ajuda e atalhos" e "Sair do app" ficam lado a lado.
 - Aviso de versão nova **sem internet** (`src/shared/update.ts`): o app guarda o dia da montagem
   (`scripts/build.mjs`, `CIRCO_BUILT_ON`); a partir de 4 dias, o modo completo mostra uma barra na base com "Ver
   versões" e "Depois" (volta 4 dias depois; o Costa pediu de 3 a 5). "Procurar versão nova" fica na bandeja (na
@@ -95,6 +111,11 @@ outro programa.
   `exchange`). Mostra só a sugestão (o jogo não envia a árvore do jogador). Os pontos ficam em `state.json`.
 - `src/shared/`: regras puras (`engine.ts`: receitas, fila e itens fixados, "dá para comprar agora"; `game.ts`: leitura do
   pacote do jogo, palpite de ato, próxima habilidade), estado e limites (`state.ts`), dados, tipos e canais.
+- Olhar a loja: `src/shared/shop-vision.ts` (acha os ícones dos itens numa imagem: conta pura, com as medidas da
+  loja numa tela de 1080 de altura e os cortes de semelhança), `src/shared/shop-advice.ts` (o veredito),
+  `data/shop.json` (os itens que só a loja vende, com ícone e nome; gerado) e `src/main/shop-eye.ts` (a foto).
+  Testes: `tests/fixtures/shop-1600x900.png` (recorte da captura do guia, sem nomes de jogadores) e
+  `tests/unit/png.ts` (leitor de PNG só dos testes). Medidas e limites: `docs/desenvolvimento.md`.
 - Línguas: `src/shared/i18n.ts` (escolha da língua), `src/shared/ui-text/` (textos da tela; `pt-BR.ts` é a fonte,
   en/es/ru com as mesmas chaves), `data/i18n/<língua>.json` (textos dos dados, com o hash do português de cada
   um), `src/shared/text-keys.ts` (quais campos dos dados são texto) e `src/shared/data-i18n.ts` (troca os textos
@@ -102,7 +123,8 @@ outro programa.
   `npm run i18n -- check | export | import` (passo a passo na skill `dota-patch-update`, `translate.md`).
 - `src/main/`: janela, atalhos, bandeja, foco, gravação à prova de queda (`json-store.ts`), enquadramento na
   tela (`settings.ts`), o receptor (`gsi.ts`, sem Electron: lê `gsi.json`, entrega o pacote limpo e, se a
-  gravação estiver ligada, grava em `sonda/`) e os trajetos por partida (`routes.ts`, em `trajetos/`).
+  gravação estiver ligada, grava em `sonda/`), os trajetos por partida (`routes.ts`, em `trajetos/`) e a foto
+  da tela a pedido (`shop-eye.ts`, o único arquivo que usa o capturador).
 - `scripts/gsi-config.mjs`: instala, confere ou remove a integração com o Dota (fora do app, por comando).
 - `scripts/mode-data.mjs` + `scripts/mode/extract.mjs`: leem os arquivos do modo instalados com o Dota, só
   leitura (`npm run mode -- check | write | dump | acts`). A árvore sai de um arquivo binário do jogo
@@ -153,6 +175,8 @@ outro programa.
   `Documentos\Pocket Circus stats`, e mostra um resumo. Só roda à mão; nada identifica quem baixou ou visitou.
 - `npm run mode -- check`: compara nomes, receitas, habilidades, lembranças e chefes com os arquivos do modo e
   lista o que o jogo mandou e a tabela não conhece. `npm run mode -- acts`: acerto do palpite de ato.
+  `npm run mode -- shop`: regrava só `data/shop.json` e os ícones dos itens que só a loja vende, sem mexer no
+  resto da tabela.
 - Depois de um `npm ci`, o npm 11 não roda scripts de instalação: baixe o Electron com
   `npx --no-install install-electron`.
 
