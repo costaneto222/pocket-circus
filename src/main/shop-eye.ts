@@ -2,7 +2,7 @@
  * O olho da loja ("Olhar a loja"): a única parte do app que tira uma foto da tela.
  *
  * Exceção aprovada pelo Costa em 29/12/2026, com estes limites:
- * - só com a opção "Olhar a loja" ligada (ela vem desligada), e só quando o jogador aperta o atalho ou o botão:
+ * - só com a opção "Olhar a loja" ligada (ela vem ligada e a engrenagem desliga), e só quando o jogador aperta o atalho ou o botão:
  *   uma foto por pedido, nunca sozinho, nunca em sequência;
  * - a foto é a da tela inteira, pedida ao Windows (o mesmo recurso do Discord e do OBS). O app não procura, não
  *   abre e não toca a janela nem o processo do jogo;

@@ -116,8 +116,9 @@ export const en: UiText = {
     nextSkill: (name: string, ult: boolean, level: number, max: number) =>
       `Next skill point: **${name}** (${ult ? 'ult, ' : ''}${level}/${max}).`,
     gotIt: 'Got it',
-    showMore: (n: number) => `Show ${n} more ${plural(n, 'tip', 'tips')}`,
-    showLess: 'Show fewer tips',
+    skillOrder: (order: string, ult: boolean) => `Level in this order: ${order}.${ult ? ' Ult whenever you can.' : ''}`,
+    showAll: (n: number) => `Show ${n} ${plural(n, 'tip', 'tips')}`,
+    showLess: 'Hide the tips',
     gap: { boss: 'Your team has no boss killer.', aoe: 'Your team lacks area damage.' },
     focus: { boss: 'Boss damage:', aoe: 'Area damage:' },
   },
@@ -155,9 +156,9 @@ export const en: UiText = {
     about:
       "When on, the app takes a picture of the screen when you press the shortcut or the button, reads the merchant's shop and throws the picture away: it is not saved and never leaves your PC. When off, the app never looks at the screen.",
     intro: (key: string) =>
-      `**Look at the shop** is on. With the merchant's shop open, press **${key}** or the button above. The app takes a picture of the screen, tells you what to buy and throws the picture away: it is not saved and never leaves your PC.`,
+      `**Look at the shop** is on. With the merchant's shop open, press **${key}** or the button above. The app takes a picture of the screen, tells you what to buy and throws the picture away: it is not saved and never leaves your PC. Don't want it? Turn it off under the gear.`,
     introNoKey: (key: string) =>
-      `**Look at the shop** is on, but another program is using ${key}: with the merchant's shop open, use the button above. The app takes a picture of the screen, tells you what to buy and throws the picture away: it is not saved and never leaves your PC.`,
+      `**Look at the shop** is on, but another program is using ${key}: with the merchant's shop open, use the button above. The app takes a picture of the screen, tells you what to buy and throws the picture away: it is not saved and never leaves your PC. Don't want it? Turn it off under the gear.`,
     lookTitle: (key: string) => `Takes a picture of the screen and tells you what to buy in the merchant's shop (${key})`,
     title: 'Shop',
     close: 'Close',

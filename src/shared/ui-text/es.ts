@@ -114,8 +114,9 @@ export const es: UiText = {
     nextSkill: (name: string, ult: boolean, level: number, max: number) =>
       `Próximo punto de habilidad: **${name}** (${ult ? 'ulti, ' : ''}${level}/${max}).`,
     gotIt: 'Lo tengo',
-    showMore: (n: number) => `Ver ${n} ${plural(n, 'consejo', 'consejos')} más`,
-    showLess: 'Ver menos consejos',
+    skillOrder: (order: string, ult: boolean) => `Sube en este orden: ${order}.${ult ? ' La ulti, siempre que puedas.' : ''}`,
+    showAll: (n: number) => `Ver ${n} ${plural(n, 'consejo', 'consejos')}`,
+    showLess: 'Ocultar los consejos',
     gap: { boss: 'Tu equipo no tiene quien mate jefes.', aoe: 'A tu equipo le falta daño en área.' },
     focus: { boss: 'Daño a jefes:', aoe: 'Daño en área:' },
   },
@@ -153,9 +154,9 @@ export const es: UiText = {
     about:
       'Activado, la app toma una foto de la pantalla cuando pulsas el atajo o el botón, lee la tienda del mercader y tira la foto: no se guarda y no sale de tu PC. Desactivado, la app nunca mira la pantalla.',
     intro: (key: string) =>
-      `**Mirar la tienda** está activado. Con la tienda del mercader abierta, pulsa **${key}** o el botón de arriba. La app toma una foto de la pantalla, dice qué comprar y tira la foto: no se guarda y no sale de tu PC.`,
+      `**Mirar la tienda** está activado. Con la tienda del mercader abierta, pulsa **${key}** o el botón de arriba. La app toma una foto de la pantalla, dice qué comprar y tira la foto: no se guarda y no sale de tu PC. ¿No lo quieres? Desactívalo en el engranaje.`,
     introNoKey: (key: string) =>
-      `**Mirar la tienda** está activado, pero otro programa usa el atajo ${key}: con la tienda del mercader abierta, usa el botón de arriba. La app toma una foto de la pantalla, dice qué comprar y tira la foto: no se guarda y no sale de tu PC.`,
+      `**Mirar la tienda** está activado, pero otro programa usa el atajo ${key}: con la tienda del mercader abierta, usa el botón de arriba. La app toma una foto de la pantalla, dice qué comprar y tira la foto: no se guarda y no sale de tu PC. ¿No lo quieres? Desactívalo en el engranaje.`,
     lookTitle: (key: string) => `Toma una foto de la pantalla y dice qué comprar en la tienda del mercader (${key})`,
     title: 'Tienda',
     close: 'Cerrar',

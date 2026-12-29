@@ -85,8 +85,8 @@ test('textos com plural e listas', () => {
   assert.equal(t.common.list(['a']), 'a');
   assert.equal(t.common.list(['a', 'b']), 'a e b');
   assert.equal(t.common.list(['a', 'b', 'c']), 'a, b e c');
-  assert.equal(t.tips.showMore(1), 'Ver mais 1 dica');
-  assert.equal(t.tips.showMore(3), 'Ver mais 3 dicas');
+  assert.equal(t.tips.showAll(1), 'Ver 1 dica');
+  assert.equal(t.tips.showAll(3), 'Ver 3 dicas');
   assert.equal(t.souvenirs.marked(1), '1 marcada');
   assert.equal(t.souvenirs.marked(2), '2 marcadas');
   assert.equal(t.perks.points(1), '1 ponto');

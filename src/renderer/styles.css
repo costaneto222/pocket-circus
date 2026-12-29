@@ -92,6 +92,12 @@ button{cursor:pointer}
 .probe.bad{color:var(--warn)}
 .probe.bad::before{background:var(--warn)}
 
+/* Topo fixo do modo compacto: herói, atos e busca fora da rolagem (no completo fica vazio e some). */
+.top{flex:none;display:grid;gap:4px;padding:10px 10px 8px;border-bottom:1px solid var(--line)}
+.top:empty{display:none}
+/* Os resultados da busca abrem dentro do topo: com muitos, rolam ali mesmo e a janela não perde o resto. */
+.top .hits{max-height:min(304px,42vh);overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgb(255 255 255/.28) transparent}
+
 .scroll{flex:1;overflow:hidden auto;display:flex;flex-direction:column;gap:10px;padding:10px;scrollbar-width:thin;scrollbar-color:rgb(255 255 255/.28) transparent}
 
 /* ---------- controles ---------- */
@@ -128,6 +134,9 @@ button{cursor:pointer}
 .s-search{padding:0;background:transparent}
 
 .help{flex:none;display:grid;gap:10px;padding:14px;border-radius:12px;background:var(--solid);border:1.5px solid var(--teal);text-shadow:none}
+/* No compacto o quadro passa da altura do painel (o topo fica preso e são quatro atalhos): o botão "Entendi" fica
+   preso no pé do que se vê, sempre à mão, e assenta no lugar dele quando o quadro rola até o fim. */
+.app[data-mode=compact] .help>.btn{position:sticky;bottom:10px;box-shadow:0 0 0 8px var(--solid)}
 .keys{margin:0;padding:0;list-style:none;display:grid;gap:6px}
 .keys li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline}
 .keys kbd{font:700 13px/1 Inter,sans-serif;padding:5px 8px;border-radius:6px;background:rgb(255 255 255/.14);white-space:nowrap}
@@ -165,6 +174,11 @@ button{cursor:pointer}
 .eye-p,.eye-t,.eye-f{font-size:13px;line-height:1.35;color:var(--mut)}
 .eye-p b{color:var(--ink)}
 .eye-t{color:var(--warn);font-weight:600}
+/* Resumo do modo compacto: a próxima habilidade (ou a ordem da build); as dicas abrem com um toque. */
+.skill-next{font-weight:600;line-height:1.35}
+.skill-next b{font-weight:800;color:#fff}
+.skill-next.live{color:var(--teal)}
+.skill-next+.tips:not([hidden]){margin-top:8px}
 .more{display:block;width:100%;min-height:44px;margin-top:8px;border:1.5px dashed var(--line);border-radius:10px;background:transparent;color:var(--mut);font-weight:600;font-size:14px}
 .more:hover{background:var(--soft);color:var(--ink)}
 
@@ -431,6 +445,19 @@ span.nd .b:empty{display:none}
 .toast::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--teal);transform-origin:left;animation:drain var(--toast-ms,10s) linear forwards}
 @keyframes drain{to{transform:scaleX(0)}}
 
+/* ---------- balão "o que este item faz" (ao passar o mouse num item) ---------- */
+.tt{position:absolute;z-index:45;display:grid;align-content:start;gap:6px;padding:10px 12px;overflow:hidden;pointer-events:none;
+  background:var(--solid);border:1.5px solid rgb(255 255 255/.32);border-radius:12px;box-shadow:0 10px 30px rgb(0 0 0/.6);
+  color:var(--ink);font-size:13.5px;font-weight:400;line-height:1.4;text-align:left;text-shadow:none}
+.tt-h{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:#fff}
+.tt-h .c{margin-left:auto;color:#ffd76a;font-weight:700;white-space:nowrap}
+.tt-s{list-style:none;margin:0;padding:0;color:var(--teal);font-weight:600}
+.tt-d{display:grid;gap:3px}
+.tt-d .t{margin-top:3px;font-weight:800;color:#fff}
+.tt-f{padding-top:6px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+/* O texto não coube nem na janela inteira: o fim some num degradê, em vez de cortar a linha ao meio. */
+.tt.cut::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(transparent,var(--solid))}
+
 /* ---------- bordas de redimensionar ---------- */
 .rz{position:absolute;z-index:50;touch-action:none}
 .rz[data-edge=n]{top:0;left:14px;right:14px;height:5px;cursor:ns-resize}
@@ -459,7 +486,11 @@ span.nd .b:empty{display:none}
 .app[data-mode=compact] #v-run{display:flex;flex-direction:column;gap:10px}
 .app[data-mode=compact] .col-main,
 .app[data-mode=compact] .col-side{display:contents}
-.app[data-mode=compact] .s-search{order:0}
+/* Herói, atos e busca moram no topo fixo; aqui ficam a grade de heróis (logo abaixo do topo) e a build. */
+.app[data-mode=compact] #rosh-pick{order:-3}
+.app[data-mode=compact] #heroes{order:-2}
+.app[data-mode=compact] #stage-note{order:-1}
+.app[data-mode=compact] .s-tips>.row{margin-bottom:6px}
 .app[data-mode=compact] .s-tips{order:1}
 .app[data-mode=compact] .s-near{order:2}
 .app[data-mode=compact] .s-bag{order:3}
@@ -495,7 +526,7 @@ span.nd .b:empty{display:none}
 .app[data-mode=full] .near{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start}
 .app[data-mode=full] .pick{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
 /* Herói e atos na primeira linha; a escolha da build e o que ela muda na segunda. */
-.app[data-mode=full] .pick>.seg:first-child{grid-area:1/1}
+.app[data-mode=full] #hero-seg{grid-area:1/1}
 .app[data-mode=full] #stages{grid-area:1/2}
 .app[data-mode=full] #builds{grid-area:2/1}
 .app[data-mode=full] #build-note{grid-area:2/2;align-self:center}

@@ -151,6 +151,25 @@ export interface PerksFile {
 export type GameLang = 'en' | 'pt-BR' | 'es-ES' | 'es-419' | 'ru';
 export type GameText = Record<GameLang, string | null>;
 
+/**
+ * O que cada item faz (data/item-info.json), como o jogo escreve em cada língua: gerado dos arquivos do jogo por
+ * `npm run mode -- write` ou `-- info`. Língua que o jogo não tem fica de fora (o app mostra em inglês).
+ */
+export interface ItemInfoFile {
+  note: string;
+  langs: GameLang[];
+  /** Nome do item no painel (inglês, como em recipes.json) -> atributos e descrição. */
+  items: Record<
+    string,
+    {
+      /** Linhas de atributo ("+10 de Força"). */
+      stats?: Partial<Record<GameLang, string[]>>;
+      /** Ativas e passivas: linhas separadas por "\n"; uma linha inteira entre ** é um título. */
+      desc?: Partial<Record<GameLang, string>>;
+    }
+  >;
+}
+
 /** Árvore da Troca Estranha (data/tree.json), gerada dos arquivos do jogo por `npm run mode -- write`. */
 export interface TreeFile {
   note: string;
@@ -364,7 +383,7 @@ export interface UiSettings {
   shortcuts: ShortcutStatus[];
   /** Aviso de versão nova: o dia em que o app foi montado e se o aviso está na vez (src/shared/update.ts). */
   update: { builtOn: string; due: boolean };
-  /** "Olhar a loja" ligado: o app pode tirar uma foto da tela quando o jogador pede (desligado por padrão). */
+  /** "Olhar a loja" ligado: o app pode tirar uma foto da tela quando o jogador pede (vem ligado; a engrenagem desliga). */
   shopEye: boolean;
   /** O atalho de "Olhar a loja" (só existe com a opção ligada). */
   shopKey: { accelerator: string; ok: boolean };
@@ -417,6 +436,8 @@ export interface BootInfo {
   probe: ProbeStatus;
   /** true se o estado salvo estava corrompido e foi recuperado da cópia de segurança ou zerado. */
   stateRecovered: 'ok' | 'backup' | 'reset';
+  /** Primeira abertura com "Olhar a loja" ligado: o cartão "Loja" explica a opção (uma vez só). */
+  shopIntro: boolean;
 }
 
 export type ResizeEdge = 'n' | 's' | 'e' | 'w' | 'ne' | 'nw' | 'se' | 'sw';

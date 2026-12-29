@@ -1,5 +1,5 @@
 /** Tela do overlay: modo compacto e modo completo sobre o mesmo estado. */
-import { allSouvenirs, BUILDS, DATA, heroBuild, isBuildKind, itemIconFile, STAGES, fmt as formatNumber, pt, surveyRank } from '../shared/data';
+import { allSouvenirs, BUILDS, DATA, heroBuild, heroSkills, isBuildKind, itemIconFile, STAGES, fmt as formatNumber, pt, surveyRank } from '../shared/data';
 import type { Build } from '../shared/data';
 import {
   addItem,
@@ -23,7 +23,7 @@ import {
   treePlan,
 } from '../shared/engine';
 import type { ItemRow, TipOut, TreeNode } from '../shared/engine';
-import { applyDataLang, gameName, gameText, ptText } from '../shared/data-i18n';
+import { applyDataLang, gameName, gameText, itemInfo, ptText } from '../shared/data-i18n';
 import { ActTracker, inventoryOf, nextSkill } from '../shared/game';
 import { isLangChoice, LANG_NAMES, LANGS, pickLang, type Lang, type LangChoice } from '../shared/i18n';
 import { shopAdvice, type ShopLine } from '../shared/shop-advice';
@@ -46,6 +46,7 @@ import type {
 } from '../shared/types';
 import { $, digits, h, icon, iconMark, isTextInput, pinIcon, rich } from './dom';
 import type { Child } from './dom';
+import { hideTip, refreshTip, wireTips } from './tooltip';
 
 declare global {
   interface Window {
@@ -64,8 +65,8 @@ const TABS: { id: Tab; text: Exclude<keyof UiText['tabs'], 'aria'> }[] = [
 const FREE_UNLOCK = 'Grátis';
 const FOLDS = ['f-souv', 'f-info'];
 const UNDO_MS = 10_000;
-/** No modo compacto aparecem só as dicas mais importantes; o resto abre com um toque. */
-const TIP_LIMIT = 4;
+/** O que mora no topo fixo do modo compacto (fora da rolagem); no completo, cada parte volta ao lugar dela. */
+const TOP_PARTS = ['hero-seg', 'stages', 'search'];
 /** Quanto tempo o cartão "Loja" fica na tela: o conselho, e um aviso (olhando, não achei, erro). */
 const EYE_MS = { seen: 120_000, note: 12_000, intro: 45_000 };
 /** O que o cartão "Loja" mostra: o que veio do processo principal ou a explicação de quando a opção é ligada. */
@@ -102,7 +103,10 @@ let sliding = false;
 const openCards = new Set<string>();
 const shutCards = new Set<string>();
 let cardsSeen = 0;
+/** Modo compacto: as dicas de "O que fazer agora" estão abertas (fechadas, fica só a linha da habilidade). */
 let tipsExpanded = false;
+/** Onde cada parte do topo fixo mora no modo completo (uma marca no lugar dela enquanto está no topo). */
+const topHomes = new Map<string, Comment>();
 /** A grade "Trocar herói" está aberta. */
 let heroMenu = false;
 /** Lista do Bebê Roshan: com o modo de marcar ligado, tocar num herói marca ou desmarca (não troca nem põe no time). */
@@ -336,20 +340,36 @@ function skillTip(): TipOut | undefined {
   return { text: t.tips.nextSkill(gameName.ability(next.key, next.name), next.ult, next.level, next.max), warn: false };
 }
 
+/**
+ * Sem o jogo enviando dados, o painel não sabe o nível de cada habilidade: mostra a ordem da build numa linha
+ * (os nomes como o jogo escreve). Vazio se o herói não tem ordem nos dados.
+ */
+function skillOrderText(): string {
+  const plan = heroSkills(state.hero, state.build);
+  if (!plan?.order.length) return '';
+  const name = (key: string): string => `**${gameName.ability(key, DATA.gameNames.abilities[key]?.name ?? key)}**`;
+  return t.tips.skillOrder(plan.order.map(name).join(' › '), Boolean(plan.ult));
+}
+
+/**
+ * "O que fazer agora". No modo compacto o resumo é só a habilidade a subir (pelo que o jogo envia ou, sem ele,
+ * a ordem da build) e o botão "Olhar a loja"; as dicas abrem com um toque. No completo, a lista inteira.
+ */
 function renderTips(): void {
+  const compact = ui.mode === 'compact';
   const skill = skillTip();
-  const all: TipOut[] = [...(skill ? [skill] : []), ...evalTips(state.hero, state.build, run(), state.team)];
-  let shown = all;
-  if (ui.mode === 'compact' && !tipsExpanded && all.length > TIP_LIMIT) {
-    // Avisos (em destaque) sempre aparecem; o resto entra na ordem até completar o limite.
-    const keep = new Set<number>();
-    all.forEach((tip, i) => {
-      if (tip.warn) keep.add(i);
-    });
-    for (let i = 0; i < all.length && keep.size < TIP_LIMIT; i++) keep.add(i);
-    shown = all.filter((_, i) => keep.has(i));
-  }
-  $('tips').replaceChildren(
+  const tips = evalTips(state.hero, state.build, run(), state.team);
+  const line = $('skill-next');
+  const lineText = compact ? (skill?.text ?? skillOrderText()) : '';
+  line.hidden = !lineText;
+  line.className = skill ? 'skill-next live' : 'skill-next';
+  line.replaceChildren(...rich(lineText));
+  // No completo a habilidade continua sendo a primeira da lista.
+  const all: TipOut[] = compact || !skill ? tips : [skill, ...tips];
+  const shown = compact && !tipsExpanded ? [] : all;
+  const list = $('tips');
+  list.hidden = shown.length === 0;
+  list.replaceChildren(
     ...shown.map((tip) =>
       h(
         'li',
@@ -364,17 +384,19 @@ function renderTips(): void {
     ),
   );
   const more = $('tips-more');
-  const hidden = all.length - shown.length;
-  more.hidden = ui.mode !== 'compact' || all.length <= TIP_LIMIT;
-  more.textContent = hidden > 0 ? t.tips.showMore(hidden) : t.tips.showLess;
-  more.setAttribute('aria-expanded', String(hidden === 0));
+  more.hidden = !compact || tips.length === 0;
+  more.textContent = tipsExpanded ? t.tips.showLess : t.tips.showAll(tips.length);
+  more.setAttribute('aria-expanded', String(tipsExpanded));
 }
 
-/** Guarda (ou apaga) o que "Olhar a loja" viu; o cartão some sozinho depois de um tempo. */
-function setEye(news: EyeCard | undefined): void {
+/**
+ * Guarda (ou apaga) o que "Olhar a loja" viu; o cartão some sozinho depois de um tempo. Com `stay`, fica até o
+ * jogador fechar (a explicação da primeira abertura: a opção vem ligada e ele precisa saber o que ela faz).
+ */
+function setEye(news: EyeCard | undefined, stay = false): void {
   window.clearTimeout(eyeTimer);
   eyeNews = news;
-  if (!news) return;
+  if (!news || stay) return;
   eyeTimer = window.setTimeout(
     () => {
       eyeNews = undefined;
@@ -440,7 +462,7 @@ function renderEye(): void {
     const mark = tag(l);
     return h(
       'li',
-      { class: l === pick ? 'pick' : l.use === 'have' || l.use === 'none' ? 'off' : null },
+      { class: l === pick ? 'pick' : l.use === 'have' || l.use === 'none' ? 'off' : null, 'data-tip': l.name },
       itemIcon(l.name),
       h('span', { class: 'eye-n' }, pt(l.name)),
       l.deal ? h('span', { class: 'tag t-e' }, t.eye.deal) : null,
@@ -460,6 +482,27 @@ function renderEye(): void {
     pick ? h('p', { class: 'eye-f' }, t.eye.prices) : null,
   ];
   box.replaceChildren(...body.filter((el) => el !== null));
+}
+
+/**
+ * O balão de um item (ao passar o mouse): nome, preço da tabela, atributos e o que ele faz, como o jogo escreve
+ * na língua do jogador. `data-tip-foot` acrescenta uma linha do painel no fim (o porquê na build, o que o toque faz).
+ */
+function itemTip(name: string, el: HTMLElement): Node[] | null {
+  const info = itemInfo(name);
+  const foot = el.dataset.tipFoot;
+  if (!info && !foot) return null;
+  const cost = DATA.recipes[name]?.cost;
+  const title = (line: string): string | undefined => line.match(/^\*\*(.+)\*\*$/)?.[1];
+  const parts: (HTMLElement | null)[] = [
+    h('div', { class: 'tt-h' }, itemIcon(name), h('span', null, pt(name)), cost ? h('span', { class: 'c' }, fmt(cost)) : null),
+    info?.stats.length ? h('ul', { class: 'tt-s' }, ...info.stats.map((line) => h('li', null, line))) : null,
+    info?.desc.length
+      ? h('div', { class: 'tt-d' }, ...info.desc.map((line) => h('p', { class: title(line) ? 't' : null }, title(line) ?? line)))
+      : null,
+    foot ? h('p', { class: 'tt-f' }, foot) : null,
+  ];
+  return parts.filter((part): part is HTMLElement => part !== null);
 }
 
 /** Alfinete que fixa o item no topo da fila (ou desfixa). */
@@ -500,7 +543,16 @@ function itemCard(row: ItemRow, gold: number, open: boolean, first: boolean): HT
   const pinned = row.pin !== undefined;
   const head = h(
     'button',
-    { type: 'button', class: 'nr-h', 'data-act': 'near-toggle', 'data-name': row.name, 'aria-expanded': String(open) },
+    {
+      type: 'button',
+      class: 'nr-h',
+      'data-act': 'near-toggle',
+      'data-name': row.name,
+      'aria-expanded': String(open),
+      // O balão diz o que o item faz; fechado, também o porquê de ele estar na build (aberto, o porquê está à vista).
+      'data-tip': row.name,
+      'data-tip-foot': open ? null : row.note || null,
+    },
     itemIcon(row.name, 'ico big'),
     // Item de fora da build (só está na lista porque foi fixado) não tem número na build.
     h('b', null, row.extra ? pt(row.name) : `${row.index + 1}. ${pt(row.name)}`),
@@ -580,7 +632,7 @@ function renderNear(rows: ItemRow[]): void {
         h(
           'div',
           { class: 'ready' },
-          h('span', null, itemIcon(row.name, 'ico inl'), ...rich(fromGame ? t.queue.allPiecesShop(pt(row.name)) : t.queue.allPieces(pt(row.name)))),
+          h('span', { 'data-tip': row.name }, itemIcon(row.name, 'ico inl'), ...rich(fromGame ? t.queue.allPiecesShop(pt(row.name)) : t.queue.allPieces(pt(row.name)))),
           fromGame ? null : h('button', { type: 'button', class: 'mini', 'data-act': 'add', 'data-name': row.name }, t.queue.built),
         ),
       );
@@ -598,7 +650,7 @@ function renderNear(rows: ItemRow[]): void {
         'div',
         { class: 'qdone' },
         h('span', { class: 'qd-h' }, t.queue.ready(ready.length, build.length)),
-        ...ready.map((row) => h('span', { class: 'qd' }, '✓ ', itemIcon(row.name, 'ico sm'), pt(row.name))),
+        ...ready.map((row) => h('span', { class: 'qd', 'data-tip': row.name }, '✓ ', itemIcon(row.name, 'ico sm'), pt(row.name))),
       ),
     );
   }
@@ -621,10 +673,10 @@ function renderBag(): void {
       ? names.map((k) => {
           const qty = inv[k] ?? 0;
           const label = pt(k) + (qty > 1 ? ` ×${qty}` : '');
-          if (fromGame) return h('span', { class: 'chip own' }, itemIcon(k), label);
+          if (fromGame) return h('span', { class: 'chip own', 'data-tip': k }, itemIcon(k), label);
           return h(
             'button',
-            { type: 'button', class: 'chip own', 'data-act': 'del', 'data-name': k, 'aria-label': t.bag.remove(pt(k)) },
+            { type: 'button', class: 'chip own', 'data-act': 'del', 'data-name': k, 'data-tip': k, 'aria-label': t.bag.remove(pt(k)) },
             itemIcon(k),
             label,
             h('span', { class: 'c' }, '✕'),
@@ -644,7 +696,14 @@ function renderHits(): void {
     const main = (status: string): HTMLElement =>
       h(
         'button',
-        { type: 'button', class: i === 0 ? 'hit first' : 'hit', 'data-act': 'hit', 'data-kind': hit.kind, 'data-key': hit.key },
+        {
+          type: 'button',
+          class: i === 0 ? 'hit first' : 'hit',
+          'data-act': 'hit',
+          'data-kind': hit.kind,
+          'data-key': hit.key,
+          'data-tip': hit.kind === 'item' ? hit.key : null,
+        },
         hit.kind === 'item' ? itemIcon(hit.key, 'ico hit-ico') : souvenirIcon(state.hero, hit.key, 'ico hit-ico sq'),
         h('b', null, hit.label),
         h('small', null, hit.sub),
@@ -736,10 +795,15 @@ function treeNode(n: TreeNode, fromGame: boolean, gold: number): HTMLElement {
   const cls = n.owned ? 'nd on' : leafCan ? 'nd can' : 'nd';
   const parts = [h('span', { class: 'b' }, n.owned ? '✓' : ''), itemIcon(n.name), pt(n.name), h('span', { class: 'c' }, n.owned ? t.items.have : fmt(n.cost))];
   let row: HTMLElement;
-  if (fromGame) row = h('span', { class: cls }, ...parts);
+  if (fromGame) row = h('span', { class: cls, 'data-tip': n.name }, ...parts);
   else {
-    const title = n.owned ? undefined : t.queue.pieceTitle;
-    row = h('button', { type: 'button', class: cls, 'data-act': n.owned ? 'del' : 'add', 'data-name': n.name, title }, ...parts);
+    // À mão, o balão do item termina com o que o toque faz (no lugar do aviso do Windows, que cobriria o balão).
+    const foot = n.owned ? null : t.queue.pieceTitle;
+    row = h(
+      'button',
+      { type: 'button', class: cls, 'data-act': n.owned ? 'del' : 'add', 'data-name': n.name, 'data-tip': n.name, 'data-tip-foot': foot },
+      ...parts,
+    );
   }
   if (n.owned || !n.children) return h('li', null, row);
   return h('li', null, row, h('ul', null, ...n.children.map((c) => treeNode(c, fromGame, gold)), recipe()));
@@ -803,6 +867,8 @@ function renderRun(): void {
   $('gold-live').hidden = !fromGame;
   if (document.activeElement !== gold || fromGame) gold.value = r.gold ? String(r.gold) : '';
   $('q').setAttribute('placeholder', t.search.placeholder);
+  // A lista pode ter sido refeita debaixo do mouse: o balão acompanha o item ou some.
+  refreshTip();
 }
 
 function renderTeam(): void {
@@ -1116,10 +1182,35 @@ function renderGame(): void {
   renderLive();
 }
 
+/**
+ * Modo compacto: herói, atos e busca saem da rolagem e ficam presos no topo. No completo, cada parte volta ao
+ * lugar dela (a marca deixada no lugar guarda onde).
+ */
+function placeTop(): void {
+  const top = $('top');
+  const fixed = ui.mode === 'compact';
+  if (fixed === top.childElementCount > 0) return;
+  for (const id of TOP_PARTS) {
+    const el = $(id);
+    if (fixed) {
+      const home = document.createComment(id);
+      topHomes.set(id, home);
+      el.replaceWith(home);
+      top.append(el);
+    } else {
+      topHomes.get(id)?.replaceWith(el);
+      topHomes.delete(id);
+    }
+  }
+}
+
 /** Aplica modo, opacidade e avisos vindos do processo principal. */
 function applyUi(): void {
   const app = $('app');
   app.dataset.mode = ui.mode;
+  placeTop();
+  // A tela mudou de desenho ou parou de receber o mouse (clique atravessa): o balão de item não fica para trás.
+  hideTip();
   app.style.setProperty('--a', String(ui.opacity));
   app.style.setProperty('--bar-a', String(Math.max(ui.opacity, 0.6)));
   app.classList.toggle('low', ui.opacity < 0.75);
@@ -1438,6 +1529,8 @@ const actions: Record<string, (d: DOMStringMap) => void> = {
     if (!heroMenu) roshMarking = false;
     renderPick();
     renderTeam();
+    // No modo compacto o botão fica no topo fixo e a grade abre no começo da rolagem: leva o painel até ela.
+    if (heroMenu && ui.mode === 'compact') $('scroll').scrollTop = 0;
   },
   hero: (d) => {
     if (!d.id || !DATA.heroes.heroes[d.id]) return;
@@ -1788,10 +1881,11 @@ function wire(): void {
       restoreScrollAfterSearch();
       return;
     }
-    scrollBeforeSearch ??= $('scroll').scrollTop;
+    // No topo fixo (modo compacto) os resultados já estão à vista; dentro da rolagem, o painel vai até eles.
+    const inScroll = Boolean(q.closest('#scroll'));
+    if (inScroll) scrollBeforeSearch ??= $('scroll').scrollTop;
     renderHits();
-    // Mantém os resultados à vista mesmo com o painel rolado.
-    $('hits').scrollIntoView({ block: 'nearest' });
+    if (inScroll) $('hits').scrollIntoView({ block: 'nearest' });
   });
   q.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
@@ -1812,6 +1906,9 @@ function wire(): void {
   });
 
   $('notice').addEventListener('click', () => ($('notice').hidden = true));
+
+  // Balão "o que este item faz", ao passar o mouse em qualquer item.
+  wireTips(itemTip);
 
   // Com o botão apertado a tela não é refeita pelos pacotes do jogo; solta, refaz depois do clique.
   document.addEventListener('pointerdown', () => (holding = true), true);
@@ -1835,6 +1932,8 @@ async function init(): Promise<void> {
   renderStatic();
   $('notice').hidden = boot.stateRecovered === 'ok';
   wire();
+  // Primeira abertura com "Olhar a loja" ligado: o cartão explica a opção e fica até ser fechado.
+  if (boot.shopIntro && ui.shopEye) setEye({ state: 'intro' }, true);
   applyUi();
   render();
   api.onProbe((next) => {

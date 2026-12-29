@@ -20,7 +20,7 @@ const k = require('./lib.cjs').setup(root, scratch);
       k.os('capture', Math.max(0, b.x - 10) * scale, Math.max(0, b.y - 10) * scale, (b.width + 20) * scale, (b.height + 20) * scale, path.join(shots, name + '.png'));
     };
     const boot = await ov.page.evaluate(() => [...document.querySelectorAll('#keys li')].map((li) => li.textContent + (li.querySelector('.bad') ? ' [FALHOU]' : '')));
-    k.check('os três atalhos globais foram registrados', boot.length === 3 && !boot.some((b) => b.includes('FALHOU')), boot.join(' | '));
+    k.check('os quatro atalhos globais foram registrados ("Olhar a loja" vem ligado)', boot.length === 4 && !boot.some((b) => b.includes('FALHOU')), boot.join(' | '));
     await ov.page.click('[data-act="dismiss-help"]');
 
     // Ctrl+Shift+O

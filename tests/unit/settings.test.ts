@@ -143,10 +143,17 @@ test('redimensionar: nunca passa do mínimo e a borda oposta não sai do lugar',
   assert.equal(b.y + b.height, start.y + start.height, 'a borda de baixo fica parada');
 });
 
-test('"Olhar a loja" vem desligado e só liga com um verdadeiro de verdade', () => {
-  assert.equal(defaultSettings().shopEye, false);
-  for (const raw of [{}, { v: 2, shopEye: 1 }, { v: 2, shopEye: 'true' }, { v: 2, shopEye: null }]) {
-    assert.equal(sanitizeSettings(raw).shopEye, false, JSON.stringify(raw));
+test('"Olhar a loja" vem ligado (decisão do Costa em 29/12/2026) e só desliga com um falso de verdade', () => {
+  assert.equal(defaultSettings().shopEye, true);
+  for (const raw of [{}, { v: 2, shopEye: 0 }, { v: 2, shopEye: 'false' }, { v: 2, shopEye: null }]) {
+    assert.equal(sanitizeSettings(raw).shopEye, true, JSON.stringify(raw));
   }
+  assert.equal(sanitizeSettings({ v: 2, shopEye: false }).shopEye, false, 'quem desligou continua desligado');
   assert.equal(sanitizeSettings({ v: 2, shopEye: true }).shopEye, true);
+});
+
+test('o cartão que explica "Olhar a loja" aparece uma vez: a marca de "já visto" começa apagada', () => {
+  assert.equal(defaultSettings().shopSeen, false);
+  for (const raw of [{}, { v: 2, shopSeen: 1 }, { v: 2, shopSeen: 'true' }]) assert.equal(sanitizeSettings(raw).shopSeen, false, JSON.stringify(raw));
+  assert.equal(sanitizeSettings({ v: 2, shopSeen: true }).shopSeen, true);
 });

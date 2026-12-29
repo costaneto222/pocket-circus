@@ -140,8 +140,14 @@ export const ptBR = {
     nextSkill: (name: string, ult: boolean, level: number, max: number) =>
       `Próximo ponto de habilidade: **${name}** (${ult ? 'ult, ' : ''}${level}/${max}).`,
     gotIt: 'Peguei',
-    showMore: (n: number) => `Ver mais ${n} ${plural(n, 'dica', 'dicas')}`,
-    showLess: 'Ver menos dicas',
+    /**
+     * Resumo do modo compacto sem o jogo enviando dados: a ordem de habilidades da build numa linha. `order`
+     * já vem com os nomes em negrito, separados por "›"; `ult` diz se o herói tem ult para subir.
+     */
+    skillOrder: (order: string, ult: boolean) => `Suba nesta ordem: ${order}.${ult ? ' Ult sempre que puder.' : ''}`,
+    /** Botão que abre e fecha as dicas no modo compacto (fechado, fica só a linha da habilidade). */
+    showAll: (n: number) => `Ver ${n} ${plural(n, 'dica', 'dicas')}`,
+    showLess: 'Esconder as dicas',
     /** Abertura da dica de dano: o papel que falta no time marcado, ou o papel do próprio herói. */
     gap: { boss: 'O time não tem matador de chefe.', aoe: 'Falta dano em área no time.' },
     focus: { boss: 'Dano em chefe:', aoe: 'Dano em área:' },
@@ -189,11 +195,11 @@ export const ptBR = {
     /** A explicação inteira: aparece ao passar o mouse na opção. */
     about:
       'Ligado, o app tira uma foto da tela quando você aperta o atalho ou o botão, lê a loja do mercador e joga a foto fora: ela não é guardada e não sai do PC. Desligado, o app nunca olha a tela.',
-    /** Cartão que aparece ao ligar a opção. */
+    /** Cartão que aparece na primeira abertura (a opção vem ligada) e ao ligar a opção. */
     intro: (key: string) =>
-      `**Olhar a loja** está ligado. Com a loja do mercador aberta, aperte **${key}** ou o botão acima. O app tira uma foto da tela, diz o que comprar e joga a foto fora: ela não é guardada e não sai do PC.`,
+      `**Olhar a loja** está ligado. Com a loja do mercador aberta, aperte **${key}** ou o botão acima. O app tira uma foto da tela, diz o que comprar e joga a foto fora: ela não é guardada e não sai do PC. Não quer? Desligue na engrenagem.`,
     introNoKey: (key: string) =>
-      `**Olhar a loja** está ligado, mas outro programa usa o atalho ${key}: com a loja do mercador aberta, use o botão acima. O app tira uma foto da tela, diz o que comprar e joga a foto fora: ela não é guardada e não sai do PC.`,
+      `**Olhar a loja** está ligado, mas outro programa usa o atalho ${key}: com a loja do mercador aberta, use o botão acima. O app tira uma foto da tela, diz o que comprar e joga a foto fora: ela não é guardada e não sai do PC. Não quer? Desligue na engrenagem.`,
     lookTitle: (key: string) => `Tira uma foto da tela e diz o que comprar na loja do mercador (${key})`,
     /** Título do cartão. */
     title: 'Loja',

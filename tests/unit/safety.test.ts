@@ -16,9 +16,11 @@
  * Exceção aprovada pelo Costa em 29/12/2026 ("Olhar a loja"): um único arquivo,
  * src/main/shop-eye.ts, pode tirar UMA foto da tela inteira (a captura de tela do Windows,
  * nunca a janela do jogo), e só quando o jogador aperta o atalho ou o botão, com a opção
- * "Olhar a loja" ligada (ela vem desligada). A foto é lida na memória e largada: não vira
- * arquivo, não vai para a página e não sai do PC. Olhar sozinho, em sequência, a janela do
- * jogo ou por outro caminho continua proibido em todo o app.
+ * "Olhar a loja" ligada. Ela vem ligada (decisão do Costa em 29/12/2026): quem desliga na
+ * engrenagem continua desligado, e a primeira abertura explica a opção e como desligar. A
+ * foto é lida na memória e largada: não vira arquivo, não vai para a página e não sai do PC.
+ * Olhar sozinho, em sequência, a janela do jogo ou por outro caminho continua proibido em
+ * todo o app.
  */
 import { transformSync } from 'esbuild';
 import assert from 'node:assert/strict';
@@ -177,7 +179,7 @@ test('exceção aprovada: só escuta, só neste PC, só com a integração insta
   }
 });
 
-test('exceção aprovada: uma foto da tela por pedido do jogador, só com "Olhar a loja" ligada (vem desligada); a foto não vira arquivo, não vai para a página e não sai do PC', () => {
+test('exceção aprovada: uma foto da tela por pedido do jogador, só com "Olhar a loja" ligada (vem ligada; a engrenagem desliga); a foto não vira arquivo, não vai para a página e não sai do PC', () => {
   const eye = stripComments(read(join(root, EYE_FILE)));
   // Só este arquivo conhece o capturador, e nele há o import e uma chamada só.
   for (const file of codeFiles.filter((f) => rel(f) !== EYE_FILE)) {
@@ -208,10 +210,14 @@ test('exceção aprovada: uma foto da tela por pedido do jogador, só com "Olhar
   assert.doesNotMatch(eye, /return[^;]*\b(frame|thumbnail|source|sources)\b/);
 
   const settings = stripComments(read(join(root, 'src', 'main', 'settings.ts')));
-  assert.match(settings, /shopEye:\s*false/, 'olhar a loja vem desligado');
-  assert.doesNotMatch(settings, /shopEye:\s*true/);
+  // Vem ligada (decisão do Costa em 29/12/2026). Ligada, nada é fotografado sem o atalho ou o botão (abaixo);
+  // quem desligou continua desligado, e a primeira abertura explica a opção e como desligar, uma vez só.
+  assert.match(settings, /shopEye:\s*true/, 'olhar a loja vem ligado');
+  assert.doesNotMatch(settings, /shopEye:\s*false/);
+  assert.match(settings, /if \(typeof raw\.shopEye === ["']boolean["']\) s\.shopEye = raw\.shopEye;/, 'quem desligou continua desligado');
 
   const main = stripComments(read(join(root, 'src', 'main', 'main.ts')));
+  assert.match(main, /const shopIntro = settings\.shopEye && !settings\.shopSeen;/, 'a primeira abertura explica a opção');
   // Um caminho só até a foto. Ele para na porta com a opção desligada ou com uma olhada em andamento.
   assert.equal(main.match(/lookAtShop\(/g)?.length, 1);
   assert.match(

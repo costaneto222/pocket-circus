@@ -65,6 +65,9 @@
 
   <div class="probe" id="probe" role="status" hidden></div>
 
+  <!-- Topo fixo do modo compacto: herói, atos e busca ficam aqui, fora da rolagem (app.ts, placeTop). -->
+  <div class="top" id="top"></div>
+
   <div class="scroll" id="scroll">
 
     <section class="help" id="help" hidden>
@@ -78,7 +81,7 @@
     <p class="notice" id="notice" hidden></p>
 
     <section class="pick" data-t-aria="pick.aria">
-      <div class="seg">
+      <div class="seg" id="hero-seg">
         <button class="segb hero-btn" type="button" id="hero-btn" data-act="hero-menu" aria-expanded="false" aria-controls="heroes"></button>
       </div>
       <div class="seg builds" id="builds" role="group" data-t-aria="build.aria"></div>
@@ -120,7 +123,7 @@
           <div class="near" id="near"></div>
         </section>
 
-        <section class="sec s-search">
+        <section class="sec s-search" id="search">
           <input id="q" class="field" type="text" autocomplete="off" maxlength="40" data-t-aria="search.aria">
           <div class="hits" id="hits"></div>
         </section>
@@ -150,6 +153,7 @@
             <button class="btn ghost eye-btn" type="button" id="eye-look" data-act="eye-look" data-t="eye.option" hidden></button>
           </div>
           <div class="eye" id="eye" role="status" hidden></div>
+          <p class="skill-next" id="skill-next" hidden></p>
           <ol class="tips" id="tips"></ol>
           <button class="more" id="tips-more" type="button" data-act="tips-more" hidden></button>
         </section>
@@ -222,6 +226,9 @@
   </p>
 
   <div class="toast" id="toast" role="status" hidden></div>
+
+  <!-- Balão "o que este item faz", ao passar o mouse num item (tooltip.ts). -->
+  <div class="tt" id="tt" role="tooltip" hidden></div>
 
   <div class="rz" data-edge="n"></div>
   <div class="rz" data-edge="s"></div>

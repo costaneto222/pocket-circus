@@ -65,7 +65,7 @@ async function launch(dir: string, env: Record<string, string> = {}): Promise<Ru
   });
   const running: Running = { app, proc: app.process(), page, errors };
   opened.push(running);
-  await page.waitForSelector('#tips li', { timeout: 20_000 });
+  await page.waitForSelector('#stages .segb', { timeout: 20_000 });
   // A página pinta antes de a janela aparecer (ready-to-show): sem esperar, o primeiro teste às vezes via a
   // janela ainda escondida. Quem precisar dela escondida confere depois; aqui a espera só não passa de 5s.
   for (let i = 0; i < 50; i++) {
@@ -114,6 +114,34 @@ function view(page: Page) {
   }));
 }
 
+/** No modo compacto as dicas de "O que fazer agora" vêm fechadas: abre com um toque (se já não estiverem abertas). */
+async function openTips(page: Page): Promise<void> {
+  if ((await page.getAttribute('#tips-more', 'aria-expanded')) !== 'true') await page.click('#tips-more');
+}
+
+/** Onde um elemento está na janela (arredondado: a rolagem não pode mexer nele). */
+function boxOf(page: Page, selector: string): Promise<{ x: number; y: number; w: number; h: number }> {
+  return page.$eval(selector, (el) => {
+    const b = el.getBoundingClientRect();
+    return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height) };
+  });
+}
+
+/**
+ * Para o mouse em cima de um elemento, como o jogador: traz o elemento à vista, espera a rolagem assentar (ela
+ * cala o balão dos itens, que só volta quando o mouse anda de verdade) e chega nele andando.
+ */
+async function pointAt(page: Page, selector: string): Promise<void> {
+  const el = page.locator(selector).first();
+  await el.scrollIntoViewIfNeeded();
+  await sleep(120);
+  const b = (await el.boundingBox())!;
+  const x = b.x + b.width / 2;
+  const y = b.y + b.height / 2;
+  await page.mouse.move(x - 14, y);
+  await page.mouse.move(x, y, { steps: 4 });
+}
+
 /** Troca de herói como o jogador: abre "Trocar" e toca no herói da grade. */
 async function pickHero(page: Page, id: string): Promise<void> {
   await page.click('#hero-btn');
@@ -141,7 +169,7 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     rmSync(dir, { recursive: true, force: true });
   });
 
-  test('abre com a dica da primeira vez e os três atalhos registrados', async () => {
+  test('abre com a dica da primeira vez, os quatro atalhos registrados e o cartão que explica "Olhar a loja"', async () => {
     const v = await view(run.page);
     assert.equal(v.help, true);
     assert.equal(v.mode, 'compact');
@@ -149,13 +177,16 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     assert.match(help, /Janela sem borda/);
     assert.match(help, /não mexe no Dota nem lê a memória dele/);
     const keys = await run.page.$$eval('#keys li', (els) => els.map((li) => ({ text: li.textContent ?? '', bad: Boolean(li.querySelector('.bad')) })));
-    assert.equal(keys.length, 3);
+    assert.equal(keys.length, 4);
     assert.deepEqual(
       keys.filter((k) => k.bad).map((k) => k.text),
       [],
       'atalho ocupado por outro programa (feche o Pocket Circus instalado antes de testar)',
     );
-    for (const combo of ['Ctrl+Shift+O', 'Ctrl+Shift+C', 'Ctrl+Shift+M']) assert.ok(keys.some((k) => k.text.includes(combo)), combo);
+    for (const combo of ['Ctrl+Shift+O', 'Ctrl+Shift+C', 'Ctrl+Shift+M', 'Ctrl+Shift+L']) assert.ok(keys.some((k) => k.text.includes(combo)), combo);
+    // "Olhar a loja" vem ligado: na primeira abertura o cartão "Loja" diz o que a opção faz e como desligar.
+    assert.match((await run.page.textContent('#eye')) ?? '', /Olhar a loja está ligado.+tira uma foto da tela.+Desligue na engrenagem/);
+    assert.equal(await run.page.evaluate(() => document.getElementById('eye-look')!.hidden), false);
   });
 
   test('a janela é um overlay: no topo, sem pegar foco, dentro da tela e na lateral', async () => {
@@ -235,11 +266,85 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     assert.equal((await view(run.page)).help, false);
   });
 
+  test('no compacto, "O que fazer agora" abre só com a ordem das habilidades; as dicas abrem com um toque', async () => {
+    const page = run.page;
+    const summary = () =>
+      page.evaluate(() => ({
+        line: document.getElementById('skill-next')!.hidden ? '' : (document.getElementById('skill-next')!.textContent ?? ''),
+        list: document.getElementById('tips')!.hidden,
+        tips: document.querySelectorAll('#tips li').length,
+        more: document.getElementById('tips-more')!.hidden ? '' : (document.getElementById('tips-more')!.textContent ?? ''),
+        open: document.getElementById('tips-more')!.getAttribute('aria-expanded'),
+      }));
+    let v = await summary();
+    // Sem o jogo enviando dados, a linha é a ordem da build, com os nomes do jogo.
+    const order = DATA.skills.heroes.lc!.order.map((key) => DATA.gameNames.abilities[key]!.name).join(' › ');
+    assert.equal(v.line, `Suba nesta ordem: ${order}. Ult sempre que puder.`);
+    assert.deepEqual({ list: v.list, tips: v.tips, open: v.open }, { list: true, tips: 0, open: 'false' }, 'as dicas começam fechadas');
+    const count = Number((v.more.match(/^Ver (\d+) dicas?$/) ?? [])[1]);
+    assert.ok(count >= 3, v.more);
+    await page.click('#tips-more');
+    v = await summary();
+    assert.deepEqual({ list: v.list, tips: v.tips, open: v.open, more: v.more }, { list: false, tips: count, open: 'true', more: 'Esconder as dicas' });
+    assert.ok(v.line.startsWith('Suba nesta ordem: '), 'a linha da habilidade continua no alto');
+    await page.click('#tips-more');
+    assert.equal((await summary()).tips, 0, 'fecha de novo');
+    // Os testes seguintes leem as dicas: ficam abertas.
+    await openTips(page);
+  });
+
+  test('no compacto, herói, atos e busca ficam presos no topo: o resto rola por baixo e os resultados da busca abrem ali', async () => {
+    const page = run.page;
+    const top = (): Promise<number> => page.$eval('#scroll', (el) => el.scrollTop);
+    assert.deepEqual(await page.$$eval('#top > *', (els) => els.map((e) => e.id)), ['hero-seg', 'stages', 'search']);
+    const fixed = ['#hero-btn', '#stages', '#q'];
+    const before = await Promise.all(fixed.map((sel) => boxOf(page, sel)));
+    const seen = (selector: string): Promise<boolean> =>
+      page.$eval(selector, (el) => {
+        const b = el.getBoundingClientRect();
+        const area = document.getElementById('scroll')!.getBoundingClientRect();
+        return b.bottom > area.top + 1 && b.top < area.bottom - 1;
+      });
+    // O teste anterior tocou no botão das dicas lá embaixo: o painel volta ao começo.
+    await page.$eval('#scroll', (el) => (el.scrollTop = 0));
+    assert.equal(await seen('#builds'), true, 'a escolha da build começa à vista, logo abaixo do topo');
+    try {
+      await page.$eval('#scroll', (el) => (el.scrollTop = 600));
+      assert.ok((await top()) > 200, 'o painel rolou');
+      assert.deepEqual(await Promise.all(fixed.map((sel) => boxOf(page, sel))), before, 'herói, atos e busca não saem do lugar');
+      assert.equal(await seen('#builds'), false, 'a escolha da build rolou para fora');
+      // Tudo do topo continua clicável: o ato troca com o painel rolado.
+      await page.click('#stages [data-id="2"]');
+      assert.equal((await view(page)).stage, '2');
+      await page.click('#stages [data-id="1"]');
+
+      // A busca abre os resultados no próprio topo: o painel não sai de onde está.
+      const at = await top();
+      await page.fill('#q', 's');
+      assert.equal(await page.$$eval('#hits .hit', (els) => els.length), 6);
+      const first = await boxOf(page, '#hits .hit');
+      const field = await boxOf(page, '#q');
+      assert.ok(first.y >= field.y + field.h && first.y < field.y + field.h + 20, 'o primeiro resultado fica colado embaixo do campo');
+      assert.equal(await top(), at, 'o painel não rolou');
+      await page.press('#q', 'Escape');
+      assert.equal(await page.$$eval('#hits .hit', (els) => els.length), 0);
+      assert.equal(await top(), at);
+
+      // "Trocar" com o painel rolado: a grade abre no começo da rolagem, à vista.
+      await page.click('#hero-btn');
+      assert.equal(await top(), 0);
+      assert.equal(await seen('#heroes'), true);
+      await page.keyboard.press('Escape');
+    } finally {
+      await page.$eval('#scroll', (el) => (el.scrollTop = 0));
+    }
+  });
+
   test('trocar de herói e de ato troca as dicas', async () => {
     const page = run.page;
     const lc = await view(page);
     assert.equal(lc.hero, 'lc');
-    assert.ok(lc.tips.length >= 1 && lc.tips.length <= 4, 'no compacto aparecem no máximo quatro dicas');
+    assert.ok(lc.tips.length >= 3, 'com as dicas abertas, aparecem todas');
     await pickHero(page, 'gyro');
     const gyro = await view(page);
     assert.equal(gyro.hero, 'gyro');
@@ -392,32 +497,117 @@ describe('uso normal, da primeira abertura até reabrir', () => {
     assert.equal(v.bag.length, 1);
   });
 
-  test('a busca rola até os resultados e, ao fechar, o painel volta para onde estava', async () => {
+  test('no modo completo a busca fica dentro da aba: rola até os resultados e, ao fechar, o painel volta para onde estava', async () => {
     const page = run.page;
     const top = (): Promise<number> => page.$eval('#scroll', (el) => el.scrollTop);
+    await page.click('#b-mode');
+    await page.waitForFunction(() => document.getElementById('app')!.dataset.mode === 'full');
+    // No completo o topo fixo fica vazio: herói e atos voltam para o bloco do herói e a busca para a aba.
+    assert.equal(await page.$$eval('#top > *', (els) => els.length), 0);
+    assert.deepEqual(
+      await page.evaluate(() => ['hero-seg', 'stages', 'search'].map((id) => document.getElementById(id)!.parentElement!.className)),
+      ['pick', 'pick', 'col-main'],
+    );
+    assert.deepEqual(await page.$$eval('.pick > *', (els) => els.slice(0, 4).map((e) => e.id)), ['hero-seg', 'builds', 'build-note', 'stages']);
+    // No completo a lista de dicas vem inteira, sem a linha de resumo nem o botão de abrir.
+    assert.deepEqual(
+      await page.evaluate(() => ({
+        line: document.getElementById('skill-next')!.hidden,
+        more: document.getElementById('tips-more')!.hidden,
+        list: document.getElementById('tips')!.hidden,
+      })),
+      { line: true, more: true, list: false },
+    );
     // Um painel baixo, como o de quem encolhe a janela: os seis resultados com o alfinete ao lado não cabem.
     await page.$eval('#scroll', (el) => {
       (el as HTMLElement).style.flex = 'none';
       (el as HTMLElement).style.height = '300px';
-      el.scrollTop = 0;
     });
     try {
+      // O campo de busca no pé do que se vê: os resultados abrem abaixo dele, fora da vista.
+      await page.$eval('#q', (el) => el.scrollIntoView({ block: 'end' }));
+      const at = await top();
       await page.fill('#q', 's');
       assert.equal(await page.$$eval('#hits .hit', (els) => els.length), 6);
-      assert.ok((await top()) > 0, 'a busca rolou até os resultados');
+      assert.ok((await top()) > at, 'a busca rolou até os resultados');
       await page.press('#q', 'Escape');
-      assert.equal(await top(), 0, 'Esc fecha a busca e o painel volta ao topo');
+      assert.equal(await top(), at, 'Esc fecha a busca e o painel volta para onde estava');
 
       await page.fill('#q', 's');
-      assert.ok((await top()) > 0);
+      assert.ok((await top()) > at);
       await page.fill('#q', '');
-      assert.equal(await top(), 0, 'apagar a busca também devolve o painel');
+      assert.equal(await top(), at, 'apagar a busca também devolve o painel');
     } finally {
       await page.$eval('#scroll', (el) => {
         (el as HTMLElement).style.flex = '';
         (el as HTMLElement).style.height = '';
       });
+      await page.click('#b-mode');
+      await page.waitForFunction(() => document.getElementById('app')!.dataset.mode === 'compact');
     }
+    assert.deepEqual(await page.$$eval('#top > *', (els) => els.map((e) => e.id)), ['hero-seg', 'stages', 'search'], 'de volta ao compacto, o topo fixo volta');
+  });
+
+  test('passar o mouse num item mostra o que ele faz, como o jogo escreve; sair ou clicar esconde', async () => {
+    const page = run.page;
+    const tip = () =>
+      page.evaluate(() => {
+        const box = document.getElementById('tt')!;
+        const b = box.getBoundingClientRect();
+        return {
+          open: !box.hidden,
+          name: box.querySelector('.tt-h span')?.textContent ?? '',
+          text: box.textContent ?? '',
+          foot: box.querySelector('.tt-f')?.textContent ?? '',
+          inside: b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight,
+        };
+      });
+    const shown = (): Promise<unknown> => page.waitForFunction(() => !document.getElementById('tt')!.hidden);
+    const gone = (): Promise<unknown> => page.waitForFunction(() => document.getElementById('tt')!.hidden);
+    assert.equal((await tip()).open, false, 'começa sem balão');
+
+    // O segundo item da lista (fechado): o que ele faz e, no fim, o porquê de estar na build.
+    const second = heroBuild('lc', 'solo')!.items[1]!;
+    const info = DATA.itemInfo.items[second.name]!;
+    await pointAt(page, `#near .nr[data-item="${second.name}"] .nr-h`);
+    await shown();
+    let v = await tip();
+    assert.equal(v.name, pt(second.name));
+    const line =
+      (info.desc?.['pt-BR'] ?? info.desc?.en ?? '').split('\n').find((l) => !l.startsWith('**')) ?? (info.stats?.['pt-BR'] ?? info.stats!.en!)[0]!;
+    assert.ok(v.text.includes(line), `o balão traz o texto do jogo: ${line}`);
+    assert.equal(v.foot, second.note, 'e o porquê de o item estar na build');
+    assert.equal(v.inside, true, 'o balão cabe na janela');
+    assert.doesNotMatch(v.text, /\*\*|<|%[a-z_]+%/, 'sem marcação sobrando');
+
+    // Passar para outro item troca o balão; uma peça da árvore, à mão, termina com o que o toque faz.
+    await pointAt(page, '#near .nr.cur .itree .nd');
+    await page.waitForFunction((name) => document.querySelector('#tt .tt-h span')?.textContent === name, pt(LC_BUILD[0]!));
+    v = await tip();
+    assert.equal(v.foot, 'Toque quando comprar ou achar esta peça');
+    assert.equal(v.inside, true);
+
+    // Sair de cima do item esconde.
+    await pointAt(page, '#b-menu');
+    await gone();
+
+    // Resultado da busca: o balão ajuda a escolher o que fixar. Clicar esconde e ele não volta com o mouse parado.
+    const bag = (await view(page)).bag;
+    await page.fill('#q', 'blink');
+    await pointAt(page, '#hits .hit');
+    await shown();
+    assert.equal((await tip()).name, await page.textContent('#hits .hit b'));
+    const clicked = (await page.getAttribute('#hits .hit', 'data-tip'))!;
+    await page.mouse.down();
+    await gone();
+    await page.mouse.up();
+    await sleep(500);
+    assert.equal((await tip()).open, false, 'depois do clique, o balão só volta quando o mouse anda');
+    await page.fill('#q', '');
+    // O clique pôs o item na mochila: tira só ele, para os testes seguintes acharem a mochila como estava.
+    await page.click(`#bag .chip[data-act="del"][data-name="${clicked}"]`);
+    assert.deepEqual((await view(page)).bag, bag);
+    assert.deepEqual(run.errors, []);
   });
 
   test('fixar: o item escolhido passa à frente da build, a busca fixa item de fora dela, e o pronto sai sozinho', async () => {
@@ -928,11 +1118,11 @@ describe('a página não sai do app', () => {
         document.querySelector<HTMLElement>('#heroes [data-id="gyro"]')!.click();
         return {
           hero: document.querySelector<HTMLElement>('#heroes [aria-pressed=true]')?.dataset.id,
-          tips: document.querySelectorAll('#tips li').length,
+          line: document.getElementById('skill-next')!.textContent ?? '',
         };
       });
       assert.equal(after.hero, 'gyro');
-      assert.ok(after.tips >= 1);
+      assert.match(after.line, /^Suba nesta ordem: /);
     } finally {
       server.close();
       await close(run);
@@ -941,7 +1131,7 @@ describe('a página não sai do app', () => {
   });
 });
 
-describe('"Olhar a loja": a foto da tela a pedido (desligado por padrão)', () => {
+describe('"Olhar a loja": a foto da tela a pedido (a opção vem ligada; o app nunca olha sozinho)', () => {
   type Sight = { offers: { name: string; pieces: string[] }[]; deals: string[]; loose: string[] };
   /** O que o processo principal mandaria depois de ler a foto: só nomes de itens. */
   const pushShop = (app: ElectronApplication, news: unknown): Promise<void> =>
@@ -975,12 +1165,12 @@ describe('"Olhar a loja": a foto da tela a pedido (desligado por padrão)', () =
     loose: [],
   };
 
-  test('vem desligado: sem botão, sem atalho, e pedir para olhar não faz nada; ligar explica e cria o atalho; desligar tira', async () => {
+  test('vem ligado: botão, atalho e o cartão que explica uma vez (e como desligar); desligado, sem botão nem atalho, e pedir para olhar não faz nada; ligar de novo explica', async () => {
     const dir = newDataDir();
     writeFileSync(join(dir, 'window.json'), JSON.stringify({ v: 2, tipSeen: true, lang: 'pt-BR' }));
-    const run = await launch(dir);
+    let run = await launch(dir);
     try {
-      const { app, page } = run;
+      let { app, page } = run;
       const menu = () =>
         page.evaluate(() => ({
           on: document.getElementById('mi-eye')!.getAttribute('aria-checked'),
@@ -988,16 +1178,51 @@ describe('"Olhar a loja": a foto da tela a pedido (desligado por padrão)', () =
           button: !document.getElementById('eye-look')!.hidden,
           keys: [...document.querySelectorAll('#keys li')].map((li) => li.textContent ?? ''),
         }));
+      // Quem instala (ou atualiza de uma versão sem a opção) começa com ela ligada.
+      const first = await menu();
+      assert.equal(first.on, 'true');
+      assert.equal(first.button, true);
+      assert.match(first.line, /Ctrl\+Shift\+L/);
+      assert.equal(first.keys.length, 4);
+      assert.ok(first.keys.some((k) => k.includes('Ctrl+Shift+L') && k.includes('Olhar a loja')));
+      assert.equal(await keyOn(app), true, 'ligado, o atalho existe');
+      // Na primeira abertura o cartão "Loja" explica o que a opção faz e como desligar, e fica até ser fechado.
+      const told = await card(page);
+      assert.equal(told.shown, true);
+      assert.match(told.text, /tira uma foto da tela.+não é guardada e não sai do PC.+Desligue na engrenagem/);
+      await sleep(600);
+      assert.equal((JSON.parse(readFileSync(join(dir, 'window.json'), 'utf8')) as { shopSeen: boolean }).shopSeen, true);
+      await page.click('#eye .eye-x');
+      assert.equal((await card(page)).shown, false);
+      // Só explica uma vez: ao reabrir, a opção continua ligada e o cartão não volta.
+      await close(run);
+      run = await launch(dir);
+      ({ app, page } = run);
+      assert.equal((await menu()).on, 'true');
+      assert.equal((await card(page)).shown, false, 'a explicação aparece uma vez só');
+      assert.equal(await keyOn(app), true);
+
+      // Desligar: some o botão e o atalho.
+      await page.click('#b-menu');
+      await page.click('#mi-eye');
+      await page.waitForFunction(() => document.getElementById('mi-eye')!.getAttribute('aria-checked') === 'false');
       const off = await menu();
-      assert.equal(off.on, 'false');
       assert.equal(off.button, false);
       assert.equal(off.keys.length, 3);
       assert.equal(await keyOn(app), false, 'desligado, o atalho não existe');
+      await sleep(600);
+      assert.equal((JSON.parse(readFileSync(join(dir, 'window.json'), 'utf8')) as { shopEye: boolean }).shopEye, false);
       // Desligado, nem um pedido da página faz o app olhar a tela, e um resultado que chegasse não apareceria.
       await page.evaluate(() => window.circo.lookAtShop());
       await pushShop(app, { state: 'seen', sight: GUIDE, covered: false });
       await sleep(700);
       assert.equal((await card(page)).shown, false);
+      // Quem desligou continua desligado depois de reabrir.
+      await close(run);
+      run = await launch(dir);
+      ({ app, page } = run);
+      assert.equal((await menu()).on, 'false');
+      assert.equal(await keyOn(app), false);
 
       await page.click('#b-menu');
       await page.click('#mi-eye');
@@ -1006,7 +1231,6 @@ describe('"Olhar a loja": a foto da tela a pedido (desligado por padrão)', () =
       assert.equal(on.button, true);
       assert.match(on.line, /Ctrl\+Shift\+L/);
       assert.equal(on.keys.length, 4);
-      assert.ok(on.keys.some((k) => k.includes('Ctrl+Shift+L') && k.includes('Olhar a loja')));
       assert.equal(await keyOn(app), true);
       const intro = await card(page);
       assert.equal(intro.shown, true);
@@ -1034,7 +1258,7 @@ describe('"Olhar a loja": a foto da tela a pedido (desligado por padrão)', () =
 
   test('o cartão "Loja" diz guardar, comprar ou pular, acompanha o ouro e some ao fechar ou trocar de herói', async () => {
     const dir = newDataDir();
-    writeFileSync(join(dir, 'window.json'), JSON.stringify({ v: 2, tipSeen: true, lang: 'pt-BR', shopEye: true }));
+    writeFileSync(join(dir, 'window.json'), JSON.stringify({ v: 2, tipSeen: true, lang: 'pt-BR', shopEye: true, shopSeen: true }));
     writeFileSync(join(dir, 'state.json'), JSON.stringify({ hero: 'kez', build: 'solo', runs: { kez: { have: {}, extra: [], inv: {}, gold: 967, stage: 1 } } }));
     const run = await launch(dir);
     try {
@@ -1104,7 +1328,7 @@ describe('"Olhar a loja": a foto da tela a pedido (desligado por padrão)', () =
 
   test('uma olhada de verdade termina com uma resposta e não deixa nenhuma imagem na pasta de dados', async () => {
     const dir = newDataDir();
-    writeFileSync(join(dir, 'window.json'), JSON.stringify({ v: 2, tipSeen: true, lang: 'pt-BR', shopEye: true }));
+    writeFileSync(join(dir, 'window.json'), JSON.stringify({ v: 2, tipSeen: true, lang: 'pt-BR', shopEye: true, shopSeen: true }));
     const run = await launch(dir);
     try {
       const { page } = run;
@@ -1176,6 +1400,10 @@ describe('idioma: escolher no menu, guardar e voltar ao automático', () => {
     assert.equal(await page.textContent('#lang-cur'), 'English');
     assert.equal(await page.evaluate(() => document.getElementById('menu')!.hidden), false, 'o menu continua aberto');
     // A tela foi refeita e segue funcionando.
+    await page.keyboard.press('Escape');
+    assert.match((await page.textContent('#skill-next')) ?? '', /^Level in this order: .+ › .+\. Ult whenever you can\.$/);
+    assert.match((await page.textContent('#tips-more')) ?? '', /^Show \d+ tips$/);
+    await openTips(page);
     assert.ok((await page.$$eval('#tips li', (els) => els.length)) >= 1);
     assert.equal(await page.$$eval('#stages .segb', (els) => els.length), 4);
     // Os dados também mudam: a primeira dica da Legion em inglês, com a lembrança no nome que o jogo usa.
@@ -1198,6 +1426,8 @@ describe('idioma: escolher no menu, guardar e voltar ao automático', () => {
     await page.click('#lang-opts [data-id="auto"]');
     await page.waitForFunction((lang) => document.documentElement.lang === lang, system);
     assert.deepEqual(await chosen(page), ['auto']);
+    await page.keyboard.press('Escape');
+    await openTips(page);
     if (system === 'pt-BR') assert.match((await page.textContent('#tips li')) ?? '', /Manopla do Corredor de Pedra/, 'de volta ao português');
     assert.deepEqual(run.errors, []);
     await close(run);
@@ -1355,7 +1585,8 @@ describe('o que o jogo envia: preencher sozinho (ligado) e gravar em arquivo (de
       { readOnly: l.goldReadOnly, goldTag: l.goldTag, bagTag: l.bagTag, bagButtons: l.bagButtons, heroLocked: l.heroLocked, tone: l.tone },
       { readOnly: true, goldTag: true, bagTag: true, bagButtons: 0, heroLocked: 'do jogo', tone: 'live' },
     );
-    assert.match((await page.textContent('#tips li.skill')) ?? '', /Próximo ponto de habilidade: /);
+    // No resumo do modo compacto, a linha da habilidade passa a ser a próxima a subir, pelo que o jogo envia.
+    assert.match((await page.textContent('#skill-next.live')) ?? '', /^Próximo ponto de habilidade: /);
     // Com o herói vindo do jogo, "Trocar" não abre a grade: avisa de onde vem o herói.
     await page.click('#hero-btn');
     assert.equal(await page.evaluate(() => document.getElementById('heroes')!.hidden), true);
@@ -1443,7 +1674,7 @@ describe('o que o jogo envia: preencher sozinho (ligado) e gravar em arquivo (de
     const v = await view(page);
     assert.equal(v.hero, 'axe');
     assert.match((await page.textContent('#hero-btn')) ?? '', /Axe.*do jogo/);
-    assert.match((await page.textContent('#tips li.skill')) ?? '', /Próximo ponto de habilidade: (Contraespiral|Fome de Batalha|Grito do Furioso|Lâmina de Abate)/);
+    assert.match((await page.textContent('#skill-next.live')) ?? '', /Próximo ponto de habilidade: (Contraespiral|Fome de Batalha|Grito do Furioso|Lâmina de Abate)/);
     assert.ok(((await page.textContent('#near')) ?? '').includes(pt(heroBuild('axe', 'solo')!.items[0]!.name)), 'a fila é a build do Axe');
     assert.deepEqual(run.errors, []);
     await close(run);

@@ -38,7 +38,7 @@ exports.setup = (root, scratch) => {
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-    await page.waitForSelector('#tips li', { timeout: 15000 });
+    await page.waitForSelector('#stages .segb', { timeout: 15000 });
     const pid = await app.evaluate(() => process.pid);
     const info = () => app.evaluate(({ BrowserWindow, screen }) => {
       const w = BrowserWindow.getAllWindows()[0];

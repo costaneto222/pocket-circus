@@ -13,6 +13,7 @@ import tree from '../../data/tree.json';
 import icons from '../../data/icons.json';
 import survey from '../../data/survey.json';
 import shop from '../../data/shop.json';
+import itemInfo from '../../data/item-info.json';
 import type {
   ActsFile,
   BossesFile,
@@ -21,6 +22,7 @@ import type {
   GameNamesFile,
   HeroesFile,
   IconsFile,
+  ItemInfoFile,
   MetaFile,
   PerksFile,
   PtBrFile,
@@ -59,6 +61,8 @@ export const DATA = {
   survey: survey as SurveyFile,
   /** Itens da loja do mercador que nenhuma build usa, com ícone e nome (gerado por `npm run mode -- write`). */
   shop: shop as ShopFile,
+  /** O que cada item faz, como o jogo escreve em cada língua (gerado por `npm run mode -- write` ou `-- info`). */
+  itemInfo: itemInfo as unknown as ItemInfoFile,
 };
 
 /** O ícone do item (arquivo em assets/items, sem o ".png"): o da build ou, para item só da loja, o da loja. */

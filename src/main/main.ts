@@ -531,7 +531,7 @@ function setLive(on: boolean): void {
   if (on) pushGame();
 }
 
-/* ---- "Olhar a loja": uma foto da tela a pedido (desligado por padrão) ---- */
+/* ---- "Olhar a loja": uma foto da tela a pedido (a opção vem ligada; o app nunca olha sozinho) ---- */
 
 function pushShop(news: ShopNews): void {
   if (win && !win.isDestroyed()) win.webContents.send(IPC.shop, news);
@@ -734,12 +734,19 @@ function on(channel: string, handler: (...args: unknown[]) => void): void {
 function registerIpc(): void {
   ipcMain.handle(IPC.boot, (event): BootInfo => {
     if (!trusted(event)) throw new Error('origem não permitida');
+    // "Olhar a loja" vem ligado: na primeira abertura, o cartão "Loja" explica o que a opção faz e como desligar.
+    const shopIntro = settings.shopEye && !settings.shopSeen;
+    if (shopIntro) {
+      settings.shopSeen = true;
+      saveSettings();
+    }
     return {
       version: app.getVersion(),
       state,
       settings: uiSettings(),
       probe: probeStatus(),
       stateRecovered: stateSource,
+      shopIntro,
     };
   });
 

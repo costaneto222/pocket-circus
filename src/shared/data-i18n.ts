@@ -64,6 +64,18 @@ export function gameText(t: GameText | undefined): string {
   return t[current.names] ?? t.en ?? t['pt-BR'] ?? '';
 }
 
+/**
+ * O que o item faz, como o jogo escreve na língua do jogador: as linhas de atributo e as da descrição (uma
+ * linha inteira entre ** é um título). O que o jogo não tem nessa língua vem em inglês.
+ */
+export function itemInfo(en: string): { stats: string[]; desc: string[] } | undefined {
+  const info = DATA.itemInfo.items[en];
+  if (!info) return undefined;
+  const stats = info.stats?.[current.names] ?? info.stats?.en ?? [];
+  const desc = (info.desc?.[current.names] ?? info.desc?.en ?? '').split('\n').filter(Boolean);
+  return stats.length || desc.length ? { stats, desc } : undefined;
+}
+
 /** Troca as marcas [[tipo:chave|English]] de um texto traduzido pelo nome do jogo na língua do jogador. */
 export function resolveNames(text: string): string {
   return text.replace(NAME_MARK, (_all, kind: string, key: string, english: string) => {
