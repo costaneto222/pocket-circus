@@ -21,14 +21,14 @@
   "hero.fine": "Grátis e de código aberto (licença MIT) · Windows 10 e 11 · Sem vínculo com a Valve",
   "what.title": "O que ele mostra",
   "what.items": [
-    "**O que fazer agora:** dicas que mudam com o herói, o ato, as lembranças que você pegou e os itens da mochila. As urgentes em vermelho.",
+    "**O que fazer agora:** dicas que mudam com o herói, o ato, as lembranças que você pegou e os itens da mochila. As urgentes em vermelho. No modo compacto abre resumido, numa linha com a próxima habilidade a subir, e um toque mostra as dicas.",
     "**Mais dano em chefe e em área:** cada herói tem uma dica de como bater mais forte nos chefes e outra de como limpar as ondas. O painel mostra a que falta no time que você marcou.",
-    "**A build inteira, na ordem:** o próximo item já aberto com as peças e quanto ouro falta. Quando o seu ouro fecha o item inteiro, ele diz o que comprar; antes disso, manda guardar, porque a loja às vezes vende o item inteiro com desconto. Escolha **Forte sozinho**, que deixa o seu herói o mais forte possível sem contar com o time, ou **Para o time**.",
-    "**Próximo ponto de habilidade**, seguindo a build do seu herói.",
+    "**A build inteira, na ordem:** o próximo item já aberto com as peças e quanto ouro falta. Quando o seu ouro fecha o item inteiro, ele diz o que comprar; antes disso, manda guardar, porque a loja às vezes vende o item inteiro com desconto. Escolha **Forte sozinho**, que deixa o seu herói o mais forte possível sem contar com o time, ou **Para o time**. Pare o mouse em cima de qualquer item para ver o que ele faz, com as palavras do próprio jogo: preço da tabela, atributos, ativas e passivas.",
+    "**Próximo ponto de habilidade**, seguindo a build do seu herói. Sem os dados do jogo, o painel mostra a ordem de habilidades da build.",
     "**Composição do time:** os melhores parceiros para o seu herói e, para cada papel que falta no time, quem cobre, do mais forte para o mais fraco.",
     "**Árvore de melhorias do seu herói:** diga quantos pontos você tem e ele acende como a Troca Estranha deve ficar, com a próxima meta. E a cola dos chefes.",
     "**Dicas da run:** o time que não pode faltar, o ouro e a loja, o que vender antes do chefe final, as rodadas bônus e o plano contra o Cogliacci, do [vídeo de 9 dicas do yuhdoto](https://www.youtube.com/watch?v=-OPXmsXD-No) conferido nos arquivos do jogo. E, na lista de itens, um botão **Build** que abre no navegador o Guia em Partida do midwaymadness.org, que tem a própria janela flutuante.",
-    "**Olhar a loja (opcional, vem desligado):** ligue na engrenagem, abra a loja do mercador e aperte `Ctrl+Shift+L`. O app tira uma foto da tela, acha os itens oferecidos e diz numa linha o que comprar agora, se é para guardar o ouro ou pular a loja. Com o tempo correndo e o time esperando, é fácil deixar passar o item de que você precisava. Os preços são os da tabela: um desconto muda o valor, então confira o total na loja.",
+    "**Olhar a loja (vem ligado):** abra a loja do mercador e aperte `Ctrl+Shift+L`. O app tira uma foto da tela, acha os itens oferecidos e diz numa linha o que comprar agora, se é para guardar o ouro ou pular a loja. Ele só tira a foto quando você aperta a tecla ou o botão; se não quiser, desligue na engrenagem. Com o tempo correndo e o time esperando, é fácil deixar passar o item de que você precisava. Os preços são os da tabela: um desconto muda o valor, então confira o total na loja.",
     "**Preenche sozinho:** com a integração oficial do Dota ligada, herói, ouro, itens e ato vêm direto do jogo."
   ],
   "what.appLanguage": "O app fala português, inglês, espanhol e russo. Ele segue a língua do Windows, e você troca no menu da engrenagem. Os nomes de itens, habilidades e lembranças aparecem como o jogo escreve.",
@@ -72,13 +72,13 @@
   "how.keys.o": "Mostra ou esconde o painel",
   "how.keys.m": "Alterna entre o modo compacto e o completo",
   "how.keys.c": "Clique atravessa: os cliques vão direto para o jogo",
-  "how.keys.l": "Olhar a loja: uma foto da tela (só com a opção ligada)",
+  "how.keys.l": "Olhar a loja: uma foto da tela (a opção vem ligada; dá para desligar na engrenagem)",
   "how.keys.note": "Clicar no painel não tira o foco do Dota: suas teclas continuam indo para o jogo. O ícone da tenda na bandeja do Windows também mostra, esconde e fecha o app.",
   "ban.title": "Dá ban?",
   "ban.lead": "O Pocket Circus foi feito para ficar longe de tudo o que a Valve pune. Veja exatamente o que ele faz e o que não faz:",
   "ban.items": [
     "**É só uma janela.** Não lê a memória do jogo, não injeta código, não abre nem inspeciona o processo do Dota e não altera nenhum arquivo do jogo. Em fevereiro de 2023 a Valve baniu 40 mil contas que usavam programas para ler dados escondidos na memória do cliente do Dota. O Pocket Circus não faz nada parecido.",
-    "**Só olha a tela se você mandar.** \"Olhar a loja\" vem desligado. Se você ligar, o app tira **uma foto da tela** cada vez que você aperta `Ctrl+Shift+L` (ou o botão), compara com os desenhos dos itens para dizer o que a loja do mercador está oferecendo e joga a foto fora: ela nunca vira arquivo e nunca sai do seu PC. É a mesma captura de tela do Windows que o Discord e o OBS usam para transmitir, e não encosta no processo do Dota. Com a opção desligada, o app nunca olha a tela.",
+    "**Só olha a tela se você mandar.** \"Olhar a loja\" vem ligado, mas nada é fotografado enquanto você não aperta `Ctrl+Shift+L` (ou o botão). A cada aperto, o app tira **uma foto da tela**, compara com os desenhos dos itens para dizer o que a loja do mercador está oferecendo e joga a foto fora: ela nunca vira arquivo e nunca sai do seu PC. O app nunca olha sozinho nem fica olhando sem parar. É a mesma captura de tela do Windows que o Discord e o OBS usam para transmitir, e não encosta no processo do Dota. Não quer? Desligue a opção na engrenagem: desligada, o app nunca olha a tela e o atalho deixa de existir.",
     "**O preenchimento automático usa um recurso oficial da Valve.** Com o Game State Integration, o próprio Dota envia os dados do seu herói (coisas que já estão na sua tela) para um programa no seu PC, e só se você ligar. Ferramentas de transmissão, teclados com luz RGB e apps de treino usam isso há anos.",
     "**As dicas são um guia**, do mesmo tipo que a própria Valve mostra no jogo: build, ordem de habilidades e conselhos. Nada é automático: cada clique continua sendo seu.",
     "**O Circo da Loucura é cooperativo contra o computador.** Ninguém ganha vantagem sobre outro jogador.",
@@ -113,7 +113,7 @@
     ],
     [
       "Ele coleta algum dado?",
-      "Não. Suas runs e configurações ficam no seu PC, em `%APPDATA%\\Pocket Circus`. Não há telemetria e o app nunca usa a internet. Se você ligar o **Olhar a loja**, a foto da tela é usada na hora e jogada fora: nunca é guardada e nunca sai do seu PC."
+      "Não. Suas runs e configurações ficam no seu PC, em `%APPDATA%\\Pocket Circus`. Não há telemetria e o app nunca usa a internet. Quando você aperta a tecla ou o botão do **Olhar a loja**, a foto da tela é usada na hora e jogada fora: nunca é guardada e nunca sai do seu PC."
     ],
     [
       "Ele se atualiza sozinho?",
@@ -150,7 +150,7 @@
   "guide.looks.pick.text": "Na tela de escolha de herói, a linha no topo do painel já mostra que os dados estão vindo do jogo.",
   "guide.looks.match.alt": "Uma partida do Circo da Loucura com o painel compacto à esquerda e o herói no mapa",
   "guide.looks.match.title": "Durante a partida.",
-  "guide.looks.match.text": "O painel compacto fica no canto e deixa a luta livre. A primeira dica é o próximo ponto de habilidade. Esconda o painel quando quiser com Ctrl+Shift+O.",
+  "guide.looks.match.text": "O painel compacto fica no canto e deixa a luta livre. **O que fazer agora** começa pelo próximo ponto de habilidade. Esconda o painel quando quiser com Ctrl+Shift+O.",
   "guide.looks.shop.alt": "A loja aberta com o painel à direita mostrando os itens da build",
   "guide.looks.shop.title": "Na loja.",
   "guide.looks.shop.text": "Ao lado da loja, a lista de itens da build mostra o próximo item, o ouro que falta e se já dá para fechá-lo.",
@@ -173,7 +173,7 @@
   "guide.install.s3.text": "O instalador pergunta **Ligar o preenchimento automático?** e mostra o caminho exato do único arquivo que vai criar na pasta do Dota. Clique em **Sim** (recomendado). Com isso, herói, ouro e itens se preenchem sozinhos.",
   "guide.install.s3.mock": "A pergunta do instalador: Ligar o preenchimento automático? Com o caminho do arquivo e os botões Sim e Não",
   "guide.install.s3.gsi": "**O que é o preenchimento automático?** Ele usa o Game State Integration, um recurso oficial do Dota que envia os dados do seu próprio herói para programas no seu PC. Ferramentas de transmissão e teclados com luz RGB também usam. Se clicar em **Não**, tudo continua funcionando à mão, e você pode rodar o instalador de novo depois para ligar. Não apareceu pergunta nenhuma? Então o preenchimento já está pronto, ou o instalador não achou o Dota pela Steam neste PC.",
-  "guide.install.s3.see": "o painel abre com o quadro **Antes de jogar**. Leia e clique em **Entendi**. Agora há um atalho **Pocket Circus** na área de trabalho e no menu Iniciar.",
+  "guide.install.s3.see": "o painel abre com o quadro **Antes de jogar**. Leia e clique em **Entendi**. Um cartão **Loja** também explica o **Olhar a loja**, que vem ligado, e como desligar: feche no X depois de ler. Agora há um atalho **Pocket Circus** na área de trabalho e no menu Iniciar.",
   "guide.install.s4.title": "Acrescente uma opção de inicialização na Steam",
   "guide.install.s4.text": "Na **Biblioteca** da Steam, clique com o botão direito em **Dota 2** e escolha **Propriedades**. Na aba **Geral**, ache **Opções de inicialização** e digite `-gamestateintegration`. Se já tiver algo escrito ali, ponha um espaço no fim e digite depois.",
   "guide.install.s4.mock": "Steam, propriedades do Dota 2, aba Geral: o campo Opções de inicialização com -gamestateintegration",
@@ -209,19 +209,25 @@
   "guide.mock.stripLive": "Do jogo: Troll, ouro e itens.",
   "guide.panel.title": "Na partida: o painel, parte por parte",
   "guide.panel.lead": "Estas são imagens do painel de verdade no modo compacto, a coluna estreita que fica aberta enquanto você joga. Leia de cima para baixo.",
-  "guide.panel.top.alt": "O topo do painel compacto: faixa vermelha, linha de estado, botões de herói e ato, campo de busca e as dicas de O que fazer agora",
+  "guide.panel.top.alt": "O topo do painel compacto: faixa vermelha, linha de estado, botões de herói e ato, campo de busca, a escolha da build e O que fazer agora com o próximo ponto de habilidade",
   "guide.panel.top.title": "O topo: onde você está e o que fazer",
   "guide.panel.top.items": [
     "**A faixa vermelha.** Arraste para mudar o painel de lugar. À direita: a engrenagem (opções), as setas (modo completo) e o traço (esconder).",
     "**A linha de estado** diz o que está vindo do jogo. Na partida: **Do jogo:** o seu herói, ouro e itens. Se aparecer outra coisa, veja [Problemas e soluções](#problems).",
-    "**Herói e ato.** Com o preenchimento automático, o herói é escolhido para você. Os botões de ato (**Ato 1**, **Ato 2**, **Ato 3**, **Cogliacci**) mudam conforme você anda pelo mapa. É um palpite: se errar, toque no certo. O botão **Trocar** abre a grade de heróis: cada um mostra os papéis dele (**Chefe**, **Área**, **Tanque**, **Cura**), e os que faltam no time marcado ficam em dourado.",
-    "**Forte sozinho ou Para o time.** Logo abaixo do herói: **Forte sozinho** (o painel abre nela) deixa o seu herói o mais forte possível em dano e sobrevivência, sem contar com o time; **Para o time** é a build dos números de vitória, que conta com um time que aproveita auras e ajudas. A linha embaixo diz o que muda no seu herói, e os itens da build, as dicas e a Troca Estranha seguem a escolhida.",
-    "**O campo de busca** acha qualquer item ou lembrança (mais sobre ele abaixo).",
-    "**O que fazer agora:** dicas curtas para o seu herói, o ato e o que você já tem. As urgentes ficam em vermelho. Com o preenchimento automático, a primeira dica é o próximo ponto de habilidade. Uma dica que manda buscar uma lembrança tem o botão **Peguei**: clique quando estiver com ela, e as dicas seguem em frente.",
-    "**Olhar a loja** é opcional e vem desligado. Ligue na engrenagem, abra a loja do mercador e aperte `Ctrl+Shift+L`, ou clique no botão **Olhar a loja**, no alto de **O que fazer agora**. O cartão **Loja** diz numa linha o que comprar agora, se é para guardar o ouro ou pular a loja, e marca cada item oferecido. Se o painel estiver escondido, ele aparece sozinho com a resposta, e o cartão fecha sozinho depois de 2 minutos. Os preços são os da tabela: um desconto ou um aprimoramento que vem junto com o item muda o preço, então confira o total na loja.",
-    "**A dica de dano** vem logo depois da primeira dica do herói, aberta em dourado. Se no time marcado na aba **Composição** (com o seu herói nele) falta matador de chefe ou dano em área, ela começa com **O time não tem matador de chefe.** ou **Falta dano em área no time.** Se não falta, mostra **Dano em chefe:** ou **Dano em área:**, conforme o papel do seu herói. No Cogliacci (65 de armadura), magia e dano puro batem cerca de 3x mais que ataque."
+    "**Herói e ato.** Com o preenchimento automático, o herói é escolhido para você. Os botões de ato (**Ato 1**, **Ato 2**, **Ato 3**, **Cogliacci**) mudam conforme você anda pelo mapa. É um palpite: se errar, toque no certo. O botão **Trocar** abre a grade de heróis: cada um mostra os papéis dele (**Chefe**, **Área**, **Tanque**, **Cura**), e os que faltam no time marcado ficam em dourado. O herói, o ato e o campo de busca ficam presos no topo: não somem quando você rola o painel.",
+    "**O campo de busca** acha qualquer item ou lembrança, e os resultados abrem ali mesmo, no topo (mais sobre ele abaixo).",
+    "**Forte sozinho ou Para o time.** Logo abaixo do topo preso, rolando com o resto do painel: **Forte sozinho** (o painel abre nela) deixa o seu herói o mais forte possível em dano e sobrevivência, sem contar com o time; **Para o time** é a build dos números de vitória, que conta com um time que aproveita auras e ajudas. A linha embaixo diz o que muda no seu herói, e os itens da build, as dicas e a Troca Estranha seguem a escolhida.",
+    "**O que fazer agora** abre resumido: uma linha só com o próximo ponto de habilidade (com o preenchimento automático) ou, sem ele, a ordem de habilidades da build (**Suba nesta ordem: A › B › C.**), mais o botão **Olhar a loja**. O botão **Ver 10 dicas** abre o resto: veja logo abaixo.",
+    "**Olhar a loja** vem ligado. Abra a loja do mercador e aperte `Ctrl+Shift+L`, ou clique no botão **Olhar a loja**, no alto de **O que fazer agora**. O cartão **Loja** diz numa linha o que comprar agora, se é para guardar o ouro ou pular a loja, e marca cada item oferecido. O app tira uma foto da tela só quando você aperta a tecla ou o botão, e joga a foto fora. Não quer? Desligue **Olhar a loja** na engrenagem: aí o app nunca olha a tela. Se o painel estiver escondido, ele aparece sozinho com a resposta, e o cartão fecha sozinho depois de 2 minutos. Os preços são os da tabela: um desconto ou um aprimoramento que vem junto com o item muda o preço, então confira o total na loja."
   ],
-  "guide.panel.queue.alt": "Itens da build: ouro vindo do jogo, o quadro de compra, o item da vez aberto com a árvore de peças e os outros itens embaixo",
+  "guide.panel.tips.alt": "O que fazer agora com as dicas abertas: o botão Olhar a loja, o próximo ponto de habilidade e as dicas do herói, com a dica de dano em dourado",
+  "guide.panel.tips.title": "As dicas: abra quando precisar",
+  "guide.panel.tips.items": [
+    "Clique em **Ver 10 dicas** (o botão diz quantas são) para abrir as dicas curtas para o seu herói, o ato e o que você já tem. As urgentes ficam em vermelho. **Esconder as dicas** fecha.",
+    "Uma dica que manda buscar uma lembrança tem o botão **Peguei**: clique quando estiver com ela, e as dicas seguem em frente.",
+    "**A dica de dano** é uma das dicas: vem logo depois da primeira dica do herói, aberta em dourado. Se no time marcado na aba **Composição** (com o seu herói nele) falta matador de chefe ou dano em área, ela começa com **O time não tem matador de chefe.** ou **Falta dano em área no time.** Se não falta, mostra **Dano em chefe:** ou **Dano em área:**, conforme o papel do seu herói. No Cogliacci (65 de armadura), magia e dano puro batem cerca de 3x mais que ataque."
+  ],
+  "guide.panel.queue.alt": "Itens da build: o ouro vindo do jogo, o quadro de compra, o botão Build e o começo do cartão do item da vez",
   "guide.panel.queue.title": "Itens da build: o que comprar",
   "guide.panel.queue.items": [
     "**Ouro agora** vem do jogo (aparece “do jogo” ao lado). Sem o preenchimento automático, digite o seu ouro ali.",
@@ -230,7 +236,14 @@
     "**Os outros itens** vêm embaixo, na ordem da build (os fixados primeiro). Cada linha mostra quanto do item você já tem, o ouro que falta, a barra e o alfinete. Toque num item para abrir a árvore dele. Os prontos ficam numa linha no fim (**Prontos 2/10**).",
     "A lista é a mesma nos dois modos e mostra a build inteira. Cada item tem o ícone do jogo, para você achar fácil na loja. Sem o preenchimento automático, toque em cada peça que você já tem, e o painel desconta do que falta."
   ],
-  "guide.panel.pin.alt": "Um item fixado no topo da lista de itens da build, com o alfinete em destaque",
+  "guide.panel.item.alt": "O mouse parado num item da lista e o balão com o preço, os atributos, a ativa do item e por que ele está na build",
+  "guide.panel.item.title": "O que cada item faz: pare o mouse em cima",
+  "guide.panel.item.items": [
+    "Pare o mouse em cima de um item e um balão mostra o preço da tabela, os atributos (+Força, +dano…) e as ativas e passivas do item, **com as palavras do próprio jogo**, na língua do app.",
+    "Funciona em **Itens da build**, nas peças da árvore, nos resultados da busca, na mochila e no cartão **Loja**, nos dois modos. Nos itens da build, o balão também diz por que o item está na build.",
+    "Quando o jogo não tem o texto de um item na língua do app, ele aparece em inglês."
+  ],
+  "guide.panel.pin.alt": "Um item fixado no topo da lista de itens da build, com o alfinete em destaque e a árvore de peças dele embaixo",
   "guide.panel.pin.title": "O alfinete: montar outra coisa primeiro",
   "guide.panel.pin.items": [
     "Mudou de plano? Clique no **alfinete** de um item. Ele vai para o topo da lista, marcado **Fixado**, e o ouro que falta e o quadro de compra passam a seguir ele.",
@@ -241,7 +254,7 @@
   "guide.panel.search.alt": "O campo de busca com algumas letras digitadas e os itens encontrados embaixo",
   "guide.panel.search.title": "Busca: ache qualquer item",
   "guide.panel.search.items": [
-    "Digite algumas letras no campo de busca, no alto do painel. Ele acha todos os itens que o app conhece e as lembranças do seu herói. O nome em inglês também funciona.",
+    "Digite algumas letras no campo de busca, no alto do painel. Ele acha todos os itens que o app conhece e as lembranças do seu herói. O nome em inglês também funciona. O campo fica no topo enquanto você rola, e os resultados abrem logo abaixo dele. Pare o mouse em cima de um item dos resultados para ver o que ele faz.",
     "Com o preenchimento automático ligado, clique num item para fixar ele no topo da lista (à direita aparece **fixar**).",
     "Sem o preenchimento automático, o clique põe o item na mochila, e o alfinete ao lado fixa.",
     "Clique numa lembrança para marcar que você tem. **Enter** escolhe o primeiro resultado e **Esc** limpa a busca."
@@ -257,7 +270,7 @@
   "guide.panel.full.title": "Modo completo: para entre as partidas",
   "guide.panel.full.text": "Aperte `Ctrl+Shift+M` (ou clique nas setas da faixa vermelha) para abrir a janela grande, e de novo para voltar. Ela tem quatro abas:",
   "guide.panel.full.items": [
-    "**Run atual:** tudo o que está no painel compacto, em duas colunas.",
+    "**Run atual:** tudo o que está no painel compacto, em duas colunas. Aqui as dicas aparecem numa lista inteira e, com o preenchimento automático, a primeira é o próximo ponto de habilidade.",
     "**Composição:** marque o time de quatro, porque o jogo não envia os heróis dos colegas. Embaixo de cada papel que falta, o painel lista quem cobre, do mais forte para o mais fraco, e um toque põe no time. **Limpar o time** deixa só o seu herói. Com o seu herói no time, a dica de dano de **O que fazer agora** segue o que falta. Embaixo, composições testadas.",
     "**Troca Estranha:** digite quantos pontos você tem. O painel acende como deixar a árvore para o seu herói, a próxima meta e quantas Engrenagens ela custa. O jogo não envia a sua árvore, então é uma sugestão para você copiar no jogo.",
     "**Chefes:** uma cola de cada chefe."
@@ -278,7 +291,7 @@
   "guide.safe.items": [
     "**Grátis de verdade.** Nada pago e nenhuma conta. O app nunca pede dinheiro, login ou senha, e nunca pede a sua conta da Steam. Doar é opcional, só existe na [página do projeto]({home}#donate) e não muda nada no app.",
     "**É só uma janela.** Não lê a memória do jogo, não injeta nada e não muda arquivo do jogo. O preenchimento automático usa o Game State Integration, recurso oficial do Dota, e só se você disse Sim.",
-    "**Só olha a tela se você mandar.** \"Olhar a loja\" vem desligado. Com a opção ligada, cada aperto de `Ctrl+Shift+L` (ou do botão) tira uma foto da tela, acha nela os itens do mercador e joga a foto fora: ela nunca vira arquivo e nunca sai do seu PC. Com a opção desligada, o app nunca olha a tela.",
+    "**Só olha a tela se você mandar.** \"Olhar a loja\" vem ligado, mas nada é fotografado enquanto você não aperta `Ctrl+Shift+L` (ou o botão). Cada aperto tira uma foto da tela, acha nela os itens do mercador e joga a foto fora: ela nunca vira arquivo e nunca sai do seu PC. Não quer? Desligue a opção na engrenagem: desligada, o app nunca olha a tela.",
     "**Sem internet.** Ele nunca se conecta. Só escuta, dentro do seu PC, o que o próprio Dota envia.",
     "**Código aberto.** Qualquer pessoa pode ler o código, e um teste automático impede que entre nele qualquer coisa que a Valve pune.",
     "**Confira o download.** Compare a impressão digital (SHA-256) com o `SHA256SUMS.txt` da versão, confira o atestado de origem ou passe no VirusTotal. Passo a passo: [Como conferir que é seguro]({home}#safe)."

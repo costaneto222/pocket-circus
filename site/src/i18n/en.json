@@ -21,14 +21,14 @@
   "hero.fine": "Free and open source (MIT license) · Windows 10 and 11 · Not affiliated with Valve",
   "what.title": "What it shows",
   "what.items": [
-    "**What to do now:** tips that change with your hero, the act, the souvenirs you picked and the items in your bag. Urgent ones in red.",
+    "**What to do now:** tips that change with your hero, the act, the souvenirs you picked and the items in your bag. Urgent ones in red. In compact mode it opens short, as one line with the next skill to level, and one tap shows the tips.",
     "**More boss and area damage:** each hero has a tip on hitting bosses harder and one on clearing waves. The panel shows the one your marked team is missing.",
-    "**Your whole build, in order:** the next item already open with its pieces, and how much gold is missing. When your gold pays for the whole item, it tells you what to buy; before that, it tells you to save, because the shop sometimes sells the whole item at a discount. Pick **Solo power**, which makes your own hero as strong as possible without counting on the team, or **Team play**.",
-    "**Next skill point**, following the build for your hero.",
+    "**Your whole build, in order:** the next item already open with its pieces, and how much gold is missing. When your gold pays for the whole item, it tells you what to buy; before that, it tells you to save, because the shop sometimes sells the whole item at a discount. Pick **Solo power**, which makes your own hero as strong as possible without counting on the team, or **Team play**. Hover the mouse over any item to see what it does, in the game's own words: list price, attributes, actives and passives.",
+    "**Next skill point**, following the build for your hero. Without game data, the panel shows the skill order of the build.",
     "**Team composition:** the best partners for your hero and, for each role your team is missing, the heroes who cover it, strongest first.",
     "**Upgrade tree for your hero:** say how many points you have and it lights up how the between-runs tree should look, with the next goal. Plus a bosses cheat sheet.",
     "**Run tips:** the team you can't do without, gold and the shop, what to sell before the final boss, the bonus rounds and the plan against Cogliacci, from [yuhdoto's 9-tips video](https://www.youtube.com/watch?v=-OPXmsXD-No), checked against the game files. And, in the item list, a **Build** button that opens the Run Advisor on midwaymadness.org in your browser, where the site has its own floating window.",
-    "**Look at the shop (optional, comes turned off):** turn it on under the gear, open the merchant's shop and press `Ctrl+Shift+L`. The app takes one picture of the screen, finds the offered items and says in one line what to buy now, to save your gold or to skip the shop. With the clock running and the team waiting, it is easy to miss the item you needed. Prices are list prices: a discount changes them, so check the total in the shop.",
+    "**Look at the shop (comes turned on):** open the merchant's shop and press `Ctrl+Shift+L`. The app takes one picture of the screen, finds the offered items and says in one line what to buy now, to save your gold or to skip the shop. It only takes the picture when you press the key or the button; if you do not want it, turn it off under the gear. With the clock running and the team waiting, it is easy to miss the item you needed. Prices are list prices: a discount changes them, so check the total in the shop.",
     "**Fills in by itself:** with Dota's official integration turned on, hero, gold, items and act come straight from the game."
   ],
   "what.appLanguage": "The app speaks English, Brazilian Portuguese, Spanish and Russian. It follows the Windows language, and you can change it in the gear menu. Item, ability and souvenir names appear as the game writes them.",
@@ -72,13 +72,13 @@
   "how.keys.o": "Show or hide the panel",
   "how.keys.m": "Switch between compact and full mode",
   "how.keys.c": "Click-through: clicks go straight to the game",
-  "how.keys.l": "Look at the shop: one picture of the screen (only with the option turned on)",
+  "how.keys.l": "Look at the shop: one picture of the screen (the option comes turned on; turn it off under the gear)",
   "how.keys.note": "Clicking the panel does not take focus away from Dota: your keys keep going to the game. The tent icon in the Windows tray also shows, hides and closes the app.",
   "ban.title": "Can I get banned?",
   "ban.lead": "Pocket Circus is built to stay away from everything Valve punishes. Here is exactly what it does and does not do:",
   "ban.items": [
     "**It is just a window.** It does not read the game's memory, inject code, open or inspect the Dota process or change any game file. In February 2023 Valve banned 40,000 accounts that used programs to read hidden data from the Dota client's memory. Pocket Circus does nothing like that.",
-    "**It only looks at the screen if you tell it to.** \"Look at the shop\" comes turned off. If you turn it on, the app takes **one picture of the screen** each time you press `Ctrl+Shift+L` (or the button), compares it with the item pictures to tell what the merchant's shop is offering, and throws the picture away: it never becomes a file and never leaves your PC. It is the same Windows screen capture that Discord and OBS use to share the screen, and it does not touch the Dota process. With the option off, the app never looks at the screen.",
+    "**It only looks at the screen if you tell it to.** \"Look at the shop\" comes turned on, but nothing is photographed until you press `Ctrl+Shift+L` (or the button). Each press takes **one picture of the screen**, compares it with the item pictures to tell what the merchant's shop is offering, and throws the picture away: it never becomes a file and never leaves your PC. The app never looks by itself and never keeps watching. It is the same Windows screen capture that Discord and OBS use to share the screen, and it does not touch the Dota process. Do not want it? Turn the option off under the gear: with it off, the app never looks at the screen and the shortcut no longer exists.",
     "**Auto-fill uses an official Valve feature.** With Game State Integration, Dota itself sends your own hero's data (things already on your screen) to a program on your PC, and only if you turn it on. Streaming tools, RGB keyboards and coaching apps have used it for years.",
     "**The tips are a guide**, the same kind Valve itself shows in the game: builds, skill order and advice. Nothing is automated: you still play every click.",
     "**Midway of Madness is co-op against the computer.** Nobody gains an edge over another player.",
@@ -113,7 +113,7 @@
     ],
     [
       "Does it collect any data?",
-      "No. Your runs and settings stay on your PC, in `%APPDATA%\\Pocket Circus`. There is no telemetry and the app never goes online. If you turn on **Look at the shop**, the picture of the screen is used on the spot and thrown away: it is never saved and never leaves your PC."
+      "No. Your runs and settings stay on your PC, in `%APPDATA%\\Pocket Circus`. There is no telemetry and the app never goes online. When you press the **Look at the shop** key or button, the picture of the screen is used on the spot and thrown away: it is never saved and never leaves your PC."
     ],
     [
       "Does it update by itself?",
@@ -150,7 +150,7 @@
   "guide.looks.pick.text": "On the hero selection screen, the line at the top of the panel already shows that the data is coming from the game.",
   "guide.looks.match.alt": "A Midway of Madness match with the compact panel on the left and the hero on the map",
   "guide.looks.match.title": "During the match.",
-  "guide.looks.match.text": "The compact panel sits on the side and leaves the fight clear. The first tip is your next skill point. Hide the panel any time with Ctrl+Shift+O.",
+  "guide.looks.match.text": "The compact panel sits on the side and leaves the fight clear. **What to do now** starts with your next skill point. Hide the panel any time with Ctrl+Shift+O.",
   "guide.looks.shop.alt": "The shop open with the panel on the right showing the build items",
   "guide.looks.shop.title": "At the shop.",
   "guide.looks.shop.text": "Next to the shop, the build items list shows the next item, the gold you are missing and whether you can complete it yet.",
@@ -173,7 +173,7 @@
   "guide.install.s3.text": "The installer asks **Turn on auto-fill?** and shows the exact path of the only file it will create in the Dota folder. Click **Yes** (recommended). With it, your hero, gold and items fill in by themselves.",
   "guide.install.s3.mock": "The installer question: Turn on auto-fill? With the file path and the Yes and No buttons",
   "guide.install.s3.gsi": "**What is auto-fill?** It uses Game State Integration, an official Dota feature that sends your own hero's data to programs on your PC. Streaming tools and RGB keyboards use it too. If you click **No**, everything still works by hand, and you can run the installer again later to turn it on. No question at all? Then auto-fill is already set up, or the installer did not find Dota through Steam on this PC.",
-  "guide.install.s3.see": "the panel opens with a **Before you play** box. Read it and click **Got it**. You now have a **Pocket Circus** shortcut on the desktop and in the Start menu.",
+  "guide.install.s3.see": "the panel opens with a **Before you play** box. Read it and click **Got it**. A **Shop** card also explains **Look at the shop**, which comes turned on, and how to turn it off: close it on its X when you have read it. You now have a **Pocket Circus** shortcut on the desktop and in the Start menu.",
   "guide.install.s4.title": "Add one launch option in Steam",
   "guide.install.s4.text": "In your Steam **Library**, right-click **Dota 2** and choose **Properties**. On the **General** tab, find **Launch Options** and type `-gamestateintegration`. If something is already written there, add a space at the end and type it after.",
   "guide.install.s4.mock": "Steam, Dota 2 properties, General tab: the Launch Options box with -gamestateintegration",
@@ -209,19 +209,25 @@
   "guide.mock.stripLive": "From the game: Troll, gold and items.",
   "guide.panel.title": "During a match: the panel, part by part",
   "guide.panel.lead": "These are pictures of the real panel in compact mode, the narrow column you keep open while you play. Read it from top to bottom.",
-  "guide.panel.top.alt": "The top of the compact panel: red bar, status line, hero and act buttons, search field and the What to do now tips",
+  "guide.panel.top.alt": "The top of the compact panel: red bar, status line, hero and act buttons, search field, the build choice and What to do now with the next skill point",
   "guide.panel.top.title": "The top: where you are and what to do",
   "guide.panel.top.items": [
     "**The red bar.** Drag it to move the panel. On the right: the gear (options), the arrows (full mode) and the line (hide).",
     "**The status line** says what is coming from the game. In a match: **From the game:** your hero, gold and items. If it says something else, see [Problems and fixes](#problems).",
-    "**Hero and act.** With auto-fill, your hero is picked for you. The act buttons (**Act 1**, **Act 2**, **Act 3**, **Cogliacci**) change as you move on the map. It is a guess: if it is wrong, click the right one. The **Change** button opens the hero grid: each hero shows its roles (**Boss**, **Area**, **Tank**, **Heal**), and the ones your marked team is missing are in gold.",
-    "**Solo power or Team play.** Right under the hero: **Solo power** (the panel opens on it) makes your hero as strong as possible in damage and survival, without counting on the team; **Team play** is the build from the win rates, which counts on teammates who make use of auras and support. The line underneath says what changes for your hero, and the build items, tips and Strange Exchange follow the one you pick.",
-    "**The search field** finds any item or souvenir (more on it below).",
-    "**What to do now:** short tips for your hero, the act and what you already have. Urgent ones are red. With auto-fill, the first tip is your next skill point. A tip that sends you after a souvenir has a **Got it** button: click it once you have that souvenir, and the tips move on.",
-    "**Look at the shop** is optional and comes turned off. Turn it on under the gear, open the merchant's shop and press `Ctrl+Shift+L`, or click the **Look at the shop** button at the top of **What to do now**. A **Shop** card then says in one line what to buy now, to save your gold or to skip the shop, and tags each offered item. If the panel is hidden, it shows itself with the answer, and the card closes by itself after 2 minutes. Prices are list prices: a discount or an augment that comes with the item changes the price, so check the total in the shop.",
-    "**The damage tip** comes right after the hero's first tip, opened in gold. If the team marked on the **Team** tab (with your hero in it) has no boss killer or lacks area damage, it starts with **Your team has no boss killer.** or **Your team lacks area damage.** If nothing is missing, it shows **Boss damage:** or **Area damage:**, following your hero's role. On Cogliacci (65 armor), magic and pure damage hit about 3x harder than attacks."
+    "**Hero and act.** With auto-fill, your hero is picked for you. The act buttons (**Act 1**, **Act 2**, **Act 3**, **Cogliacci**) change as you move on the map. It is a guess: if it is wrong, click the right one. The **Change** button opens the hero grid: each hero shows its roles (**Boss**, **Area**, **Tank**, **Heal**), and the ones your marked team is missing are in gold. The hero, the act and the search field stay fixed at the top: they do not go away when you scroll the panel.",
+    "**The search field** finds any item or souvenir, and the results open right there, at the top (more on it below).",
+    "**Solo power or Team play.** Right below the fixed top, scrolling with the rest of the panel: **Solo power** (the panel opens on it) makes your hero as strong as possible in damage and survival, without counting on the team; **Team play** is the build from the win rates, which counts on teammates who make use of auras and support. The line underneath says what changes for your hero, and the build items, tips and Strange Exchange follow the one you pick.",
+    "**What to do now** opens short: one line with your next skill point (with auto-fill) or, without it, the skill order of your build (**Level in this order: A › B › C.**), plus the **Look at the shop** button. The **Show 10 tips** button opens the rest: see right below.",
+    "**Look at the shop** comes turned on. Open the merchant's shop and press `Ctrl+Shift+L`, or click the **Look at the shop** button at the top of **What to do now**. A **Shop** card then says in one line what to buy now, to save your gold or to skip the shop, and tags each offered item. The app takes one picture of the screen only when you press the key or the button, and throws it away. Do not want it? Turn **Look at the shop** off under the gear: then the app never looks at the screen. If the panel is hidden, it shows itself with the answer, and the card closes by itself after 2 minutes. Prices are list prices: a discount or an augment that comes with the item changes the price, so check the total in the shop."
   ],
-  "guide.panel.queue.alt": "Build items: gold from the game, the buy box, the next item open with its tree of pieces and the other items below",
+  "guide.panel.tips.alt": "What to do now with the tips open: the Look at the shop button, the next skill point and the hero's tips, with the damage tip in gold",
+  "guide.panel.tips.title": "The tips: open them when you need them",
+  "guide.panel.tips.items": [
+    "Click **Show 10 tips** (the button says how many there are) to open the short tips for your hero, the act and what you already have. Urgent ones are red. **Hide the tips** closes them.",
+    "A tip that sends you after a souvenir has a **Got it** button: click it once you have that souvenir, and the tips move on.",
+    "**The damage tip** is one of the tips: it comes right after the hero's first tip, opened in gold. If the team marked on the **Team** tab (with your hero in it) has no boss killer or lacks area damage, it starts with **Your team has no boss killer.** or **Your team lacks area damage.** If nothing is missing, it shows **Boss damage:** or **Area damage:**, following your hero's role. On Cogliacci (65 armor), magic and pure damage hit about 3x harder than attacks."
+  ],
+  "guide.panel.queue.alt": "Build items: gold from the game, the buy box, the Build button and the top of the next item's card",
   "guide.panel.queue.title": "Build items: what to buy",
   "guide.panel.queue.items": [
     "**Gold now** comes from the game (it says “from game” next to it). Without auto-fill, type your gold there.",
@@ -230,7 +236,14 @@
     "**The other items** come below, in build order (pinned ones first). Each row shows how much of the item you have, the gold missing, the bar and the pin. Click an item to open its tree. Ready items go into one line at the end (**Ready 2/10**).",
     "The list is the same in both modes and shows the whole build. Every item has its icon from the game, so you can spot it in the shop. Without auto-fill, click each piece you already have, and the panel takes it off what you still need."
   ],
-  "guide.panel.pin.alt": "An item pinned to the top of the build items list, with the pin highlighted",
+  "guide.panel.item.alt": "The mouse over an item in the list and the small box with its price, its attributes, its active and why it is in the build",
+  "guide.panel.item.title": "What each item does: hover the mouse over it",
+  "guide.panel.item.items": [
+    "Hover the mouse over an item and a small box shows its list price, its attributes (+Strength, +damage…) and its actives and passives, **in the game's own words**, in the app's language.",
+    "It works in **Build items**, in the pieces of a tree, in the search results, in the bag and on the **Shop** card, in both modes. On build items, the box also says why the item is in the build.",
+    "When the game has no text for an item in the app's language, it shows in English."
+  ],
+  "guide.panel.pin.alt": "An item pinned to the top of the build items list, with the pin highlighted and its tree of pieces below",
   "guide.panel.pin.title": "The pin: build something else first",
   "guide.panel.pin.items": [
     "Changed your plan? Click the **pin** on an item. It jumps to the top of the list, marked **Pinned**, and the gold missing and the buy box follow it.",
@@ -241,7 +254,7 @@
   "guide.panel.search.alt": "The search field with a few letters typed and the matching items listed below it",
   "guide.panel.search.title": "Search: find any item",
   "guide.panel.search.items": [
-    "Type a few letters in the search field at the top of the panel. It finds every item the app knows and your hero's souvenirs. The English name works too.",
+    "Type a few letters in the search field at the top of the panel. It finds every item the app knows and your hero's souvenirs. The English name works too. The field stays at the top while you scroll, and the results open right under it. Hover the mouse over an item in the results to see what it does.",
     "With auto-fill on, click an item to pin it to the top of the list (the right side says **pin**).",
     "Without auto-fill, a click adds the item to your bag, and the pin next to it pins it.",
     "Click a souvenir to mark that you have it. **Enter** picks the first result and **Esc** clears the search."
@@ -257,7 +270,7 @@
   "guide.panel.full.title": "Full mode: for between matches",
   "guide.panel.full.text": "Press `Ctrl+Shift+M` (or click the arrows on the red bar) to open the big window, and again to go back. It has four tabs:",
   "guide.panel.full.items": [
-    "**Current run:** everything from the compact panel, in two columns.",
+    "**Current run:** everything from the compact panel, in two columns. Here the tips show as a whole list and, with auto-fill, the first one is your next skill point.",
     "**Team:** mark the team of four, because the game does not send your teammates' heroes. Under each role the team is missing, the panel lists who covers it, strongest first, and one click adds them. **Clear the team** keeps only your hero. With your hero on the team, the damage tip in **What to do now** follows what is missing. Below, team comps that were tested.",
     "**Strange Exchange:** type how many points you have. The panel lights up how to set up the tree for your hero, the next goal and how many Cogs it takes. The game does not send your tree, so it is a suggestion to copy in the game.",
     "**Bosses:** a cheat sheet for each boss."
@@ -278,7 +291,7 @@
   "guide.safe.items": [
     "**Free, for real.** No paid features and no account. The app never asks for money, a login or a password, and never asks for your Steam account. Donations are optional, exist only on [the project page]({home}#donate) and change nothing in the app.",
     "**Just a window.** It does not read the game's memory, does not inject anything and does not change game files. Auto-fill uses Dota's official Game State Integration, and only if you said Yes.",
-    "**It only looks at the screen if you tell it to.** \"Look at the shop\" comes turned off. With it on, each press of `Ctrl+Shift+L` (or of the button) takes one picture of the screen, finds the merchant's items in it and throws the picture away: it never becomes a file and never leaves your PC. With the option off, the app never looks at the screen.",
+    "**It only looks at the screen if you tell it to.** \"Look at the shop\" comes turned on, but nothing is photographed until you press `Ctrl+Shift+L` (or the button). Each press takes one picture of the screen, finds the merchant's items in it and throws the picture away: it never becomes a file and never leaves your PC. Do not want it? Turn the option off under the gear: with it off, the app never looks at the screen.",
     "**Offline.** It never goes online. It only listens, inside your PC, to what Dota itself sends.",
     "**Open source.** Anyone can read the code, and an automated test blocks anything Valve punishes from entering it.",
     "**Check your download.** Compare its fingerprint (SHA-256) with `SHA256SUMS.txt` on the release, check the build attestation, or scan it on VirusTotal. Step by step: [How to check it is safe]({home}#safe)."

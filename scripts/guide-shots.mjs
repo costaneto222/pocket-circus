@@ -8,17 +8,23 @@
 // tests/fixtures/circo-run.json (sem nada pessoal) e marca as duas lembranças como "já tenho". Abre janelas
 // de verdade por alguns minutos: rode só quando ninguém estiver jogando.
 //
-// Modo compacto em 1,5x (janela de 320x515 px de tela, 480x772 na imagem):
-//   panel-top.png     o topo do painel (faixa de estado, herói e ato, busca, "O que fazer agora")
+// Modo compacto em 1,25x (janela de 320x640 px de tela, perto da altura com que o painel abre numa tela de 1080;
+// 400x800 na imagem):
+//   panel-top.png     o painel como abre: faixa de estado, herói, atos e busca presos no topo, a escolha da build
+//                     e "O que fazer agora" resumido (a habilidade a subir e o botão "Olhar a loja")
+//   panel-tips.png    "O que fazer agora" com as dicas abertas (depois de tocar em "Ver N dicas")
 //   panel-queue.png   rolado até a fila da build e "dá para comprar agora"
-//   panel-pin.png     depois de tocar no alfinete do terceiro cartão da fila (ele sobe para o topo)
+//   panel-item.png    o mouse parado num item da lista: o balão com o que o item faz
+//   panel-pin.png     depois de tocar no alfinete do terceiro cartão da fila (ele sobe para o topo), com a
+//                     árvore de peças dele
 //   panel-search.png  a busca com um pedaço de nome e os resultados
 // Modo completo em 1x (1060x740):
 //   full-perks.png    a aba Troca Estranha, com alguns pontos digitados
 //
-// A escala não passa de 1,5: com --force-device-scale-factor=2 numa tela 1920x1080 a área útil vira
-// 960x540 e o app encolhe a janela para caber, cortando a captura. A montagem do site lê largura e
-// altura de cada imagem, então trocar a escala não pede mudança no guide.html.
+// A escala não passa de 1,25: com --force-device-scale-factor o Electron informa a tela dividida pela escala
+// duas vezes (1080 de altura vira 691 em 1,25 e 480 em 1,5), e o app encolhe a janela para caber nela, cortando
+// a captura. A montagem do site lê largura e altura de cada imagem, então trocar a escala não pede mudança no
+// guide.html.
 //
 // As imagens do jogo do guia (game-*.jpg, em site/src/assets/guide/) não saem daqui: são capturas de uma
 // partida de verdade, com os nomes dos outros jogadores borrados.
@@ -35,6 +41,8 @@ const TOKEN = 'guide-shots-token-0123456789';
 const PACKETS = { from: 1, to: 33 };
 /** Busca curta que acha itens em todas as línguas (o nome em inglês também vale na busca). */
 const QUERY = 'blink';
+/** O item do balão "o que este item faz": o jogo descreve este nas 4 línguas (sem ele na fila, vale o item da vez). */
+const TIP_CARD = '#near .nr[data-item="Havoc Hammer"]';
 /** Pontos digitados na aba Troca Estranha, para a árvore sugerida aparecer acesa. */
 const PERK_POINTS = '24';
 
@@ -45,7 +53,7 @@ export const GUIDE_SHOT_LANGS = [
   { code: 'ru', dir: 'ru' },
 ];
 
-const COMPACT = { mode: 'compact', scale: 1.5, bounds: { compact: { x: 40, y: 10, width: 320, height: 515 } } };
+const COMPACT = { mode: 'compact', scale: 1.25, bounds: { compact: { x: 40, y: 10, width: 320, height: 640 } } };
 const FULL = { mode: 'full', scale: 1, bounds: { full: { x: 10, y: 5, width: 1060, height: 740 } } };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -72,7 +80,7 @@ async function session(electron, lang, view, work) {
   const port = await freePort();
   writeFileSync(
     join(dir, 'window.json'),
-    JSON.stringify({ v: 2, tipSeen: true, lang: lang.code, mode: view.mode, opacity: 1, gsiLive: true, bounds: view.bounds }),
+    JSON.stringify({ v: 2, tipSeen: true, shopSeen: true, lang: lang.code, mode: view.mode, opacity: 1, gsiLive: true, bounds: view.bounds }),
   );
   writeFileSync(join(dir, 'gsi.json'), JSON.stringify({ v: 1, port, token: TOKEN }));
   const app = await electron.launch({
@@ -82,7 +90,7 @@ async function session(electron, lang, view, work) {
   });
   try {
     const page = await app.firstWindow({ timeout: 30_000 });
-    await page.waitForSelector('#tips li', { timeout: 20_000 });
+    await page.waitForSelector('#stages .segb', { timeout: 20_000 });
     const packets = readJson(join(root, 'tests', 'fixtures', 'circo-run.json')).packets;
     for (let i = PACKETS.from; i <= PACKETS.to; i++) {
       await send(port, packets[i].packet);
@@ -90,6 +98,8 @@ async function session(electron, lang, view, work) {
     }
     // O aviso de partida nova some sozinho; depois o jogador marca as duas lembranças que já pegou.
     await page.waitForSelector('#toast', { state: 'hidden', timeout: 20_000 });
+    // Os botões "Peguei" ficam nas dicas, que no modo compacto vêm fechadas.
+    await setTips(page, true);
     for (let k = 0; k < 2; k++) {
       const got = page.locator('#tips button[data-act=mark]').first();
       if (await got.count()) await got.click();
@@ -109,6 +119,22 @@ async function rest(page) {
   await sleep(500);
 }
 
+/** Abre ou fecha as dicas de "O que fazer agora" (o botão só existe no modo compacto). */
+async function setTips(page, open) {
+  const more = page.locator('#tips-more');
+  if (!(await more.isVisible())) return;
+  if (((await more.getAttribute('aria-expanded')) === 'true') !== open) await more.click();
+  await sleep(300);
+}
+
+/** Para o mouse em cima de um elemento, andando até ele: o balão dos itens só abre com o mouse andando. */
+async function pointAt(page, selector) {
+  const b = await page.locator(selector).first().boundingBox();
+  if (!b) throw new Error(`não achei ${selector} na tela`);
+  await page.mouse.move(b.x + b.width / 2 - 14, b.y + b.height / 2);
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 4 });
+}
+
 /** Rola o painel até a seção que contém o elemento. */
 async function scrollTo(page, selector) {
   await page.evaluate((sel) => document.querySelector(sel)?.closest('section')?.scrollIntoView({ block: 'start' }), selector);
@@ -124,15 +150,34 @@ async function shot(page, lang, name) {
 
 async function compactShots(electron, lang) {
   await session(electron, lang, COMPACT, async (page) => {
-    // Tocar em "Peguei" rola o painel: volta para o topo antes da primeira captura.
+    // O painel como abre: dicas fechadas e no começo (tocar em "Peguei" e no botão das dicas rola o painel).
+    await setTips(page, false);
     await page.evaluate(() => {
       document.getElementById('scroll').scrollTop = 0;
     });
-    await sleep(300);
+    await rest(page);
     await shot(page, lang, 'panel-top');
 
+    // "Ver N dicas": as dicas abertas, com a seção no alto do que se vê.
+    await setTips(page, true);
+    await scrollTo(page, '#tips');
+    await rest(page);
+    await shot(page, lang, 'panel-tips');
+    await setTips(page, false);
+
     await scrollTo(page, '#buynow');
+    await rest(page);
     await shot(page, lang, 'panel-queue');
+
+    // O mouse parado num item da lista, com a linha dele no alto do que se vê: o balão abre embaixo, com o que
+    // o item faz e por que ele está na build. De preferência um item que o jogo descreve nas 4 línguas.
+    const card = (await page.locator(TIP_CARD).count()) ? TIP_CARD : '#near .nr.cur';
+    await page.evaluate((sel) => document.querySelector(sel)?.scrollIntoView({ block: 'start' }), card);
+    await sleep(400);
+    await pointAt(page, `${card} .nr-h`);
+    await page.waitForSelector('#tt', { state: 'visible', timeout: 5_000 });
+    await shot(page, lang, 'panel-item');
+    await rest(page);
 
     // O alfinete do terceiro cartão da fila: o item sobe para o topo, com o aviso que diz isso.
     const pins = page.locator('#near .nr > .pin');
@@ -140,7 +185,9 @@ async function compactShots(electron, lang) {
     if (n === 0) throw new Error('a fila não tem cartões com alfinete');
     await pins.nth(Math.min(2, n - 1)).click();
     await rest(page);
-    await scrollTo(page, '#buynow');
+    // O cartão fixado no alto do que se vê: o alfinete aceso e a árvore de peças dele embaixo.
+    await page.evaluate(() => document.querySelector('#near .nr')?.scrollIntoView({ block: 'start' }));
+    await rest(page);
     await shot(page, lang, 'panel-pin');
 
     // A busca: um pedaço de nome e os resultados logo abaixo do campo.

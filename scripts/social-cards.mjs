@@ -109,13 +109,13 @@ async function one(electron, lang) {
   const port = await freePort();
   writeFileSync(
     join(dir, 'window.json'),
-    JSON.stringify({ v: 2, tipSeen: true, lang: lang.code, mode: 'compact', opacity: 1, gsiLive: true, bounds: { compact: { x: 40, y: 40, width: 320, height: 700 } } }),
+    JSON.stringify({ v: 2, tipSeen: true, shopSeen: true, lang: lang.code, mode: 'compact', opacity: 1, gsiLive: true, bounds: { compact: { x: 40, y: 40, width: 320, height: 700 } } }),
   );
   writeFileSync(join(dir, 'gsi.json'), JSON.stringify({ v: 1, port, token: TOKEN }));
   const app = await electron.launch({ args: ['.'], cwd: root, env: { ...process.env, CIRCO_USER_DATA: dir } });
   try {
     const page = await app.firstWindow({ timeout: 30_000 });
-    await page.waitForSelector('#tips li', { timeout: 20_000 });
+    await page.waitForSelector('#stages .segb', { timeout: 20_000 });
     const packets = readJson(join(root, 'tests', 'fixtures', 'circo-run.json')).packets;
     for (let i = PACKETS.from; i <= PACKETS.to; i++) {
       await send(port, packets[i].packet);
@@ -123,11 +123,18 @@ async function one(electron, lang) {
     }
     // O aviso de partida nova some sozinho; depois o jogador marca as duas lembranças que já pegou.
     await page.waitForSelector('#toast', { state: 'hidden', timeout: 20_000 });
+    // No modo compacto as dicas vêm fechadas: o cartão mostra o painel com elas abertas (e os botões "Peguei"
+    // ficam nelas).
+    if ((await page.getAttribute('#tips-more', 'aria-expanded')) !== 'true') await page.click('#tips-more');
+    await sleep(300);
     for (let k = 0; k < 2; k++) {
       const got = page.locator('#tips button[data-act=mark]').first();
       if (await got.count()) await got.click();
       await sleep(400);
     }
+    await page.evaluate(() => {
+      document.getElementById('scroll').scrollTop = 0;
+    });
     await page.mouse.move(2, 690);
     await sleep(800);
     const top = await page.screenshot({ omitBackground: true });
