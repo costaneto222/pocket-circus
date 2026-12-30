@@ -445,17 +445,21 @@ function shopPool(mode) {
   return new Map([...best.values()].sort((a, b) => a.en.localeCompare(b.en)).map((i) => [i.en, i]));
 }
 
-/** data/shop.json: o ícone e o nome, nas 5 línguas do app, de cada item da loja que nenhuma build usa. */
+/**
+ * data/shop.json: o ícone, o nome nas 5 línguas do app e o preço de tabela (o item inteiro) de cada item da loja
+ * que nenhuma build usa. O preço serve para o app dizer de quanto é o desconto de uma oferta.
+ */
 function buildShop(pool, iconOf) {
   const items = {};
   for (const [en, i] of pool) {
     if (!iconOf[en]) continue;
     const names = {};
     for (const l of LANGS) names[l] = (l === 'pt-BR' ? i.ptBr : null) ?? i.names?.[l] ?? i.en;
-    items[en] = { icon: iconOf[en], names };
+    const cost = i.totalCost ?? i.cost;
+    items[en] = { icon: iconOf[en], ...(cost > 0 ? { cost } : {}), names };
   }
   return {
-    note: 'Itens que a loja do mercador pode oferecer e nenhuma build do painel usa: o ícone (em assets/items) e o nome oficial nas 5 línguas do app. Serve para o app reconhecer a loja na foto ("Olhar a loja"). Gerado por "npm run mode -- write" (ou "npm run mode -- shop", que só grava isto) a partir dos arquivos do modo instalados com o Dota. Não edite à mão.',
+    note: 'Itens que a loja do mercador pode oferecer e nenhuma build do painel usa: o ícone (em assets/items), o preço de tabela do item inteiro e o nome oficial nas 5 línguas do app. Serve para o app reconhecer a loja na foto ("Olhar a loja") e medir o desconto de uma oferta. Gerado por "npm run mode -- write" (ou "npm run mode -- shop", que só grava isto) a partir dos arquivos do modo instalados com o Dota. Não edite à mão.',
     items,
   };
 }

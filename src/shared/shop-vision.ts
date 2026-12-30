@@ -1,13 +1,18 @@
 /**
  * Reconhece a loja do mercador numa foto da tela, comparando com os desenhos dos itens (os mesmos ícones que o
- * app mostra ao lado dos nomes). Conta pura: recebe os pontos da imagem e devolve só nomes de itens. Não conhece
- * tela, janela, arquivo nem Electron; quem tira a foto é src/main/shop-eye.ts, e a imagem morre lá.
+ * app mostra ao lado dos nomes), e lê os números escritos ao lado deles (o "TOTAL" de cada item e o preço de cada
+ * peça e da oferta) e o selo de desconto. Conta pura: recebe os pontos da imagem e devolve só nomes de itens, esses
+ * números e um sim ou não de desconto por peça. Não conhece tela, janela, arquivo nem Electron; quem tira a foto é
+ * src/main/shop-eye.ts, e a imagem morre lá.
  *
  * Como a loja é desenhada (medido em capturas reais de 1920x1080 e 1600x900; a interface do Dota cresce com a
  * altura da tela e fica centrada):
  * - cada item oferecido tem o ícone grande no alto da coluna (0,875 do ícone de 88x64) e, embaixo, as peças em
  *   ícones menores (0,70), todas alinhadas à esquerda da coluna;
- * - a oferta por tempo limitado é um ícone do tamanho das peças, numa coluna à direita, sem item em cima.
+ * - a oferta por tempo limitado é um ícone do tamanho das peças, numa coluna à direita, sem item em cima;
+ * - os preços são números dourados (ou vermelhos, quando o ouro não paga) seguidos do desenho das moedas: o
+ *   "TOTAL" embaixo do ícone grande, o preço da peça à direita do ícone pequeno e o da oferta embaixo do cartão;
+ * - a peça com desconto leva um selo verde ("-20% OFF") no canto de cima, à direita, do cartão dela.
  *
  * A busca tem dois passos: um resumo grosso de cada ponto da região (média de cor de uma grade 6x4), que
  * descarta quase tudo depressa, e a comparação ponto a ponto só nos candidatos. A parte de dentro do ícone é a
@@ -45,16 +50,47 @@ export interface SeenIcon {
   /** Canto de cima à esquerda do ícone na foto. */
   x: number;
   y: number;
+  /**
+   * O número escrito ao lado: o "TOTAL" embaixo do ícone grande, ou o preço à direita do ícone pequeno. Sem o
+   * campo, o número não foi lido (não há número ali, ou algo cobre).
+   */
+  price?: number;
+  /** Só no ícone pequeno: o número escrito embaixo do cartão (o preço da oferta por tempo limitado). */
+  under?: number;
+  /** Só no ícone pequeno: o cartão leva o selo verde de desconto no canto de cima. */
+  sale?: boolean;
 }
 
-/** O que a loja mostra, só com nomes (em inglês). É isto que sai do processo principal para a tela. */
+/** Um item oferecido: o ícone grande do alto de uma coluna e as peças vistas embaixo dele. */
+export interface ShopOffer {
+  name: string;
+  pieces: string[];
+  /**
+   * O "TOTAL" que a loja escreve embaixo do item: o ouro que ainda falta pagar por ele, já com aprimoramento,
+   * desconto e peça comprada. Sem o campo, não foi lido (item sem peças não tem "TOTAL").
+   */
+  total?: number;
+  /** O preço escrito em cada peça de `pieces`, na mesma ordem (0 = não lido, ou a peça já é do jogador). */
+  costs?: number[];
+  /** Quais peças de `pieces` levam o selo de desconto, na mesma ordem. Só vem se alguma leva. */
+  sales?: boolean[];
+}
+
+/**
+ * O que a loja mostra: nomes de itens (em inglês), os números escritos ao lado deles e quais levam o selo de
+ * desconto. É isto que sai do processo principal para a tela.
+ */
 export interface ShopSight {
   /** Itens oferecidos, da esquerda para a direita, com as peças vistas embaixo de cada um. */
-  offers: { name: string; pieces: string[] }[];
+  offers: ShopOffer[];
   /** Itens avulsos: a oferta por tempo limitado. */
   deals: string[];
   /** Peças vistas numa coluna cujo item de cima o app não reconheceu. */
   loose: string[];
+  /** O preço de cada item de `deals`, na mesma ordem (0 = não lido). Só vem se algum foi lido. */
+  dealCosts?: number[];
+  /** O preço de cada peça de `loose`, na mesma ordem (0 = não lido). Só vem se algum foi lido. */
+  looseCosts?: number[];
 }
 
 export interface SeeOptions {
@@ -552,28 +588,472 @@ export async function findIcons(frame: Bitmap, icons: readonly IconBitmap[], opt
   return [...offers, ...pieces];
 }
 
+/*
+ * Os números da loja.
+ *
+ * A loja escreve cada preço em dourado (ou em vermelho, quando o ouro do jogador não paga) e põe o desenho das
+ * moedas logo depois. O preço antigo riscado é cinza e a seta do desconto é verde: nenhum dos dois tem a cor de
+ * preço, e por isso ficam de fora sozinhos. A leitura acha as moedas, anda para a esquerda algarismo por
+ * algarismo (a vírgula do milhar é pulada) e para no primeiro vão largo ou na primeira forma que não é
+ * algarismo (a seta vermelha de "ficou mais caro"). Sem moedas, ou com um algarismo duvidoso, não há número:
+ * melhor não ler que ler errado.
+ */
+
+/**
+ * Onde a loja escreve cada número, em pontos de uma tela de 1080 de altura, a partir do canto do ícone ao lado:
+ * o "TOTAL" embaixo do ícone grande, o preço da peça à direita do ícone pequeno e o preço da oferta por tempo
+ * limitado embaixo do cartão dela. Medido: algarismos de 11 a 13 pontos de altura.
+ */
+const NUMBERS = {
+  total: { x: -100, y: 65, width: 270, height: 26 },
+  piece: { x: 64, y: 18, width: 192, height: 26 },
+  under: { x: 14, y: 55, width: 242, height: 28 },
+} as const;
+/**
+ * Cor de preço: bem mais vermelho que azul (o dourado e o vermelho dos preços têm isso; o texto branco, o cinza
+ * do preço riscado, o verde da seta e o fundo da loja não). A força da tinta, de 0 a 1, é o brilho do vermelho
+ * acima de `dark`: o contorno escuro entre dois algarismos fica sem tinta mesmo quando a cor vaza para ele (em
+ * vídeo e JPEG a cor tem metade da nitidez do brilho).
+ */
+const INK = { floor: 40, dark: 125, span: 90, solid: 0.5 };
+/** O quadro em que cada algarismo é comparado (a forma mantém a proporção e fica no meio) e o das moedas. */
+const GLYPH = { width: 9, height: 12 };
+const COIN = { width: 16, height: 10 };
+/** Menor altura de um algarismo e das moedas, em pontos de uma tela de 1080. */
+const SMALLEST = { digit: 7, coin: 8 };
+/** Semelhança mínima de uma forma com o algarismo (e folga sobre o segundo mais parecido), com as moedas e com a seta. */
+const SHAPE_MIN = { digit: 0.72, lead: 0.08, coin: 0.6, arrow: 0.6 };
+
+/**
+ * As formas dos algarismos de 0 a 9, das moedas e da seta como a loja os desenha, medidas em capturas reais (no
+ * quadro de GLYPH e de COIN; um caractere por ponto, de '0' vazio a '9' cheio). Cada algarismo tem alguns
+ * exemplares: a loja usa dois tamanhos de letra e o desenho muda um pouco com o lugar em que cai na tela.
+ */
+const DIGIT_SHAPES: readonly (readonly string[])[] = [
+  ['147999741258888863478655775677423687786312588776201478675201477464101366354211454244323443134555531024666520', '023554210146666641367546862565224872774114872873003872873003872774113872575214872467545762268877641158998510', '136996210368998520488668841687336962885115872984113883773103772563103662464114651365335631256666420136886310', '124654210457776520787556642885224664974112566973101477973101477973102576974113664665345642246777620026998520', '013576410136898741368888874588646886788423688897312589886211489675201477465211465355323554135545542025676521'],
+  ['001247720014679720014789720012368720000148720000037720000037720000037620000026620000026620000026620000026620', '012355200025786200026897200013587200001377200000277200000277200000277200000277200000277200000277200000277200', '147898620147998620146898620124688520002578520001478510001367410001256410000256310000245310000245310000245310', '000245310012577510014899620014799620012478620000268520000157510000147410000146410000145310000135310000135310', '147999720146889720123568720001257720000147720000147620000147620000147620000147620000147620000147620000147620'],
+  ['136887410258898741156678962122247972000136972000136862000147741001256520002455210024664210146876541258888862', '456654200666677510653468620221258731000148731000147730001257620013455410025763210347864321778987752999999972', '269984100268887410145688620011268720000158720000257510001366310002464100024542000136642100257766410268888620', '256664210246777631123578852011246862000125762001246641001477520013686310135774200257875321269987752279999972', '279999841257789862134467972011136872000136872000136852000246631001355410012454210124664210146775531257887752'],
+  ['146765310258888631146789851123468962001368851013589741013688630012467631001135641001135641123456631146777520', '124665421135556752122235872000114872000135862001367862001478862001257862001125872123346872257778862279999851', '146664200135677520112468630001257630012467520124676310124676410012466631011236752123346741257777520279986200', '158974100257887310123478510011368510012476310014775200013675200001356410000146510012246410145665310268874100', '269999731146789741123468851001258851002468741014688620013578620001246631000125641011235531123456520135677520'],
+  ['000136410001267510012588510014798510135788510455678510676578521776688641555678631222367520000256410000146410', '000136751000147851001368851002478851014578852136778863257888986467889998345578987112257874000136752000136751', '000136741000257741001479841013689841025789741246778741367668741466667751345567751222346641001135520000024420', '000027720001248720002589720013789720135568720355348720564358732565568754233457743011136621000026520000026520', '000012420000025630000258730001379730002578730013456630123335630134345531123335531011124420000013420000013420'],
+  ['136777631258988741279876531279743210279743100279875310156777631123457741001135751011135641133456531256776420', '156665310267654310267532100267410000267532100256665410134577631011357851001146852123356641367776420479986200', '013799851025787641036753210147631100148854210137877531024557751001125862000014862122336762156777741269998520', '269997410268776310267432100266311000277542100268765200135566410011257520000146520012356410145665310267763100', '278520000267410000266310000266310000256543210134566420012367631000136751011135641134456531268876310279985200'],
+  ['001368620012576310025774100147863100158975420279988751278656762266323562265212452256323552145655641124777531', '001366310014664100136752000368631000589754210689887520787557741874224752863113652775335641467777520147997410', '001356410013676410025764200257752100578864210899876520997667741975335752863113652763113552554334541245666420', '000146520002467520014775310137874100368975310579987631688777752676434652564212452454212452345444541135666531', '013688520014786310136874100258974210479986521689988752687656762665323552554211352454322442245555541135776531'],
+  ['468888863578889974356679963122358841000258630000267510001366310002464200013552100014541000025531000135520000', '257777752146667972123236983000014872000025862001246631001477410002687300002686200014785100137863000269851000', '777777741666678731332369730000158720000257510012466310014774100026863000026862000147741000478620000898410000', '279999720257789620133468510011256310001365200002464100003552000013541000014531000025420000145310000255200000', '889999972788899962444578841112357620001367410001576200002675100013663100125641000146520000256410000256310000'],
+  ['023554210146656641257546862256435762267546741268777630268778741466446862664224872565335862368777741269998520', '158999850268878861378646861378545861268767861158888840146667740145323541244101441244212441145544540035666530', '224554210566666520886557741885347731776567630467788620467778630776446641874223652875334652567777631257999620', '136985200268888510388569720387348730278668620269998410267777510255336520254115520265335520257777510147997310', '014676410147888741269878962279657972279767972279888962268888851257556752255323552255212552156434541146666531'],
+  ['147996310367788620675347741873125862973125862776457851456678731123467520001356310001354100013542000135520000', '369999852678778874887545786986324788886435788678767887357788874123467742001246521001245310002344200013442100', '024676420357888742688778874897545887996324798887556887468778985235678863012357631001245420001344210013553100', '235665310665567631985346752974124762984224662886556762567788851235678741012357620012455410025653100136751000', '257998620567777630875335651974113662984225762875457862555678851123578630001367520002566310014554100124431000'],
+];
+const COIN_SHAPE = '1233332135788753457777545789987678999987899999877899999988888775357899999875544312479999985322110026888887410000001456666421000000123444332000000001234432100000';
+/** A seta vermelha de "o preço subiu", que fica entre o preço riscado e o novo. */
+const ARROW_SHAPE = '013563100013564100014675200025786310036887410147898620357998731468999741678999852789999874889998876888888887';
+
+/** Uma mancha de tinta (pontos de tinta firme encostados uns nos outros) e o retângulo que ela ocupa na área lida. */
+interface InkRun {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+  /** O número da mancha no mapa de manchas da área. */
+  id: number;
+}
+
+/** A força da cor de preço em cada ponto da área. `red` diz em qual dos três primeiros bytes vem o vermelho. */
+function priceInk(frame: Bitmap, area: Rect, red: 0 | 2): Float32Array {
+  const out = new Float32Array(area.width * area.height);
+  const blue = 2 - red;
+  for (let y = 0; y < area.height; y++) {
+    let i = ((area.y + y) * frame.width + area.x) * 4;
+    for (let x = 0; x < area.width; x++, i += 4) {
+      const r = frame.data[i + red]!;
+      if (r > INK.dark && r - frame.data[i + blue]! > INK.floor) out[y * area.width + x] = Math.min(1, (r - INK.dark) / INK.span);
+    }
+  }
+  return out;
+}
+
+/**
+ * As manchas de tinta da área, da esquerda para a direita. Cada algarismo é uma mancha: a vírgula do milhar entra
+ * por baixo do algarismo vizinho sem encostar nele, e por isso separar por colunas vazias não basta. Pedaços de
+ * uma mesma forma (um em cima do outro) viram uma mancha só. `map` diz a mancha de cada ponto (0 = nenhuma).
+ */
+function inkBlobs(ink: Float32Array, width: number, height: number): { runs: InkRun[]; map: Int32Array } {
+  const map = new Int32Array(width * height);
+  const found: (InkRun & { size: number })[] = [];
+  const stack: number[] = [];
+  for (let start = 0; start < ink.length; start++) {
+    if (map[start] !== 0 || ink[start]! < INK.solid) continue;
+    const id = found.length + 1;
+    const blob = { left: width, right: -1, top: height, bottom: -1, id, size: 0 };
+    map[start] = id;
+    stack.push(start);
+    while (stack.length > 0) {
+      const at = stack.pop()!;
+      const x = at % width;
+      const y = (at - x) / width;
+      blob.size++;
+      if (x < blob.left) blob.left = x;
+      if (x > blob.right) blob.right = x;
+      if (y < blob.top) blob.top = y;
+      if (y > blob.bottom) blob.bottom = y;
+      for (let dy = -1; dy <= 1; dy++) {
+        const yy = y + dy;
+        if (yy < 0 || yy >= height) continue;
+        for (let dx = -1; dx <= 1; dx++) {
+          const xx = x + dx;
+          if (xx < 0 || xx >= width) continue;
+          const to = yy * width + xx;
+          if (map[to] !== 0 || ink[to]! < INK.solid) continue;
+          map[to] = id;
+          stack.push(to);
+        }
+      }
+    }
+    found.push(blob);
+  }
+  // Um pedaço em cima do outro (as colunas do mais estreito cabem quase todas nas do outro) é a mesma forma.
+  const owner = found.map((_, i) => i);
+  const root = (i: number): number => (owner[i] === i ? i : (owner[i] = root(owner[i]!)));
+  for (let i = 0; i < found.length; i++) {
+    for (let j = i + 1; j < found.length; j++) {
+      const p = found[root(i)]!;
+      const q = found[root(j)]!;
+      if (p === q) continue;
+      const shared = Math.min(p.right, q.right) - Math.max(p.left, q.left) + 1;
+      if (shared < 0.6 * Math.min(p.right - p.left + 1, q.right - q.left + 1)) continue;
+      p.left = Math.min(p.left, q.left);
+      p.right = Math.max(p.right, q.right);
+      p.top = Math.min(p.top, q.top);
+      p.bottom = Math.max(p.bottom, q.bottom);
+      p.size += q.size;
+      owner[root(j)] = root(i);
+    }
+  }
+  for (let i = 0; i < map.length; i++) if (map[i] !== 0) map[i] = found[root(map[i]! - 1)]!.id;
+  // A beirada mais fraca de cada forma (os pontos de tinta rala encostados nela) entra na mancha.
+  const edge: number[] = [];
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const at = y * width + x;
+      if (map[at] !== 0 || ink[at]! <= 0) continue;
+      let id = 0;
+      for (let dy = -1; dy <= 1 && !id; dy++) {
+        for (let dx = -1; dx <= 1 && !id; dx++) {
+          const xx = x + dx;
+          const yy = y + dy;
+          if (xx >= 0 && yy >= 0 && xx < width && yy < height && ink[yy * width + xx]! >= INK.solid) id = map[yy * width + xx]!;
+        }
+      }
+      if (id) edge.push(at, id);
+    }
+  }
+  for (let i = 0; i < edge.length; i += 2) map[edge[i]!] = edge[i + 1]!;
+  const runs = found
+    .filter((blob, i) => root(i) === i && blob.size >= 3)
+    .map(({ left, right, top, bottom, id }) => ({ left, right, top, bottom, id }))
+    .sort((p, q) => p.left - q.left);
+  return { runs, map };
+}
+
+/**
+ * A forma de uma mancha num quadro de tamanho fixo, sem a média e com tamanho 1 (pronta para comparar). Só os
+ * pontos da própria mancha contam. Com `keep`, a forma mantém a proporção (a altura enche o quadro) e fica no
+ * meio; sem, é esticada.
+ */
+function inkShape(ink: Float32Array, map: Int32Array, width: number, run: InkRun, box: { width: number; height: number }, keep: boolean): Float32Array {
+  const bw = run.right - run.left + 1;
+  const bh = run.bottom - run.top + 1;
+  const tw = keep ? Math.max(1, Math.min(box.width, Math.round((bw * box.height) / bh))) : box.width;
+  const ox = (box.width - tw) >> 1;
+  const sx = bw / tw;
+  const sy = bh / box.height;
+  const out = new Float32Array(box.width * box.height);
+  for (let ty = 0; ty < box.height; ty++) {
+    const y0 = ty * sy;
+    const y1 = y0 + sy;
+    for (let tx = 0; tx < tw; tx++) {
+      const x0 = tx * sx;
+      const x1 = x0 + sx;
+      let sum = 0;
+      let weight = 0;
+      for (let yy = Math.floor(y0); yy < Math.min(bh, Math.ceil(y1)); yy++) {
+        const wy = Math.min(y1, yy + 1) - Math.max(y0, yy);
+        for (let xx = Math.floor(x0); xx < Math.min(bw, Math.ceil(x1)); xx++) {
+          const w = wy * (Math.min(x1, xx + 1) - Math.max(x0, xx));
+          const at = (run.top + yy) * width + run.left + xx;
+          if (map[at] === run.id) sum += ink[at]! * w;
+          weight += w;
+        }
+      }
+      out[ty * box.width + ox + tx] = weight > 0 ? sum / weight : 0;
+    }
+  }
+  soften(out, box.width, box.height);
+  unit(out);
+  return out;
+}
+
+/**
+ * Borra de leve (cada ponto pega um pouco dos vizinhos): os traços têm dois pontos de largura, e sem isso um
+ * ponto de desalinhamento já derruba a semelhança.
+ */
+function soften(v: Float32Array, width: number, height: number): void {
+  const row = new Float32Array(Math.max(width, height));
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) row[x] = v[y * width + x]!;
+    for (let x = 0; x < width; x++) v[y * width + x] = (row[Math.max(0, x - 1)]! + 2 * row[x]! + row[Math.min(width - 1, x + 1)]!) / 4;
+  }
+  for (let x = 0; x < width; x++) {
+    for (let y = 0; y < height; y++) row[y] = v[y * width + x]!;
+    for (let y = 0; y < height; y++) v[y * width + x] = (row[Math.max(0, y - 1)]! + 2 * row[y]! + row[Math.min(height - 1, y + 1)]!) / 4;
+  }
+}
+
+/** Tira a média e deixa o conjunto com tamanho 1. */
+function unit(v: Float32Array): void {
+  let mean = 0;
+  for (let i = 0; i < v.length; i++) mean += v[i]!;
+  mean /= v.length;
+  let norm = 0;
+  for (let i = 0; i < v.length; i++) {
+    v[i] = v[i]! - mean;
+    norm += v[i]! * v[i]!;
+  }
+  norm = Math.sqrt(norm);
+  if (norm > 0) for (let i = 0; i < v.length; i++) v[i] = v[i]! / norm;
+}
+
+function alike(a: Float32Array, b: Float32Array): number {
+  let dot = 0;
+  for (let i = 0; i < a.length; i++) dot += a[i]! * b[i]!;
+  return dot;
+}
+
+/** A semelhança de uma forma com um algarismo, com um ponto de folga para cada lado. */
+function alikeDigit(shape: Float32Array, digit: Float32Array): number {
+  let best = alike(shape, digit);
+  for (const shift of [-1, 1]) {
+    let dot = 0;
+    for (let y = 0; y < GLYPH.height; y++) {
+      for (let x = Math.max(0, -shift); x < Math.min(GLYPH.width, GLYPH.width - shift); x++) dot += shape[y * GLYPH.width + x]! * digit[y * GLYPH.width + x + shift]!;
+    }
+    if (dot > best) best = dot;
+  }
+  return best;
+}
+
+/** Uma forma escrita em texto (um caractere de '0' a '9' por ponto, do mais vazio ao mais cheio), pronta para comparar. */
+function shapeOf(text: string): Float32Array {
+  const out = new Float32Array(text.length);
+  for (let i = 0; i < text.length; i++) out[i] = text.charCodeAt(i) - 48;
+  unit(out);
+  return out;
+}
+
+let shapes: { digits: Float32Array[][]; coin: Float32Array; arrow: Float32Array } | undefined;
+
+/** O algarismo que a forma é, ou -1 se não parece nenhum com folga. */
+function digitOf(shape: Float32Array): number {
+  shapes ??= { digits: DIGIT_SHAPES.map((list) => list.map(shapeOf)), coin: shapeOf(COIN_SHAPE), arrow: shapeOf(ARROW_SHAPE) };
+  let best = -1;
+  let top = 0;
+  let second = 0;
+  for (let d = 0; d < shapes.digits.length; d++) {
+    let score = 0;
+    for (const example of shapes.digits[d]!) score = Math.max(score, alikeDigit(shape, example));
+    if (score > top) {
+      second = top;
+      top = score;
+      best = d;
+    } else if (score > second) second = score;
+  }
+  return top >= SHAPE_MIN.digit && top - second >= SHAPE_MIN.lead ? best : -1;
+}
+
+/** A parte de `area` que cabe na foto. */
+function inside(frame: Bitmap, area: Rect): Rect {
+  const x = Math.max(0, Math.min(frame.width, Math.round(area.x)));
+  const y = Math.max(0, Math.min(frame.height, Math.round(area.y)));
+  const right = Math.max(x, Math.min(frame.width, Math.round(area.x + area.width)));
+  const bottom = Math.max(y, Math.min(frame.height, Math.round(area.y + area.height)));
+  return { x, y, width: right - x, height: bottom - y };
+}
+
+/**
+ * As manchas de tinta de uma área, da esquerda para a direita, já no quadro dos algarismos (`shape`) e no das
+ * moedas (`wide`). É a matéria-prima da leitura; fica à mostra para os testes e para medir a loja de novo.
+ */
+export function inkShapes(frame: Bitmap, area: Rect, red: 0 | 2 = 0): (InkRun & { shape: Float32Array; wide: Float32Array })[] {
+  const box = inside(frame, area);
+  if (box.width < 2 || box.height < 2) return [];
+  const ink = priceInk(frame, box, red);
+  const { runs, map } = inkBlobs(ink, box.width, box.height);
+  return runs.map((run) => ({
+    ...run,
+    shape: inkShape(ink, map, box.width, run, GLYPH, true),
+    wide: inkShape(ink, map, box.width, run, COIN, false),
+  }));
+}
+
+/**
+ * O número escrito em cor de preço dentro de `area`, encostado à esquerda das moedas; 0 se não há número ali ou
+ * se a leitura não é segura. `scale` é a da tela (altura / 1080).
+ */
+export function readNumber(frame: Bitmap, area: Rect, scale: number, red: 0 | 2 = 0): number {
+  const runs = inkShapes(frame, area, red);
+  shapes ??= { digits: DIGIT_SHAPES.map((list) => list.map(shapeOf)), coin: shapeOf(COIN_SHAPE), arrow: shapeOf(ARROW_SHAPE) };
+  for (let c = 1; c < runs.length; c++) {
+    // As moedas: um trecho mais largo que alto, com a forma delas.
+    const coin = runs[c]!;
+    const coinHeight = coin.bottom - coin.top + 1;
+    const coinWidth = coin.right - coin.left + 1;
+    if (coinHeight < SMALLEST.coin * scale || coinWidth < 1.25 * coinHeight || coinWidth > 2.6 * coinHeight) continue;
+    if (alike(coin.wide, shapes.coin) < SHAPE_MIN.coin) continue;
+    let digits = '';
+    let next: InkRun = coin;
+    let first: InkRun | undefined;
+    for (let i = c - 1; i >= 0; i--) {
+      const run = runs[i]!;
+      const height = run.bottom - run.top + 1;
+      const gap = next.left - run.right - 1;
+      if (!first) {
+        // O último algarismo fica perto das moedas e tem quase a altura delas.
+        if (gap > coinHeight || height < SMALLEST.digit * scale || height > coinHeight + 1) break;
+      } else {
+        const tall = first.bottom - first.top + 1;
+        // Um vão maior que o do milhar (onde a vírgula pode ter sumido, numa tela pequena): o número acabou.
+        if (gap > 1.1 * tall) break;
+        // Vírgula ou ponto do milhar: baixinho, no pé dos algarismos.
+        if (height <= 0.55 * tall && run.top >= first.top + 0.4 * tall) {
+          next = run;
+          continue;
+        }
+        // Algarismos têm todos a mesma altura e o mesmo pé. Encostada no número e de outro tamanho, só pode ser a
+        // seta do preço que subiu; se não é ela, algo cobre o número e a leitura não vale.
+        const slack = Math.max(1, 0.12 * tall);
+        if (Math.abs(height - tall) > slack || Math.abs(run.bottom - first.bottom) > slack) {
+          if (alike(run.shape, shapes.arrow) < SHAPE_MIN.arrow) digits = '';
+          break;
+        }
+      }
+      const digit = digitOf(run.shape);
+      if (digit < 0) {
+        // Uma forma do tamanho de um algarismo que não parece nenhum: algo cobre o número.
+        digits = '';
+        break;
+      }
+      digits = `${digit}${digits}`;
+      first ??= run;
+      next = run;
+    }
+    if (digits.length >= 2 && digits.length <= 5 && digits[0] !== '0') return Number(digits);
+  }
+  return 0;
+}
+
+/**
+ * O selo de desconto: uma etiqueta verde no canto de cima, à direita, do cartão da peça (e do cartão da oferta
+ * por tempo limitado, onde fica uns pontos mais alto). Medido numa tela de 1080: 58 x 17 pontos, começando 190
+ * pontos à direita do canto do ícone. A caixa olha só a ponta esquerda do selo (o texto muda de largura com a
+ * língua do jogo) e as duas alturas. Nada mais na loja é verde ali: a faixa de raridade do aprimoramento da peça
+ * de cima acaba antes, e o "OWNED" e a seta do preço ficam mais embaixo.
+ */
+const BADGE = { x: 192, y: -24, width: 30, height: 26, tall: 16, green: 14, bright: 55, share: 0.45, most: 0.75 };
+
+/** O cartão do ícone pequeno leva o selo de desconto? */
+function hasSaleBadge(frame: Bitmap, icon: SeenIcon, scale: number): boolean {
+  const box = inside(frame, { x: icon.x + BADGE.x * scale, y: icon.y + BADGE.y * scale, width: BADGE.width * scale, height: BADGE.height * scale });
+  if (box.width < 2 || box.height < 2) return false;
+  let green = 0;
+  for (let y = 0; y < box.height; y++) {
+    let i = ((box.y + y) * frame.width + box.x) * 4;
+    for (let x = 0; x < box.width; x++, i += 4) {
+      // O verde é o byte do meio nas duas ordens de cor em que a foto pode vir.
+      const g = frame.data[i + 1]!;
+      if (g >= BADGE.bright && g - Math.max(frame.data[i]!, frame.data[i + 2]!) >= BADGE.green) green++;
+    }
+  }
+  // O selo enche a caixa na largura e 16 dos 26 pontos de altura; a caixa quase toda verde é outra coisa.
+  return green >= BADGE.share * BADGE.width * BADGE.tall * scale * scale && green <= BADGE.most * box.width * box.height;
+}
+
+/** A área de um número da loja, a partir do canto do ícone ao lado. */
+function numberArea(icon: SeenIcon, where: keyof typeof NUMBERS, scale: number): Rect {
+  const at = NUMBERS[where];
+  return { x: icon.x + at.x * scale, y: icon.y + at.y * scale, width: at.width * scale, height: at.height * scale };
+}
+
+/**
+ * Lê os números ao lado dos ícones achados: o "TOTAL" embaixo de cada ícone grande e, em cada ícone pequeno, o
+ * preço à direita, o preço embaixo e o selo de desconto. Devolve os mesmos ícones, com `price` e `under` onde
+ * havia número e `sale` onde havia selo.
+ */
+export function readPrices(frame: Bitmap, seen: readonly SeenIcon[], scale: number): SeenIcon[] {
+  const areas = seen.map((icon) => (icon.kind === 'offer' ? [numberArea(icon, 'total', scale)] : [numberArea(icon, 'piece', scale), numberArea(icon, 'under', scale)]));
+  // A foto pode vir com o vermelho no primeiro ou no terceiro byte (o Electron entrega azul, verde, vermelho):
+  // vale a ordem em que os lugares dos preços têm mais tinta.
+  const amount = [0, 0];
+  for (const area of areas.flat()) {
+    const box = inside(frame, area);
+    for (const red of [0, 2] as const) for (const v of priceInk(frame, box, red)) if (v >= INK.solid) amount[red >> 1]!++;
+  }
+  const red = amount[1]! > amount[0]! ? 2 : 0;
+  return seen.map((icon, i) => {
+    const [beside, below] = areas[i]!;
+    const price = readNumber(frame, beside!, scale, red);
+    const under = below ? readNumber(frame, below, scale, red) : 0;
+    const sale = icon.kind === 'piece' && hasSaleBadge(frame, icon, scale);
+    return { ...icon, ...(price ? { price } : {}), ...(under ? { under } : {}), ...(sale ? { sale } : {}) };
+  });
+}
+
 /**
  * Monta o que a loja mostra a partir dos ícones achados: ícone grande é item oferecido; ícone pequeno embaixo
- * dele, alinhado à esquerda da coluna, é peça; ícone pequeno sozinho é oferta avulsa; dois ou mais pequenos
- * empilhados sem ícone grande em cima são peças de um item que o app não reconheceu.
+ * dele, alinhado à esquerda da coluna, é peça; ícone pequeno sozinho, à direita de todas as colunas, é oferta
+ * avulsa; os outros ícones pequenos sem ícone grande em cima são peças soltas (de um item que o app não
+ * reconheceu, ou do balão que o jogo abre sobre um item). Os números lidos ao lado dos ícones (`readPrices`) vão
+ * junto.
  */
 export function readShop(seen: readonly SeenIcon[], scale: number): ShopSight {
   const heads = seen.filter((s) => s.kind === 'offer').sort((a, b) => a.x - b.x);
-  const offers = heads.map((h) => ({ name: h.name, pieces: [] as string[] }));
+  const columns = heads.map(() => [] as SeenIcon[]);
   const orphans: SeenIcon[] = [];
   const slack = PIECE_SHIFT_SLACK * scale;
   for (const piece of seen.filter((s) => s.kind === 'piece').sort((a, b) => a.y - b.y)) {
     const at = heads.findIndex((h) => piece.y > h.y && Math.abs(h.x - PIECE_SHIFT * scale - piece.x) <= slack);
-    if (at >= 0) offers[at]!.pieces.push(piece.name);
+    if (at >= 0) columns[at]!.push(piece);
     else orphans.push(piece);
   }
-  const deals: string[] = [];
-  const loose: string[] = [];
+  const costsOf = (icons: readonly SeenIcon[], pick: (icon: SeenIcon) => number): { costs: number[] } | undefined => {
+    const costs = icons.map(pick);
+    return costs.some((c) => c > 0) ? { costs } : undefined;
+  };
+  const offers = heads.map((h, i): ShopOffer => {
+    const column = columns[i]!;
+    return {
+      name: h.name,
+      pieces: column.map((p) => p.name),
+      ...(h.price ? { total: h.price } : {}),
+      ...costsOf(column, (p) => p.price ?? 0),
+      ...(column.some((p) => p.sale) ? { sales: column.map((p) => Boolean(p.sale)) } : {}),
+    };
+  });
+  const deals: SeenIcon[] = [];
+  const loose: SeenIcon[] = [];
+  // A oferta por tempo limitado fica à direita de todas as colunas. Um ícone pequeno sozinho no meio delas é o
+  // balão que o jogo abre ao passar o mouse num item, não uma oferta.
+  const lastColumn = heads.reduce((x, h) => Math.max(x, h.x), -Infinity);
   for (const piece of orphans) {
     const stacked = orphans.some((o) => o !== piece && Math.abs(o.x - piece.x) <= slack);
-    (stacked ? loose : deals).push(piece.name);
+    (stacked || piece.x <= lastColumn ? loose : deals).push(piece);
   }
-  return { offers, deals, loose };
+  // O preço da oferta por tempo limitado fica embaixo do cartão; o de uma peça solta, à direita do ícone.
+  const dealCosts = costsOf(deals, (p) => p.under ?? p.price ?? 0)?.costs;
+  const looseCosts = costsOf(loose, (p) => p.price ?? 0)?.costs;
+  return {
+    offers,
+    deals: deals.map((p) => p.name),
+    loose: loose.map((p) => p.name),
+    ...(dealCosts ? { dealCosts } : {}),
+    ...(looseCosts ? { looseCosts } : {}),
+  };
 }
 
 /**
@@ -598,6 +1078,6 @@ export function coversShop(frame: Pick<Bitmap, 'width' | 'height'>, rect: Rect):
 export async function seeShop(frame: Bitmap, icons: readonly IconBitmap[], options: SeeOptions = {}): Promise<ShopSight | undefined> {
   const scale = shopScale(frame);
   if (!scale) return undefined;
-  const sight = readShop(await findIcons(frame, icons, options), scale);
+  const sight = readShop(readPrices(frame, await findIcons(frame, icons, options), scale), scale);
   return sight.offers.length > 0 ? sight : undefined;
 }

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { DATA, itemIconFile } from '../../src/shared/data';
-import { coversShop, findIcons, readShop, resample, SCREEN_HEIGHT, seeShop, shopScale } from '../../src/shared/shop-vision';
+import { coversShop, findIcons, readNumber, readPrices, readShop, resample, SCREEN_HEIGHT, seeShop, shopScale } from '../../src/shared/shop-vision';
 import type { Bitmap, IconBitmap, SeenIcon } from '../../src/shared/shop-vision';
 import { readPng } from './png';
 
@@ -55,6 +55,37 @@ function guideShop(): Bitmap {
   return frame;
 }
 
+/**
+ * Dois quadros de uma partida gravada em 1920x1080, só o miolo da loja (sem nomes de jogadores); o recorte começa
+ * no ponto (360, 100) da tela. `augments`: peças com aprimoramento embutido (preço maior), uma com desconto, uma
+ * já comprada e o balão do jogo aberto sobre um item. `markup`: preços com o acréscimo de "custo dos itens da
+ * loja" (números quebrados), setas de preço que subiu e que desceu.
+ */
+function recordedShop(which: 'augments' | 'markup'): Bitmap {
+  const frame = blank(1920, 1080);
+  paste(frame, readPng(join(root, 'tests', 'fixtures', `shop-1920x1080-${which}.png`)), 360, 100);
+  return frame;
+}
+
+/** A mesma imagem em outro tamanho de tela. */
+function resized(src: Bitmap, height: number): Bitmap {
+  const width = Math.round((src.width * height) / src.height);
+  const rgb = resample(src, width, height);
+  const data = new Uint8Array(width * height * 4).fill(255);
+  for (let i = 0; i < width * height; i++) for (let c = 0; c < 3; c++) data[i * 4 + c] = Math.round(rgb[i * 3 + c]!);
+  return { width, height, data };
+}
+
+/** A mesma imagem com azul e vermelho trocados de lugar: a ordem em que o Electron entrega os pontos no Windows. */
+function blueFirst<T extends Bitmap>(src: T): T {
+  const data = new Uint8Array(src.data);
+  for (let i = 0; i < data.length; i += 4) {
+    data[i] = src.data[i + 2]!;
+    data[i + 2] = src.data[i]!;
+  }
+  return { ...src, data };
+}
+
 test('todo desenho que o app carrega existe e tem o tamanho de um ícone de item', () => {
   assert.ok(icons.length > 200, `desenhos: ${icons.length}`);
   for (const icon of icons) {
@@ -64,7 +95,7 @@ test('todo desenho que o app carrega existe e tem o tamanho de um ícone de item
 
 test('lê a loja de uma captura real: os três itens, as peças de cada um e a oferta', async () => {
   const sight = await seeShop(guideShop(), icons);
-  assert.deepEqual(sight, {
+  assert.deepEqual(namesOf(sight), {
     offers: [
       { name: 'Maelstrom', pieces: ['Mithril Hammer', 'Gloves of Haste'] },
       { name: 'Perseverance', pieces: ['Ring of Health', 'Void Stone'] },
@@ -73,6 +104,125 @@ test('lê a loja de uma captura real: os três itens, as peças de cada um e a o
     deals: ["Aghanim's Shard"],
     loose: [],
   });
+  // Os números desta captura (JPEG de 1600x900, algarismos de 9 pontos): os que a leitura dá estão certos, e o que
+  // ela não lê com segurança fica em branco. O Void Stone traz um aprimoramento (950 em vez de 700) e o Claymore,
+  // aprimoramento e desconto (1.280 em vez de 1.350).
+  const truth = { totals: [2950, 1650, 1930], costs: [[1600, 450], [700, 950], [1280, 450]], deals: [1120] };
+  let read = 0;
+  sight!.offers.forEach((offer, i) => {
+    if (offer.total !== undefined) assert.equal(offer.total, truth.totals[i], `total de ${offer.name}`);
+    read += offer.total ? 1 : 0;
+    (offer.costs ?? []).forEach((cost, k) => {
+      if (cost) assert.equal(cost, truth.costs[i]![k], `${offer.pieces[k]} de ${offer.name}`);
+      read += cost ? 1 : 0;
+    });
+  });
+  assert.deepEqual(sight!.dealCosts, truth.deals);
+  assert.ok(read >= 5, `números lidos: ${read}`);
+  // O selo verde "-20% OFF" no canto do cartão: só o Claymore tem (a oferta por tempo limitado tem sempre).
+  assert.deepEqual(sight!.offers.map((offer) => offer.sales), [undefined, undefined, [true, false]]);
+});
+
+/** Só os nomes de uma leitura, sem os números. */
+function namesOf(sight: Awaited<ReturnType<typeof seeShop>>): unknown {
+  return sight && { offers: sight.offers.map((o) => ({ name: o.name, pieces: o.pieces })), deals: sight.deals, loose: sight.loose };
+}
+
+test('lê os preços de verdade numa tela de 1080: aprimoramento embutido, desconto, peça comprada e o balão do jogo', async () => {
+  const sight = await seeShop(recordedShop('augments'), icons);
+  assert.deepEqual(sight, {
+    offers: [
+      // Dois Mithril Hammer de 1.600 com aprimoramento (+250 e +800) e o Orb of Blight de 300 com aprimoramento
+      // e 20% de desconto: (300 + 250) x 0,8 = 440. O "TOTAL" é a soma.
+      // O selo de desconto do Orb of Blight está meio coberto pelo balão do jogo, e mesmo assim é visto.
+      { name: 'Desolator', pieces: ['Mithril Hammer', 'Mithril Hammer', 'Orb of Blight'], total: 4690, costs: [1850, 2400, 440], sales: [false, false, true] },
+      { name: 'Falcon Blade', pieces: ['Blades of Attack', 'Fluffy Hat', "Sage's Mask"], total: 1125, costs: [450, 250, 175] },
+      // O Ogre Axe já é do jogador ("OWNED", sem preço): o "TOTAL" já desconta ele.
+      { name: "Aghanim's Scepter", pieces: ['Point Booster', 'Staff of Wizardry', 'Ogre Axe', 'Blade of Alacrity'], total: 3700, costs: [1200, 1500, 0, 1000] },
+    ],
+    deals: ['Solar Crest'],
+    // O ícone do balão que o jogo abriu sobre o Ogre Axe: não é oferta.
+    loose: ['Ogre Axe'],
+    dealCosts: [2060],
+  });
+});
+
+test('lê preços quebrados (acréscimo de custo da loja) e não confunde a seta do preço que subiu com um algarismo', async () => {
+  const sight = await seeShop(recordedShop('markup'), icons);
+  assert.deepEqual(sight?.offers, [
+    { name: "Aghanim's Scepter", pieces: ['Point Booster', 'Staff of Wizardry', 'Ogre Axe', 'Blade of Alacrity'], total: 4935, costs: [1260, 1050, 1050, 1575] },
+    // 1.913 com a seta verde de desconto; 3.465 com a seta vermelha de "subiu" encostada no número.
+    { name: 'Swift Blink', pieces: ['Blink Dagger', 'Eaglesong'], total: 7215, costs: [1913, 3465], sales: [true, false] },
+    { name: 'Broom Handle', pieces: ['Ring of Protection', 'Quelling Blade'], total: 1470, costs: [184, 945] },
+  ]);
+});
+
+test('os números saem iguais quando a foto vem com azul e vermelho trocados (a ordem do Electron)', async () => {
+  const sight = await seeShop(blueFirst(recordedShop('augments')), icons.map(blueFirst));
+  assert.deepEqual(sight?.offers.map((o) => o.total), [4690, 1125, 3700]);
+  assert.deepEqual(sight?.offers[0]?.costs, [1850, 2400, 440]);
+  assert.deepEqual(sight?.dealCosts, [2060]);
+  // O selo de desconto é verde: não depende da ordem das outras duas cores.
+  assert.deepEqual(sight?.offers.map((o) => o.sales), [[false, false, true], undefined, undefined]);
+});
+
+test('em outros tamanhos de tela, o número lido está certo ou fica em branco: nunca sai um preço errado', async () => {
+  const truth = { totals: [4690, 1125, 3700], costs: [[1850, 2400, 440], [450, 250, 175], [1200, 1500, 0, 1000]] };
+  for (const height of [720, 768, 900, 1200, 1440, 2160]) {
+    const sight = await seeShop(resized(recordedShop('augments'), height), icons);
+    assert.deepEqual(sight?.offers.map((o) => o.name), ['Desolator', 'Falcon Blade', "Aghanim's Scepter"], `itens em ${height}`);
+    let read = 0;
+    sight!.offers.forEach((offer, i) => {
+      if (offer.total !== undefined) assert.equal(offer.total, truth.totals[i], `total de ${offer.name} em ${height}`);
+      read += offer.total ? 1 : 0;
+      (offer.costs ?? []).forEach((cost, k) => {
+        if (cost) assert.equal(cost, truth.costs[i]![k], `${offer.pieces[k]} de ${offer.name} em ${height}`);
+        read += cost ? 1 : 0;
+      });
+    });
+    // De 900 para cima quase tudo é lido; nas telas pequenas, os totais (a letra é maior).
+    assert.ok(read >= (height >= 900 ? 9 : 3), `números lidos em ${height}: ${read}`);
+    // O selo de desconto é visto em todos os tamanhos, e só no Orb of Blight.
+    assert.deepEqual(sight!.offers.map((o) => o.sales), [[false, false, true], undefined, undefined], `selo em ${height}`);
+  }
+});
+
+test('sem as moedas ao lado, ou com algo por cima de um algarismo, não há número', async () => {
+  const frame = recordedShop('augments');
+  const seen = await findIcons(frame, icons);
+  const desolator = seen.find((s) => s.name === 'Desolator')!;
+  const total = { x: desolator.x - 100, y: desolator.y + 65, width: 270, height: 26 };
+  assert.equal(readNumber(frame, total, 1), 4690);
+  // Uma área sem número, e a área do número cortada antes das moedas.
+  assert.equal(readNumber(frame, { x: desolator.x - 100, y: desolator.y - 40, width: 270, height: 26 }, 1), 0);
+  assert.equal(readNumber(blank(1920, 1080), total, 1), 0);
+  assert.equal(readNumber(frame, { ...total, width: 180 }, 1), 0);
+  // Um borrão da cor do preço por cima do segundo algarismo (como o cursor do jogo): a leitura desiste.
+  const covered = { ...frame, data: new Uint8Array(frame.data) };
+  for (let y = desolator.y + 69; y < desolator.y + 83; y++) {
+    for (let x = desolator.x + 47; x < desolator.x + 57; x++) covered.data.set([232, 60, 40, 255], (y * covered.width + x) * 4);
+  }
+  assert.equal(readNumber(covered, total, 1), 0);
+  // Os ícones voltam com o número ao lado: o total no grande, o preço no pequeno.
+  const priced = readPrices(frame, seen, 1);
+  assert.equal(priced.find((s) => s.name === 'Desolator')?.price, 4690);
+  assert.equal(priced.find((s) => s.name === 'Solar Crest')?.under, 2060);
+  assert.equal(priced.find((s) => s.name === 'Solar Crest')?.price, undefined);
+  // O selo de desconto: no Orb of Blight e na oferta por tempo limitado, em mais nenhum cartão.
+  assert.deepEqual(priced.filter((s) => s.sale).map((s) => s.name).sort(), ['Orb of Blight', 'Solar Crest']);
+  // Sem o verde do selo (o cartão pintado de cinza), não há desconto.
+  const orb = seen.find((s) => s.name === 'Orb of Blight')!;
+  const plain = { ...frame, data: new Uint8Array(frame.data) };
+  for (let y = orb.y - 24; y < orb.y + 2; y++) {
+    for (let x = orb.x + 180; x < orb.x + 260; x++) plain.data.set([40, 40, 40, 255], (y * plain.width + x) * 4);
+  }
+  assert.equal(readPrices(plain, seen, 1).find((s) => s.name === 'Orb of Blight')?.sale, undefined);
+  // Uma faixa verde bem maior que o selo (a caixa inteira verde) é outra coisa.
+  const flood = { ...frame, data: new Uint8Array(frame.data) };
+  for (let y = orb.y - 40; y < orb.y + 20; y++) {
+    for (let x = orb.x + 150; x < orb.x + 260; x++) flood.data.set([38, 95, 51, 255], (y * flood.width + x) * 4);
+  }
+  assert.equal(readPrices(flood, seen, 1).find((s) => s.name === 'Orb of Blight')?.sale, undefined);
 });
 
 test('a parte da tela que o próprio painel cobre fica de fora', async () => {
@@ -176,5 +326,47 @@ test('monta a loja pelos lugares: peça embaixo do item, oferta sozinha, peças 
     ],
     deals: ['Manta Style'],
     loose: ['Claymore', 'Broadsword'],
+  });
+});
+
+test('os números lidos ao lado dos ícones vão junto: total no item, preço em cada peça, o de baixo na oferta', () => {
+  const at = (name: string, kind: SeenIcon['kind'], x: number, y: number, price?: number, under?: number, sale?: boolean): SeenIcon => ({
+    name,
+    kind,
+    score: 0.95,
+    x,
+    y,
+    ...(price ? { price } : {}),
+    ...(under ? { under } : {}),
+    ...(sale ? { sale } : {}),
+  });
+  const sight = readShop(
+    [
+      at('Daedalus', 'offer', 468, 184, 5000),
+      at('Crystalys', 'piece', 384, 300, 2000),
+      // Peça já comprada: sem preço.
+      at('Demon Edge', 'piece', 384, 420),
+      // Coluna com uma peça com o selo de desconto.
+      at('Yasha', 'offer', 1070, 184, 1900),
+      at('Blade of Alacrity', 'piece', 986, 300, 800, undefined, true),
+      at('Band of Elvenskin', 'piece', 986, 372, 450),
+      // Coluna sem nenhum número lido: fica como antes, só com os nomes.
+      at('Sange', 'offer', 769, 184),
+      at('Ogre Axe', 'piece', 685, 300),
+      at('Manta Style', 'piece', 1297, 340, undefined, 3680, true),
+      // Ícone pequeno sozinho no meio das colunas (o balão do jogo): não é oferta.
+      at('Claymore', 'piece', 600, 500),
+    ],
+    1,
+  );
+  assert.deepEqual(sight, {
+    offers: [
+      { name: 'Daedalus', pieces: ['Crystalys', 'Demon Edge'], total: 5000, costs: [2000, 0] },
+      { name: 'Sange', pieces: ['Ogre Axe'] },
+      { name: 'Yasha', pieces: ['Blade of Alacrity', 'Band of Elvenskin'], total: 1900, costs: [800, 450], sales: [true, false] },
+    ],
+    deals: ['Manta Style'],
+    loose: ['Claymore'],
+    dealCosts: [3680],
   });
 });

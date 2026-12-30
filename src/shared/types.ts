@@ -299,12 +299,15 @@ export interface IconsFile {
 
 /**
  * Itens que a loja do mercador pode oferecer e nenhuma build usa (data/shop.json), tirados dos arquivos do jogo
- * por `npm run mode`. Servem para o app reconhecer a loja na foto ("Olhar a loja").
+ * por `npm run mode`. Servem para o app reconhecer a loja na foto ("Olhar a loja") e medir o desconto de uma oferta.
  */
 export interface ShopFile {
   note: string;
-  /** Nome do item em inglês -> ícone (arquivo em assets/items, sem o ".png") e nome oficial em cada língua. */
-  items: Record<string, { icon: string; names: Partial<Record<NameLang, string>> }>;
+  /**
+   * Nome do item em inglês -> ícone (arquivo em assets/items, sem o ".png"), preço de tabela do item inteiro e
+   * nome oficial em cada língua.
+   */
+  items: Record<string, { icon: string; cost?: number; names: Partial<Record<NameLang, string>> }>;
 }
 
 /** Ordem de habilidades de uma build. */
@@ -393,7 +396,8 @@ export interface UiSettings {
 }
 
 /**
- * O que "Olhar a loja" conta à tela. Só nomes de itens: a foto fica no processo principal e é jogada fora.
+ * O que "Olhar a loja" conta à tela. Só nomes de itens, os preços escritos ao lado deles e quais levam o selo de
+ * desconto: a foto fica no processo principal e é jogada fora.
  * looking = tirando e lendo a foto; seen = a loja e o que ela oferece (`covered`: o painel estava por cima de
  * parte dela, pode faltar item); none = a foto não mostra a loja; unsupported = tela de um tamanho que o app não
  * mede; error = o Windows não entregou a foto.
@@ -510,7 +514,7 @@ export interface CircoApi {
   onProbe(cb: (status: ProbeStatus) => void): void;
   /** O que o jogo enviou, já traduzido (só com "Preencher sozinho" ligado). */
   onGame(cb: (info: GameInfo) => void): void;
-  /** O que "Olhar a loja" viu: só nomes de itens. */
+  /** O que "Olhar a loja" viu: só nomes de itens, os preços ao lado deles e a marca de desconto. */
   onShop(cb: (news: ShopNews) => void): void;
   /** Versão nova: saiu uma, está baixando, instalando ou não deu. */
   onUpdate(cb: (status: UpdateStatus) => void): void;

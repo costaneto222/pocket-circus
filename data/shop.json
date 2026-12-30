@@ -1,8 +1,9 @@
 {
-  "note": "Itens que a loja do mercador pode oferecer e nenhuma build do painel usa: o ícone (em assets/items) e o nome oficial nas 5 línguas do app. Serve para o app reconhecer a loja na foto (\"Olhar a loja\"). Gerado por \"npm run mode -- write\" (ou \"npm run mode -- shop\", que só grava isto) a partir dos arquivos do modo instalados com o Dota. Não edite à mão.",
+  "note": "Itens que a loja do mercador pode oferecer e nenhuma build do painel usa: o ícone (em assets/items), o preço de tabela do item inteiro e o nome oficial nas 5 línguas do app. Serve para o app reconhecer a loja na foto (\"Olhar a loja\") e medir o desconto de uma oferta. Gerado por \"npm run mode -- write\" (ou \"npm run mode -- shop\", que só grava isto) a partir dos arquivos do modo instalados com o Dota. Não edite à mão.",
   "items": {
     "Abyssal Blade": {
       "icon": "abyssal_blade",
+      "cost": 6150,
       "names": {
         "en": "Abyssal Blade",
         "pt-BR": "Lâmina Abissal",
@@ -13,6 +14,7 @@
     },
     "Aghanim's Shard": {
       "icon": "aghanims_shard",
+      "cost": 1400,
       "names": {
         "en": "Aghanim's Shard",
         "pt-BR": "Fragmento de Aghanim",
@@ -23,6 +25,7 @@
     },
     "Ambient Sorcery": {
       "icon": "ambient_sorcery",
+      "cost": 1500,
       "names": {
         "en": "Ambient Sorcery",
         "pt-BR": "Feitiçaria Ambiental",
@@ -33,6 +36,7 @@
     },
     "Arcane Boots": {
       "icon": "arcane_boots",
+      "cost": 1500,
       "names": {
         "en": "Arcane Boots",
         "pt-BR": "Botas Arcanas",
@@ -43,6 +47,7 @@
     },
     "Bandit's Arbalest": {
       "icon": "dc_bandits_arbalest",
+      "cost": 5150,
       "names": {
         "en": "Bandit's Arbalest",
         "pt-BR": "Bandit's Arbalest",
@@ -53,6 +58,7 @@
     },
     "Bogdugg's Baldric": {
       "icon": "bogduggs_baldric",
+      "cost": 1250,
       "names": {
         "en": "Bogdugg's Baldric",
         "pt-BR": "Cinturão de Bogdugg",
@@ -63,6 +69,7 @@
     },
     "Bogdugg's Cudgel": {
       "icon": "bogduggs_cudgel",
+      "cost": 3000,
       "names": {
         "en": "Bogdugg's Cudgel",
         "pt-BR": "Clava de Bogdugg",
@@ -73,6 +80,7 @@
     },
     "Bogdugg's Lucky Femur": {
       "icon": "bogduggs_lucky_femur",
+      "cost": 3250,
       "names": {
         "en": "Bogdugg's Lucky Femur",
         "pt-BR": "Fêmur da Sorte de Bogdugg",
@@ -83,6 +91,7 @@
     },
     "Book of the Dead": {
       "icon": "demonicon",
+      "cost": 6450,
       "names": {
         "en": "Book of the Dead",
         "pt-BR": "Book of the Dead",
@@ -93,6 +102,7 @@
     },
     "Bronze Legion Gauntlets": {
       "icon": "dc_bronze_legion_gauntlets",
+      "cost": 4205,
       "names": {
         "en": "Bronze Legion Gauntlets",
         "pt-BR": "Bronze Legion Gauntlets",
@@ -103,6 +113,7 @@
     },
     "Caduceus": {
       "icon": "caduceus",
+      "cost": 5400,
       "names": {
         "en": "Caduceus",
         "pt-BR": "Caduceu",
@@ -113,6 +124,7 @@
     },
     "Carapace of Qaldin": {
       "icon": "carapace_of_qaldin",
+      "cost": 6000,
       "names": {
         "en": "Carapace of Qaldin",
         "pt-BR": "Carapaça de Qaldin",
@@ -123,6 +135,7 @@
     },
     "Cloak of the Bear": {
       "icon": "bear_cloak",
+      "cost": 750,
       "names": {
         "en": "Cloak of the Bear",
         "pt-BR": "Manto do Urso",
@@ -133,6 +146,7 @@
     },
     "Conjurer's Catalyst": {
       "icon": "dc_conjurers_catalyst",
+      "cost": 3100,
       "names": {
         "en": "Conjurer's Catalyst",
         "pt-BR": "Catalisador do Conjurador",
@@ -143,6 +157,7 @@
     },
     "Creed of Omniscience": {
       "icon": "creed_of_omniscience",
+      "cost": 750,
       "names": {
         "en": "Creed of Omniscience",
         "pt-BR": "Credo da Onisciência",
@@ -153,6 +168,7 @@
     },
     "Crella's Crozier": {
       "icon": "crellas_crozier",
+      "cost": 4800,
       "names": {
         "en": "Crella's Crozier",
         "pt-BR": "Báculo de Crella",
@@ -163,6 +179,7 @@
     },
     "Crusader's Sabatons": {
       "icon": "dc_crusaders_sabatons",
+      "cost": 4350,
       "names": {
         "en": "Crusader's Sabatons",
         "pt-BR": "Crusader's Sabatons",
@@ -173,6 +190,7 @@
     },
     "Dagon": {
       "icon": "dagon",
+      "cost": 3000,
       "names": {
         "en": "Dagon",
         "pt-BR": "Dagon",
@@ -183,6 +201,7 @@
     },
     "Devil's Will": {
       "icon": "devils_will",
+      "cost": 8500,
       "names": {
         "en": "Devil's Will",
         "pt-BR": "Devil's Will",
@@ -193,6 +212,7 @@
     },
     "Diffusal Blade": {
       "icon": "diffusal_blade",
+      "cost": 2500,
       "names": {
         "en": "Diffusal Blade",
         "pt-BR": "Lâmina Difusora",
@@ -203,6 +223,7 @@
     },
     "Disperser": {
       "icon": "disperser",
+      "cost": 6100,
       "names": {
         "en": "Disperser",
         "pt-BR": "Dispersora",
@@ -213,6 +234,7 @@
     },
     "Divine Regalia": {
       "icon": "dc_divine_regalia",
+      "cost": 5000,
       "names": {
         "en": "Divine Regalia",
         "pt-BR": "Regalia Divina",
@@ -223,6 +245,7 @@
     },
     "Ethereal Blade": {
       "icon": "ethereal_blade",
+      "cost": 5200,
       "names": {
         "en": "Ethereal Blade",
         "pt-BR": "Lâmina Etérea",
@@ -233,6 +256,7 @@
     },
     "Ghost Scepter": {
       "icon": "ghost",
+      "cost": 1500,
       "names": {
         "en": "Ghost Scepter",
         "pt-BR": "Cetro Fantasma",
@@ -243,6 +267,7 @@
     },
     "Gleipnir": {
       "icon": "gungir",
+      "cost": 4650,
       "names": {
         "en": "Gleipnir",
         "pt-BR": "Gleipnir",
@@ -253,6 +278,7 @@
     },
     "Glimmerdark Shield": {
       "icon": "glimmerdark_shield",
+      "cost": 5500,
       "names": {
         "en": "Glimmerdark Shield",
         "pt-BR": "Escudo da Escuridão Cintilante",
@@ -263,6 +289,7 @@
     },
     "Gravel Foot": {
       "icon": "gravel_foot",
+      "cost": 3000,
       "names": {
         "en": "Gravel Foot",
         "pt-BR": "Pé de Cascalho",
@@ -273,6 +300,7 @@
     },
     "Grove Bow": {
       "icon": "grove_bow",
+      "cost": 2000,
       "names": {
         "en": "Grove Bow",
         "pt-BR": "Arco do Arvoredo",
@@ -283,6 +311,7 @@
     },
     "Guardian Greaves": {
       "icon": "guardian_greaves",
+      "cost": 4350,
       "names": {
         "en": "Guardian Greaves",
         "pt-BR": "Grevas Guardiãs",
@@ -293,6 +322,7 @@
     },
     "Guardian Shell": {
       "icon": "guardian_shell",
+      "cost": 4250,
       "names": {
         "en": "Guardian Shell",
         "pt-BR": "Couraça do Guardião",
@@ -303,6 +333,7 @@
     },
     "Heart of Tarrasque": {
       "icon": "heart",
+      "cost": 5300,
       "names": {
         "en": "Heart of Tarrasque",
         "pt-BR": "Coração do Tarrasque",
@@ -313,6 +344,7 @@
     },
     "Hurricane Pike": {
       "icon": "hurricane_pike",
+      "cost": 4550,
       "names": {
         "en": "Hurricane Pike",
         "pt-BR": "Lança Furacão",
@@ -323,6 +355,7 @@
     },
     "Ice Dragon Maw": {
       "icon": "ice_dragon_maw",
+      "cost": 1500,
       "names": {
         "en": "Ice Dragon Maw",
         "pt-BR": "Presas do Dragão de Gelo",
@@ -333,6 +366,7 @@
     },
     "Ironwood Tree": {
       "icon": "dc_ironwood_tree",
+      "cost": 4100,
       "names": {
         "en": "Ironwood Tree",
         "pt-BR": "Árvore Galho-de-Ferro",
@@ -343,6 +377,7 @@
     },
     "Longclaw's Amulet": {
       "icon": "longclaws_amulet",
+      "cost": 750,
       "names": {
         "en": "Longclaw's Amulet",
         "pt-BR": "Amuleto de Garralonga",
@@ -353,6 +388,7 @@
     },
     "Maelstrom": {
       "icon": "maelstrom",
+      "cost": 2950,
       "names": {
         "en": "Maelstrom",
         "pt-BR": "Maelstrom",
@@ -363,6 +399,7 @@
     },
     "Manta Style": {
       "icon": "manta",
+      "cost": 4550,
       "names": {
         "en": "Manta Style",
         "pt-BR": "Machado Ilusório",
@@ -373,6 +410,7 @@
     },
     "Mekansm": {
       "icon": "mekansm",
+      "cost": 1775,
       "names": {
         "en": "Mekansm",
         "pt-BR": "Mekansm",
@@ -383,6 +421,7 @@
     },
     "Mistwoods Striders": {
       "icon": "dc_mistwoods_striders",
+      "cost": 4325,
       "names": {
         "en": "Mistwoods Striders",
         "pt-BR": "Mistwoods Striders",
@@ -393,6 +432,7 @@
     },
     "Mjollnir": {
       "icon": "mjollnir",
+      "cost": 5500,
       "names": {
         "en": "Mjollnir",
         "pt-BR": "Mjollnir",
@@ -403,6 +443,7 @@
     },
     "Necronomicon": {
       "icon": "necronomicon",
+      "cost": 2700,
       "names": {
         "en": "Necronomicon",
         "pt-BR": "Necronomicon",
@@ -413,6 +454,7 @@
     },
     "Null Talisman": {
       "icon": "null_talisman",
+      "cost": 505,
       "names": {
         "en": "Null Talisman",
         "pt-BR": "Talismã Nulo",
@@ -423,6 +465,7 @@
     },
     "Oblivion's Locket": {
       "icon": "oblivions_locket",
+      "cost": 600,
       "names": {
         "en": "Oblivion's Locket",
         "pt-BR": "Medalhão do Esquecimento",
@@ -433,6 +476,7 @@
     },
     "Ofrenda": {
       "icon": "dc_ofrenda",
+      "cost": 6800,
       "names": {
         "en": "Ofrenda",
         "pt-BR": "Ofrenda",
@@ -443,6 +487,7 @@
     },
     "Ogre Seal Totem": {
       "icon": "ogre_seal_totem",
+      "cost": 1250,
       "names": {
         "en": "Ogre Seal Totem",
         "pt-BR": "Totem da Morsa Ogro",
@@ -453,6 +498,7 @@
     },
     "Overwhelming Blink": {
       "icon": "overwhelming_blink",
+      "cost": 6800,
       "names": {
         "en": "Overwhelming Blink",
         "pt-BR": "Translocação Esmagadora",
@@ -463,6 +509,7 @@
     },
     "Paw of Lucius": {
       "icon": "paw_of_lucius",
+      "cost": 1250,
       "names": {
         "en": "Paw of Lucius",
         "pt-BR": "Garra de Lucius",
@@ -473,6 +520,7 @@
     },
     "Preserved Skull": {
       "icon": "preserved_skull",
+      "cost": 3000,
       "names": {
         "en": "Preserved Skull",
         "pt-BR": "Crânio Preservado",
@@ -483,6 +531,7 @@
     },
     "Pyrebrand": {
       "icon": "dc_pyrebrand",
+      "cost": 5700,
       "names": {
         "en": "Pyrebrand",
         "pt-BR": "Pyrebrand",
@@ -493,6 +542,7 @@
     },
     "Refresher Orb": {
       "icon": "refresher",
+      "cost": 5000,
       "names": {
         "en": "Refresher Orb",
         "pt-BR": "Orbe Restaurador",
@@ -503,6 +553,7 @@
     },
     "Rod of Atos": {
       "icon": "rod_of_atos",
+      "cost": 2250,
       "names": {
         "en": "Rod of Atos",
         "pt-BR": "Bastão de Atos",
@@ -513,6 +564,7 @@
     },
     "Sign of the Arachnid": {
       "icon": "sign_of_the_arachnid",
+      "cost": 2500,
       "names": {
         "en": "Sign of the Arachnid",
         "pt-BR": "Símbolo do Aracnídeo",
@@ -523,6 +575,7 @@
     },
     "Skull Basher": {
       "icon": "basher",
+      "cost": 2875,
       "names": {
         "en": "Skull Basher",
         "pt-BR": "Esmagador de Crânios",
@@ -533,6 +586,7 @@
     },
     "Slippers of Agility": {
       "icon": "slippers",
+      "cost": 140,
       "names": {
         "en": "Slippers of Agility",
         "pt-BR": "Sapatilhas da Agilidade",
@@ -543,6 +597,7 @@
     },
     "Soul Ring": {
       "icon": "soul_ring",
+      "cost": 805,
       "names": {
         "en": "Soul Ring",
         "pt-BR": "Anel da Alma",
@@ -553,6 +608,7 @@
     },
     "Stonework Pendant": {
       "icon": "stonework_pendant",
+      "cost": 3750,
       "names": {
         "en": "Stonework Pendant",
         "pt-BR": "Pingente Rochoso",
@@ -563,6 +619,7 @@
     },
     "Stony Coat": {
       "icon": "stony_coat",
+      "cost": 3250,
       "names": {
         "en": "Stony Coat",
         "pt-BR": "Casaco Rochoso",
@@ -573,6 +630,7 @@
     },
     "Stygian Desolator": {
       "icon": "dc_stygian_desolator",
+      "cost": 5700,
       "names": {
         "en": "Stygian Desolator",
         "pt-BR": "Desoladora Infernal",
@@ -583,6 +641,7 @@
     },
     "Tomo'kan Ballista": {
       "icon": "dc_tomokan_ballista",
+      "cost": 4875,
       "names": {
         "en": "Tomo'kan Ballista",
         "pt-BR": "Tomo'kan Ballista",
@@ -593,6 +652,7 @@
     },
     "Winter's Embrace": {
       "icon": "winter_embrace",
+      "cost": 750,
       "names": {
         "en": "Winter's Embrace",
         "pt-BR": "Abraço Invernal",
@@ -603,6 +663,7 @@
     },
     "Wraith Band": {
       "icon": "wraith_band",
+      "cost": 505,
       "names": {
         "en": "Wraith Band",
         "pt-BR": "Tiara Assombrada",
@@ -613,6 +674,7 @@
     },
     "Wraith Pact": {
       "icon": "wraith_pact",
+      "cost": 3800,
       "names": {
         "en": "Wraith Pact",
         "pt-BR": "Pacto Espectral",
