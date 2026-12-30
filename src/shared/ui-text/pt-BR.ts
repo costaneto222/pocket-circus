@@ -208,12 +208,25 @@ export const ptBR = {
     none: 'Não achei a loja do mercador na tela. Abra a loja e aperte de novo. Se o painel cobre os itens da loja, arraste-o para o lado ou use o modo compacto.',
     unsupported: 'Ainda não sei ler uma tela deste tamanho.',
     error: 'O Windows não entregou a foto da tela. Tente de novo.',
-    /** O veredito. `gold` e `short` já vêm formatados. */
-    buy: (item: string, gold: string) => `Compre **${item}** agora (cerca de ${gold}).`,
-    buyPart: (item: string, goal: string, gold: string) => `Compre **${item}** agora: é peça de ${goal} (cerca de ${gold}).`,
-    save: (item: string, short: string) => `Guarde o ouro para **${item}**: faltam cerca de ${short}.`,
-    savePart: (item: string, goal: string, short: string) =>
-      `Guarde o ouro para **${item}**, peça de ${goal}: faltam cerca de ${short}.`,
+    /** O veredito. `price` vem de inShop (lido na loja) ou de approx (tabela); `short`, do número ou de approx. */
+    buy: (item: string, price: string) => `Compre **${item}** agora (${price}).`,
+    buyPart: (item: string, goal: string, price: string) => `Compre **${item}** agora: é peça de ${goal} (${price}).`,
+    /** O que é da build e está com desconto passa à frente da fila. `saved`: quanto fica abaixo do preço normal. */
+    sale: (item: string, off: number, price: string, saved: string) =>
+      `**${item}** está com ${off}% de desconto: compre agora (${price}, ${saved} abaixo do preço normal).`,
+    salePart: (item: string, goal: string, off: number, price: string, saved: string) =>
+      `**${item}**, peça de ${goal}, está com ${off}% de desconto: compre agora (${price}, ${saved} abaixo do preço normal).`,
+    /** Depois de comprar o que está com desconto, o ouro ainda paga o que a fila pedia. */
+    also: (item: string, price: string) => `O ouro que sobra ainda paga **${item}** (${price}).`,
+    save: (item: string, short: string) => `Guarde o ouro para **${item}**: faltam ${short}.`,
+    savePart: (item: string, goal: string, short: string) => `Guarde o ouro para **${item}**, peça de ${goal}: faltam ${short}.`,
+    /** O preço lido na loja e o preço de tabela (quando a leitura falhou). */
+    inShop: (gold: string) => `${gold} na loja`,
+    approx: (gold: string) => `cerca de ${gold}`,
+    /** O que o preço da loja já traz. `list` vem de common.list, com withExtra e withCut. */
+    includes: (list: string) => `O preço da loja já inclui ${list}.`,
+    withExtra: (gold: string) => `${gold} de aprimoramento embutido`,
+    withCut: (gold: string) => `${gold} de desconto`,
     skip: 'Nada da sua build nesta loja. **Pule.**',
     tight: 'O ouro passa por pouco: confira o preço na loja antes de comprar.',
     covered: 'O painel está por cima de parte da loja: posso não ter visto todos os itens.',
@@ -226,7 +239,11 @@ export const ptBR = {
     have: 'já tem',
     outside: 'fora da build',
     deal: 'oferta',
-    prices: 'Preços da tabela: desconto e aprimoramento mudam o valor na loja.',
+    /** Etiqueta do desconto na lista. */
+    offTag: (off: number) => `−${off}%`,
+    /** Ao passar o mouse num preço com "~". */
+    listPrice: 'preço de tabela',
+    prices: '~ é o preço de tabela: não consegui ler o da loja. Desconto e aprimoramento mudam o valor.',
   },
 
   /** Peças da loja. */

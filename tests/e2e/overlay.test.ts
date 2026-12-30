@@ -1221,8 +1221,13 @@ describe('a página não sai do app', () => {
 });
 
 describe('"Olhar a loja": a foto da tela a pedido (a opção vem ligada; o app nunca olha sozinho)', () => {
-  type Sight = { offers: { name: string; pieces: string[] }[]; deals: string[]; loose: string[] };
-  /** O que o processo principal mandaria depois de ler a foto: só nomes de itens. */
+  type Sight = {
+    offers: { name: string; pieces: string[]; total?: number; costs?: number[]; sales?: boolean[] }[];
+    deals: string[];
+    loose: string[];
+    dealCosts?: number[];
+  };
+  /** O que o processo principal mandaria depois de ler a foto: só nomes de itens, preços e a marca de desconto. */
   const pushShop = (app: ElectronApplication, news: unknown): Promise<void> =>
     app.evaluate((_electron, n) => {
       (globalThis as unknown as { __circoTest: { shop: (news: unknown) => void } }).__circoTest.shop(n);
@@ -1239,6 +1244,8 @@ describe('"Olhar a loja": a foto da tela a pedido (a opção vem ligada; o app n
         lines: [...el.querySelectorAll('.eye-l li')].map((li) => ({
           name: li.querySelector('.eye-n')?.textContent ?? '',
           tags: [...li.querySelectorAll('.tag')].map((t) => t.textContent ?? ''),
+          price: li.querySelector('.eye-c')?.textContent ?? '',
+          gold: Boolean(li.querySelector('.eye-c.can')),
           icon: Boolean(li.querySelector('img')),
         })),
       };
@@ -1252,6 +1259,17 @@ describe('"Olhar a loja": a foto da tela a pedido (a opção vem ligada; o app n
     ],
     deals: ["Aghanim's Shard"],
     loose: [],
+  };
+  /** A mesma loja com os números lidos: o Claymore traz aprimoramento (+250) e 20% de desconto. */
+  const GUIDE_PRICED: Sight = {
+    offers: [
+      { name: 'Maelstrom', pieces: ['Mithril Hammer', 'Gloves of Haste'], total: 2950, costs: [1600, 450] },
+      { name: 'Perseverance', pieces: ['Ring of Health', 'Void Stone'], total: 1650, costs: [700, 950] },
+      { name: 'Crystalys', pieces: ['Claymore', 'Blades of Attack'], total: 1930, costs: [1280, 450], sales: [true, false] },
+    ],
+    deals: ["Aghanim's Shard"],
+    loose: [],
+    dealCosts: [1120],
   };
 
   test('vem ligado: botão, atalho e o cartão que explica uma vez (e como desligar); desligado, sem botão nem atalho, e pedir para olhar não faz nada; ligar de novo explica', async () => {
@@ -1371,12 +1389,14 @@ describe('"Olhar a loja": a foto da tela a pedido (a opção vem ligada; o app n
           [pt('Maelstrom'), ['fora da build']],
           [pt('Perseverance'), ['fora da build']],
           [pt('Crystalys'), [`peça de ${pt('Daedalus')}`]],
-          [pt("Aghanim's Shard"), ['oferta', 'fora da build']],
+          [pt("Aghanim's Shard"), ['oferta', '−20%', 'fora da build']],
         ],
       );
       assert.ok(save.lines.every((l) => l.icon), 'cada item oferecido aparece com o desenho dele');
       assert.match(save.text, new RegExp(`Peças de ${pt('Treads of Ermacor')} à venda nesta loja: ${pt('Gloves of Haste')}`));
-      assert.match(save.text, /Preços da tabela/);
+      // Sem os números da loja (a leitura falhou), os preços são os da tabela, marcados com "~".
+      assert.equal(save.lines[2]!.price, '~2.000');
+      assert.match(save.text, /~ é o preço de tabela/);
 
       // O ouro subiu: o mesmo cartão passa a mandar comprar, sem olhar a tela de novo.
       await page.fill('#gold', '2400');
@@ -1408,6 +1428,62 @@ describe('"Olhar a loja": a foto da tela a pedido (a opção vem ligada; o app n
       await page.waitForFunction(() => !document.getElementById('eye')!.hidden);
       await page.evaluate(() => document.querySelector<HTMLElement>('#heroes [data-id="gyro"]')!.click());
       await page.waitForFunction(() => document.getElementById('eye')!.hidden);
+      assert.deepEqual(run.errors, []);
+    } finally {
+      await close(run);
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test('com os preços lidos na loja: o total de verdade, o que ele inclui, e o desconto da build passa à frente', async () => {
+    const dir = newDataDir();
+    writeFileSync(join(dir, 'window.json'), JSON.stringify({ v: 2, tipSeen: true, lang: 'pt-BR', shopEye: true, shopSeen: true }));
+    writeFileSync(join(dir, 'state.json'), JSON.stringify({ hero: 'kez', build: 'solo', runs: { kez: { have: {}, extra: [], inv: {}, gold: 967, stage: 1 } } }));
+    const run = await launch(dir);
+    try {
+      const { app, page } = run;
+      // 967 de ouro: a loja cobra 1.930 por Crystalys (a tabela diz 2.000): faltam 963, sem "cerca de".
+      await pushShop(app, { state: 'seen', sight: GUIDE_PRICED, covered: false });
+      await page.waitForFunction(() => document.getElementById('eye')!.classList.contains('v-save'));
+      const save = await card(page);
+      assert.ok(save.verdict.includes(`Guarde o ouro para ${pt('Crystalys')}, peça de ${pt('Daedalus')}: faltam 963.`), save.verdict);
+      assert.match(save.text, /O preço da loja já inclui 250 de aprimoramento embutido e 320 de desconto\./);
+      assert.deepEqual(
+        save.lines.map((l) => [l.name, l.tags, l.price, l.gold]),
+        [
+          [pt('Maelstrom'), ['fora da build'], '2.950', false],
+          [pt('Perseverance'), ['fora da build'], '1.650', false],
+          [pt('Crystalys'), [`peça de ${pt('Daedalus')}`], '1.930', false],
+          [pt('Claymore'), ['−20%', `peça de ${pt('Daedalus')}`], '1.280', false],
+          [pt("Aghanim's Shard"), ['oferta', '−20%', 'fora da build'], '1.120', false],
+        ],
+      );
+      assert.match(save.text, new RegExp(`Peças de ${pt('Treads of Ermacor')} à venda nesta loja: ${pt('Gloves of Haste')} \\(450\\)`));
+      assert.doesNotMatch(save.text, /preço de tabela|cerca de/, 'tudo foi lido: nada é aproximado');
+
+      // 1.500 de ouro: não paga Crystalys, mas paga o Claymore, que está 70 abaixo do preço normal.
+      await page.fill('#gold', '1500');
+      await page.waitForFunction(() => document.getElementById('eye')!.classList.contains('v-buy'));
+      const piece = await card(page);
+      assert.ok(
+        piece.verdict.includes(`${pt('Claymore')}, peça de ${pt('Daedalus')}, está com 20% de desconto: compre agora (1.280 na loja, 70 abaixo do preço normal).`),
+        piece.verdict,
+      );
+      assert.match(piece.text, /O preço da loja já inclui 250 de aprimoramento embutido\./);
+      assert.equal(piece.lines[3]!.gold, true, 'o preço que o ouro paga fica dourado');
+      assert.equal(piece.lines[2]!.gold, false);
+
+      // 2.400 de ouro: paga Crystalys inteiro, que já leva o Claymore com desconto.
+      await page.fill('#gold', '2400');
+      await page.waitForFunction(() => (document.querySelector('#eye .eye-v')?.textContent ?? '').startsWith('Compre'));
+      const whole = await card(page);
+      assert.ok(whole.verdict.includes(`Compre ${pt('Crystalys')} agora: é peça de ${pt('Daedalus')} (1.930 na loja).`), whole.verdict);
+      assert.doesNotMatch(whole.text, /confira o preço na loja/);
+
+      // No modo completo o cartão é o mesmo.
+      await page.click('#b-mode');
+      await page.waitForFunction(() => document.querySelector('.app')?.getAttribute('data-mode') === 'full');
+      assert.equal((await card(page)).lines.length, 5);
       assert.deepEqual(run.errors, []);
     } finally {
       await close(run);

@@ -567,7 +567,8 @@ function pushShop(news: ShopNews): void {
 
 /**
  * Uma foto da tela onde o painel está, lida e jogada fora (shop-eye.ts). Só com a opção ligada, só a pedido do
- * jogador (atalho ou botão) e uma de cada vez. Para a página vão só nomes de itens.
+ * jogador (atalho ou botão) e uma de cada vez. Para a página vão só nomes de itens, os preços escritos ao lado
+ * deles e quais levam o selo de desconto.
  */
 async function lookShop(): Promise<void> {
   if (!settings.shopEye || shopLooking || !win || win.isDestroyed()) return;

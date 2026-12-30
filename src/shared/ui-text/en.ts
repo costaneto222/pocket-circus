@@ -166,11 +166,20 @@ export const en: UiText = {
     none: "I could not find the merchant's shop on the screen. Open the shop and press again. If the panel covers the shop items, drag it aside or use compact mode.",
     unsupported: 'I cannot read a screen of this size yet.',
     error: 'Windows did not hand over the picture of the screen. Try again.',
-    buy: (item: string, gold: string) => `Buy **${item}** now (about ${gold}).`,
-    buyPart: (item: string, goal: string, gold: string) => `Buy **${item}** now: it is a piece of ${goal} (about ${gold}).`,
-    save: (item: string, short: string) => `Save your gold for **${item}**: about ${short} short.`,
-    savePart: (item: string, goal: string, short: string) =>
-      `Save your gold for **${item}**, a piece of ${goal}: about ${short} short.`,
+    buy: (item: string, price: string) => `Buy **${item}** now (${price}).`,
+    buyPart: (item: string, goal: string, price: string) => `Buy **${item}** now: it is a piece of ${goal} (${price}).`,
+    sale: (item: string, off: number, price: string, saved: string) =>
+      `**${item}** is ${off}% off: buy it now (${price}, ${saved} below the usual price).`,
+    salePart: (item: string, goal: string, off: number, price: string, saved: string) =>
+      `**${item}**, a piece of ${goal}, is ${off}% off: buy it now (${price}, ${saved} below the usual price).`,
+    also: (item: string, price: string) => `The gold you have left still pays for **${item}** (${price}).`,
+    save: (item: string, short: string) => `Save your gold for **${item}**: ${short} short.`,
+    savePart: (item: string, goal: string, short: string) => `Save your gold for **${item}**, a piece of ${goal}: ${short} short.`,
+    inShop: (gold: string) => `${gold} in the shop`,
+    approx: (gold: string) => `about ${gold}`,
+    includes: (list: string) => `The shop price already includes ${list}.`,
+    withExtra: (gold: string) => `${gold} for built-in Augments`,
+    withCut: (gold: string) => `a discount of ${gold}`,
     skip: 'Nothing from your build in this shop. **Skip it.**',
     tight: 'Your gold barely covers it: check the price in the shop before you buy.',
     covered: 'The panel is over part of the shop: I may have missed some items.',
@@ -181,7 +190,9 @@ export const en: UiText = {
     have: 'you have it',
     outside: 'not in the build',
     deal: 'offer',
-    prices: 'List prices: a discount or an Augment changes the price in the shop.',
+    offTag: (off: number) => `−${off}%`,
+    listPrice: 'list price',
+    prices: '~ is the list price: I could not read the one in the shop. A discount or an Augment changes it.',
   },
 
   shop: {

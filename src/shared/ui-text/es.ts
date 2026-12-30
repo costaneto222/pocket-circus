@@ -164,11 +164,20 @@ export const es: UiText = {
     none: 'No encontré la tienda del mercader en la pantalla. Abre la tienda y pulsa de nuevo. Si el panel tapa los objetos de la tienda, arrástralo a un lado o usa el modo compacto.',
     unsupported: 'Todavía no sé leer una pantalla de este tamaño.',
     error: 'Windows no entregó la foto de la pantalla. Inténtalo de nuevo.',
-    buy: (item: string, gold: string) => `Compra **${item}** ahora (unos ${gold}).`,
-    buyPart: (item: string, goal: string, gold: string) => `Compra **${item}** ahora: es pieza de ${goal} (unos ${gold}).`,
-    save: (item: string, short: string) => `Guarda el oro para **${item}**: faltan unos ${short}.`,
-    savePart: (item: string, goal: string, short: string) =>
-      `Guarda el oro para **${item}**, pieza de ${goal}: faltan unos ${short}.`,
+    buy: (item: string, price: string) => `Compra **${item}** ahora (${price}).`,
+    buyPart: (item: string, goal: string, price: string) => `Compra **${item}** ahora: es pieza de ${goal} (${price}).`,
+    sale: (item: string, off: number, price: string, saved: string) =>
+      `**${item}** tiene un ${off}% de descuento: cómpralo ahora (${price}, ${saved} por debajo del precio normal).`,
+    salePart: (item: string, goal: string, off: number, price: string, saved: string) =>
+      `**${item}**, pieza de ${goal}, tiene un ${off}% de descuento: cómpralo ahora (${price}, ${saved} por debajo del precio normal).`,
+    also: (item: string, price: string) => `El oro que sobra todavía paga **${item}** (${price}).`,
+    save: (item: string, short: string) => `Guarda el oro para **${item}**: faltan ${short}.`,
+    savePart: (item: string, goal: string, short: string) => `Guarda el oro para **${item}**, pieza de ${goal}: faltan ${short}.`,
+    inShop: (gold: string) => `${gold} en la tienda`,
+    approx: (gold: string) => `unos ${gold}`,
+    includes: (list: string) => `El precio de la tienda ya incluye ${list}.`,
+    withExtra: (gold: string) => `${gold} de aumento incorporado`,
+    withCut: (gold: string) => `${gold} de descuento`,
     skip: 'Nada de tu build en esta tienda. **Pasa.**',
     tight: 'El oro alcanza por poco: revisa el precio en la tienda antes de comprar.',
     covered: 'El panel está encima de parte de la tienda: puede que no haya visto todos los objetos.',
@@ -179,7 +188,9 @@ export const es: UiText = {
     have: 'ya lo tienes',
     outside: 'fuera de la build',
     deal: 'oferta',
-    prices: 'Precios de la tabla: un descuento o un aumento cambian el precio en la tienda.',
+    offTag: (off: number) => `−${off}%`,
+    listPrice: 'precio de la tabla',
+    prices: '~ es el precio de la tabla: no pude leer el de la tienda. Un descuento o un aumento lo cambian.',
   },
 
   shop: {

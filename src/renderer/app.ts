@@ -124,7 +124,7 @@ let game: GameInfo | undefined;
 /** Partida nova vista, esperando saber o herói para zerar a run dele. */
 let pendingReset = false;
 const acts = new ActTracker(DATA.acts);
-/** O que "Olhar a loja" viu por último (só nomes de itens), até fechar, trocar de herói ou passar o tempo. */
+/** O que "Olhar a loja" viu por último (nomes de itens, preços e a marca de desconto), até fechar, trocar de herói ou passar o tempo. */
 let eyeNews: EyeCard | undefined;
 let eyeTimer = 0;
 /** Versão nova: o que o processo principal contou por último, e se a explicação da primeira abertura está na tela. */
@@ -489,42 +489,75 @@ function renderEye(): void {
     return (img ? iconMark(icons.push(img) - 1) : '') + pt(name);
   };
   const pick = advice.pick;
+  // O preço lido na loja vale como está; o de tabela (a leitura falhou) é "cerca de".
+  const priceOf = (l: ShopLine): string => (l.read ? t.eye.inShop(fmt(l.missing)) : t.eye.approx(fmt(l.missing)));
+  // O que o preço da loja já traz: aprimoramento embutido e desconto nas peças.
+  const includes = (l: ShopLine): string => {
+    const parts = [l.read && l.extra ? t.eye.withExtra(fmt(l.extra)) : '', l.read && l.cut ? t.eye.withCut(fmt(l.cut)) : ''].filter(Boolean);
+    return parts.length ? t.eye.includes(t.common.list(parts)) : '';
+  };
   let verdict = t.eye.skip;
   if (pick) {
     const goal = pick.use === 'part' && pick.goal ? pt(pick.goal) : '';
-    if (advice.verdict === 'buy') {
-      verdict = goal ? t.eye.buyPart(named(pick.name), goal, fmt(pick.missing)) : t.eye.buy(named(pick.name), fmt(pick.missing));
+    if (advice.verdict === 'buy' && pick.off && pick.saving) {
+      const saved = fmt(pick.saving);
+      verdict = goal
+        ? t.eye.salePart(named(pick.name), goal, pick.off, priceOf(pick), saved)
+        : t.eye.sale(named(pick.name), pick.off, priceOf(pick), saved);
+    } else if (advice.verdict === 'buy') {
+      verdict = goal ? t.eye.buyPart(named(pick.name), goal, priceOf(pick)) : t.eye.buy(named(pick.name), priceOf(pick));
     } else {
-      const short = fmt(Math.max(0, pick.missing - r.gold));
+      const gap = fmt(Math.max(0, pick.missing - r.gold));
+      const short = pick.read ? gap : t.eye.approx(gap);
       verdict = goal ? t.eye.savePart(named(pick.name), goal, short) : t.eye.save(named(pick.name), short);
     }
   }
+  const also = advice.also ? t.eye.also(named(advice.also.name), priceOf(advice.also)) : '';
   const tag = (l: ShopLine): { text: string; cls: string } =>
     l.use === 'target' ? { text: l.rank ? t.eye.place(l.rank + 1) : t.eye.current, cls: 't-n' }
     : l.use === 'part' ? { text: t.eye.partOf(pt(l.goal ?? '')), cls: 't-b' }
     : { text: l.use === 'have' ? t.eye.have : t.eye.outside, cls: 't-t' };
   const lines = advice.lines.map((l) => {
     const mark = tag(l);
+    const cls = [l === pick ? 'pick' : l.use === 'have' || l.use === 'none' ? 'off' : '', l.column ? 'sub' : ''].filter(Boolean).join(' ');
     return h(
       'li',
-      { class: l === pick ? 'pick' : l.use === 'have' || l.use === 'none' ? 'off' : null, 'data-tip': l.name },
+      { class: cls || null, 'data-tip': l.name, 'data-tip-foot': includes(l) || null },
       itemIcon(l.name),
-      h('span', { class: 'eye-n' }, pt(l.name)),
-      l.deal ? h('span', { class: 'tag t-e' }, t.eye.deal) : null,
-      h('span', { class: `tag ${mark.cls}` }, mark.text),
+      h(
+        'span',
+        { class: 'eye-b' },
+        h('span', { class: 'eye-n' }, pt(l.name)),
+        l.deal ? h('span', { class: 'tag t-e' }, t.eye.deal) : null,
+        l.off ? h('span', { class: 'tag t-s' }, t.eye.offTag(l.off)) : null,
+        h('span', { class: `tag ${mark.cls}` }, mark.text),
+      ),
+      // O preço: o que a loja escreve ou, com "~", o de tabela. Dourado quando o ouro paga. O de um item que a
+      // build não usa e não tem desconto (`dim`) só aparece no modo completo, onde há espaço.
+      l.missing > 0
+        ? h(
+            'span',
+            { class: `eye-c${l.affordable ? ' can' : ''}${mark.cls === 't-t' && !l.off ? ' dim' : ''}`, title: l.read ? null : t.eye.listPrice },
+            (l.read ? '' : '~') + fmt(l.missing),
+          )
+        : null,
     );
   });
-  const pieces = advice.pieces.names;
+  const pieces = advice.pieces.names.map((n, i) => `**${pt(n)}**${advice.pieces.costs[i] ? ` (${fmt(advice.pieces.costs[i]!)})` : ''}`);
+  const extras = pick ? includes(pick) : '';
   // O prefixo evita esbarrar em classes que já existem (.buy é a linha de compra).
   box.className = `eye v-${advice.verdict}`;
   const body: (HTMLElement | null)[] = [
     head,
     h('p', { class: 'eye-v' }, ...rich(verdict, icons)),
+    also ? h('p', { class: 'eye-p' }, ...rich(also, icons)) : null,
+    extras ? h('p', { class: 'eye-p' }, extras) : null,
     advice.tight ? h('p', { class: 'eye-t' }, t.eye.tight) : null,
     news.covered ? h('p', { class: 'eye-t' }, t.eye.covered) : null,
     h('ul', { class: 'eye-l' }, ...lines),
-    pieces.length ? h('p', { class: 'eye-p' }, ...rich(t.eye.pieces(pt(advice.pieces.goal), t.common.list(pieces.map((n) => `**${pt(n)}**`))))) : null,
-    pick ? h('p', { class: 'eye-f' }, t.eye.prices) : null,
+    pieces.length ? h('p', { class: 'eye-p' }, ...rich(t.eye.pieces(pt(advice.pieces.goal), t.common.list(pieces)))) : null,
+    // O aviso do "~" só aparece quando algum preço mostrado é o de tabela.
+    advice.lines.some((l) => !l.read && l.missing > 0) ? h('p', { class: 'eye-f' }, t.eye.prices) : null,
   ];
   box.replaceChildren(...body.filter((el) => el !== null));
 }

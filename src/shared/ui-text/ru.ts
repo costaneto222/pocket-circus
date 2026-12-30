@@ -168,11 +168,20 @@ export const ru: UiText = {
     none: 'Не нашёл на экране лавку торговца. Откройте лавку и нажмите ещё раз. Если панель закрывает предметы лавки, сдвиньте её в сторону или включите компактный режим.',
     unsupported: 'Экран такого размера я пока читать не умею.',
     error: 'Windows не отдала снимок экрана. Попробуйте ещё раз.',
-    buy: (item: string, gold: string) => `Купите **${item}** сейчас (около ${gold}).`,
-    buyPart: (item: string, goal: string, gold: string) => `Купите **${item}** сейчас: это компонент для ${goal} (около ${gold}).`,
-    save: (item: string, short: string) => `Копите золото на **${item}**: не хватает около ${short}.`,
-    savePart: (item: string, goal: string, short: string) =>
-      `Копите золото на **${item}**, компонент для ${goal}: не хватает около ${short}.`,
+    buy: (item: string, price: string) => `Купите **${item}** сейчас (${price}).`,
+    buyPart: (item: string, goal: string, price: string) => `Купите **${item}** сейчас: это компонент для ${goal} (${price}).`,
+    sale: (item: string, off: number, price: string, saved: string) =>
+      `На **${item}** скидка ${off}%: купите сейчас (${price}, на ${saved} дешевле обычной цены).`,
+    salePart: (item: string, goal: string, off: number, price: string, saved: string) =>
+      `На **${item}**, компонент для ${goal}, скидка ${off}%: купите сейчас (${price}, на ${saved} дешевле обычной цены).`,
+    also: (item: string, price: string) => `Оставшегося золота хватит ещё и на **${item}** (${price}).`,
+    save: (item: string, short: string) => `Копите золото на **${item}**: не хватает ${short}.`,
+    savePart: (item: string, goal: string, short: string) => `Копите золото на **${item}**, компонент для ${goal}: не хватает ${short}.`,
+    inShop: (gold: string) => `${gold} в лавке`,
+    approx: (gold: string) => `около ${gold}`,
+    includes: (list: string) => `Цена в лавке уже включает ${list}.`,
+    withExtra: (gold: string) => `${gold} за встроенные примочки`,
+    withCut: (gold: string) => `скидку ${gold}`,
     skip: 'В этой лавке нет ничего из вашего билда. **Пропустите.**',
     tight: 'Золота хватает впритык: проверьте цену в лавке перед покупкой.',
     covered: 'Панель закрывает часть лавки: я мог увидеть не все предметы.',
@@ -183,7 +192,9 @@ export const ru: UiText = {
     have: 'уже есть',
     outside: 'не из билда',
     deal: 'предложение',
-    prices: 'Цены из таблицы: скидка или примочка меняют цену в лавке.',
+    offTag: (off: number) => `−${off}%`,
+    listPrice: 'цена из таблицы',
+    prices: '~ — цена из таблицы: цену в лавке прочитать не удалось. Скидка или примочка её меняют.',
   },
 
   shop: {
