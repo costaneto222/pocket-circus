@@ -214,8 +214,14 @@ Conferido **depois** de publicar, em 29/12/2026, com a janela escondida: o app m
 GitHub, mostrou o cartão, e o clique em "Atualizar agora" baixou `update.json` e o instalador de verdade
 (107.653.750 bytes), conferiu assinatura, tamanho e SHA-256 e chegou a `spawn` com
 `--updated /S --force-run`. O `spawn` estava trocado por um gravador (mesmo arquivo `-r` que esconde a janela
-troca `child_process.spawn`), então o instalador **não** rodou: falta ver o NSIS trocar os arquivos e reabrir o
-app a partir desse comando.
+troca `child_process.spawn`), então o instalador **não** rodou nesse teste.
+
+No mesmo dia, a pedido do Costa, o instalador publicado (soma e assinatura conferidas com
+`scripts/update-manifest.mjs verify`) rodou no PC dele com o mesmo comando, `--updated /S --force-run`, por cima
+da 0.15.0: 18 s, código 0, o app reabriu sozinho na 0.16.0, a integração e o `state.json` ficaram intocados, o
+cartão da primeira abertura apareceu e o primeiro pedido saiu 2 minutos depois, anotado no registro. As duas
+metades estão conferidas; **o que falta é a emenda**: o app instalado chamar o instalador e fechar (o app estava
+fechado quando o comando rodou). Isso só dá para ver da 0.16.0 para a seguinte.
 
 ## Página do projeto e doações
 
