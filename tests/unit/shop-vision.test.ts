@@ -294,6 +294,22 @@ test('acha os ícones em outros tamanhos de tela (1080 e 1440 de altura), nos lu
   }
 });
 
+test('a primeira peça de uma coluna não vira também um item oferecido (o mesmo desenho, visto no tamanho maior)', async () => {
+  // Desenhos simples se parecem consigo mesmos um pouco maiores, e a primeira peça fica na ponta de baixo da
+  // faixa dos ícones grandes: sem o desempate, cada uma destas virava uma coluna que a loja não tem.
+  for (const piece of ['Blade of Alacrity', 'Claymore', 'Broadsword', 'Quarterstaff']) {
+    for (const [width, height] of [[1920, 1080], [2560, 1440]] as const) {
+      const frame = blank(width, height);
+      draw(frame, 'Yasha', 0.875, 768, 184);
+      draw(frame, piece, 0.7, 684, 293);
+      draw(frame, 'Manta Style', 0.7, 1297, 340);
+      const seen = await findIcons(frame, icons);
+      assert.deepEqual(seen.map((s) => `${s.kind} ${s.name}`).sort(), ['offer Yasha', `piece ${piece}`, 'piece Manta Style'].sort(), `${piece}, ${width}x${height}`);
+      assert.deepEqual((await seeShop(frame, icons))?.offers, [{ name: 'Yasha', pieces: [piece] }], `${piece}, ${width}x${height}`);
+    }
+  }
+});
+
 test('cada ícone achado vem com o lugar e uma nota alta', async () => {
   const seen = await findIcons(guideShop(), icons);
   assert.equal(seen.length, 10);

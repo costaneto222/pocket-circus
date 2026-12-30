@@ -130,9 +130,9 @@ const PIECE_SHIFT_SLACK = 16;
 /**
  * Semelhança mínima: no resumo de 2x2 (`tiny`), no de 6x4 no próprio ponto (`gate`) e no melhor vizinho
  * (`coarse`), e na comparação ponto a ponto (`fine`). Nas capturas medidas, o ícone certo fica de 0,91 para cima
- * na comparação ponto a ponto (0,84 com um balão do jogo cobrindo um pedaço) e o engano mais alto em 0,79 (o
- * mesmo desenho no outro tamanho; numa cena de luta, 0,77). Os resumos são frouxos de propósito, para nenhum
- * ícone certo ficar pelo caminho.
+ * na comparação ponto a ponto (0,84 com um balão do jogo cobrindo um pedaço) e o engano mais alto em 0,79 (numa
+ * cena de luta, 0,77). O mesmo desenho no outro tamanho passa disso (até 0,87): quem tira esse engano é
+ * `oneSizePerPlace`, não o corte. Os resumos são frouxos de propósito, para nenhum ícone certo ficar pelo caminho.
  */
 const MIN = { tiny: 0.6, gate: 0.5, coarse: 0.75, fine: 0.82 };
 /** Região sem desenho (fundo liso da loja): desvio de cor abaixo disto nem é comparado. */
@@ -585,7 +585,23 @@ export async function findIcons(frame: Bitmap, icons: readonly IconBitmap[], opt
   }
   const offers = await scan(frame, ready.offer, shopArea(frame, scale, OFFER_BAND.top, OFFER_BAND.bottom), scale, options);
   const pieces = await scan(frame, ready.piece, shopArea(frame, scale, PIECES_TOP, REGION.bottom), scale, options);
-  return [...offers, ...pieces];
+  return oneSizePerPlace([...offers, ...pieces], scale);
+}
+
+/**
+ * A loja nunca desenha um ícone em cima de outro, mas o mesmo desenho pode passar nos dois tamanhos no mesmo
+ * lugar: a primeira peça de uma coluna cai na ponta de baixo da faixa dos ícones grandes, e um desenho simples
+ * (uma lâmina sobre fundo liso) ainda se parece consigo mesmo um pouco maior. Medido: a peça com nota 0,98 e o
+ * "ícone grande" falso em cima dela com 0,84, o que virava uma coluna que a loja não tem. No mesmo lugar (o
+ * centro de um dentro do outro), fica só o de nota mais alta.
+ */
+function oneSizePerPlace(seen: readonly SeenIcon[], scale: number): SeenIcon[] {
+  const holds = (a: SeenIcon, b: SeenIcon): boolean => {
+    const x = b.x + (ICON.width * SIZE[b.kind] * scale) / 2;
+    const y = b.y + (ICON.height * SIZE[b.kind] * scale) / 2;
+    return x >= a.x && x <= a.x + ICON.width * SIZE[a.kind] * scale && y >= a.y && y <= a.y + ICON.height * SIZE[a.kind] * scale;
+  };
+  return seen.filter((s) => !seen.some((o) => o.kind !== s.kind && o.score > s.score && (holds(s, o) || holds(o, s))));
 }
 
 /*
