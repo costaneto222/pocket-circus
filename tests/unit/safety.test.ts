@@ -235,8 +235,20 @@ test('exceção aprovada: uma foto da tela por pedido do jogador, só com "Olhar
   // Quem recebe a foto é uma conta pura: sem nenhum import, não tem disco, rede nem ponte.
   const vision = stripComments(read(join(root, 'src', 'shared', 'shop-vision.ts')));
   assert.doesNotMatch(vision, /\bimport\b|\brequire\s*\(/, 'a leitura da foto não importa nada');
-  // Do olho saem só os nomes lidos e um sim ou não. A foto não é devolvida.
+  // Do olho saem só os nomes lidos, os preços escritos ao lado deles, quais levam o selo de desconto e um sim ou
+  // não (aprovado pelo Costa em 30/12/2026). A foto não é devolvida: o que sai só tem campos de texto, de número e
+  // de sim ou não, nenhum que possa carregar pontos da imagem.
   assert.match(eye, /return sight \? \{ state: ["']seen["'], sight, covered \} : \{ state: ["']none["'] \};/);
+  // (Os tipos somem na limpeza de comentários acima; aqui a leitura é do arquivo como está escrito.)
+  const shapes = read(join(root, 'src', 'shared', 'shop-vision.ts')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
+  for (const shape of ['ShopOffer', 'ShopSight']) {
+    const body = shapes.match(new RegExp(`export interface ${shape} \\{([^}]*)\\}`))?.[1] ?? '';
+    const fields = body.split(';').map((f) => f.trim()).filter(Boolean);
+    assert.ok(fields.length >= 3, `${shape}: campos lidos`);
+    for (const field of fields) {
+      assert.match(field, /^\w+\??: (string|number|string\[\]|number\[\]|boolean\[\]|ShopOffer\[\])$/, `${shape}: ${field}`);
+    }
+  }
   assert.doesNotMatch(eye, /return[^;]*\b(frame|thumbnail|source|sources)\b/);
 
   const settings = stripComments(read(join(root, 'src', 'main', 'settings.ts')));
