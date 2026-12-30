@@ -381,7 +381,10 @@ export interface UiSettings {
   nameLang: NameLang;
   /** Atalhos globais, com o texto no idioma da tela. */
   shortcuts: ShortcutStatus[];
-  /** Aviso de versão nova: o dia em que o app foi montado e se o aviso está na vez (src/shared/update.ts). */
+  /**
+   * Aviso de versão nova pela idade: o dia em que o app foi montado e se o aviso está na vez
+   * (src/shared/update.ts). Com o GitHub respondendo, quem avisa é `UpdateStatus`.
+   */
   update: { builtOn: string; due: boolean };
   /** "Olhar a loja" ligado: o app pode tirar uma foto da tela quando o jogador pede (vem ligado; a engrenagem desliga). */
   shopEye: boolean;
@@ -429,6 +432,20 @@ export interface ShortcutStatus {
   ok: boolean;
 }
 
+/** Em que pé está a atualização pelo app: parada, baixando, instalando (o app fecha em seguida) ou não deu. */
+export type UpdateStep = 'idle' | 'downloading' | 'installing' | 'failed';
+
+/** O que o processo principal conta à tela sobre versão nova (src/main/updater.ts). */
+export interface UpdateStatus {
+  /** A versão mais nova no GitHub do projeto, quando é maior que a instalada. */
+  latest?: string;
+  step: UpdateStep;
+  /** Baixando: de 0 a 100. */
+  percent: number;
+  /** O jogador pediu "Depois" há poucos dias: o cartão fica guardado (o ponto no ícone da bandeja continua). */
+  later: boolean;
+}
+
 export interface BootInfo {
   version: string;
   state: AppState;
@@ -438,6 +455,12 @@ export interface BootInfo {
   stateRecovered: 'ok' | 'backup' | 'reset';
   /** Primeira abertura com "Olhar a loja" ligado: o cartão "Loja" explica a opção (uma vez só). */
   shopIntro: boolean;
+  update: UpdateStatus;
+  /**
+   * Primeira abertura com "Procurar versão nova sozinho" ligado: o cartão "Versão nova" explica que o app
+   * passa a perguntar ao GitHub e como desligar (uma vez só).
+   */
+  updateIntro: boolean;
 }
 
 export type ResizeEdge = 'n' | 's' | 'e' | 'w' | 'ne' | 'nw' | 'se' | 'sw';
@@ -465,6 +488,8 @@ export interface CircoApi {
   openReleases(): void;
   /** "Depois" no aviso de versão nova: some por alguns dias. */
   updateLater(): void;
+  /** "Atualizar agora": baixa a versão nova do GitHub do projeto, confere e instala. */
+  updateNow(): void;
   hide(): void;
   quit(): void;
   openSource(index: number): void;
@@ -487,4 +512,6 @@ export interface CircoApi {
   onGame(cb: (info: GameInfo) => void): void;
   /** O que "Olhar a loja" viu: só nomes de itens. */
   onShop(cb: (news: ShopNews) => void): void;
+  /** Versão nova: saiu uma, está baixando, instalando ou não deu. */
+  onUpdate(cb: (status: UpdateStatus) => void): void;
 }

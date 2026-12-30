@@ -157,3 +157,19 @@ test('o cartão que explica "Olhar a loja" aparece uma vez: a marca de "já vist
   for (const raw of [{}, { v: 2, shopSeen: 1 }, { v: 2, shopSeen: 'true' }]) assert.equal(sanitizeSettings(raw).shopSeen, false, JSON.stringify(raw));
   assert.equal(sanitizeSettings({ v: 2, shopSeen: true }).shopSeen, true);
 });
+
+test('"Procurar versão nova sozinho" vem ligado; quem desligou continua desligado; a explicação aparece uma vez', () => {
+  assert.equal(defaultSettings().updateCheck, true);
+  assert.equal(defaultSettings().updateSeen, false);
+  assert.equal(defaultSettings().updateCheckedOn, undefined);
+  // Quem vem de uma versão anterior (arquivo sem o campo) recebe a opção ligada e a explicação.
+  assert.equal(sanitizeSettings({ v: 2, tipSeen: true, shopSeen: true }).updateCheck, true);
+  assert.equal(sanitizeSettings({ v: 2, tipSeen: true, shopSeen: true }).updateSeen, false);
+  assert.equal(sanitizeSettings({ v: 2, updateCheck: false }).updateCheck, false);
+  for (const raw of [{ v: 2, updateCheck: 0 }, { v: 2, updateCheck: 'false' }, { v: 2, updateCheck: null }]) {
+    assert.equal(sanitizeSettings(raw).updateCheck, true, JSON.stringify(raw));
+  }
+  assert.equal(sanitizeSettings({ v: 2, updateSeen: true }).updateSeen, true);
+  assert.equal(sanitizeSettings({ v: 2, updateCheckedOn: '2026-12-29' }).updateCheckedOn, '2026-12-29');
+  assert.equal(sanitizeSettings({ v: 2, updateCheckedOn: '29/12/2026' }).updateCheckedOn, undefined);
+});

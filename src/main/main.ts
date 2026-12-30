@@ -3,17 +3,22 @@
  *
  * Regra de segurança do projeto: este app é só uma janela por cima. Ele não lê
  * memória, não injeta nada, não abre nem inspeciona o processo do jogo e não toca
- * em arquivos do jogo. Não usa módulos nativos e não se conecta a nada.
+ * em arquivos do jogo. Não usa módulos nativos e, fora as três exceções abaixo, não se conecta a nada, não olha
+ * a tela e não roda outro programa.
  *
- * Única exceção de rede: no PC onde a integração com o Dota foi instalada (existe o
+ * Exceção de escuta: no PC onde a integração com o Dota foi instalada (existe o
  * gsi.json), o app escuta em 127.0.0.1 (só este PC) o que o próprio Dota envia pelo canal
  * oficial de integração, para preencher herói, ouro e itens. Desliga pela opção
  * "Preencher sozinho". Nunca liga para fora. Ver gsi.ts.
  *
- * Única exceção de tela (aprovada pelo Costa em 29/12/2026): com a opção "Olhar a loja" ligada (vem
- * desligada), o app tira uma foto da tela quando o jogador pede, para reconhecer os itens da loja do
- * mercador. A foto é lida na memória e jogada fora: não vira arquivo, não vai para a página e não sai do PC.
- * Ver shop-eye.ts.
+ * Exceção de tela (aprovada pelo Costa em 29/12/2026): com a opção "Olhar a loja" ligada (vem ligada), o app
+ * tira uma foto da tela quando o jogador pede, para reconhecer os itens da loja do mercador. A foto é lida na
+ * memória e jogada fora: não vira arquivo, não vai para a página e não sai do PC. Ver shop-eye.ts.
+ *
+ * Exceção de versão nova (aprovada pelo Costa em 29/12/2026): com "Procurar versão nova sozinho" ligado (vem
+ * ligado), o app pergunta ao GitHub do projeto, ao abrir e uma vez por dia, qual é a versão mais nova. Quando o
+ * jogador aperta "Atualizar agora", baixa o instalador de lá, confere a assinatura do projeto e roda só esse
+ * instalador. Não envia nada, e cada pedido fica num registro na pasta de dados. Ver updater.ts.
  */
 import {
   app,
@@ -37,7 +42,7 @@ import { isLangChoice, nameLang, pickLang, type Lang, type LangChoice, type Name
 import { IPC } from '../shared/ipc';
 import { sanitizeState } from '../shared/state';
 import { uiText, type UiText } from '../shared/ui-text';
-import { isDay, localDay, updateDue } from '../shared/update';
+import { isDay, laterHolds, localDay, updateDue } from '../shared/update';
 import type {
   AppState,
   BootInfo,
@@ -49,6 +54,8 @@ import type {
   ShopNews,
   ShortcutStatus,
   UiSettings,
+  UpdateStatus,
+  UpdateStep,
 } from '../shared/types';
 import type { IconBitmap } from '../shared/shop-vision';
 import { chooseDataDir } from './data-dir';
@@ -56,6 +63,7 @@ import { GsiReceiver, loadGsiConfig } from './gsi';
 import { JsonFile, loadJson, type LoadSource } from './json-store';
 import { RouteLog } from './routes';
 import { loadIcons, lookAtShop } from './shop-eye';
+import { Updater } from './updater';
 import {
   clampOpacity,
   fitBounds,
@@ -114,6 +122,21 @@ const SHOP_KEY = 'Control+Shift+L';
 let shopKeyOk = false;
 let shopLooking = false;
 let shopIcons: IconBitmap[] | undefined;
+/** Versão nova pelo app (updater.ts): o que o GitHub respondeu e em que pé está o "Atualizar agora". */
+let updater: Updater | undefined;
+let updateLatest: string | undefined;
+let updateStep: UpdateStep = 'idle';
+let updatePercent = 0;
+let updateAsking = false;
+let updateTimer: ReturnType<typeof setTimeout> | undefined;
+let trayDot = false;
+
+/** Depois de abrir, o app espera isto para perguntar ao GitHub se saiu versão nova. */
+const UPDATE_OPEN_MS = 12_000;
+/** Na primeira abertura, espera mais: dá tempo de ler o cartão que explica a opção e de desligar. */
+const UPDATE_INTRO_MS = 120_000;
+/** Com o app aberto, pergunta de novo uma vez por dia. */
+const UPDATE_AGAIN_MS = 24 * 60 * 60_000;
 
 /** Sem pacote por este tempo, o painel volta a dizer que está esperando o Dota. */
 const PROBE_QUIET_MS = 45_000;
@@ -159,8 +182,9 @@ const DONATE_URL: Record<Lang, string> = {
 };
 
 /**
- * Página com a versão mais nova do app (o aviso "pode haver versão nova" e o item da bandeja abrem esta).
- * Endereço fixo: o app só a abre no navegador e nunca consulta a rede (tests/unit/safety.test.ts confere).
+ * Página com a versão mais nova do app (o aviso "pode haver versão nova" e o item da bandeja abrem esta, no
+ * navegador). Endereço fixo (tests/unit/safety.test.ts confere). Quem pergunta ao GitHub pela versão mais nova,
+ * sem navegador, é o updater.ts, com os endereços dele.
  */
 const RELEASES_URL = 'https://github.com/costaneto222/pocket-circus/releases/latest';
 
@@ -229,7 +253,11 @@ function uiSettings(): UiSettings {
     uiLang: lang.ui,
     nameLang: lang.names,
     shortcuts: shortcutStatus(),
-    update: { builtOn: BUILT_ON, due: updateDue(BUILT_ON, today(), settings.updateLaterOn) },
+    update: {
+      builtOn: BUILT_ON,
+      // Sem resposta recente do GitHub (opção desligada, ou PC sem internet), vale o palpite pela idade.
+      due: !updateLatest && updateDue(BUILT_ON, today(), settings.updateLaterOn, settings.updateCheck ? settings.updateCheckedOn : undefined),
+    },
     shopEye: settings.shopEye,
     shopKey: shopKey(),
   };
@@ -642,14 +670,143 @@ function quit(): void {
   app.quit();
 }
 
-function trayIcon(): Electron.NativeImage {
-  return nativeImage.createFromPath(join(__dirname, 'assets', 'tray.png'));
+/** O ícone da bandeja. Com versão nova esperando, leva um ponto dourado. */
+function trayIcon(dot: boolean): Electron.NativeImage {
+  return nativeImage.createFromPath(join(__dirname, 'assets', dot ? 'tray-update.png' : 'tray.png'));
+}
+
+/* ------------------------------------------------------------------ versão nova pelo app */
+
+function updateStatus(): UpdateStatus {
+  return {
+    latest: updateLatest,
+    step: updateStep,
+    percent: updatePercent,
+    later: laterHolds(today(), settings.updateLaterOn),
+  };
+}
+
+function pushUpdate(): void {
+  if (win && !win.isDestroyed()) win.webContents.send(IPC.update, updateStatus());
+  refreshTray();
+}
+
+/** O que o topo do menu da bandeja diz sobre a versão nova (nada, se não há). */
+function updateMenu(): Electron.MenuItemConstructorOptions[] {
+  const t = text().tray;
+  const latest = updateLatest ?? '';
+  if (updateStep === 'downloading') return [{ label: t.downloading(latest, updatePercent), enabled: false }, { type: 'separator' }];
+  if (updateStep === 'installing') return [{ label: t.installing(latest), enabled: false }, { type: 'separator' }];
+  if (!updateLatest) return [];
+  return [
+    { label: t.available(latest), enabled: false },
+    { label: t.updateNow, click: () => void installUpdate() },
+    { type: 'separator' },
+  ];
+}
+
+/**
+ * Pergunta ao GitHub do projeto qual é a versão mais nova. Só com "Procurar versão nova sozinho" ligado.
+ * Não baixa nada: se houver versão nova, o ícone da bandeja ganha o ponto e o painel oferece atualizar.
+ */
+async function checkUpdate(): Promise<void> {
+  if (!updater || !settings.updateCheck || updateAsking || updateStep === 'downloading' || updateStep === 'installing') return;
+  updateAsking = true;
+  try {
+    const found = await updater.check();
+    // Desligaram a opção enquanto a resposta vinha: ela não é usada.
+    if (!settings.updateCheck) return;
+    if (found.state !== 'unknown') {
+      settings.updateCheckedOn = today();
+      saveSettings();
+      updateLatest = found.state === 'newer' ? found.version : undefined;
+      if (!updateLatest && updateStep === 'failed') updateStep = 'idle';
+    }
+  } catch (err) {
+    logError('versão nova', err);
+  } finally {
+    updateAsking = false;
+  }
+  pushSettings();
+  pushUpdate();
+}
+
+/** Marca a próxima pergunta ao GitHub. Com a opção desligada, não marca nenhuma. */
+function scheduleUpdateCheck(delay: number): void {
+  clearTimeout(updateTimer);
+  updateTimer = undefined;
+  if (!updater || !settings.updateCheck) return;
+  updateTimer = setTimeout(() => {
+    updater?.tidy();
+    void checkUpdate().finally(() => scheduleUpdateCheck(UPDATE_AGAIN_MS));
+  }, delay);
+}
+
+/**
+ * "Atualizar agora" (o botão do painel ou o item da bandeja): baixa a versão nova, confere e roda o instalador,
+ * que fecha o app e o reabre. Nunca acontece sozinho.
+ */
+async function installUpdate(): Promise<void> {
+  const version = updateLatest;
+  if (!updater || !version || updateStep === 'downloading' || updateStep === 'installing') return;
+  updateStep = 'downloading';
+  updatePercent = 0;
+  pushUpdate();
+  try {
+    let shown = 0;
+    await updater.download(version, (percent) => {
+      // De 5 em 5: o painel e o menu da bandeja não precisam de mais que isso.
+      if (percent < shown + 5 && percent < 100) return;
+      shown = percent;
+      updatePercent = percent;
+      pushUpdate();
+    });
+    updateStep = 'installing';
+    pushUpdate();
+    // O que está para gravar vai para o disco antes de o instalador fechar o app.
+    if (win && !win.isDestroyed()) settings.bounds[settings.mode] = win.getBounds();
+    settingsFile.save(settings);
+    settingsFile.flush();
+    stateFile.flush();
+    await updater.install();
+    setTimeout(quit, 300);
+  } catch (err) {
+    logError('atualizar agora', err);
+    updateStep = 'failed';
+    pushUpdate();
+  }
+}
+
+/** Liga ou desliga "Procurar versão nova sozinho". Desligado, o app não fala com a internet. */
+function setUpdateCheck(wanted: boolean): void {
+  if (wanted === settings.updateCheck) return;
+  settings.updateCheck = wanted;
+  saveSettings();
+  if (!wanted && updateStep !== 'downloading' && updateStep !== 'installing') {
+    updateLatest = undefined;
+    updateStep = 'idle';
+  }
+  scheduleUpdateCheck(UPDATE_OPEN_MS);
+  pushSettings();
+  pushUpdate();
+}
+
+/** Abre, no programa de texto do Windows, o registro de tudo o que o app pediu à internet. */
+function openUpdateLog(): void {
+  if (!updater) return;
+  try {
+    updater.touchLog();
+    void shell.openPath(updater.logFile);
+  } catch (err) {
+    logError('registro de conexões', err);
+  }
 }
 
 function trayTemplate(): Electron.MenuItemConstructorOptions[] {
   const visible = Boolean(win && !win.isDestroyed() && win.isVisible());
   const t = text().tray;
   return [
+    ...updateMenu(),
     { label: visible ? t.hide : t.show, sublabel: 'Ctrl+Shift+O', click: toggleVisible },
     {
       label: t.compact,
@@ -675,6 +832,8 @@ function trayTemplate(): Electron.MenuItemConstructorOptions[] {
     { label: t.recenter, click: recenter },
     { label: t.help, click: showHelp },
     { label: t.updates, click: openReleases },
+    { label: t.autoUpdates, type: 'checkbox', checked: settings.updateCheck, click: () => setUpdateCheck(!settings.updateCheck) },
+    { label: t.updateLog, click: openUpdateLog },
     { type: 'separator' },
     { label: t.quit, click: quit },
   ];
@@ -682,17 +841,35 @@ function trayTemplate(): Electron.MenuItemConstructorOptions[] {
 
 function refreshTray(): void {
   if (!tray || tray.isDestroyed()) return;
+  // Versão nova esperando: ponto no ícone e o número dela ao parar o mouse.
+  const dot = Boolean(updateLatest);
+  if (dot !== trayDot) {
+    trayDot = dot;
+    tray.setImage(trayIcon(dot));
+  }
+  tray.setToolTip(updateLatest ? `${TITLE}: ${text().tray.available(updateLatest)}` : TITLE);
   tray.setContextMenu(Menu.buildFromTemplate(trayTemplate()));
 }
 
 function createTray(): void {
-  tray = new Tray(trayIcon());
-  tray.setToolTip(TITLE);
+  tray = new Tray(trayIcon(false));
   tray.on('click', toggleVisible);
   refreshTray();
-  // Só nos testes automáticos: dá acesso ao ícone e ao menu da bandeja.
+  // Só nos testes automáticos: dá acesso ao ícone e ao menu da bandeja, e finge o que o GitHub responderia
+  // (os testes não falam com a internet).
   if (process.env.CIRCO_TEST === '1') {
-    (globalThis as Record<string, unknown>).__circoTest = { tray: () => tray, menu: trayTemplate, shop: pushShop };
+    (globalThis as Record<string, unknown>).__circoTest = {
+      tray: () => tray,
+      menu: trayTemplate,
+      shop: pushShop,
+      update: (latest: string | undefined, step: UpdateStep = 'idle', percent = 0) => {
+        updateLatest = latest;
+        updateStep = step;
+        updatePercent = percent;
+        pushSettings();
+        pushUpdate();
+      },
+    };
   }
 }
 
@@ -736,8 +913,13 @@ function registerIpc(): void {
     if (!trusted(event)) throw new Error('origem não permitida');
     // "Olhar a loja" vem ligado: na primeira abertura, o cartão "Loja" explica o que a opção faz e como desligar.
     const shopIntro = settings.shopEye && !settings.shopSeen;
-    if (shopIntro) {
-      settings.shopSeen = true;
+    // "Procurar versão nova sozinho" também vem ligado: o cartão "Versão nova" explica, uma vez, antes do
+    // primeiro pedido ao GitHub (start() espera mais nessa primeira abertura).
+    // Nos testes automáticos o atualizador não existe e não há o que explicar; CIRCO_TEST_UPDATE=1 mostra o cartão.
+    const updateIntro = (Boolean(updater) || process.env.CIRCO_TEST_UPDATE === '1') && settings.updateCheck && !settings.updateSeen;
+    if (shopIntro || updateIntro) {
+      if (shopIntro) settings.shopSeen = true;
+      if (updateIntro) settings.updateSeen = true;
       saveSettings();
     }
     return {
@@ -747,6 +929,8 @@ function registerIpc(): void {
       probe: probeStatus(),
       stateRecovered: stateSource,
       shopIntro,
+      update: updateStatus(),
+      updateIntro,
     };
   });
 
@@ -788,8 +972,12 @@ function registerIpc(): void {
   on(IPC.updateLater, () => {
     settings.updateLaterOn = today();
     saveSettings();
+    // "Depois" também guarda o aviso de que a atualização não deu certo.
+    if (updateStep === 'failed') updateStep = 'idle';
     pushSettings();
+    pushUpdate();
   });
+  on(IPC.updateNow, () => void installUpdate());
   on(IPC.keyboard, (value) => {
     if (value === true) acquireKeyboard();
     else releaseKeyboard();
@@ -921,6 +1109,12 @@ function start(): void {
   createTray();
   routes = new RouteLog(join(dir, 'trajetos'), logError);
   if (wantReceiver()) runProbe();
+  // Versão nova pelo app. Os testes automáticos não falam com a internet: neles o atualizador não existe, e o
+  // que o GitHub responderia é fingido por __circoTest.update (createTray).
+  if (process.env.CIRCO_TEST !== '1') {
+    updater = new Updater({ dir, version: app.getVersion(), head: () => text().update.logHead });
+    scheduleUpdateCheck(settings.updateSeen ? UPDATE_OPEN_MS : UPDATE_INTRO_MS);
+  }
 
   const refit = (): void => {
     if (!gesture) settleBounds();

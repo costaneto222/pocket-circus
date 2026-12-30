@@ -109,7 +109,7 @@ async function one(electron, lang) {
   const port = await freePort();
   writeFileSync(
     join(dir, 'window.json'),
-    JSON.stringify({ v: 2, tipSeen: true, shopSeen: true, lang: lang.code, mode: 'compact', opacity: 1, gsiLive: true, bounds: { compact: { x: 40, y: 40, width: 320, height: 700 } } }),
+    JSON.stringify({ v: 2, tipSeen: true, shopSeen: true, updateSeen: true, lang: lang.code, mode: 'compact', opacity: 1, gsiLive: true, bounds: { compact: { x: 40, y: 40, width: 320, height: 700 } } }),
   );
   writeFileSync(join(dir, 'gsi.json'), JSON.stringify({ v: 1, port, token: TOKEN }));
   const app = await electron.launch({ args: ['.'], cwd: root, env: { ...process.env, CIRCO_USER_DATA: dir } });

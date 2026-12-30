@@ -45,11 +45,21 @@ const trayIcon = `
   <path d="M24 300a58 58 0 0 0 116 0zM372 300a58 58 0 0 0 116 0z" fill="#e3213f"/>
 </svg>`;
 
+// A mesma tenda com um ponto dourado: há versão nova esperando (src/main/main.ts troca o ícone).
+const trayUpdateIcon = trayIcon.replace(
+  '</svg>',
+  `  <circle cx="376" cy="376" r="136" fill="${DARK}"/>
+  <circle cx="376" cy="376" r="104" fill="#ffd23f"/>
+</svg>`,
+);
+
 const jobs = [
   { svg: appIcon, size: 512, out: join(root, 'build', 'icon.png') },
   { svg: appIcon, size: 256, out: join(root, 'assets', 'icon.png') },
   { svg: trayIcon, size: 32, out: join(root, 'assets', 'tray@2x.png') },
   { svg: trayIcon, size: 16, out: join(root, 'assets', 'tray.png') },
+  { svg: trayUpdateIcon, size: 32, out: join(root, 'assets', 'tray-update@2x.png') },
+  { svg: trayUpdateIcon, size: 16, out: join(root, 'assets', 'tray-update.png') },
 ];
 
 app.disableHardwareAcceleration();

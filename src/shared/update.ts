@@ -1,7 +1,13 @@
 /**
- * Aviso de versão nova, sem internet. O app não pergunta a ninguém se saiu versão: ele sabe o dia em que foi
- * montado e, passados alguns dias, lembra de conferir. O botão abre no navegador a página com a versão mais
- * nova (o endereço fixo fica em src/main/main.ts). "Depois" esconde o aviso pelo mesmo número de dias.
+ * Aviso de versão nova. São dois jeitos, e este arquivo só faz as contas dos dois (nada de rede aqui):
+ *
+ * 1. Sem internet: o app sabe o dia em que foi montado e, passados alguns dias, lembra de conferir. O botão abre
+ *    no navegador a página com a versão mais nova (o endereço fixo fica em src/main/main.ts). "Depois" esconde o
+ *    aviso pelo mesmo número de dias. Vale quando "Procurar versão nova sozinho" está desligado ou o GitHub não
+ *    respondeu nos últimos dias.
+ * 2. Com "Procurar versão nova sozinho" ligado, src/main/updater.ts pergunta ao GitHub do projeto qual é a versão
+ *    mais nova e, se o jogador pedir, baixa e instala. Daqui saem a comparação de versões e a leitura da ficha
+ *    assinada que acompanha cada instalador.
  */
 
 /** Dias da montagem até o primeiro aviso, e de um "Depois" até o aviso voltar (pedido: de 3 a 5 dias). */
@@ -34,13 +40,98 @@ export function daysBetween(from: string, to: string): number {
 }
 
 /**
- * O aviso aparece quando a versão tem UPDATE_EVERY_DAYS dias ou mais e o último "Depois" foi há
- * UPDATE_EVERY_DAYS dias ou mais. Um "Depois" com data no futuro (relógio do PC mudou) não segura o aviso.
+ * O aviso pela idade aparece quando a versão tem UPDATE_EVERY_DAYS dias ou mais, o último "Depois" foi há
+ * UPDATE_EVERY_DAYS dias ou mais e o GitHub não respondeu nesse meio tempo (`checkedOn`: o dia da última resposta).
+ * Um "Depois" com data no futuro (relógio do PC mudou) não segura o aviso.
  */
-export function updateDue(builtOn: string, today: string, laterOn?: string): boolean {
+export function updateDue(builtOn: string, today: string, laterOn?: string, checkedOn?: string): boolean {
   if (!isDay(builtOn) || !isDay(today)) return false;
   if (daysBetween(builtOn, today) < UPDATE_EVERY_DAYS) return false;
-  if (!isDay(laterOn)) return true;
-  const since = daysBetween(laterOn, today);
-  return since < 0 || since >= UPDATE_EVERY_DAYS;
+  // O GitHub respondeu há pouco: quem diz se há versão nova é a resposta dele, não o palpite pela idade.
+  if (recent(checkedOn, today)) return false;
+  return !recent(laterOn, today);
+}
+
+/** `day` foi há menos de UPDATE_EVERY_DAYS dias? Dia no futuro (relógio do PC mudou) não conta. */
+function recent(day: string | undefined, today: string): boolean {
+  if (!isDay(day) || !isDay(today)) return false;
+  const since = daysBetween(day, today);
+  return since >= 0 && since < UPDATE_EVERY_DAYS;
+}
+
+/** O jogador pediu "Depois" há poucos dias: o cartão da versão nova fica guardado (o ponto na bandeja continua). */
+export function laterHolds(today: string, laterOn?: string): boolean {
+  return recent(laterOn, today);
+}
+
+/* ------------------------------------------------------------------ versões e a ficha assinada */
+
+/** Versão "1.2.3": três números e mais nada. */
+export function parseVersion(v: unknown): [number, number, number] | undefined {
+  if (typeof v !== 'string') return undefined;
+  const m = v.match(/^(0|[1-9]\d{0,3})\.(0|[1-9]\d{0,3})\.(0|[1-9]\d{0,3})$/);
+  return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : undefined;
+}
+
+/** `a` é mais nova que `b`? Versão ilegível nunca é "mais nova". */
+export function isNewer(a: string, b: string): boolean {
+  const x = parseVersion(a);
+  const y = parseVersion(b);
+  if (!x || !y) return false;
+  for (let i = 0; i < 3; i++) {
+    if (x[i] !== y[i]) return x[i]! > y[i]!;
+  }
+  return false;
+}
+
+/** Nome do instalador de uma versão (o mesmo de electron-builder.yml). */
+export function installerName(version: string): string {
+  return `Pocket-Circus-Setup-${version}.exe`;
+}
+
+/** Nome da ficha assinada que acompanha o instalador de cada versão. */
+export const MANIFEST_NAME = 'update.json';
+/** A ficha é um texto pequeno: maior que isto, não é a ficha. */
+export const MANIFEST_MAX_BYTES = 4096;
+/** Teto do instalador (hoje ele tem uns 110 MB). */
+export const INSTALLER_MAX_BYTES = 400 * 1024 * 1024;
+
+/**
+ * A ficha de uma versão: qual instalador, de que tamanho, com que soma, e a assinatura do projeto sobre isso
+ * tudo. Quem escreve é scripts/update-manifest.mjs, na montagem da versão pelo GitHub.
+ */
+export interface UpdateManifest {
+  v: 1;
+  version: string;
+  file: string;
+  size: number;
+  sha256: string;
+  /** Assinatura ed25519 de manifestText(), em base64. */
+  signature: string;
+}
+
+/** Lê a ficha. Qualquer coisa fora do formato exato dá `undefined`. */
+export function parseManifest(text: string): UpdateManifest | undefined {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return undefined;
+  }
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return undefined;
+  const m = raw as Record<string, unknown>;
+  if (m.v !== 1 || typeof m.version !== 'string' || !parseVersion(m.version)) return undefined;
+  if (m.file !== installerName(m.version)) return undefined;
+  if (typeof m.size !== 'number' || !Number.isInteger(m.size) || m.size <= 0 || m.size > INSTALLER_MAX_BYTES) return undefined;
+  if (typeof m.sha256 !== 'string' || !m.sha256.match(/^[0-9a-f]{64}$/)) return undefined;
+  if (typeof m.signature !== 'string' || !m.signature.match(/^[A-Za-z0-9+/]{86}==$/)) return undefined;
+  return { v: 1, version: m.version, file: m.file, size: m.size, sha256: m.sha256, signature: m.signature };
+}
+
+/**
+ * O texto que a assinatura cobre. A versão entra junto: um instalador antigo, mesmo assinado, não passa por
+ * versão nova.
+ */
+export function manifestText(m: Pick<UpdateManifest, 'version' | 'file' | 'size' | 'sha256'>): string {
+  return `pocket-circus-update\nv1\n${m.version}\n${m.file}\n${m.size}\n${m.sha256}\n`;
 }

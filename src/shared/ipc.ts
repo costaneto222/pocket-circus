@@ -19,6 +19,7 @@ export const IPC = {
   openDonate: 'open:donate',
   openReleases: 'open:releases',
   updateLater: 'update:later',
+  updateNow: 'update:now',
   dragStart: 'drag:start',
   dragMove: 'drag:move',
   dragEnd: 'drag:end',
@@ -32,4 +33,5 @@ export const IPC = {
   probe: 'probe',
   game: 'game',
   shop: 'shop',
+  update: 'update',
 } as const;

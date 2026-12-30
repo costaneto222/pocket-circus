@@ -42,6 +42,19 @@ export interface Settings {
   lang: LangChoice;
   /** Dia ("AAAA-MM-DD") do último "Depois" no aviso de versão nova (src/shared/update.ts). */
   updateLaterOn?: string;
+  /**
+   * "Procurar versão nova sozinho": ao abrir e uma vez por dia, o app pergunta ao GitHub do projeto qual é a
+   * versão mais nova. Vem ligado (decisão do Costa em 29/12/2026); o menu do ícone da bandeja desliga. Baixar e
+   * instalar só acontece quando o jogador aperta "Atualizar agora" (src/main/updater.ts).
+   */
+  updateCheck: boolean;
+  /**
+   * O cartão que explica "Procurar versão nova sozinho" já apareceu uma vez. Como a opção vem ligada, na
+   * primeira abertura o jogador fica sabendo o que ela faz e como desligar, antes do primeiro pedido.
+   */
+  updateSeen: boolean;
+  /** Dia ("AAAA-MM-DD") da última resposta do GitHub sobre a versão mais nova. */
+  updateCheckedOn?: string;
 }
 
 export const OPACITY = { min: 0.3, max: 1 };
@@ -69,6 +82,8 @@ export function defaultSettings(): Settings {
     shopEye: true,
     shopSeen: false,
     lang: 'auto',
+    updateCheck: true,
+    updateSeen: false,
   };
 }
 
@@ -111,6 +126,9 @@ export function sanitizeSettings(raw: unknown): Settings {
   if (typeof raw.shopSeen === 'boolean') s.shopSeen = raw.shopSeen;
   if (isLangChoice(raw.lang)) s.lang = raw.lang;
   if (isDay(raw.updateLaterOn)) s.updateLaterOn = raw.updateLaterOn;
+  if (typeof raw.updateCheck === 'boolean') s.updateCheck = raw.updateCheck;
+  if (typeof raw.updateSeen === 'boolean') s.updateSeen = raw.updateSeen;
+  if (isDay(raw.updateCheckedOn)) s.updateCheckedOn = raw.updateCheckedOn;
   return s;
 }
 

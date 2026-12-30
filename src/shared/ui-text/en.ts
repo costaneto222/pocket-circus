@@ -315,6 +315,19 @@ export const en: UiText = {
       `This version (${version}) is from ${date}. New versions come out when the mode or the builds change: see if there is one.`,
     open: 'See versions',
     later: 'Later',
+    title: 'New version',
+    close: 'Close',
+    intro:
+      '**New:** when it opens and once a day, the app asks the project\'s GitHub whether a new version is out. That question is all that leaves your PC: nothing about you, the game or the match. Every request is written to a log you can open. Don\'t want it? Right-click the app icon next to the Windows clock and untick **Check for new versions automatically**.',
+    available: (latest: string, current: string) =>
+      `Version **${latest}** is out (yours is ${current}). The app downloads it from the project's GitHub, checks the signature and installs it: it closes and comes back by itself in under a minute.`,
+    now: 'Update now',
+    downloading: (latest: string, percent: number) => `Downloading version ${latest}: ${percent}%`,
+    installing: (latest: string) => `Version ${latest} checked. Installing: the panel closes and comes back by itself.`,
+    failed: (latest: string) => `Could not install version ${latest} from here. Try again or download it from the versions page.`,
+    retry: 'Try again',
+    logHead:
+      'Pocket Circus: everything the app asked the internet for. It only talks to the project\'s GitHub (github.com/costaneto222/pocket-circus and githubusercontent.com, where GitHub serves the files from), only to see whether a new version is out and, when you ask, to download the installer. It sends nothing about you, the game or the match. Each line: day, time, request and answer.',
   },
 
   live: {
@@ -360,6 +373,12 @@ export const en: UiText = {
     recenter: 'Bring the window back on screen',
     help: 'Help and shortcuts',
     updates: 'Check for a new version',
+    autoUpdates: 'Check for new versions automatically',
+    updateLog: 'Open the connection log',
+    available: (version: string) => `Version ${version} available`,
+    updateNow: 'Update now',
+    downloading: (version: string, percent: number) => `Downloading version ${version}: ${percent}%`,
+    installing: (version: string) => `Installing version ${version}…`,
     quit: 'Quit',
   },
 

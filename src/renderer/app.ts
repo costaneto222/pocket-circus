@@ -43,6 +43,7 @@ import type {
   ShopNews,
   Stage,
   UiSettings,
+  UpdateStatus,
 } from '../shared/types';
 import { $, digits, h, icon, iconMark, isTextInput, pinIcon, rich } from './dom';
 import type { Child } from './dom';
@@ -126,6 +127,9 @@ const acts = new ActTracker(DATA.acts);
 /** O que "Olhar a loja" viu por último (só nomes de itens), até fechar, trocar de herói ou passar o tempo. */
 let eyeNews: EyeCard | undefined;
 let eyeTimer = 0;
+/** Versão nova: o que o processo principal contou por último, e se a explicação da primeira abertura está na tela. */
+let update: UpdateStatus = { step: 'idle', percent: 0, later: false };
+let updIntro = false;
 /** Com o botão do mouse apertado, a tela não é refeita (o clique não se perde). */
 let holding = false;
 let renderPending = false;
@@ -404,6 +408,47 @@ function setEye(news: EyeCard | undefined, stay = false): void {
     },
     news.state === 'seen' ? EYE_MS.seen : news.state === 'intro' ? EYE_MS.intro : EYE_MS.note,
   );
+}
+
+/**
+ * O cartão "Versão nova", no alto de "O que fazer agora", nos dois modos. Na primeira abertura explica que o app
+ * passa a perguntar ao GitHub do projeto se saiu versão nova, e como desligar. Com versão nova, oferece
+ * "Atualizar agora" e mostra o andamento. O "×" guarda o cartão ("Depois"): o ponto no ícone da bandeja continua.
+ */
+function renderUpd(): void {
+  const box = $('upd');
+  const latest = update.latest ?? '';
+  const busy = update.step === 'downloading' || update.step === 'installing';
+  const offer = Boolean(update.latest) && (busy || update.step === 'failed' || !update.later);
+  box.hidden = !offer && !updIntro;
+  if (box.hidden) {
+    box.replaceChildren();
+    return;
+  }
+  const close = busy
+    ? null
+    : h('button', { type: 'button', class: 'eye-x', 'data-act': 'upd-close', 'aria-label': t.update.close, title: offer ? t.update.later : t.update.close }, '×');
+  const parts: (HTMLElement | null)[] = [h('div', { class: 'eye-h' }, h('span', null, t.update.title), close)];
+  box.className = offer && update.step === 'failed' ? 'eye v-bad' : offer ? 'eye v-save' : 'eye';
+  if (offer && update.step === 'downloading') {
+    parts.push(h('p', { class: 'eye-v' }, t.update.downloading(latest, update.percent)));
+  } else if (offer && update.step === 'installing') {
+    parts.push(h('p', { class: 'eye-v' }, t.update.installing(latest)));
+  } else if (offer && update.step === 'failed') {
+    parts.push(
+      h('p', { class: 'eye-i' }, t.update.failed(latest)),
+      h('button', { type: 'button', class: 'btn', 'data-act': 'update-now' }, t.update.retry),
+      h('button', { type: 'button', class: 'btn ghost', 'data-act': 'releases' }, t.update.open),
+    );
+  } else if (offer) {
+    parts.push(
+      h('p', { class: 'eye-i' }, ...rich(t.update.available(latest, boot.version))),
+      h('button', { type: 'button', class: 'btn', 'data-act': 'update-now' }, t.update.now),
+    );
+  }
+  // A explicação da primeira abertura fica até ser fechada, mesmo se já houver versão nova para oferecer.
+  if (updIntro) parts.push(h('p', { class: offer ? 'eye-p' : 'eye-i' }, ...rich(t.update.intro)));
+  box.replaceChildren(...parts.filter((p): p is HTMLElement => p !== null));
 }
 
 /**
@@ -1237,10 +1282,11 @@ function applyUi(): void {
   $('b-mode').title = full ? t.bar.toCompact : t.bar.toFull;
   renderLangMenu();
 
-  // Aviso de versão nova: só lembra de conferir; o app não pergunta a ninguém se saiu versão.
-  const update = ui.update;
-  $('update').hidden = !update?.due;
-  if (update?.due) $('update-text').textContent = t.update.text(boot.version, dayText(update.builtOn));
+  // Aviso de versão nova pela idade (rodapé do modo completo): vale enquanto o app não tem resposta do GitHub.
+  const aged = ui.update;
+  $('update').hidden = !aged?.due;
+  if (aged?.due) $('update-text').textContent = t.update.text(boot.version, dayText(aged.builtOn));
+  renderUpd();
 }
 
 /** Um dia "AAAA-MM-DD" escrito na língua da tela (em russo, com números: o "г." da data longa brigaria com o ponto). */
@@ -1742,6 +1788,16 @@ const actions: Record<string, (d: DOMStringMap) => void> = {
     api.openReleases();
   },
   'update-later': () => api.updateLater(),
+  'update-now': () => api.updateNow(),
+  'upd-close': () => {
+    // Fechar o cartão: a explicação não volta; a oferta de versão nova fica guardada por alguns dias ("Depois").
+    updIntro = false;
+    if (update.latest && update.step !== 'downloading' && update.step !== 'installing') {
+      update = { ...update, step: 'idle', later: true };
+      api.updateLater();
+    }
+    renderUpd();
+  },
   quit: () => api.quit(),
 };
 
@@ -1934,6 +1990,9 @@ async function init(): Promise<void> {
   wire();
   // Primeira abertura com "Olhar a loja" ligado: o cartão explica a opção e fica até ser fechado.
   if (boot.shopIntro && ui.shopEye) setEye({ state: 'intro' }, true);
+  // Primeira abertura com "Procurar versão nova sozinho" ligado: o cartão "Versão nova" explica e fica até ser fechado.
+  update = boot.update;
+  updIntro = boot.updateIntro;
   applyUi();
   render();
   api.onProbe((next) => {
@@ -1957,6 +2016,10 @@ async function init(): Promise<void> {
     if (applyLang()) renderStatic();
     applyUi();
     render();
+  });
+  api.onUpdate((next) => {
+    update = next;
+    renderUpd();
   });
   api.onShowHelp(() => {
     helpOpen = true;

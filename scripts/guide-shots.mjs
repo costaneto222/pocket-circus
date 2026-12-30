@@ -80,7 +80,7 @@ async function session(electron, lang, view, work) {
   const port = await freePort();
   writeFileSync(
     join(dir, 'window.json'),
-    JSON.stringify({ v: 2, tipSeen: true, shopSeen: true, lang: lang.code, mode: view.mode, opacity: 1, gsiLive: true, bounds: view.bounds }),
+    JSON.stringify({ v: 2, tipSeen: true, shopSeen: true, updateSeen: true, lang: lang.code, mode: view.mode, opacity: 1, gsiLive: true, bounds: view.bounds }),
   );
   writeFileSync(join(dir, 'gsi.json'), JSON.stringify({ v: 1, port, token: TOKEN }));
   const app = await electron.launch({

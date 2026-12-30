@@ -1,8 +1,9 @@
 ﻿; Passos extras do instalador do Pocket Circus (antigo Circo de Bolso).
 ;
 ; 1. Limpeza: o modelo do electron-builder guarda uma cópia do próprio instalador em
-;    %LOCALAPPDATA%\<nome>-updater, para atualizações automáticas. Este app não se atualiza sozinho
-;    nem usa rede, então a cópia é apagada. Só o arquivo conhecido sai; a pasta só se ficar vazia.
+;    %LOCALAPPDATA%\<nome>-updater, para o atualizador dele. Este app não usa esse atualizador (a
+;    atualização pelo app é a de src/main/updater.ts, que baixa e confere o instalador de cada vez),
+;    então a cópia é apagada. Só o arquivo conhecido sai; a pasta só se ficar vazia.
 ;
 ; 2. Preenchimento automático (opcional, só com o "sim" da pessoa): se o Dota 2 estiver instalado,
 ;    o instalador pergunta se pode criar a integração oficial da Valve (Game State Integration).

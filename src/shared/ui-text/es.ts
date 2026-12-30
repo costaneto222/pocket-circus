@@ -314,6 +314,19 @@ export const es: UiText = {
       `Esta versión (${version}) es del ${date}. Sale una versión nueva cuando cambian el modo o las builds: mira si ya hay una.`,
     open: 'Ver versiones',
     later: 'Después',
+    title: 'Versión nueva',
+    close: 'Cerrar',
+    intro:
+      '**Novedad:** al abrir y una vez al día, la app le pregunta al GitHub del proyecto si salió una versión nueva. Solo esa pregunta sale de tu PC: nada sobre ti, el juego o la partida. Cada pedido queda anotado en un registro que puedes abrir. ¿No lo quieres? Haz clic derecho en el icono de la app, junto al reloj de Windows, y desmarca **Buscar versión nueva automáticamente**.',
+    available: (latest: string, current: string) =>
+      `Salió la versión **${latest}** (la tuya es la ${current}). La app la descarga del GitHub del proyecto, comprueba la firma y la instala: se cierra y vuelve sola en menos de un minuto.`,
+    now: 'Actualizar ahora',
+    downloading: (latest: string, percent: number) => `Descargando la versión ${latest}: ${percent}%`,
+    installing: (latest: string) => `Versión ${latest} comprobada. Instalando: el panel se cierra y vuelve solo.`,
+    failed: (latest: string) => `No se pudo instalar la versión ${latest} desde aquí. Inténtalo de nuevo o descárgala de la página de versiones.`,
+    retry: 'Intentar de nuevo',
+    logHead:
+      'Pocket Circus: todo lo que la app le pidió a internet. Solo habla con el GitHub del proyecto (github.com/costaneto222/pocket-circus y githubusercontent.com, desde donde GitHub entrega los archivos), solo para ver si salió una versión nueva y, cuando tú lo pides, descargar el instalador. No envía nada sobre ti, el juego o la partida. Cada línea: día, hora, pedido y respuesta.',
   },
 
   live: {
@@ -359,6 +372,12 @@ export const es: UiText = {
     recenter: 'Traer la ventana de vuelta a la pantalla',
     help: 'Ayuda y atajos',
     updates: 'Buscar versión nueva',
+    autoUpdates: 'Buscar versión nueva automáticamente',
+    updateLog: 'Abrir el registro de conexiones',
+    available: (version: string) => `Versión ${version} disponible`,
+    updateNow: 'Actualizar ahora',
+    downloading: (version: string, percent: number) => `Descargando la versión ${version}: ${percent}%`,
+    installing: (version: string) => `Instalando la versión ${version}…`,
     quit: 'Salir',
   },
 

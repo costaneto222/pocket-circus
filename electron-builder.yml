@@ -55,8 +55,10 @@ nsis:
   runAfterFinish: true
   # Desinstalar não apaga as runs salvas (a integração com o Dota, sim: build/installer.nsh).
   deleteAppDataOnUninstall: false
-  # O app não se atualiza sozinho: dispensa o formato de atualização em pedaços (instalador menor)
-  # e apaga a cópia do instalador que o modelo guardaria em %LOCALAPPDATA% (build/installer.nsh).
+  # O app não usa o atualizador do electron-builder (a atualização pelo app é a de src/main/updater.ts, que
+  # baixa o instalador inteiro e confere a assinatura): dispensa o formato de atualização em pedaços
+  # (instalador menor) e apaga a cópia do instalador que o modelo guardaria em %LOCALAPPDATA%
+  # (build/installer.nsh).
   differentialPackage: false
   include: build/installer.nsh
   artifactName: Pocket-Circus-Setup-${version}.${ext}

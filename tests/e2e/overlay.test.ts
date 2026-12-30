@@ -216,8 +216,8 @@ describe('uso normal, da primeira abertura até reabrir', () => {
       module: 'undefined',
       api: [
         'boot', 'dismissTip', 'dragEnd', 'dragMove', 'dragStart', 'hide', 'keyboard', 'lookAtShop', 'onGame', 'onProbe', 'onSettings', 'onShop', 'onShowHelp',
-        'openAdvisor', 'openDonate', 'openReleases', 'openSource', 'quit', 'resizeEnd', 'resizeMove', 'resizeStart', 'saveState', 'setClickThrough', 'setKeepGameFocus',
-        'setLang', 'setLive', 'setMode', 'setOpacity', 'setProbe', 'setShopEye', 'updateLater',
+        'onUpdate', 'openAdvisor', 'openDonate', 'openReleases', 'openSource', 'quit', 'resizeEnd', 'resizeMove', 'resizeStart', 'saveState', 'setClickThrough',
+        'setKeepGameFocus', 'setLang', 'setLive', 'setMode', 'setOpacity', 'setProbe', 'setShopEye', 'updateLater', 'updateNow',
       ],
     });
 
@@ -1091,6 +1091,95 @@ describe('aviso de versão nova (sem internet)', () => {
 
     run = await launch(dir, { CIRCO_TEST_TODAY: plus(day, 8) });
     assert.equal(await shownInFull(run.page), true, '4 dias depois do "Depois": volta');
+  });
+});
+
+// ESCRITO SEM RODAR (29/12/2026: o Costa pediu para publicar a 0.16.0 só com os testes que não abrem janela).
+// Na primeira vez que a suíte de ponta a ponta rodar, confira este bloco com a tela na frente.
+describe('versão nova pelo app: o cartão, o ponto na bandeja e "Atualizar agora" (os testes não falam com a internet)', () => {
+  /** Finge o que o GitHub responderia e em que pé está a atualização. */
+  const fake = (app: ElectronApplication, latest: string | undefined, step = 'idle', percent = 0): Promise<void> =>
+    app.evaluate(
+      (_electron, a) => {
+        (globalThis as unknown as { __circoTest: { update: (latest: string | undefined, step: string, percent: number) => void } }).__circoTest.update(a.latest, a.step, a.percent);
+      },
+      { latest, step, percent },
+    );
+  const card = (page: Page) =>
+    page.evaluate(() => {
+      const el = document.getElementById('upd')!;
+      return { shown: !el.hidden, cls: el.className, text: el.textContent ?? '', buttons: [...el.querySelectorAll('button')].map((b) => b.dataset.act) };
+    });
+  const labels = (app: ElectronApplication): Promise<(string | undefined)[]> =>
+    app.evaluate(() => (globalThis as unknown as { __circoTest: { menu: () => { label?: string }[] } }).__circoTest.menu().map((m) => m.label));
+
+  test('sem versão nova não há cartão; com versão nova, cartão nos dois modos, itens no topo da bandeja e "Depois" guarda o cartão', async () => {
+    const dir = newDataDir();
+    writeFileSync(join(dir, 'window.json'), JSON.stringify({ v: 2, tipSeen: true, lang: 'pt-BR', shopSeen: true }));
+    const run = await launch(dir);
+    try {
+      const page = run.page;
+      assert.equal((await card(page)).shown, false, 'nos testes não há atualizador: nenhum cartão');
+      const before = await labels(run.app);
+      assert.ok(before.includes('Procurar versão nova sozinho') && before.includes('Abrir o registro de conexões'), JSON.stringify(before));
+      assert.ok(!before.includes('Atualizar agora'));
+
+      await fake(run.app, '99.0.0');
+      await page.waitForFunction(() => !document.getElementById('upd')!.hidden);
+      const offer = await card(page);
+      assert.match(offer.text, /Saiu a versão 99\.0\.0/);
+      assert.deepEqual(offer.buttons, ['upd-close', 'update-now']);
+      assert.deepEqual((await labels(run.app)).slice(0, 2), ['Versão 99.0.0 disponível', 'Atualizar agora']);
+      const tip = await run.app.evaluate(() => (globalThis as unknown as { __circoTest: { tray: () => { getToolTip?: () => string } } }).__circoTest.tray().getToolTip?.() ?? '');
+      if (tip) assert.match(tip, /Versão 99\.0\.0 disponível/);
+
+      // Baixando e instalando: sem botões, com o andamento.
+      await fake(run.app, '99.0.0', 'downloading', 40);
+      await page.waitForFunction(() => /40%/.test(document.getElementById('upd')!.textContent ?? ''));
+      assert.deepEqual((await card(page)).buttons, []);
+      assert.match((await labels(run.app))[0] ?? '', /Baixando a versão 99\.0\.0: 40%/);
+      await fake(run.app, '99.0.0', 'failed');
+      await page.waitForFunction(() => document.getElementById('upd')!.classList.contains('v-bad'));
+      assert.deepEqual((await card(page)).buttons, ['upd-close', 'update-now', 'releases']);
+
+      // "Depois" (o × do cartão): o cartão some, o item da bandeja fica.
+      await fake(run.app, '99.0.0');
+      await page.waitForFunction(() => !document.getElementById('upd')!.classList.contains('v-bad'));
+      await page.click('#upd [data-act="upd-close"]');
+      await page.waitForFunction(() => document.getElementById('upd')!.hidden);
+      assert.equal((await labels(run.app))[1], 'Atualizar agora');
+    } finally {
+      await close(run);
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test('primeira abertura com a opção ligada: o cartão explica e sai no ×; a opção desliga pelo menu da bandeja e fica gravada', async () => {
+    const dir = newDataDir();
+    writeFileSync(join(dir, 'window.json'), JSON.stringify({ v: 2, tipSeen: true, lang: 'pt-BR', shopSeen: true }));
+    const run = await launch(dir, { CIRCO_TEST_UPDATE: '1' });
+    try {
+      const page = run.page;
+      await page.waitForFunction(() => !document.getElementById('upd')!.hidden);
+      const intro = await card(page);
+      assert.match(intro.text, /pergunta ao GitHub do projeto se saiu versão nova/);
+      assert.match(intro.text, /Procurar versão nova sozinho/);
+      assert.deepEqual(intro.buttons, ['upd-close']);
+      await page.click('#upd [data-act="upd-close"]');
+      await page.waitForFunction(() => document.getElementById('upd')!.hidden);
+
+      await trayMenu(run.app, 'Procurar versão nova sozinho');
+      let saved: { updateCheck?: boolean; updateSeen?: boolean } = {};
+      for (let i = 0; i < 50 && saved.updateCheck !== false; i++) {
+        await sleep(100);
+        saved = JSON.parse(readFileSync(join(dir, 'window.json'), 'utf8')) as typeof saved;
+      }
+      assert.equal(saved.updateCheck, false, 'desligado fica gravado');
+      assert.equal(saved.updateSeen, true, 'a explicação aparece uma vez só');
+    } finally {
+      await close(run);
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
 

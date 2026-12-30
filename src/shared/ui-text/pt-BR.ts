@@ -380,12 +380,30 @@ export const ptBR = {
       `${others}. Dados de ${date}; confira depois de cada patch. Versão ${version}.`,
   },
 
-  /** Aviso de versão nova no rodapé do modo completo (o app não vai à internet: só lembra de conferir). */
+  /**
+   * Versão nova. `text`, `open` e `later`: o aviso pela idade, no rodapé do modo completo (vale quando o app não
+   * tem resposta do GitHub: opção desligada ou PC sem internet). O resto: a conferência automática.
+   */
   update: {
     text: (version: string, date: string) =>
       `Esta versão (${version}) é de ${date}. Sai versão nova quando o modo ou as builds mudam: veja se já tem uma.`,
     open: 'Ver versões',
     later: 'Depois',
+    /** Cartão "Versão nova", no alto de "O que fazer agora": explica a conferência automática (uma vez) e oferece atualizar. (página) */
+    title: 'Versão nova',
+    close: 'Fechar',
+    intro:
+      '**Novidade:** ao abrir e uma vez por dia, o app pergunta ao GitHub do projeto se saiu versão nova. Só essa pergunta sai do seu PC: nada sobre você, o jogo ou a partida. Cada pedido fica anotado num registro que você pode abrir. Não quer? Clique com o botão direito no ícone do app, ao lado do relógio do Windows, e desmarque **Procurar versão nova sozinho**.',
+    available: (latest: string, current: string) =>
+      `Saiu a versão **${latest}** (a sua é a ${current}). O app baixa do GitHub do projeto, confere a assinatura e instala: ele fecha e volta sozinho em menos de um minuto.`,
+    now: 'Atualizar agora',
+    downloading: (latest: string, percent: number) => `Baixando a versão ${latest}: ${percent}%`,
+    installing: (latest: string) => `Versão ${latest} conferida. Instalando: o painel fecha e volta sozinho.`,
+    failed: (latest: string) => `Não deu para instalar a versão ${latest} por aqui. Tente de novo ou baixe pela página de versões.`,
+    retry: 'Tentar de novo',
+    /** O alto do registro de conexões (update-log.txt, na pasta de dados). */
+    logHead:
+      'Pocket Circus: tudo o que o app pediu à internet. Ele só fala com o GitHub do projeto (github.com/costaneto222/pocket-circus e githubusercontent.com, de onde o GitHub entrega os arquivos), só para ver se saiu versão nova e, quando você pede, baixar o instalador. Não envia nada sobre você, o jogo ou a partida. Cada linha: dia, hora, pedido e resposta.',
   },
 
   /** O que o Dota envia: linhas do menu e faixa do topo. */
@@ -437,6 +455,13 @@ export const ptBR = {
     recenter: 'Trazer a janela de volta para a tela',
     help: 'Ajuda e atalhos',
     updates: 'Procurar versão nova',
+    /** Versão nova: o topo do menu quando há uma, o interruptor da conferência automática e o registro. */
+    autoUpdates: 'Procurar versão nova sozinho',
+    updateLog: 'Abrir o registro de conexões',
+    available: (version: string) => `Versão ${version} disponível`,
+    updateNow: 'Atualizar agora',
+    downloading: (version: string, percent: number) => `Baixando a versão ${version}: ${percent}%`,
+    installing: (version: string) => `Instalando a versão ${version}…`,
     quit: 'Sair',
   },
 

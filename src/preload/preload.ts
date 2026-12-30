@@ -3,7 +3,7 @@
 import { contextBridge, ipcRenderer } from 'electron';
 import { IPC } from '../shared/ipc';
 import type { LangChoice } from '../shared/i18n';
-import type { AppState, BootInfo, CircoApi, GameInfo, Mode, ProbeStatus, ResizeEdge, ShopNews, UiSettings } from '../shared/types';
+import type { AppState, BootInfo, CircoApi, GameInfo, Mode, ProbeStatus, ResizeEdge, ShopNews, UiSettings, UpdateStatus } from '../shared/types';
 
 const api: CircoApi = {
   boot: () => ipcRenderer.invoke(IPC.boot) as Promise<BootInfo>,
@@ -25,6 +25,7 @@ const api: CircoApi = {
   openDonate: () => ipcRenderer.send(IPC.openDonate),
   openReleases: () => ipcRenderer.send(IPC.openReleases),
   updateLater: () => ipcRenderer.send(IPC.updateLater),
+  updateNow: () => ipcRenderer.send(IPC.updateNow),
   dragStart: () => ipcRenderer.send(IPC.dragStart),
   dragMove: () => ipcRenderer.send(IPC.dragMove),
   dragEnd: () => ipcRenderer.send(IPC.dragEnd),
@@ -46,6 +47,9 @@ const api: CircoApi = {
   },
   onShop: (cb: (news: ShopNews) => void) => {
     ipcRenderer.on(IPC.shop, (_event, news: ShopNews) => cb(news));
+  },
+  onUpdate: (cb: (status: UpdateStatus) => void) => {
+    ipcRenderer.on(IPC.update, (_event, status: UpdateStatus) => cb(status));
   },
 };
 
