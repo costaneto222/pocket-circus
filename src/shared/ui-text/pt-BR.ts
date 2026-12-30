@@ -462,6 +462,31 @@ export const ptBR = {
   /** Erro ao abrir a tela. */
   bootError: (err: string) => `Não consegui iniciar o painel: ${err}`,
 
+  /**
+   * A versão instalada: embaixo do nome, no alto do painel; na ajuda; no menu do ícone da bandeja e ao parar o
+   * mouse nele. "É a mais nova" só aparece com a resposta do GitHub a esta abertura do app. `test`: montagem que
+   * não é a oficial do GitHub.
+   */
+  ver: {
+    short: (version: string) => `Versão ${version}`,
+    shortTest: (version: string) => `Versão ${version} de teste`,
+    test: 'teste',
+    isLatest: 'é a mais nova',
+    hasNewer: (latest: string) => `saiu a ${latest}`,
+    latest: (version: string, date: string) =>
+      `Você está na versão **${version}**, a mais nova no GitHub do projeto (conferido em ${date}).`,
+    behind: (version: string, latest: string) => `Você está na versão **${version}**. Já saiu a **${latest}**.`,
+    off: (version: string) =>
+      `Você está na versão **${version}**. Com **Procurar versão nova sozinho** desmarcado (clique com o botão direito no ícone do app, ao lado do relógio do Windows), o app não sabe se ela é a mais nova.`,
+    unknown: (version: string) =>
+      `Você está na versão **${version}**. O GitHub do projeto ainda não respondeu: o app não sabe se ela é a mais nova.`,
+    official: (version: string, date: string) =>
+      `Montagem oficial do GitHub, de ${date}: é a mesma v${version} da página de versões.`,
+    local: (version: string, date: string) =>
+      `Montagem de teste, de ${date}: não é a que o GitHub publicou e pode ser diferente da v${version} da página de versões.`,
+    open: 'Ver no GitHub',
+  },
+
   /** Menu do ícone na bandeja do Windows. */
   tray: {
     show: 'Mostrar',

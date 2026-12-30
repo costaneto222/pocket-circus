@@ -374,6 +374,26 @@ export const es: UiText = {
 
   bootError: (err: string) => `No pude iniciar el panel: ${err}`,
 
+  ver: {
+    short: (version: string) => `Versión ${version}`,
+    shortTest: (version: string) => `Versión ${version} de prueba`,
+    test: 'prueba',
+    isLatest: 'es la más nueva',
+    hasNewer: (latest: string) => `salió la ${latest}`,
+    latest: (version: string, date: string) =>
+      `Tienes la versión **${version}**, la más nueva en el GitHub del proyecto (comprobado el ${date}).`,
+    behind: (version: string, latest: string) => `Tienes la versión **${version}**. Ya salió la **${latest}**.`,
+    off: (version: string) =>
+      `Tienes la versión **${version}**. Con **Buscar versión nueva automáticamente** desmarcado (clic derecho en el icono de la app, junto al reloj de Windows), la app no sabe si es la más nueva.`,
+    unknown: (version: string) =>
+      `Tienes la versión **${version}**. El GitHub del proyecto todavía no respondió: la app no sabe si es la más nueva.`,
+    official: (version: string, date: string) =>
+      `Compilación oficial de GitHub, del ${date}: es la misma v${version} de la página de versiones.`,
+    local: (version: string, date: string) =>
+      `Compilación de prueba, del ${date}: no es la que publicó GitHub y puede ser distinta de la v${version} de la página de versiones.`,
+    open: 'Ver en GitHub',
+  },
+
   tray: {
     show: 'Mostrar',
     hide: 'Ocultar',

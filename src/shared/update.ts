@@ -64,6 +64,23 @@ export function laterHolds(today: string, laterOn?: string): boolean {
   return recent(laterOn, today);
 }
 
+/**
+ * Como a versão instalada está diante do GitHub do projeto: `behind` (saiu uma mais nova), `latest` (é a mais
+ * nova) ou `unknown` (o app não sabe).
+ */
+export type VersionStanding = 'behind' | 'latest' | 'unknown';
+
+/**
+ * O que o app pode afirmar sobre a própria versão. `latest`: a versão mais nova que o GitHub mostrou, quando é
+ * maior que a instalada. `answeredOn`: o dia em que o GitHub respondeu **a esta abertura do app** (a resposta dada
+ * a uma versão anterior, ou de antes de fechar e abrir, não vale: entre uma e outra pode ter saído versão).
+ * "É a mais nova" só com resposta de poucos dias; sem ela, o app não afirma nada.
+ */
+export function versionStanding(latest: string | undefined, answeredOn: string | undefined, today: string): VersionStanding {
+  if (latest) return 'behind';
+  return recent(answeredOn, today) ? 'latest' : 'unknown';
+}
+
 /* ------------------------------------------------------------------ versões e a ficha assinada */
 
 /** Versão "1.2.3": três números e mais nada. */

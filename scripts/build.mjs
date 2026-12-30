@@ -1,9 +1,10 @@
 // Monta dist/: processo principal, preload e página, tudo empacotado em arquivos únicos.
 // O app final não tem dependência de execução: só o que está em dist/.
 import { build } from 'esbuild';
-import { copyFileSync, cpSync, mkdirSync, rmSync } from 'node:fs';
+import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { officialBuild } from './lib/build-origin.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'dist');
@@ -17,11 +18,15 @@ const now = new Date();
 const builtOn = process.env.CIRCO_BUILT_ON ?? `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
 if (!/^\d{4}-\d{2}-\d{2}$/.test(builtOn)) throw new Error(`CIRCO_BUILT_ON inválido: ${builtOn} (use AAAA-MM-DD)`);
 
+// Oficial ou de teste: a montagem do GitHub a partir da etiqueta da versão é a oficial (scripts/lib/build-origin.mjs).
+const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+const official = officialBuild(process.env, version);
+
 const common = { bundle: true, logLevel: 'warning', legalComments: 'none', absWorkingDir: root };
 const node = { ...common, platform: 'node', format: 'cjs', target: 'node22', external: ['electron'] };
 
 await Promise.all([
-  build({ ...node, entryPoints: ['src/main/main.ts'], outfile: 'dist/main.js', define: { __BUILT_ON__: JSON.stringify(builtOn) } }),
+  build({ ...node, entryPoints: ['src/main/main.ts'], outfile: 'dist/main.js', define: { __BUILT_ON__: JSON.stringify(builtOn), __OFFICIAL__: JSON.stringify(official) } }),
   build({ ...node, entryPoints: ['src/preload/preload.ts'], outfile: 'dist/preload.js' }),
   build({
     ...common,

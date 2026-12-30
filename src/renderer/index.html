@@ -10,7 +10,8 @@
 <div class="app" id="app" data-mode="compact">
 
   <header class="bar" id="bar">
-    <span class="brand">Pocket Circus</span>
+    <!-- O nome e, embaixo, a versão instalada (app.ts, renderVer). -->
+    <span class="brand"><span class="brand-n">Pocket Circus</span><span class="brand-v" id="ver"></span></span>
     <span class="bar-btns">
       <button class="ib" id="b-menu" type="button" data-t-aria="bar.options" data-t-title="bar.options" aria-expanded="false" aria-controls="menu">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/></svg>
@@ -75,6 +76,7 @@
       <p data-t="help.borderless"></p>
       <ul class="keys" id="keys"></ul>
       <p class="mut" data-t="help.safe"></p>
+      <div class="ver" id="ver-box"></div>
       <button class="btn" type="button" data-act="dismiss-help" data-t="help.ok"></button>
     </section>
 

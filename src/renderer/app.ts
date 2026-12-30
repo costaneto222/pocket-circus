@@ -128,7 +128,7 @@ const acts = new ActTracker(DATA.acts);
 let eyeNews: EyeCard | undefined;
 let eyeTimer = 0;
 /** Versão nova: o que o processo principal contou por último, e se a explicação da primeira abertura está na tela. */
-let update: UpdateStatus = { step: 'idle', percent: 0, later: false };
+let update: UpdateStatus = { step: 'idle', percent: 0, later: false, standing: 'unknown', auto: true };
 let updIntro = false;
 /** Com o botão do mouse apertado, a tela não é refeita (o clique não se perde). */
 let holding = false;
@@ -411,11 +411,40 @@ function setEye(news: EyeCard | undefined, stay = false): void {
 }
 
 /**
+ * A versão instalada. Embaixo do nome, no alto do painel, vai a linha curta ("0.17.0 · é a mais nova"); na ajuda,
+ * a frase inteira, de onde veio a montagem e o botão que abre a página de versões no navegador. "É a mais nova"
+ * só aparece com a resposta do GitHub a esta abertura do app; montagem que não é a oficial se declara "de teste".
+ */
+function renderVer(): void {
+  const version = boot.version;
+  const mine = boot.official ? version : `${version} ${t.ver.test}`;
+  const note = update.standing === 'behind' ? t.ver.hasNewer(update.latest ?? '') : update.standing === 'latest' ? t.ver.isLatest : '';
+  const chip = $('ver');
+  chip.textContent = note ? `${mine} · ${note}` : mine;
+  chip.classList.toggle('new', update.standing === 'behind');
+  const line =
+    update.standing === 'behind'
+      ? t.ver.behind(version, update.latest ?? '')
+      : update.standing === 'latest'
+        ? t.ver.latest(version, dayText(update.checkedOn ?? ''))
+        : update.auto
+          ? t.ver.unknown(version)
+          : t.ver.off(version);
+  const built = dayText(ui.update.builtOn);
+  $('ver-box').replaceChildren(
+    h('p', null, ...rich(line)),
+    h('p', { class: 'mut' }, boot.official ? t.ver.official(version, built) : t.ver.local(version, built)),
+    h('button', { type: 'button', class: 'link', 'data-act': 'releases' }, t.ver.open),
+  );
+}
+
+/**
  * O cartão "Versão nova", no alto de "O que fazer agora", nos dois modos. Na primeira abertura explica que o app
  * passa a perguntar ao GitHub do projeto se saiu versão nova, e como desligar. Com versão nova, oferece
  * "Atualizar agora" e mostra o andamento. O "×" guarda o cartão ("Depois"): o ponto no ícone da bandeja continua.
  */
 function renderUpd(): void {
+  renderVer();
   const box = $('upd');
   const latest = update.latest ?? '';
   const busy = update.step === 'downloading' || update.step === 'installing';

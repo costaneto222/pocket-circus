@@ -1,6 +1,7 @@
 /** Formato dos arquivos em data/ e do estado salvo. */
 import type { Lang, LangChoice, NameLang } from './i18n';
 import type { ShopSight } from './shop-vision';
+import type { VersionStanding } from './update';
 
 export type Tag = 'n' | 'b' | 't' | 'e';
 
@@ -448,10 +449,24 @@ export interface UpdateStatus {
   percent: number;
   /** O jogador pediu "Depois" há poucos dias: o cartão fica guardado (o ponto no ícone da bandeja continua). */
   later: boolean;
+  /**
+   * A versão instalada diante do GitHub do projeto: há uma mais nova, é a mais nova, ou o app não sabe (a
+   * procura está desligada, ou o GitHub ainda não respondeu a esta abertura do app).
+   */
+  standing: VersionStanding;
+  /** O dia da resposta do GitHub que sustenta `standing` ("AAAA-MM-DD"). */
+  checkedOn?: string;
+  /** "Procurar versão nova sozinho" está ligado. */
+  auto: boolean;
 }
 
 export interface BootInfo {
   version: string;
+  /**
+   * Montagem oficial: feita pelo GitHub a partir da etiqueta `v<versão>` (scripts/build.mjs). Montagem feita em
+   * outro lugar com o mesmo número pode ter outro código, e a tela avisa ("de teste").
+   */
+  official: boolean;
   state: AppState;
   settings: UiSettings;
   probe: ProbeStatus;

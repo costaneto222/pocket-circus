@@ -48,7 +48,12 @@ button{cursor:pointer}
 .bar{flex:none;height:44px;display:flex;align-items:center;gap:6px;padding:0 2px 0 14px;color:#fff;cursor:grab;touch-action:none;
   background:repeating-linear-gradient(100deg,rgb(196 22 47/var(--bar-a)) 0 46px,rgb(165 15 38/var(--bar-a)) 46px 92px)}
 .bar.dragging{cursor:grabbing}
-.brand{flex:1;font:400 19px/1 Rye,Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.brand{flex:1;display:grid;align-content:center;gap:2px;pointer-events:none}
+.brand-n{font:400 19px/1 Rye,Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* A versão instalada, embaixo do nome: cabe na altura da barra (19 + 2 + 15 de 44) e corta com "…" se faltar largura. */
+.brand-v{font-size:12px;line-height:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-v.new{color:#ffd76a}
+.brand-v:empty{display:none}
 .bar-btns{display:flex;flex:none}
 .ib{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:#fff}
 .ib:hover,.ib[aria-expanded=true]{background:rgb(0 0 0/.25)}
@@ -138,6 +143,9 @@ button{cursor:pointer}
    preso no pé do que se vê, sempre à mão, e assenta no lugar dele quando o quadro rola até o fim. */
 .app[data-mode=compact] .help>.btn{position:sticky;bottom:10px;box-shadow:0 0 0 8px var(--solid)}
 .keys{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+/* Ajuda: a versão instalada, de onde veio a montagem e o botão da página de versões. */
+.ver{display:grid;gap:4px;justify-items:start;padding-top:10px;border-top:1px solid var(--line)}
+.ver p{margin:0}
 .keys li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline}
 .keys kbd{font:700 13px/1 Inter,sans-serif;padding:5px 8px;border-radius:6px;background:rgb(255 255 255/.14);white-space:nowrap}
 .keys .bad{color:var(--warn);font-weight:600}

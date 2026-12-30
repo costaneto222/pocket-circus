@@ -1,7 +1,8 @@
 /** Aviso de versão nova, sem internet: quando aparece, quando volta depois do "Depois". */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { daysBetween, isDay, isNewer, laterHolds, localDay, parseVersion, UPDATE_EVERY_DAYS, updateDue } from '../../src/shared/update';
+import { officialBuild } from '../../scripts/lib/build-origin.mjs';
+import { daysBetween, isDay, isNewer, laterHolds, localDay, parseVersion, UPDATE_EVERY_DAYS, updateDue, versionStanding } from '../../src/shared/update';
 
 test('o aviso volta a cada 3 a 5 dias (pedido do Costa)', () => {
   assert.ok(UPDATE_EVERY_DAYS >= 3 && UPDATE_EVERY_DAYS <= 5);
@@ -75,4 +76,27 @@ test('versão é "1.2.3" e mais nada; comparar é por número, não por texto', 
   assert.equal(isNewer('0.14.9', '0.15.0'), false);
   assert.equal(isNewer('lixo', '0.15.0'), false);
   assert.equal(isNewer('0.16.0', 'lixo'), false);
+});
+
+test('a versão instalada só é "a mais nova" com resposta recente do GitHub a esta abertura do app', () => {
+  // Saiu uma mais nova: está atrás, com ou sem data.
+  assert.equal(versionStanding('0.18.0', '2026-12-30', '2026-12-30'), 'behind');
+  assert.equal(versionStanding('0.18.0', undefined, '2026-12-30'), 'behind');
+  // O GitHub respondeu e não há mais nova: é a mais nova, por poucos dias (o app pergunta de novo todo dia).
+  assert.equal(versionStanding(undefined, '2026-12-30', '2026-12-30'), 'latest');
+  assert.equal(versionStanding(undefined, '2026-12-30', '2027-01-02'), 'latest');
+  assert.equal(versionStanding(undefined, '2026-12-30', '2027-01-03'), 'unknown', 'resposta de 4 dias atrás não garante mais nada');
+  // Sem resposta (procura desligada, PC sem internet, app recém-aberto) o app não afirma nada.
+  assert.equal(versionStanding(undefined, undefined, '2026-12-30'), 'unknown');
+  assert.equal(versionStanding(undefined, 'lixo', '2026-12-30'), 'unknown');
+  assert.equal(versionStanding(undefined, '2027-06-01', '2026-12-30'), 'unknown', 'resposta com data no futuro não vale');
+});
+
+test('montagem oficial é só a que o GitHub faz a partir da etiqueta da própria versão', () => {
+  const github = { GITHUB_ACTIONS: 'true', GITHUB_REF_TYPE: 'tag', GITHUB_REF_NAME: 'v0.17.1' };
+  assert.equal(officialBuild(github, '0.17.1'), true);
+  assert.equal(officialBuild(github, '0.17.2'), false, 'etiqueta de outra versão');
+  assert.equal(officialBuild({ ...github, GITHUB_REF_TYPE: 'branch', GITHUB_REF_NAME: 'main' }, '0.17.1'), false, 'no GitHub, mas fora da etiqueta');
+  assert.equal(officialBuild({ GITHUB_REF_TYPE: 'tag', GITHUB_REF_NAME: 'v0.17.1' }, '0.17.1'), false, 'num PC, mesmo imitando a etiqueta');
+  assert.equal(officialBuild({}, '0.17.1'), false, 'montagem feita num PC é de teste');
 });

@@ -42,7 +42,7 @@ import { isLangChoice, nameLang, pickLang, type Lang, type LangChoice, type Name
 import { IPC } from '../shared/ipc';
 import { sanitizeState } from '../shared/state';
 import { uiText, type UiText } from '../shared/ui-text';
-import { isDay, laterHolds, localDay, updateDue } from '../shared/update';
+import { isDay, laterHolds, localDay, updateDue, versionStanding } from '../shared/update';
 import type {
   AppState,
   BootInfo,
@@ -125,6 +125,8 @@ let shopIcons: IconBitmap[] | undefined;
 /** Versão nova pelo app (updater.ts): o que o GitHub respondeu e em que pé está o "Atualizar agora". */
 let updater: Updater | undefined;
 let updateLatest: string | undefined;
+/** O dia em que o GitHub respondeu a esta abertura do app (só na memória: resposta antiga não vale). */
+let updateAnsweredOn: string | undefined;
 let updateStep: UpdateStep = 'idle';
 let updatePercent = 0;
 let updateAsking = false;
@@ -204,6 +206,9 @@ const ADVISOR_URL: Record<Lang, string> = {
 /** Dia em que este app foi montado (scripts/build.mjs). */
 declare const __BUILT_ON__: string;
 const BUILT_ON = typeof __BUILT_ON__ === 'string' ? __BUILT_ON__ : '';
+/** Montagem oficial: feita pelo GitHub a partir da etiqueta da versão (scripts/build.mjs). */
+declare const __OFFICIAL__: boolean;
+const OFFICIAL = typeof __OFFICIAL__ === 'boolean' && __OFFICIAL__;
 
 /** Hoje, no relógio do PC. Só os testes automáticos fingem outro dia (CIRCO_TEST_TODAY). */
 function today(): string {
@@ -684,12 +689,34 @@ function updateStatus(): UpdateStatus {
     step: updateStep,
     percent: updatePercent,
     later: laterHolds(today(), settings.updateLaterOn),
+    standing: versionStanding(updateLatest, updateAnsweredOn, today()),
+    checkedOn: updateAnsweredOn,
+    auto: settings.updateCheck,
   };
 }
 
 function pushUpdate(): void {
   if (win && !win.isDestroyed()) win.webContents.send(IPC.update, updateStatus());
   refreshTray();
+}
+
+/**
+ * A versão instalada numa linha curta, para o menu da bandeja: "Versão 0.17.0 · é a mais nova". Montagem que não
+ * é a oficial do GitHub se declara "de teste".
+ */
+function versionLine(): string {
+  const t = text().ver;
+  const mine = OFFICIAL ? t.short(app.getVersion()) : t.shortTest(app.getVersion());
+  const standing = versionStanding(updateLatest, updateAnsweredOn, today());
+  if (standing === 'behind') return `${mine} · ${t.hasNewer(updateLatest ?? '')}`;
+  return standing === 'latest' ? `${mine} · ${t.isLatest}` : mine;
+}
+
+/** O que aparece ao parar o mouse no ícone da bandeja: o nome, a versão instalada e o que se sabe dela. */
+function trayTip(): string {
+  const mine = `${TITLE} ${app.getVersion()}${OFFICIAL ? '' : ` (${text().ver.test})`}`;
+  if (updateLatest) return `${mine}: ${text().tray.available(updateLatest)}`;
+  return versionStanding(updateLatest, updateAnsweredOn, today()) === 'latest' ? `${mine}: ${text().ver.isLatest}` : mine;
 }
 
 /** O que o topo do menu da bandeja diz sobre a versão nova (nada, se não há). */
@@ -719,6 +746,7 @@ async function checkUpdate(): Promise<void> {
     if (!settings.updateCheck) return;
     if (found.state !== 'unknown') {
       settings.updateCheckedOn = today();
+      updateAnsweredOn = settings.updateCheckedOn;
       saveSettings();
       updateLatest = found.state === 'newer' ? found.version : undefined;
       if (!updateLatest && updateStep === 'failed') updateStep = 'idle';
@@ -783,6 +811,8 @@ function setUpdateCheck(wanted: boolean): void {
   if (wanted === settings.updateCheck) return;
   settings.updateCheck = wanted;
   saveSettings();
+  // Desligado, o app não sabe mais nada do GitHub: nem que há versão nova, nem que esta é a mais nova.
+  if (!wanted) updateAnsweredOn = undefined;
   if (!wanted && updateStep !== 'downloading' && updateStep !== 'installing') {
     updateLatest = undefined;
     updateStep = 'idle';
@@ -832,6 +862,7 @@ function trayTemplate(): Electron.MenuItemConstructorOptions[] {
     { type: 'separator' },
     { label: t.recenter, click: recenter },
     { label: t.help, click: showHelp },
+    { label: versionLine(), enabled: false },
     { label: t.updates, click: openReleases },
     { label: t.autoUpdates, type: 'checkbox', checked: settings.updateCheck, click: () => setUpdateCheck(!settings.updateCheck) },
     { label: t.updateLog, click: openUpdateLog },
@@ -848,7 +879,7 @@ function refreshTray(): void {
     trayDot = dot;
     tray.setImage(trayIcon(dot));
   }
-  tray.setToolTip(updateLatest ? `${TITLE}: ${text().tray.available(updateLatest)}` : TITLE);
+  tray.setToolTip(trayTip());
   tray.setContextMenu(Menu.buildFromTemplate(trayTemplate()));
 }
 
@@ -865,6 +896,8 @@ function createTray(): void {
       shop: pushShop,
       update: (latest: string | undefined, step: UpdateStep = 'idle', percent = 0) => {
         updateLatest = latest;
+        // Fingir a resposta do GitHub é ter uma resposta: sem versão nova, esta é a mais nova.
+        updateAnsweredOn = today();
         updateStep = step;
         updatePercent = percent;
         pushSettings();
@@ -925,6 +958,7 @@ function registerIpc(): void {
     }
     return {
       version: app.getVersion(),
+      official: OFFICIAL,
       state,
       settings: uiSettings(),
       probe: probeStatus(),

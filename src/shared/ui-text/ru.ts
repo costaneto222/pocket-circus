@@ -379,6 +379,26 @@ export const ru: UiText = {
 
   bootError: (err: string) => `Не удалось запустить панель: ${err}`,
 
+  ver: {
+    short: (version: string) => `Версия ${version}`,
+    shortTest: (version: string) => `Версия ${version}, тестовая сборка`,
+    test: 'тест',
+    isLatest: 'самая новая',
+    hasNewer: (latest: string) => `вышла ${latest}`,
+    latest: (version: string, date: string) =>
+      `У вас версия **${version}**, самая новая на GitHub проекта (проверено ${date}).`,
+    behind: (version: string, latest: string) => `У вас версия **${version}**. Уже вышла **${latest}**.`,
+    off: (version: string) =>
+      `У вас версия **${version}**. Пока галочка **Проверять новые версии автоматически** снята (правый щелчок по значку приложения рядом с часами Windows), приложение не знает, самая ли она новая.`,
+    unknown: (version: string) =>
+      `У вас версия **${version}**. GitHub проекта пока не ответил: приложение не знает, самая ли она новая.`,
+    official: (version: string, date: string) =>
+      `Официальная сборка с GitHub от ${date}: та же v${version}, что на странице версий.`,
+    local: (version: string, date: string) =>
+      `Тестовая сборка от ${date}: это не та, что опубликована на GitHub, и она может отличаться от v${version} на странице версий.`,
+    open: 'Открыть на GitHub',
+  },
+
   tray: {
     show: 'Показать',
     hide: 'Скрыть',

@@ -1123,6 +1123,11 @@ describe('versão nova pelo app: o cartão, o ponto na bandeja e "Atualizar agor
       const before = await labels(run.app);
       assert.ok(before.includes('Procurar versão nova sozinho') && before.includes('Abrir o registro de conexões'), JSON.stringify(before));
       assert.ok(!before.includes('Atualizar agora'));
+      // A versão instalada (ESCRITO SEM RODAR em 30/12/2026): embaixo do nome e no menu da bandeja. Sem resposta do
+      // GitHub o app não afirma nada, e montagem feita fora do GitHub (a dos testes) se declara "de teste".
+      const ver = (): Promise<string> => page.$eval('#ver', (el) => el.textContent ?? '');
+      assert.match(await ver(), /^\d+\.\d+\.\d+ teste$/);
+      assert.ok(before.some((l) => /^Versão \d+\.\d+\.\d+ de teste$/.test(l ?? '')), JSON.stringify(before));
 
       await fake(run.app, '99.0.0');
       await page.waitForFunction(() => !document.getElementById('upd')!.hidden);
@@ -1130,6 +1135,8 @@ describe('versão nova pelo app: o cartão, o ponto na bandeja e "Atualizar agor
       assert.match(offer.text, /Saiu a versão 99\.0\.0/);
       assert.deepEqual(offer.buttons, ['upd-close', 'update-now']);
       assert.deepEqual((await labels(run.app)).slice(0, 2), ['Versão 99.0.0 disponível', 'Atualizar agora']);
+      assert.match(await ver(), /^\d+\.\d+\.\d+ teste · saiu a 99\.0\.0$/);
+      assert.ok((await labels(run.app)).some((l) => /^Versão \d+\.\d+\.\d+ de teste · saiu a 99\.0\.0$/.test(l ?? '')));
       const tip = await run.app.evaluate(() => (globalThis as unknown as { __circoTest: { tray: () => { getToolTip?: () => string } } }).__circoTest.tray().getToolTip?.() ?? '');
       if (tip) assert.match(tip, /Versão 99\.0\.0 disponível/);
 
@@ -1148,6 +1155,17 @@ describe('versão nova pelo app: o cartão, o ponto na bandeja e "Atualizar agor
       await page.click('#upd [data-act="upd-close"]');
       await page.waitForFunction(() => document.getElementById('upd')!.hidden);
       assert.equal((await labels(run.app))[1], 'Atualizar agora');
+
+      // O GitHub respondeu que não há versão mais nova: o app passa a dizer que esta é a mais nova, e a ajuda
+      // explica de onde veio a montagem e abre a página de versões.
+      await fake(run.app, undefined);
+      await page.waitForFunction(() => /é a mais nova$/.test(document.getElementById('ver')!.textContent ?? ''));
+      assert.ok((await labels(run.app)).some((l) => /^Versão \d+\.\d+\.\d+ de teste · é a mais nova$/.test(l ?? '')));
+      const box = (await page.textContent('#ver-box')) ?? '';
+      assert.match(box, /a mais nova no GitHub do projeto \(conferido em /);
+      assert.match(box, /Montagem de teste/);
+      assert.equal(await page.$$eval('#ver-box [data-act="releases"]', (els) => els.length), 1);
+      assert.equal(await page.$eval('#bar', (el) => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight), true, 'a versão cabe na barra');
     } finally {
       await close(run);
       rmSync(dir, { recursive: true, force: true });

@@ -375,6 +375,26 @@ export const en: UiText = {
 
   bootError: (err: string) => `Couldn't start the panel: ${err}`,
 
+  ver: {
+    short: (version: string) => `Version ${version}`,
+    shortTest: (version: string) => `Version ${version}, test build`,
+    test: 'test build',
+    isLatest: 'the latest',
+    hasNewer: (latest: string) => `${latest} is out`,
+    latest: (version: string, date: string) =>
+      `You are on version **${version}**, the latest on the project's GitHub (checked on ${date}).`,
+    behind: (version: string, latest: string) => `You are on version **${version}**. **${latest}** is already out.`,
+    off: (version: string) =>
+      `You are on version **${version}**. With **Check for new versions automatically** unticked (right-click the app icon next to the Windows clock), the app does not know whether it is the latest.`,
+    unknown: (version: string) =>
+      `You are on version **${version}**. The project's GitHub has not answered yet: the app does not know whether it is the latest.`,
+    official: (version: string, date: string) =>
+      `Official build from GitHub, made on ${date}: the same v${version} as on the versions page.`,
+    local: (version: string, date: string) =>
+      `Test build, made on ${date}: it is not the one GitHub published and may differ from v${version} on the versions page.`,
+    open: 'See it on GitHub',
+  },
+
   tray: {
     show: 'Show',
     hide: 'Hide',
