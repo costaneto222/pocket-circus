@@ -128,7 +128,10 @@ olha a tela, fora as três exceções aprovadas pelo Costa, cada uma presa a um 
   do app** (`versionStanding` em `src/shared/update.ts`; sem pedido novo à internet); sem resposta, só o número.
   Montagem que não é a do GitHub a partir da etiqueta da versão se declara **"de teste"** (`officialBuild` em
   `scripts/lib/build-origin.mjs`, `__OFFICIAL__`): dois instaladores com o mesmo número não se confundem mais.
-  O menu da engrenagem não ganhou linha (não cabe no modo compacto).
+  O menu da engrenagem não ganhou linha (não cabe no modo compacto). A linha tem de caber nos 164 px ao lado dos
+  botões da barra: a marca de teste é curta em toda língua. Publicada **só com os testes que não abrem janela** mais
+  a linha conferida com a janela escondida (4 línguas, e de novo no pacote publicado, que se declara oficial); o
+  bloco novo de ponta a ponta foi escrito sem rodar a suíte.
 - Aviso de versão nova **pela idade, sem internet** (`src/shared/update.ts`): o app guarda o dia da montagem
   (`scripts/build.mjs`, `CIRCO_BUILT_ON`); a partir de 4 dias, o modo completo mostra uma barra na base com "Ver
   versões" e "Depois" (volta 4 dias depois; o Costa pediu de 3 a 5). Desde a 0.16.0 ela só aparece quando o GitHub
