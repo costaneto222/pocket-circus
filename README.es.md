@@ -171,30 +171,38 @@ así la app nunca mira la pantalla y el atajo `Ctrl+Shift+L` deja de existir. Pa
 
 1. En la partida, abre la tienda del mercader.
 2. Presiona `Ctrl+Shift+L` (o el botón **Mirar la tienda**, arriba de **Qué hacer ahora**).
-3. Lee la tarjeta **Tienda**, arriba de **Qué hacer ahora**. La primera línea es el veredicto: "Compra X ahora
-   (unos N)." (un objeto ofrecido está en tu build y tu oro lo paga), "Guarda el oro para X: faltan unos N." (está
-   en tu build, pero el oro no alcanza) o "Nada de tu build en esta tienda. Pasa." Debajo, cada objeto ofrecido
-   lleva una marca: "el que toca", "3.º de la cola", "pieza de X", "ya lo tienes", "fuera de la build" u "oferta"
-   (la oferta por tiempo limitado).
+3. Lee la tarjeta **Tienda**, arriba de **Qué hacer ahora**. La primera línea es el veredicto: "Compra X ahora (N
+   en la tienda)." (un objeto ofrecido está en tu build y tu oro lo paga), "X tiene un 20% de descuento: cómpralo
+   ahora (N en la tienda, M por debajo del precio normal)." (algo de tu build está con descuento y tu oro lo paga,
+   aunque no sea el que toca), "Guarda el oro para X: faltan N." (está en tu build, pero el oro no alcanza) o "Nada
+   de tu build en esta tienda. Pasa." Debajo, cada objeto ofrecido lleva una marca ("el que toca", "3.º de la
+   cola", "pieza de X", "ya lo tienes", "fuera de la build", "oferta" para la oferta por tiempo limitado, "−20%"
+   para el descuento) y el precio que cobra la tienda, en dorado cuando tu oro lo paga.
 
 El veredicto sigue la lista de la build, los objetos fijados y tu oro (el oro y los objetos llegan del juego cuando
 el autocompletado está activado). Cada vez que presionas, la app toma **una foto de la pantalla** donde está el
-panel, busca en ella los 3 o 4 objetos ofrecidos y la oferta por tiempo limitado y tira la foto. Nunca se queda
-mirando la pantalla ([detalles](#me-pueden-banear)). Deja el panel en la misma pantalla que el juego y sin tapar
-los objetos de la tienda.
+panel, busca en ella los 3 o 4 objetos ofrecidos y la oferta por tiempo limitado, lee los precios y tira la foto.
+Nunca se queda mirando la pantalla ([detalles](#me-pueden-banear)). Deja el panel en la misma pantalla que el juego
+y sin tapar los objetos de la tienda.
 
 Para tener en cuenta:
 
 - Si el panel está oculto cuando presionas la tecla, aparece solo con la respuesta. La tarjeta se cierra con su X,
   cuando cambias de héroe o empiezas una partida nueva, o sola después de 2 minutos.
 - El atajo solo existe mientras la opción está activada.
-- **Los precios son los de la tabla.** Un descuento o un aumento que viene con el objeto cambia el precio en la
-  tienda: revisa el total ahí.
+- **Los precios son los que muestra la tienda.** La app lee de la foto el total de cada objeto, el precio de cada
+  pieza y el de la oferta por tiempo limitado, ya con el aumento incorporado y el descuento. Un precio que no pudo
+  leer aparece con `~`: ese es el de la tabla, revísalo en la tienda.
+- **El descuento va primero.** Un objeto o una pieza de tu build que está con descuento, y más barato que su precio
+  normal, es lo que la tarjeta te dice que compres cuando tu oro lo paga, aunque no sea el que toca; la tarjeta
+  dice cuánto más barato sale. Una pieza con descuento que trae un aumento incorporado puede costar más que la
+  pieza simple: en ese caso la tarjeta solo muestra el descuento.
 - Dota tiene que estar en **Ventana sin bordes** (el panel ya lo pide).
 - Se midió en pantallas de 1920x1080 y 1600x900. Otras pantallas de forma parecida (16:9), de 700 a 2200 píxeles de
   alto, deberían funcionar.
 - Una tienda con un objeto ofrecido de más (un nodo del Intercambio extraño) todavía no se probó.
-- Los aumentos y las vidas que vende la tienda todavía no entran en el veredicto.
+- Los aumentos que se venden aparte y las vidas todavía no entran en el veredicto (los incorporados ya están en el
+  precio).
 - No sigue el minijuego de las cajas (Mezcla Misteriosa), y no lo va a hacer.
 
 ## ¿Me pueden banear?
@@ -204,13 +212,13 @@ Pocket Circus está hecho para mantenerse lejos de todo lo que Valve castiga:
 - **Es solo una ventana.** No lee la memoria del juego, no inyecta código, no abre ni inspecciona el proceso de
   Dota y no cambia ningún archivo del juego. En febrero de 2023, Valve baneó 40 mil cuentas que usaban programas
   para leer datos ocultos de la memoria del cliente de Dota. Pocket Circus no hace nada parecido.
-- **Solo mira la pantalla si tú se lo pides.** "Mirar la tienda" viene activado, pero no se toma ninguna foto
-  hasta que presionas `Ctrl+Shift+L` (o el botón). Cada vez que presionas, la app toma **una foto de la pantalla**,
-  la compara con los dibujos de los objetos para decir qué ofrece la tienda del mercader y tira la foto: nunca se
-  guarda en un archivo y nunca sale de tu PC. La app nunca mira sola ni se queda mirando la pantalla. Es la misma
-  captura de pantalla de Windows que Discord y OBS usan para transmitir, y no toca el proceso de Dota. ¿No lo
-  quieres? Desactiva la opción en el engranaje: desactivada, la app nunca mira la pantalla y el atajo deja de
-  existir.
+- **Solo mira la pantalla si tú se lo pides.** "Mirar la tienda" viene activado, pero no se toma ninguna foto hasta
+  que presionas `Ctrl+Shift+L` (o el botón). Cada vez que presionas, la app toma **una foto de la pantalla**, la
+  compara con los dibujos de los objetos para decir qué ofrece la tienda del mercader, lee los precios escritos al
+  lado y tira la foto: nunca se guarda en un archivo y nunca sale de tu PC. La app nunca mira sola ni se queda
+  mirando la pantalla. Es la misma captura de pantalla de Windows que Discord y OBS usan para transmitir, y no toca
+  el proceso de Dota. ¿No lo quieres? Desactiva la opción en el engranaje: desactivada, la app nunca mira la
+  pantalla y el atajo deja de existir.
 - **El autocompletado usa una función oficial de Valve**, Game State Integration: el mismo Dota envía los datos de
   tu propio héroe (cosas que ya están en tu pantalla), y solo si tú lo activas. Las herramientas de streaming, los
   teclados RGB y las apps de coaching lo usan desde hace años.

@@ -73,38 +73,100 @@ sozinho depois de 2 minutos. O app nunca fica olhando a tela: é uma foto por ap
 
 É a única exceção à regra "não olha a tela", e o teste de segurança trava: um único arquivo pode tirar a foto, só
 na tecla ou no botão, só com a opção ligada, e a foto nunca vai para o disco nem para a página (só saem nomes de
-itens).
+itens, os preços escritos ao lado deles e quais levam o selo de desconto).
 
 - `src/main/shop-eye.ts`: o único arquivo que tira a foto. Usa a captura de tela comum do Windows (a mesma do
   Discord e do OBS): pede a imagem da tela inteira, não procura nem abre a janela do jogo e não encosta no processo
   do Dota. A imagem morre ali.
 - `src/shared/shop-vision.ts`: o reconhecimento, conta pura (recebe os pontos da imagem e os desenhos dos itens e
-  devolve só nomes). A busca tem dois passos: um resumo grosso de cada ponto da região, que descarta quase tudo
+  devolve só nomes, preços e o selo de desconto). A busca tem dois passos: um resumo grosso de cada ponto da região, que descarta quase tudo
   depressa, e a comparação ponto a ponto só nos candidatos. Na loja, o ícone aparece em dois tamanhos em relação ao
   arquivo de 88x64, numa tela de 1080 de altura: 0,875 (item oferecido, no alto da coluna) e 0,70 (peças e oferta
   por tempo limitado). A interface do Dota cresce com a altura da tela e fica centrada; por isso as medidas valem
   para outras telas de formato parecido (16:9), de 700 a 2200 pontos de altura.
-- `src/shared/shop-advice.ts`: o veredito ("Compre X agora", "Guarde o ouro para X", "Nada da sua build nesta
-  loja") e a marca de cada item oferecido, a partir da fila da build, dos itens fixados e do ouro.
-- `data/shop.json`: o ícone e o nome oficial dos 62 itens que a loja pode oferecer e nenhuma build usa. Sai de
-  `npm run mode -- shop` (grava só isto e os ícones) ou de `npm run mode -- write`. Não edite à mão.
+- `src/shared/shop-advice.ts`: o veredito ("Compre X agora", "X está com 20% de desconto: compre agora", "Guarde
+  o ouro para X", "Nada da sua build nesta loja") e a marca e o preço de cada item oferecido, a partir da fila da
+  build, dos itens fixados, do ouro e dos números lidos na loja.
+- `data/shop.json`: o ícone, o preço de tabela e o nome oficial dos 62 itens que a loja pode oferecer e nenhuma
+  build usa. Sai de `npm run mode -- shop` (grava só isto e os ícones) ou de `npm run mode -- write`. Não edite à
+  mão.
 
 Medido em duas capturas reais (1920x1080 e 1600x900): todos os itens achados e nenhum item falso; uma tela de luta
 não devolve nada. A busca leva de 0,3 a 0,5 s no PC de desenvolvimento; com a foto, cerca de 1 s do aperto ao
 cartão (a primeira olhada depois de abrir o app leva o dobro). Conferido também com o app de verdade por cima de
 uma janela de tela cheia mostrando a captura: tecla e botão, painel escondido e foco do "jogo" mantido. Na comparação ponto a ponto, o ícone certo fica de
 0,91 para cima em capturas JPEG (0,84 com um balão do jogo cobrindo um pedaço), o engano mais alto ficou em 0,79 e
-o corte é 0,82.
+o corte é 0,82. Um engano passa do corte: o mesmo desenho visto no outro tamanho (a primeira peça de uma coluna,
+que fica na ponta de baixo da faixa dos ícones grandes, chegava a 0,87 como "item oferecido" e virava uma coluna
+que a loja não tem; aconteceu em 2 das 30 lojas da partida gravada). Desde a 0.17.0, dois ícones no mesmo lugar
+não valem: fica o de nota mais alta (`oneSizePerPlace`).
 
 Sem nenhum item oferecido reconhecido (o ícone grande do alto de uma coluna), a foto não conta como loja. Se o
 painel está por cima do lugar dos itens (`coversShop`), a parte coberta fica fora da busca e o cartão avisa que
 pode faltar item; o modo completo cobre a loja inteira. Ao ligar a opção, o cartão explica como usar e como
 desligar.
 
-Limites conhecidos: os preços são os da tabela (um desconto ou um aprimoramento que vem junto muda o preço na
-loja); o Dota precisa estar em "Janela sem borda"; loja com um item oferecido a mais (nó da Troca Estranha) ainda
-não foi testada; aprimoramentos e vidas da loja ainda não entram no veredito. O minijogo das caixas
-(Embaralhamento Misterioso) fica de fora por decisão do projeto.
+Limites conhecidos: o Dota precisa estar em "Janela sem borda"; loja com um item oferecido a mais (nó da Troca
+Estranha) ainda não foi testada; os aprimoramentos vendidos à parte (a vitrine "AUGMENTS") e as vidas ainda não
+entram no veredito, e o app ainda não diz se o aprimoramento embutido numa peça vale para o herói (fica para a
+versão seguinte). O minijogo das caixas (Embaralhamento Misterioso) fica de fora por decisão do projeto.
+
+### Preços e descontos da loja (0.17.0)
+
+Pedido do Costa em 30/12/2026: o cartão usava o preço de tabela e "a conta não fechava" quando a peça vinha com
+aprimoramento embutido; e os descontos, que ele considera o mais importante, não eram vistos. Ele aprovou que da
+foto saiam também **os números escritos ao lado dos itens** (a promessa pública foi reescrita nas 4 línguas).
+
+Como a loja faz o preço (medido em 30 lojas da partida gravada de 17/12/2026 e conferido nos arquivos do modo):
+
+- **preço = (tabela + aprimoramento embutido) x (100% + maldição da loja - desconto)**;
+- o aprimoramento embutido soma um valor fixo por raridade: 250, 500, 800 ou 1.200 (comum, incomum, raro e
+  lendário); vendido à parte, custa o dobro;
+- o desconto é por peça (20%, e até 25% com a Troca Estranha), e a oferta por tempo limitado tem sempre 20%;
+- a maldição que encarece a loja ("SHOP ITEM COST: +N%" na tela em inglês) soma N pontos ao multiplicador da
+  loja inteira (vistos 2 e 5: uma peça de 1.000 com 20% de desconto custa 820 e 850);
+- o "TOTAL" embaixo do item é a soma das peças **ainda à venda** mais a receita: já desconta a peça que o jogador
+  tem ("OWNED", sem preço). Item sem peças não tem "TOTAL": o preço está no cartão dele.
+
+O que `shop-vision.ts` lê, além dos ícones:
+
+- **Os números** (`readNumber`, `readPrices`): o "TOTAL" de cada item, o preço de cada peça e o da oferta por
+  tempo limitado. A tinta é o brilho do vermelho (o dourado e o vermelho dos preços têm muito mais vermelho que
+  azul; o preço antigo riscado é cinza e a seta do desconto é verde, e ficam de fora sozinhos). A leitura acha o
+  desenho das moedas e anda para a esquerda, uma mancha de tinta por algarismo; cada mancha vira uma forma de
+  9x12 pontos e é comparada com 5 exemplares de cada algarismo (`DIGIT_SHAPES`), medidos em capturas reais. A
+  vírgula do milhar é pulada, e a seta vermelha de "o preço subiu" tem forma própria. **Melhor não ler que ler
+  errado**: sem moedas, com um algarismo duvidoso ou com algo por cima, o número fica em branco (0), e o cartão
+  cai no preço de tabela com um "~".
+- **O selo de desconto** (`hasSaleBadge`): a etiqueta verde ("-20% OFF") no canto de cima, à direita, do cartão
+  da peça. O app olha só a cor, numa caixa pequena presa ao lugar do ícone; não lê o texto.
+- A foto do Electron vem com azul e vermelho trocados: a leitura descobre a ordem pela quantidade de tinta nos
+  lugares dos preços, e o selo usa só o verde.
+
+Medido nos 30 quadros da gravação (vídeo comprimido, 1920x1080): 243 números lidos, nenhum errado, e a conta de
+todas as 39 colunas completas fechou (soma das peças + receita = "TOTAL"); o selo apareceu em todas as peças e
+ofertas com desconto e em nenhuma outra. Em outros tamanhos (o quadro redimensionado para 720 a 2160 de altura)
+o número sai certo ou em branco. Cada olhada leva cerca de 0,4 s. **O que falta conferir**: uma captura nítida
+do app de verdade com o jogo aberto (as medidas vieram de vídeo e JPEG; a foto do app é mais nítida).
+
+O que `shop-advice.ts` faz com isso:
+
+- O preço de cada item oferecido é o "TOTAL" lido; o de uma peça ou da oferta, o número do cartão. Um número que
+  nenhuma loja cobraria por aquilo (fora de 60% a 115% da tabela com o maior aprimoramento) vale como não lido.
+  Sem leitura, vale a tabela (`read: false`, "~" na tela, e o aviso "o ouro passa por pouco" continua).
+- `shopShift` acha a maldição da loja: o número de pontos que explica mais preços lidos.
+- Com o preço, a tabela e o selo, a conta diz quanto é aprimoramento (`extra`) e quanto o desconto tira (`cut`,
+  `saving`). O cartão mostra "O preço da loja já inclui X de aprimoramento embutido e Y de desconto".
+- **Desconto passa à frente da fila** (decisão do Costa): item ou peça da build com desconto, **mais barato que
+  o preço de tabela**, vira a compra quando o ouro paga, mesmo fora da vez; entre vários, o que mais poupa. Peça
+  com aprimoramento embutido e desconto pode sair mais cara que a simples (um Orb of Blight de 300 por 440): aí o desconto
+  só aparece no total, não fura a fila. Se o ouro paga o item inteiro cuja coluna tem a peça com desconto, vale o
+  item. Se sobra ouro para o que a fila pedia, o cartão diz.
+
+Recalibrar (o jogo mudou a letra ou o desenho da loja): as formas saem de capturas com os preços conhecidos. As
+ferramentas de medição ficam fora do repositório, em `.cache/shop-tools/` no PC do Costa (os quadros da gravação
+podem mostrar nomes de jogadores); o `LEIA.md` de lá diz como rodar. Os testes de `tests/unit/shop-vision.test.ts`
+usam dois recortes da gravação (`tests/fixtures/shop-1920x1080-*.png`, sem nomes) e a captura do guia.
 
 ## Modo compacto: topo fixo e resumo
 

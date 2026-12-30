@@ -168,29 +168,36 @@ tela e o atalho `Ctrl+Shift+L` deixa de existir. Para usar:
 
 1. Na partida, abra a loja do mercador.
 2. Aperte `Ctrl+Shift+L` (ou o botão **Olhar a loja**, no alto de **O que fazer agora**).
-3. Leia o cartão **Loja**, no alto de **O que fazer agora**. A primeira linha é o veredito: "Compre X agora (cerca
-   de N)." (um item oferecido está na sua build e o seu ouro paga), "Guarde o ouro para X: faltam cerca de N."
-   (está na build, mas o ouro não dá) ou "Nada da sua build nesta loja. Pule." Embaixo, cada item oferecido vem
-   com uma marca: "da vez", "3º da fila", "peça de X", "já tem", "fora da build" ou "oferta" (a oferta por tempo
-   limitado).
+3. Leia o cartão **Loja**, no alto de **O que fazer agora**. A primeira linha é o veredito: "Compre X agora (N na
+   loja)." (um item oferecido está na sua build e o seu ouro paga), "X está com 20% de desconto: compre agora (N na
+   loja, M abaixo do preço normal)." (algo da sua build está com desconto e o seu ouro paga, mesmo fora da vez),
+   "Guarde o ouro para X: faltam N." (está na build, mas o ouro não dá) ou "Nada da sua build nesta loja. Pule."
+   Embaixo, cada item oferecido vem com uma marca ("da vez", "3º da fila", "peça de X", "já tem", "fora da build",
+   "oferta" para a oferta por tempo limitado, "−20%" para o desconto) e o preço que a loja cobra, em dourado quando
+   o seu ouro paga.
 
 O veredito segue a fila da build, os itens fixados e o seu ouro (ouro e itens vêm do jogo quando "Preencher
 sozinho" está ligado). A cada aperto, o app tira **uma foto da tela** em que o painel está, acha nela os 3 ou 4
-itens oferecidos e a oferta por tempo limitado e joga a foto fora. Ele nunca fica olhando a tela sem parar
-([detalhes](#dá-ban)). Deixe o painel na mesma tela do jogo e sem cobrir os itens da loja.
+itens oferecidos e a oferta por tempo limitado, lê os preços e joga a foto fora. Ele nunca fica olhando a tela sem
+parar ([detalhes](#dá-ban)). Deixe o painel na mesma tela do jogo e sem cobrir os itens da loja.
 
 Bom saber:
 
 - Se o painel estiver escondido quando você apertar a tecla, ele aparece sozinho com a resposta. O cartão fecha no
   X, quando você troca de herói ou começa uma run nova, ou sozinho depois de 2 minutos.
 - O atalho só existe enquanto a opção está ligada.
-- **Os preços são os da tabela.** Um desconto ou um aprimoramento que vem junto com o item muda o preço na loja:
-  confira o total lá.
+- **Os preços são os que a loja mostra.** O app lê da foto o total de cada item, o preço de cada peça e o da oferta
+  por tempo limitado, já com o aprimoramento embutido e o desconto. Preço que ele não conseguiu ler aparece com
+  `~`: esse é o da tabela, confira na loja.
+- **Desconto passa à frente.** Item ou peça da sua build que está com desconto, e mais barato que o preço normal, é
+  o que o cartão manda comprar quando o seu ouro paga, mesmo fora da vez; o cartão diz quanto fica mais barato.
+  Peça com desconto que vem com aprimoramento embutido pode sair mais cara que a peça simples: aí o cartão só
+  mostra o desconto.
 - O Dota precisa estar em **Janela sem borda** (o painel já pede isso).
 - Foi medido em telas de 1920x1080 e 1600x900. Outras telas de formato parecido (16:9), de 700 a 2200 pontos de
   altura, devem funcionar.
 - Loja com um item oferecido a mais (um nó da Troca Estranha) ainda não foi testada.
-- Aprimoramentos e vidas vendidos na loja ainda não entram no veredito.
+- Aprimoramentos vendidos à parte e vidas ainda não entram no veredito (os embutidos já estão no preço).
 - Não acompanha o minijogo das caixas (Embaralhamento Misterioso), e não vai acompanhar.
 
 ## Dá ban?
@@ -202,10 +209,10 @@ O Pocket Circus foi feito para ficar longe de tudo o que a Valve pune:
   ler dados escondidos na memória do cliente do Dota. O Pocket Circus não faz nada parecido.
 - **Só olha a tela se você mandar.** "Olhar a loja" vem ligado, mas nada é fotografado enquanto você não aperta
   `Ctrl+Shift+L` (ou o botão). A cada aperto, o app tira **uma foto da tela**, compara com os desenhos dos itens
-  para dizer o que a loja do mercador está oferecendo e joga a foto fora: ela nunca vira arquivo e nunca sai do seu
-  PC. O app nunca olha sozinho nem fica olhando sem parar. É a mesma captura de tela do Windows que o Discord e o
-  OBS usam para transmitir, e não encosta no processo do Dota. Não quer? Desligue a opção na engrenagem: desligada,
-  o app nunca olha a tela e o atalho deixa de existir.
+  para dizer o que a loja do mercador está oferecendo, lê os preços escritos ao lado deles e joga a foto fora: ela
+  nunca vira arquivo e nunca sai do seu PC. O app nunca olha sozinho nem fica olhando sem parar. É a mesma captura
+  de tela do Windows que o Discord e o OBS usam para transmitir, e não encosta no processo do Dota. Não quer?
+  Desligue a opção na engrenagem: desligada, o app nunca olha a tela e o atalho deixa de existir.
 - **O preenchimento automático usa um recurso oficial da Valve**, o Game State Integration: o próprio Dota envia
   os dados do seu herói (coisas que já estão na sua tela), e só se você ligar. Ferramentas de transmissão,
   teclados com luz RGB e apps de treino usam isso há anos.

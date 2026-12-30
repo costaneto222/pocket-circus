@@ -162,29 +162,36 @@ the shop**: then the app never looks at the screen and the `Ctrl+Shift+L` shortc
 
 1. In the match, open the merchant's shop.
 2. Press `Ctrl+Shift+L` (or the **Look at the shop** button at the top of **What to do now**).
-3. Read the **Shop** card at the top of **What to do now**. Its first line is the verdict: "Buy X now (about N)."
-   (an offered item is in your build and your gold pays for it), "Save your gold for X: about N short." (it is in
-   your build, but the gold is short) or "Nothing from your build in this shop. Skip it." Below, each offered item
-   has a tag: "next up", "3rd in line", "piece of X", "you have it", "not in the build" or "offer" (the limited
-   time offer).
+3. Read the **Shop** card at the top of **What to do now**. Its first line is the verdict: "Buy X now (N in the
+   shop)." (an offered item is in your build and your gold pays for it), "X is 20% off: buy it now (N in the shop,
+   M below the usual price)." (something from your build is on discount and your gold pays for it, even if it is
+   not next in line), "Save your gold for X: N short." (it is in your build, but the gold is short) or "Nothing
+   from your build in this shop. Skip it." Below, each offered item has a tag ("next up", "3rd in line", "piece of
+   X", "you have it", "not in the build", "offer" for the limited time offer, "−20%" for a discount) and the price
+   the shop charges, in gold when you can pay it.
 
 The verdict follows your build list, your pinned items and your gold (gold and items come from the game when
 auto-fill is on). Each press takes **one picture of the screen** the panel is on, finds in it the 3 or 4 offered
-items and the limited time offer, and throws the picture away. The app never keeps watching the screen
-([details](#can-i-get-banned)). Keep the panel on the same screen as the game and off the shop's items.
+items and the limited time offer, reads their prices, and throws the picture away. The app never keeps watching the
+screen ([details](#can-i-get-banned)). Keep the panel on the same screen as the game and off the shop's items.
 
 Good to know:
 
 - If the panel is hidden when you press the key, it shows itself with the answer. The card closes on its X, when
   you change hero or start a new run, or by itself after 2 minutes.
 - The shortcut only exists while the option is on.
-- **Prices are list prices.** A discount or an augment that comes with the item changes the price in the
-  shop: check the total there.
+- **Prices are the ones the shop shows.** The app reads from the picture the total of each item, the price of each
+  piece and the limited time offer, with any built-in Augment and discount already in them. A price it could not
+  read shows with a `~`: that one is the list price, so check it in the shop.
+- **A discount goes first.** An item or piece from your build that is on discount, and cheaper than its usual
+  price, is what the card tells you to buy when your gold pays for it, even if it is not next in line; the card
+  says how much cheaper it is. A discounted piece that comes with a built-in Augment can still cost more than the
+  plain piece: then the card only shows the discount.
 - Dota must be in **Borderless window** (the panel already needs it).
 - It was measured on 1920x1080 and 1600x900 screens. Other screens of a similar shape (16:9), from 700 to 2200
   pixels tall, should work.
 - A shop with one extra offered item (a Strange Exchange node) was not tested yet.
-- Augments and lives sold in the shop are not judged yet.
+- Augments sold on their own and lives are not judged yet (the built-in ones are already in the price).
 - It does not follow the boxes minigame (Mystery Shuffle), and it will not.
 
 ## Can I get banned?
@@ -196,11 +203,11 @@ Pocket Circus is built to stay away from everything Valve punishes:
   the Dota client's memory. Pocket Circus does nothing like that.
 - **It only looks at the screen if you tell it to.** "Look at the shop" comes turned on, but nothing is
   photographed until you press `Ctrl+Shift+L` (or the button). Each press takes **one picture of the screen**,
-  compares it with the item pictures to tell what the merchant's shop is offering, and throws the picture away: it
-  never becomes a file and never leaves your PC. The app never looks by itself and never keeps watching. It is the
-  same Windows screen capture that Discord and OBS use to share the screen, and it does not touch the Dota
-  process. Do not want it? Turn the option off under the gear: with it off, the app never looks at the screen and
-  the shortcut no longer exists.
+  compares it with the item pictures to tell what the merchant's shop is offering, reads the prices written next to
+  them, and throws the picture away: it never becomes a file and never leaves your PC. The app never looks by
+  itself and never keeps watching. It is the same Windows screen capture that Discord and OBS use to share the
+  screen, and it does not touch the Dota process. Do not want it? Turn the option off under the gear: with it off,
+  the app never looks at the screen and the shortcut no longer exists.
 - **Auto-fill uses an official Valve feature**, Game State Integration: Dota itself sends your own hero's data
   (things already on your screen), and only if you turn it on. Streaming tools, RGB keyboards and coaching apps
   have used it for years.

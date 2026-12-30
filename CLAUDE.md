@@ -27,7 +27,8 @@ olha a tela, fora as três exceções aprovadas pelo Costa, cada uma presa a um 
   desligado, o atalho só existe com ela ligada e, na primeira abertura, o cartão "Loja" explica a opção e como
   desligar). É a captura de tela do Windows (a tela inteira, nunca
   a janela do jogo), lida na memória e jogada fora: não vira arquivo, não vai para a página (pela ponte passam só
-  nomes de itens) e não sai do PC. Nunca olha sozinho nem em sequência. O minijogo das caixas fica de fora
+  nomes de itens e, desde a 0.17.0, com o Costa aprovando em 30/12/2026, os preços escritos ao lado deles e quais
+  levam o selo de desconto) e não sai do PC. Nunca olha sozinho nem em sequência. O minijogo das caixas fica de fora
   (decisão do Costa). O teste de segurança descreve e trava essa exceção.
 - **Exceção de versão nova** (aprovada pelo Costa em 29/12/2026, versão 0.16.0): `src/main/updater.ts` é o **único
   arquivo que liga para fora e o único que roda um programa**. Com "Procurar versão nova sozinho" ligado (**ligado
@@ -83,9 +84,9 @@ olha a tela, fora as três exceções aprovadas pelo Costa, cada uma presa a um 
 - Ainda na 0.15.0 (pedido do Costa em 29/12/2026): **Olhar a loja**. O jogo não envia o que a loja do mercador
   oferece; com a opção ligada, a foto da tela é comparada com os ícones de `assets/items` (`shop-vision.ts`) e o
   cartão "Loja", no alto de "O que fazer agora", diz comprar, guardar o ouro ou pular (`shop-advice.ts`: a ordem
-  da fila, item inteiro antes de peça, e só manda comprar o que o ouro paga inteiro; preços da tabela). Lê os
-  itens oferecidos, as peças e a oferta por tempo limitado. Ficaram para depois: preço com desconto,
-  aprimoramentos, vidas, a loja de 4 itens (não testada) e "a lembrança X muda o item". Com o painel por cima da
+  da fila, item inteiro antes de peça, e só manda comprar o que o ouro paga inteiro). Lê os
+  itens oferecidos, as peças e a oferta por tempo limitado. Ficaram para depois: aprimoramentos, vidas, a loja de
+  4 itens (não testada) e "a lembrança X muda o item". Com o painel por cima da
   loja, o cartão avisa (o modo completo cobre a loja: use o compacto). A promessa pública foi reescrita nas 4
   línguas (README, página, legendas); **a fala do vídeo ainda diz "never captures your screen" e, desde a
   0.16.0, a fala e as legendas (`.vtt`, linha 97) ainda dizem "never goes online"** até o Costa
@@ -112,6 +113,15 @@ olha a tela, fora as três exceções aprovadas pelo Costa, cada uma presa a um 
   (decisão do Costa): unitários, migração, página, e o app montado arrancado com a janela escondida
   (`docs/desenvolvimento.md`). Ficaram por rodar com o PC livre: `npm run test:e2e` (o bloco novo da versão nova
   foi escrito sem rodar), `tests/real` e as capturas do guia.
+- 0.17.0 (pedido do Costa em 30/12/2026): **"Olhar a loja" com os preços de verdade e os descontos**. O leitor
+  (`shop-vision.ts`) passou a ler os números da loja (o "TOTAL" de cada item, o preço de cada peça e o da oferta) e
+  o selo verde de desconto; `shop-advice.ts` usa esses preços, diz quanto é aprimoramento embutido e quanto é
+  desconto, e **o que é da build e está com desconto de verdade (abaixo da tabela) passa à frente da fila quando o
+  ouro paga** (decisão do Costa). A conta da loja: preço = (tabela + aprimoramento) x (100% + maldição - desconto).
+  Sem leitura, vale a tabela, com "~". Publicada de novo **só com os testes que não abrem janela** mais o cartão
+  conferido com a janela escondida; o bloco novo de ponta a ponta foi escrito sem rodar a suíte. **Próxima versão
+  (0.18.0, já decidida pelo Costa)**: reconhecer o aprimoramento (de qual habilidade é, raridade, maldição) no
+  cartão da peça e na vitrine, e dizer se vale para o herói. Medidas e limites: `docs/desenvolvimento.md`.
 - Aviso de versão nova **pela idade, sem internet** (`src/shared/update.ts`): o app guarda o dia da montagem
   (`scripts/build.mjs`, `CIRCO_BUILT_ON`); a partir de 4 dias, o modo completo mostra uma barra na base com "Ver
   versões" e "Depois" (volta 4 dias depois; o Costa pediu de 3 a 5). Desde a 0.16.0 ela só aparece quando o GitHub
@@ -154,10 +164,12 @@ olha a tela, fora as três exceções aprovadas pelo Costa, cada uma presa a um 
   `exchange`). Mostra só a sugestão (o jogo não envia a árvore do jogador). Os pontos ficam em `state.json`.
 - `src/shared/`: regras puras (`engine.ts`: receitas, fila e itens fixados, "dá para comprar agora"; `game.ts`: leitura do
   pacote do jogo, palpite de ato, próxima habilidade), estado e limites (`state.ts`), dados, tipos e canais.
-- Olhar a loja: `src/shared/shop-vision.ts` (acha os ícones dos itens numa imagem: conta pura, com as medidas da
-  loja numa tela de 1080 de altura e os cortes de semelhança), `src/shared/shop-advice.ts` (o veredito),
-  `data/shop.json` (os itens que só a loja vende, com ícone e nome; gerado) e `src/main/shop-eye.ts` (a foto).
-  Testes: `tests/fixtures/shop-1600x900.png` (recorte da captura do guia, sem nomes de jogadores) e
+- Olhar a loja: `src/shared/shop-vision.ts` (acha os ícones dos itens numa imagem e lê os preços e o selo de
+  desconto: conta pura, com as medidas da loja numa tela de 1080 de altura, os cortes de semelhança e as formas
+  dos algarismos), `src/shared/shop-advice.ts` (o veredito, com o preço real e o desconto), `data/shop.json` (os
+  itens que só a loja vende, com ícone, preço de tabela e nome; gerado) e `src/main/shop-eye.ts` (a foto).
+  Testes: `tests/fixtures/shop-1600x900.png` (recorte da captura do guia, sem nomes de jogadores),
+  `tests/fixtures/shop-1920x1080-*.png` (dois recortes da partida gravada, com aprimoramento, desconto e maldição) e
   `tests/unit/png.ts` (leitor de PNG só dos testes). Medidas e limites: `docs/desenvolvimento.md`.
 - O que cada item faz: `data/item-info.json` (gerado; atributos e descrição de cada item nas 5 línguas do jogo,
   texto da Valve, com os números do modo já no lugar), `itemInfo` em `src/shared/data-i18n.ts` e o balão em

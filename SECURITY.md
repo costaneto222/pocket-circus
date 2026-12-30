@@ -5,15 +5,15 @@ touch game files. It must not go online or run other programs either, with one n
 described under [New versions](#new-versions-the-only-time-it-goes-online-and-the-only-program-it-runs).
 `tests/unit/safety.test.ts` enforces this on every build.
 
-One thing it may do, and only when the player asks: **Look at the shop**. The option comes turned on, but a
-picture is taken only when the player presses `Ctrl+Shift+L` or the **Look at the shop** button, never by itself
-and never in a row. Each press takes one picture of the screen through the ordinary Windows screen capture, the
-one Discord and OBS use, compares it with the item pictures shipped inside the app and throws it away. It does not
-touch the Dota process and does not look for or open the game window: it only asks Windows for the picture of the
-whole screen. The picture must never be saved to a file, leave the PC or reach the app's page: only item names do.
-The player can turn the option off under the gear: with it off, the app must never look at the screen, and the
-shortcut does not exist. The same test pins this down: one single file may take the picture, only on the key or
-the button, and only with the option on.
+One thing it may do, and only when the player asks: **Look at the shop**. The option comes turned on, but a picture
+is taken only when the player presses `Ctrl+Shift+L` or the **Look at the shop** button, never by itself and never
+in a row. Each press takes one picture of the screen through the ordinary Windows screen capture, the one Discord
+and OBS use, compares it with the item pictures shipped inside the app and throws it away. It does not touch the
+Dota process and does not look for or open the game window: it only asks Windows for the picture of the whole
+screen. The picture must never be saved to a file, leave the PC or reach the app's page: only item names, the
+prices written next to them and which of them carry the shop's discount tag do. The player can turn the option off
+under the gear: with it off, the app must never look at the screen, and the shortcut does not exist. The same test
+pins this down: one single file may take the picture, only on the key or the button, and only with the option on.
 
 ## New versions: the only time it goes online, and the only program it runs
 
