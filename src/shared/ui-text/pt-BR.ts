@@ -465,7 +465,8 @@ export const ptBR = {
   /**
    * A versão instalada: embaixo do nome, no alto do painel; na ajuda; no menu do ícone da bandeja e ao parar o
    * mouse nele. "É a mais nova" só aparece com a resposta do GitHub a esta abertura do app. `test`: montagem que
-   * não é a oficial do GitHub.
+   * não é a oficial do GitHub. `test`, `isLatest` e `hasNewer` são curtos em toda língua: "0.17.10 teste · saiu a
+   * 0.18.10" tem de caber nos 164 px que sobram na barra do modo compacto (em 12 px, uns 30 caracteres).
    */
   ver: {
     short: (version: string) => `Versão ${version}`,

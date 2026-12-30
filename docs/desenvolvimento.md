@@ -311,6 +311,15 @@ número bata com o do GitHub.
   (`npm start`, `npm run dist` neste PC, os testes) aparece como "de teste" em todos esses lugares, para dois
   instaladores com o mesmo número nunca mais se confundirem. É um rótulo honesto, não uma prova: a prova de
   origem continua sendo a assinatura de `update.json` e a atestação do GitHub.
+- **Cabe no modo compacto** (medido em 30/12/2026, com a janela escondida): sobram 164 px para a linha, ao lado
+  dos três botões. Com números longos ("0.17.10" e "0.18.10"), a montagem oficial ocupa de 120 a 139 px nas 4
+  línguas; a de teste, de 126 a 164 px (a pior é a do espanhol, "0.17.10 test · es la más nueva", no limite). Por
+  isso a marca de teste da linha é curta ("teste", "test", "test", "тест"): em inglês "test build" e em espanhol
+  "prueba" cortavam o fim da frase. No menu da bandeja e na ajuda a marca fica por extenso.
+- **Conferido na tela, com a janela escondida** (`.cache/eye-ver.mjs`, fora do repositório): os três estados (sem
+  resposta, saiu versão, é a mais nova), nos dois modos, com opacidade baixa e nas 4 línguas, mais a ajuda, a linha
+  do menu da bandeja e a dica do ícone. O trecho novo do teste de ponta a ponta confere as mesmas coisas em pt-BR e
+  **ainda não rodou** (a suíte abre janelas).
 
 ## Página do projeto e doações
 

@@ -378,7 +378,7 @@ export const en: UiText = {
   ver: {
     short: (version: string) => `Version ${version}`,
     shortTest: (version: string) => `Version ${version}, test build`,
-    test: 'test build',
+    test: 'test',
     isLatest: 'the latest',
     hasNewer: (latest: string) => `${latest} is out`,
     latest: (version: string, date: string) =>
