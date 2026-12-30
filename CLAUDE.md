@@ -10,18 +10,18 @@ em `https://costaneto222.github.io/pocket-circus/`. Uso e instalação: `README.
 
 ## Regra número 1: nada de ban
 O app é **só uma janela por cima**. Ele não lê memória, não injeta código, não abre nem inspeciona o processo
-do Dota e não toca em arquivo do jogo. Não se conecta a nada, não usa módulo nativo nem roda outro programa. Não
-olha a tela, com uma única exceção, que só acontece a pedido do jogador (abaixo).
+do Dota e não toca em arquivo do jogo. Não usa módulo nativo. Não se conecta a nada, não roda outro programa e não
+olha a tela, fora as três exceções aprovadas pelo Costa, cada uma presa a um arquivo só (abaixo).
 
 - `tests/unit/safety.test.ts` trava isso (lista fechada de imports e de APIs do Electron). **Não afrouxe esse
   teste sem o Costa aprovar.**
 - Zero dependência de execução (`dependencies` fica vazio). Tudo é `devDependencies` com versão exata.
-- **Única exceção de rede** (aprovada pelo Costa em 16/12/2026): `src/main/gsi.ts` **escuta** em `127.0.0.1` o
+- **Exceção de escuta** (aprovada pelo Costa em 16/12/2026): `src/main/gsi.ts` **escuta** em `127.0.0.1` o
   que o próprio Dota envia pelo Game State Integration (recurso oficial da Valve). Só escuta no PC onde a
   integração está instalada (o app lê `gsi.json`, nunca cria; quem cria é o instalador, se o jogador aceitar) e com "Preencher sozinho" (ligado por padrão) ou
-  "Gravar o que o jogo envia" (desligado por padrão) ligado. Nunca liga para fora. O texto do chat nunca é
-  guardado. O teste de segurança descreve e trava essa exceção.
-- **Única exceção de tela** (aprovada pelo Costa em 29/12/2026): `src/main/shop-eye.ts` tira **uma foto da tela**
+  "Gravar o que o jogo envia" (desligado por padrão) ligado. Esse arquivo nunca liga para fora. O texto do chat
+  nunca é guardado. O teste de segurança descreve e trava essa exceção.
+- **Exceção de tela** (aprovada pelo Costa em 29/12/2026): `src/main/shop-eye.ts` tira **uma foto da tela**
   quando o jogador aperta `Ctrl+Shift+L` ou o botão "Olhar a loja", e só com a opção "Olhar a loja" ligada
   (**ligada por padrão**, decisão do Costa em 29/12/2026, depois de aprovar a exceção; quem desligar continua
   desligado, o atalho só existe com ela ligada e, na primeira abertura, o cartão "Loja" explica a opção e como
@@ -29,6 +29,22 @@ olha a tela, com uma única exceção, que só acontece a pedido do jogador (aba
   a janela do jogo), lida na memória e jogada fora: não vira arquivo, não vai para a página (pela ponte passam só
   nomes de itens) e não sai do PC. Nunca olha sozinho nem em sequência. O minijogo das caixas fica de fora
   (decisão do Costa). O teste de segurança descreve e trava essa exceção.
+- **Exceção de versão nova** (aprovada pelo Costa em 29/12/2026, versão 0.16.0): `src/main/updater.ts` é o **único
+  arquivo que liga para fora e o único que roda um programa**. Com "Procurar versão nova sozinho" ligado (**ligado
+  por padrão**, decisão do Costa; desliga no menu do ícone da bandeja, e quem desligar continua desligado), o app
+  faz um pedido à página `releases/latest` do repositório, 12 s depois de abrir e uma vez por dia, e lê só o
+  número da versão. Na primeira abertura espera 2 minutos, e o cartão "Versão nova" explica antes do primeiro
+  pedido. Só fala com `github.com/costaneto222/pocket-circus` e com `*.githubusercontent.com` (de onde o GitHub
+  entrega os arquivos), por https, com pedidos sem corpo que levam só o nome fixo "Pocket-Circus". **Baixar e
+  instalar só acontece quando o jogador aperta "Atualizar agora"** (cartão do painel ou menu da bandeja): baixa
+  `update.json` (ficha assinada) e o instalador, confere a assinatura ed25519 (chave pública em
+  `src/shared/update-key.ts`), a versão (tem de ser mais nova: instalador antigo assinado não passa), o nome, o
+  tamanho e o SHA-256, e roda só esse instalador (`--updated /S --force-run`: em silêncio, mantém a integração,
+  reabre o app). Cada pedido é anotado **antes de sair** em `update-log.txt`, na pasta de dados (sem conseguir
+  anotar, o pedido não sai); "Abrir o registro de conexões" na bandeja abre o arquivo. A página continua sem rede.
+  O teste de segurança descreve e trava tudo isso. **A chave privada da assinatura só existe como segredo do
+  repositório no GitHub (`UPDATE_SIGNING_KEY`): nunca a copie, imprima ou guarde em arquivo.** Trocar de chave:
+  `docs/desenvolvimento.md`. Quem está na 0.15.0 ou anterior instala a 0.16.0 à mão, uma última vez.
 - Estado (0.13.0): **preenchimento automático pronto** (herói, ouro, itens, ato por palpite, partida nova,
   próxima habilidade, fila da build e "dá para comprar agora"), **os 31 heróis do modo** com build, dicas e
   parceiros (pesquisa de 16/12/2026), o app **em 4 línguas** (pt-BR, en, es, ru; segue o Windows ou o menu
@@ -71,7 +87,8 @@ olha a tela, com uma única exceção, que só acontece a pedido do jogador (aba
   itens oferecidos, as peças e a oferta por tempo limitado. Ficaram para depois: preço com desconto,
   aprimoramentos, vidas, a loja de 4 itens (não testada) e "a lembrança X muda o item". Com o painel por cima da
   loja, o cartão avisa (o modo completo cobre a loja: use o compacto). A promessa pública foi reescrita nas 4
-  línguas (README, página, legendas); **a fala do vídeo ainda diz "never captures your screen"** até o Costa
+  línguas (README, página, legendas); **a fala do vídeo ainda diz "never captures your screen" e, desde a
+  0.16.0, a fala e as legendas (`.vtt`, linha 97) ainda dizem "never goes online"** até o Costa
   regravar. O menu da engrenagem tem de caber no modo compacto em pt-BR (o teste de ponta a ponta confere): por
   isso a linha da opção é curta, e "Ajuda e atalhos" e "Sair do app" ficam lado a lado.
 - Ainda na 0.15.0 (pedidos do Costa em 29/12/2026): **modo compacto mais enxuto**, **o que cada item faz** e
@@ -86,14 +103,26 @@ olha a tela, com uma única exceção, que só acontece a pedido do jogador (aba
   **Ficou para uma entrega separada** (o Costa escolheu): ordem de habilidades **por lembrança inicial**, que
   pede pesquisa nova dos 31 heróis; hoje a ordem é a da build escolhida, e com o jogo ligado o nível real de cada
   habilidade já entra na conta.
-- Aviso de versão nova **sem internet** (`src/shared/update.ts`): o app guarda o dia da montagem
+- 0.16.0 (pedido do Costa em 29/12/2026): **aviso de versão nova no ícone da bandeja e "Atualizar agora"**. Com
+  versão nova, o ícone ganha um ponto dourado (`assets/tray-update.png`), o alto do menu da bandeja mostra "Versão X
+  disponível" e "Atualizar agora", e o cartão "Versão nova" (`#upd`, `renderUpd` em `app.ts`, nos dois modos, no
+  alto de "O que fazer agora") oferece atualizar e mostra o andamento; o "×" é o "Depois" (4 dias; o ponto fica).
+  O interruptor "Procurar versão nova sozinho" e "Abrir o registro de conexões" ficam **no menu da bandeja** (na
+  engrenagem não cabe mais uma linha no modo compacto). **Publicada só com os testes que não abrem janela**
+  (decisão do Costa): unitários, migração, página, e o app montado arrancado com a janela escondida
+  (`docs/desenvolvimento.md`). Ficaram por rodar com o PC livre: `npm run test:e2e` (o bloco novo da versão nova
+  foi escrito sem rodar), `tests/real` e as capturas do guia.
+- Aviso de versão nova **pela idade, sem internet** (`src/shared/update.ts`): o app guarda o dia da montagem
   (`scripts/build.mjs`, `CIRCO_BUILT_ON`); a partir de 4 dias, o modo completo mostra uma barra na base com "Ver
-  versões" e "Depois" (volta 4 dias depois; o Costa pediu de 3 a 5). "Procurar versão nova" fica na bandeja (na
-  engrenagem não cabe: o menu passaria da altura do modo compacto). Testes fingem o dia com `CIRCO_TEST_TODAY` (só com `CIRCO_TEST=1`).
+  versões" e "Depois" (volta 4 dias depois; o Costa pediu de 3 a 5). Desde a 0.16.0 ela só aparece quando o GitHub
+  não respondeu nos últimos 4 dias (opção desligada ou PC sem internet). "Procurar versão nova" (abre a página
+  no navegador) fica na bandeja. Testes fingem o dia com `CIRCO_TEST_TODAY` (só com `CIRCO_TEST=1`); nos testes
+  o atualizador não existe (eles não falam com a internet): `__circoTest.update(versão, passo, %)` finge a
+  resposta do GitHub e `CIRCO_TEST_UPDATE=1` mostra o cartão da primeira abertura.
 - Links que o app abre no navegador: as fontes dos dados (`meta.json`), a página de doações (`DONATE_URL` em
   `src/main/main.ts`, 4 endereços fixos), a página de versões (`RELEASES_URL`, mesmo arquivo) e o Guia em
   Partida do midwaymadness.org (`ADVISOR_URL`, um endereço fixo por língua, sem nada variável). O teste de segurança
-  trava os quatro.
+  trava os quatro. O único arquivo que o app manda o Windows abrir é o registro de conexões (`update-log.txt`).
 - O instalador (`build/installer.nsh`) acha o Dota pelo Steam e **pergunta** se instala a integração (mostra o
   caminho exato). Atualização mantém a integração sem perguntar; desinstalar remove o `.cfg` e o `gsi.json`.
   Teste sem tocar no Steam de verdade: `CIRCO_TEST_STEAM`, `CIRCO_TEST_INTEGRATION=yes|no` e `CIRCO_USER_DATA`.
@@ -141,8 +170,12 @@ olha a tela, com uma única exceção, que só acontece a pedido do jogador (aba
   `npm run i18n -- check | export | import` (passo a passo na skill `dota-patch-update`, `translate.md`).
 - `src/main/`: janela, atalhos, bandeja, foco, gravação à prova de queda (`json-store.ts`), enquadramento na
   tela (`settings.ts`), o receptor (`gsi.ts`, sem Electron: lê `gsi.json`, entrega o pacote limpo e, se a
-  gravação estiver ligada, grava em `sonda/`), os trajetos por partida (`routes.ts`, em `trajetos/`) e a foto
-  da tela a pedido (`shop-eye.ts`, o único arquivo que usa o capturador).
+  gravação estiver ligada, grava em `sonda/`), os trajetos por partida (`routes.ts`, em `trajetos/`), a foto
+  da tela a pedido (`shop-eye.ts`, o único arquivo que usa o capturador) e a versão nova pelo app (`updater.ts`,
+  sem Electron: o único arquivo com rede para fora e o único que roda programa; as contas de versão e a leitura
+  da ficha ficam em `src/shared/update.ts`, a chave pública em `src/shared/update-key.ts`).
+- `scripts/update-manifest.mjs` + `scripts/lib/update-manifest.mjs`: assinam (`sign`, só na montagem pelo GitHub,
+  com o segredo `UPDATE_SIGNING_KEY`) e conferem (`verify`, qualquer pessoa) a ficha `update.json` de uma versão.
 - `scripts/gsi-config.mjs`: instala, confere ou remove a integração com o Dota (fora do app, por comando).
 - `scripts/mode-data.mjs` + `scripts/mode/extract.mjs`: leem os arquivos do modo instalados com o Dota, só
   leitura (`npm run mode -- check | write | dump | acts`). A árvore sai de um arquivo binário do jogo
@@ -185,7 +218,8 @@ olha a tela, com uma única exceção, que só acontece a pedido do jogador (aba
   `window`, `blackbox`, `hideshow`). Toma o mouse por alguns minutos e assume tela 1920x1080.
 - `npm run dist`: gera `release/Pocket-Circus-Setup-<versão>.exe`. Versão pública: suba a versão no
   `package.json`, escreva `docs/release-notes/<versão>.md` e empurre a tag `v<versão>`; o
-  `.github/workflows/release.yml` monta, gera `SHA256SUMS.txt`, a atestação de origem e publica o release.
+  `.github/workflows/release.yml` monta, gera `SHA256SUMS.txt`, a ficha assinada `update.json` (sem ela o
+  "Atualizar agora" dos usuários recusa a versão), a atestação de origem e publica o release.
 - `npm run gsi -- status`: mostra se a integração com o Dota está instalada e quantas sessões foram gravadas.
 - `npm run survey`: refaz `data/survey.json` com os últimos 7 dias inteiros de partidas públicas (OpenDota, sem
   chave; leva uns 2 minutos). Só roda à mão; depois, `npm test` e olhar a aba Composição.

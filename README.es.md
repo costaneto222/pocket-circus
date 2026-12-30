@@ -15,11 +15,12 @@ composición del equipo y una guía rápida de los jefes. Incluye los 31 héroes
 
 Hecho para quienes solo pueden jugar una o dos partidas por semana y aun así quieren aprender rápido y divertirse.
 
-> Es solo una ventana: **nunca lee la memoria del juego, nunca cambia archivos del juego y nunca se conecta a
-> internet.** Solo mira la pantalla cuando presionas la tecla o el botón de **Mirar la tienda**: esa opción viene
-> activada, y puedes desactivarla en el engranaje. Hecho por fans, no está afiliado a Valve. La app habla español,
-> inglés, portugués de Brasil y ruso (sigue el idioma de Windows; cámbialo en el menú del engranaje), con los
-> nombres de objetos, habilidades y Recuerdos como los escribe el juego.
+> Es solo una ventana: **nunca lee la memoria del juego y nunca cambia archivos del juego.** Solo se conecta a
+> internet para preguntarle al GitHub del proyecto si salió una versión nueva, y para descargarla cuando haces clic
+> en **Actualizar ahora**: puedes desactivarlo. Solo mira la pantalla cuando presionas la tecla o el botón de
+> **Mirar la tienda**: esa opción viene activada, y puedes desactivarla en el engranaje. Hecho por fans, no está
+> afiliado a Valve. La app habla español, inglés, portugués de Brasil y ruso (sigue el idioma de Windows; cámbialo
+> en el menú del engranaje), con los nombres de objetos, habilidades y Recuerdos como los escribe el juego.
 
 ## Apoya el proyecto
 
@@ -61,7 +62,8 @@ encima.
 | `Ctrl+Shift+L` | **Mirar la tienda**: una foto de la pantalla para leer la tienda del mercader. La opción viene activada; si la desactivas, el atajo deja de existir ([cómo usarlo](#mirar-la-tienda-opcional)) |
 
 El ícono de la carpa en la bandeja del sistema de Windows (junto al reloj, a veces dentro de la flecha `^`) también
-muestra, oculta, cambia de modo y cierra la app.
+muestra, oculta, cambia de modo y cierra la app. Un punto dorado en él avisa que salió una versión nueva
+([Versiones nuevas](#versiones-nuevas)).
 
 ## Cómo usarlo
 
@@ -103,7 +105,7 @@ muestra, oculta, cambia de modo y cierra la app.
   del propio juego**, en el idioma de la app. Cuando el juego no tiene el texto de un objeto en ese idioma, aparece
   en inglés. En los objetos de la build, el recuadro también dice por qué el objeto está en la build. Funciona en
   los dos modos y ayuda a decidir qué fijar y qué comprar. Los textos vienen de los archivos del juego y van dentro
-  del instalador: la app sigue sin conectarse a internet y sin leer nada del juego mientras funciona.
+  del instalador: la app no los busca en internet y no lee nada del juego mientras funciona.
 - **Fijar un objeto** arriba de la lista cuando quieres hacerlo antes; los fijados siguen el orden en que los
   fijaste. La búsqueda encuentra cualquier objeto que la app conoce, aunque no esté en tu build, y también lo fija.
   El objeto fijado sale solo de arriba de la lista cuando está listo.
@@ -214,14 +216,21 @@ Pocket Circus está hecho para mantenerse lejos de todo lo que Valve castiga:
   teclados RGB y las apps de coaching lo usan desde hace años.
 - **Los consejos son una guía**, del mismo tipo que la propia Valve muestra en el juego. Nada está automatizado.
 - **La Calle de la Locura es un modo cooperativo contra la computadora.** Nadie obtiene ventaja sobre otro jugador.
-- **Nunca se conecta a internet.** La única actividad de red es escuchar, en `127.0.0.1` (una dirección que solo
-  existe dentro de tu PC), lo que Dota envía, y solo acepta paquetes que llevan la clave de la integración.
+- **Solo se conecta a internet para una cosa: las versiones nuevas.** Al abrir y una vez al día, le pregunta a la
+  página del propio proyecto en GitHub si salió una versión nueva, y solo descarga el instalador cuando haces clic
+  en **Actualizar ahora**. El pedido lleva solo el nombre de la app: nada sobre ti, tu PC, el juego o la partida.
+  Solo habla con el GitHub del proyecto, y puedes desactivarlo ([detalles](#versiones-nuevas)). La única otra
+  actividad de red es escuchar, en `127.0.0.1` (una dirección que solo existe dentro de tu PC), lo que Dota
+  envía, y solo acepta paquetes que llevan la clave de la integración.
 
 Valve no certifica herramientas de terceros, así que nadie más que Valve puede prometer riesgo cero. Lo que sí
 podemos prometer es transparencia: el código es público y una prueba automática
 ([`tests/unit/safety.test.ts`](tests/unit/safety.test.ts)) impide que entre en él cualquier cosa que Valve castigue.
 La misma prueba deja fija la foto de la pantalla: un solo archivo del código puede tomarla, solo con la tecla o el
-botón, solo con la opción activada, y la foto nunca va al disco.
+botón, solo con la opción activada, y la foto nunca va al disco. También deja fija la búsqueda de versión nueva:
+un solo archivo del código ([`src/main/updater.ts`](src/main/updater.ts)) puede conectarse a internet o ejecutar
+un programa, solo en direcciones fijas del GitHub del proyecto, sin enviar nada, y el único programa que puede
+ejecutar es el instalador que acaba de comprobar.
 
 ## Cómo comprobar que es seguro
 
@@ -233,12 +242,18 @@ botón, solo con la opción activada, y la foto nunca va al disco.
 3. **Comprueba la atestación de compilación** con GitHub CLI:
    `gh attestation verify Pocket-Circus-Setup-X.Y.Z.exe --repo costaneto222/pocket-circus`. Demuestra que el archivo
    lo compiló el flujo de trabajo de este repositorio, a partir de un commit específico.
-4. **Analízalo en [VirusTotal](https://www.virustotal.com)**: sube el archivo o busca su SHA-256.
-5. **Lee el código**: es pequeño y no tiene ninguna dependencia de ejecución.
-6. **Míralo con tus propios ojos**: mientras está abierto,
+4. **Comprueba la firma de la actualización**: cada versión trae también `update.json`, una ficha pequeña firmada
+   con la clave del proyecto. Es lo que **Actualizar ahora** comprueba antes de instalar. Con los dos archivos de
+   la página de versiones y una copia del código:
+   `node scripts/update-manifest.mjs verify Pocket-Circus-Setup-X.Y.Z.exe update.json`.
+5. **Analízalo en [VirusTotal](https://www.virustotal.com)**: sube el archivo o busca su SHA-256.
+6. **Lee el código**: es pequeño y no tiene ninguna dependencia de ejecución.
+7. **Míralo con tus propios ojos**: mientras está abierto,
    `Get-NetTCPConnection -OwningProcess (Get-Process 'Pocket Circus').Id` muestra como máximo una escucha en
-   `127.0.0.1` y ninguna conexión con el exterior.
-7. **Compílalo tú mismo** (ver más abajo).
+   `127.0.0.1` y, aparte de una conexión corta con GitHub cuando busca una versión nueva, ninguna conexión con el
+   exterior. Cada pedido a GitHub queda anotado además en un registro: ícono de la bandeja, **Abrir el registro
+   de conexiones**.
+8. **Compílalo tú mismo** (ver más abajo).
 
 Para reportar un problema de seguridad en privado, consulta [SECURITY.md](SECURITY.md).
 
@@ -246,9 +261,12 @@ Para reportar un problema de seguridad en privado, consulta [SECURITY.md](SECURI
 
 `%APPDATA%\Pocket Circus` (pégalo en la barra de direcciones del Explorador de archivos): la partida de cada héroe,
 la posición y las opciones de la ventana, el puerto y la clave de la integración (`gsi.json`), el recorrido de tu
-héroe en las últimas 10 partidas (sin nombre ni identificadores) y, si activas la grabación, lo que envió el juego.
-Tu nombre, tus identificadores de Steam y el texto del chat nunca llegan al disco. La foto de **Mirar la tienda**
-nunca se guarda. Nada sale de tu PC. Desinstalar no borra esta carpeta.
+héroe en las últimas 10 partidas (sin nombre ni identificadores), el registro de conexiones (`update-log.txt`: cada
+pedido que la app le hizo a GitHub), el instalador descargado por **Actualizar ahora** (carpeta `update`) y, si
+activas la grabación, lo que envió el juego. Tu nombre, tus identificadores de Steam y el texto del chat nunca
+llegan al disco. La foto de **Mirar la tienda** nunca se guarda. Nada de esto se envía a ningún lado: los únicos
+pedidos que hace la app van al GitHub del proyecto, sobre una versión nueva, y no llevan nada sobre ti, el juego o
+la partida ([Versiones nuevas](#versiones-nuevas)). Desinstalar no borra esta carpeta.
 
 ## Solución de problemas
 
@@ -264,12 +282,40 @@ nunca se guarda. Nada sale de tu PC. Desinstalar no borra esta carpeta.
 
 ## Versiones nuevas
 
-Sale una versión nueva cuando cambian el modo o las builds. La app no se conecta a internet para saberlo: unos días
-después de tu versión, el modo completo muestra una línea abajo con **Ver versiones** (abre la página de versiones
-en el navegador) y **Después** (vuelve 4 días después). También puedes mirar cuando quieras: icono de la bandeja, **Buscar
-versión nueva**. Ejecuta el instalador nuevo encima del anterior: tus runs y el llenado
-automático se mantienen. Con una cuenta de GitHub, **Watch**, **Custom**, **Releases** en la página del
-repositorio te envía un correo con cada versión.
+Sale una versión nueva cuando cambian el modo o las builds. Desde la versión 0.16.0, la app avisa cuando sale una
+y la instala **cuando haces clic**. Nunca descarga ni instala sola.
+
+- **La búsqueda (viene activada).** Unos 12 segundos después de abrir, y una vez al día mientras sigue abierta, la
+  app hace un pedido a la página del proyecto en GitHub
+  (`https://github.com/costaneto222/pocket-circus/releases/latest`) y lee solo el número de versión en la
+  respuesta. El pedido no tiene contenido y lleva solo el nombre fijo de la app ("Pocket-Circus"): nada sobre ti,
+  tu PC, el juego o la partida. GitHub ve lo que ve cualquier sitio web cuando lo visitas: tu dirección IP y la
+  hora. La primera vez que abres una versión que tiene esto, la app espera 2 minutos antes del primer pedido, y
+  una tarjeta **Versión nueva** en el panel explica la opción y cómo desactivarla.
+- **Cuando sale una versión nueva**, aparece un punto dorado en el ícono de la bandeja, la parte de arriba de su
+  menú muestra **Versión X disponible** y **Actualizar ahora**, y el panel muestra una tarjeta **Versión nueva**
+  con el mismo botón.
+- **Actualizar ahora.** La app descarga dos archivos de la página de versiones del proyecto en GitHub (GitHub
+  entrega los archivos desde `*.githubusercontent.com`): `update.json`, una ficha pequeña firmada con la clave del
+  proyecto, y el instalador. Comprueba la firma con la clave que va dentro de la app, que la versión sea más
+  nueva que la tuya (un instalador viejo, aunque esté firmado, se rechaza) y el nombre, el tamaño y el SHA-256
+  del instalador. Solo si todo coincide ejecuta ese instalador: la app se cierra y vuelve sola en menos de un
+  minuto, y tus partidas y el autocompletado se mantienen. Ese instalador comprobado es el único programa que la
+  app puede ejecutar.
+- **El registro de conexiones.** Cada pedido queda anotado en `update-log.txt`, en la
+  [carpeta de tus datos](#tus-datos): día, hora, dirección y respuesta. Para leerlo: ícono de la bandeja,
+  **Abrir el registro de conexiones**. Si no se puede anotar, el pedido no se hace.
+- **Para desactivarla.** Haz clic derecho en el ícono de la bandeja y desmarca **Buscar versión nueva
+  automáticamente**. Desactivada, la app nunca se conecta a internet, y el recordatorio de antes sigue: unos días
+  después de tu versión, el modo completo muestra una línea abajo con **Ver versiones** (abre la página de
+  versiones en el navegador) y **Después** (vuelve 4 días después).
+
+**¿Tienes la 0.15.0 o una anterior?** Esas versiones no se actualizan solas: instala la 0.16.0 o una más nueva a
+mano, una última vez. Descárgala de la
+[página de versiones](https://github.com/costaneto222/pocket-circus/releases/latest) y ejecútala encima de la
+anterior: tus partidas y el autocompletado se mantienen. Actualizar a mano sigue funcionando en cualquier versión
+(ícono de la bandeja, **Buscar versión nueva** abre esa página). Con una cuenta de GitHub, **Watch**, **Custom**,
+**Releases** en la página del repositorio te envía un correo con cada versión.
 
 ## Desinstalar
 

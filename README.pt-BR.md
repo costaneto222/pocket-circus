@@ -15,11 +15,12 @@ para os 31 heróis do modo.
 
 Feito para quem só tem tempo para uma ou duas partidas por semana e quer aprender rápido e se divertir.
 
-> É só uma janela: **não lê a memória do jogo, não altera arquivos do jogo e não usa a internet.** Só olha a tela
-> quando você aperta a tecla ou o botão do **Olhar a loja**: essa opção vem ligada, e dá para desligar na
-> engrenagem. Ferramenta feita por fã, sem vínculo com a Valve. O app fala português, inglês, espanhol e russo
-> (segue a língua do Windows; troque no menu da engrenagem), com os nomes de itens, habilidades e lembranças como
-> o jogo escreve.
+> É só uma janela: **não lê a memória do jogo e não altera arquivos do jogo.** Só vai à internet para perguntar ao
+> GitHub do projeto se saiu versão nova, e para baixar a versão quando você clica em **Atualizar agora**: dá para
+> desligar. Só olha a tela quando você aperta a tecla ou o botão do **Olhar a loja**: essa opção vem ligada, e dá
+> para desligar na engrenagem. Ferramenta feita por fã, sem vínculo com a Valve. O app fala português, inglês,
+> espanhol e russo (segue a língua do Windows; troque no menu da engrenagem), com os nomes de itens, habilidades e
+> lembranças como o jogo escreve.
 
 ## Apoie o projeto
 
@@ -60,7 +61,8 @@ escolha **Janela sem borda**. Em tela cheia exclusiva o jogo toma a tela inteira
 | `Ctrl+Shift+L` | **Olhar a loja**: uma foto da tela para ler a loja do mercador. A opção vem ligada; se você desligar, o atalho deixa de existir ([como usar](#olhar-a-loja-opcional)) |
 
 O ícone da tenda na bandeja do Windows (perto do relógio; às vezes dentro da setinha `^`) também mostra,
-esconde, troca o modo e fecha o app.
+esconde, troca o modo e fecha o app. Um ponto dourado nele avisa que saiu versão nova
+([Versões novas](#versões-novas)).
 
 ## Como usar
 
@@ -101,7 +103,8 @@ no topo**: não somem quando você rola o painel.
   (+Força, +dano…) e as ativas e passivas do item, **com as palavras do próprio jogo**, na língua do app. Quando o
   jogo não tem o texto de um item nessa língua, ele aparece em inglês. Nos itens da build, o balão também diz por
   que o item está na build. Vale nos dois modos e ajuda a decidir o que fixar e o que comprar. Os textos vêm dos
-  arquivos do jogo e vão dentro do instalador: o app continua sem internet e sem ler nada do jogo enquanto roda.
+  arquivos do jogo e vão dentro do instalador: o app não busca esses textos na internet e não lê nada do jogo
+  enquanto roda.
 - **Fixar um item** no topo da lista quando você quer fazer ele antes; os fixados seguem a ordem em que você
   fixou. A busca acha qualquer item que o app conhece, mesmo fora da build, e fixa também. O item fixado sai do
   topo sozinho quando fica pronto.
@@ -208,14 +211,20 @@ O Pocket Circus foi feito para ficar longe de tudo o que a Valve pune:
   teclados com luz RGB e apps de treino usam isso há anos.
 - **As dicas são um guia**, do mesmo tipo que a própria Valve mostra no jogo. Nada é automático.
 - **O Circo da Loucura é cooperativo contra o computador.** Ninguém ganha vantagem sobre outro jogador.
-- **Nunca usa a internet.** A única atividade de rede é escutar em `127.0.0.1` (só existe dentro do seu PC) o que
-  o Dota envia, e só aceita pacotes com a chave da integração.
+- **Só vai à internet para uma coisa: versão nova.** Ao abrir e uma vez por dia, ele pergunta à página do próprio
+  projeto no GitHub se saiu versão nova, e só baixa o instalador quando você clica em **Atualizar agora**. O
+  pedido leva só o nome do app: nada sobre você, o seu PC, o jogo ou a partida. Ele só fala com o GitHub do
+  projeto, e dá para desligar ([detalhes](#versões-novas)). A única outra atividade de rede é escutar em
+  `127.0.0.1` (só existe dentro do seu PC) o que o Dota envia, e só aceita pacotes com a chave da integração.
 
 A Valve não certifica ferramentas de terceiros, então ninguém além dela pode prometer risco zero. O que dá para
 prometer é transparência: o código é público e um teste automático
 ([`tests/unit/safety.test.ts`](tests/unit/safety.test.ts)) impede que qualquer coisa que a Valve pune entre nele.
 O mesmo teste trava a foto da tela: um único arquivo do código pode tirar a foto, só na tecla ou no botão, só com
-a opção ligada, e a foto nunca vai para o disco.
+a opção ligada, e a foto nunca vai para o disco. Ele trava também a procura de versão nova: um único arquivo do
+código ([`src/main/updater.ts`](src/main/updater.ts)) pode ir à internet ou rodar um programa, só em endereços
+fixos do GitHub do projeto, sem enviar nada, e o único programa que ele pode rodar é o instalador que acabou de
+conferir.
 
 ## Como conferir que é seguro
 
@@ -226,19 +235,27 @@ a opção ligada, e a foto nunca vai para o disco.
 3. **Confira o atestado de origem** com o GitHub CLI:
    `gh attestation verify Pocket-Circus-Setup-X.Y.Z.exe --repo costaneto222/pocket-circus`. Ele prova que o arquivo
    saiu do processo deste repositório, a partir de um commit específico.
-4. **Passe no [VirusTotal](https://www.virustotal.com)**: envie o arquivo ou procure o SHA-256.
-5. **Leia o código**: é pequeno e não tem nenhuma dependência de execução.
-6. **Veja com os próprios olhos**: com ele aberto,
+4. **Confira a assinatura da atualização**: cada versão traz também o `update.json`, uma ficha pequena assinada
+   com a chave do projeto. É ela que o **Atualizar agora** confere antes de instalar. Com os dois arquivos da
+   página de versões e uma cópia do código:
+   `node scripts/update-manifest.mjs verify Pocket-Circus-Setup-X.Y.Z.exe update.json`.
+5. **Passe no [VirusTotal](https://www.virustotal.com)**: envie o arquivo ou procure o SHA-256.
+6. **Leia o código**: é pequeno e não tem nenhuma dependência de execução.
+7. **Veja com os próprios olhos**: com ele aberto,
    `Get-NetTCPConnection -OwningProcess (Get-Process 'Pocket Circus').Id` mostra no máximo uma escuta em
-   `127.0.0.1` e nenhuma conexão para fora.
-7. **Monte você mesmo** (veja abaixo).
+   `127.0.0.1` e, fora uma conexão curta com o GitHub quando ele procura versão nova, nenhuma conexão para fora.
+   Cada pedido ao GitHub também fica anotado num registro: ícone da bandeja, **Abrir o registro de conexões**.
+8. **Monte você mesmo** (veja abaixo).
 
 ## Onde ficam seus dados
 
 `%APPDATA%\Pocket Circus` (cole na barra de endereço do Explorador de Arquivos): a run de cada herói, posição e
 opções da janela, a porta e a chave da integração (`gsi.json`), o caminho do herói nas últimas 10 partidas (sem
-nome nem identificadores) e, se você ligar a gravação, o que o jogo enviou. Seu nome, seus identificadores da
-Steam e o texto do chat nunca vão para o disco. A foto do **Olhar a loja** nunca é guardada. Nada sai do seu PC.
+nome nem identificadores), o registro de conexões (`update-log.txt`: cada pedido que o app fez ao GitHub), o
+instalador baixado pelo **Atualizar agora** (pasta `update`) e, se você ligar a gravação, o que o jogo enviou. Seu
+nome, seus identificadores da Steam e o texto do chat nunca vão para o disco. A foto do **Olhar a loja** nunca é
+guardada. Nada disso é enviado para lugar nenhum: os únicos pedidos que o app faz vão para o GitHub do projeto,
+sobre versão nova, e não levam nada sobre você, o jogo ou a partida ([Versões novas](#versões-novas)).
 Desinstalar o app não apaga essa pasta.
 
 ## Se algo der errado
@@ -255,10 +272,36 @@ Desinstalar o app não apaga essa pasta.
 
 ## Versões novas
 
-Sai versão nova quando o modo ou as builds mudam. O app não vai à internet para saber: alguns dias depois da sua
-versão, o modo completo mostra uma linha embaixo com **Ver versões** (abre a página de versões no navegador) e
-**Depois** (volta 4 dias depois). Dá para conferir a qualquer hora: ícone da bandeja, **Procurar versão nova**. Rode o instalador novo por cima do antigo: suas runs e o preenchimento automático continuam.
-Com uma conta no GitHub, **Watch**, **Custom**, **Releases** na página do repositório manda um e-mail a cada versão.
+Sai versão nova quando o modo ou as builds mudam. A partir da versão 0.16.0, o app avisa quando sai uma e instala
+**quando você clica**. Ele nunca baixa nem instala sozinho.
+
+- **A procura (vem ligada).** Uns 12 segundos depois de abrir, e uma vez por dia enquanto fica aberto, o app faz
+  um pedido à página do projeto no GitHub (`https://github.com/costaneto222/pocket-circus/releases/latest`) e lê
+  só o número da versão na resposta. O pedido não tem conteúdo e leva só o nome fixo do app ("Pocket-Circus"):
+  nada sobre você, o seu PC, o jogo ou a partida. O GitHub vê o que qualquer site vê quando você entra nele: o
+  seu endereço IP e a hora. Na primeira vez que você abre uma versão que tem isso, o app espera 2 minutos antes
+  do primeiro pedido, e um cartão **Versão nova** no painel explica a opção e como desligar.
+- **Quando sai versão nova**, aparece um ponto dourado no ícone da bandeja, o alto do menu dele mostra **Versão X
+  disponível** e **Atualizar agora**, e o painel mostra um cartão **Versão nova** com o mesmo botão.
+- **Atualizar agora.** O app baixa dois arquivos da página de versões do projeto no GitHub (o GitHub entrega os
+  arquivos por `*.githubusercontent.com`): o `update.json`, uma ficha pequena assinada com a chave do projeto, e
+  o instalador. Ele confere a assinatura com a chave que vai dentro do app, se a versão é mais nova que a sua (um
+  instalador antigo, mesmo assinado, é recusado) e o nome, o tamanho e o SHA-256 do instalador. Só se tudo bater
+  ele roda esse instalador: o app fecha e volta sozinho em menos de um minuto, e suas runs e o preenchimento
+  automático continuam. Esse instalador conferido é o único programa que o app pode rodar.
+- **O registro de conexões.** Cada pedido fica anotado em `update-log.txt`, na
+  [pasta dos seus dados](#onde-ficam-seus-dados): dia, hora, endereço e resposta. Para ler: ícone da bandeja,
+  **Abrir o registro de conexões**. Se não der para anotar, o pedido não é feito.
+- **Para desligar.** Clique com o botão direito no ícone da bandeja e desmarque **Procurar versão nova sozinho**.
+  Desligado, o app nunca vai à internet, e o lembrete de antes continua: alguns dias depois da sua versão, o modo
+  completo mostra uma linha embaixo com **Ver versões** (abre a página de versões no navegador) e **Depois**
+  (volta 4 dias depois).
+
+**Está na 0.15.0 ou numa mais antiga?** Essas versões não se atualizam sozinhas: instale a 0.16.0 ou uma mais nova
+à mão, uma última vez. Baixe na [página de versões](https://github.com/costaneto222/pocket-circus/releases/latest)
+e rode por cima da antiga: suas runs e o preenchimento automático continuam. Atualizar à mão continua valendo em
+qualquer versão (ícone da bandeja, **Procurar versão nova** abre essa página). Com uma conta no GitHub,
+**Watch**, **Custom**, **Releases** na página do repositório manda um e-mail a cada versão.
 
 ## Desinstalar
 

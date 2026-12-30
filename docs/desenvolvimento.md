@@ -146,8 +146,68 @@ Versão pública:
 3. Commit, push e `git tag v<x.y.z> && git push origin v<x.y.z>`.
 
 O `.github/workflows/release.yml` confere que a tag bate com o `package.json`, roda a migração, os testes e
-monta o instalador numa máquina do GitHub, gera `SHA256SUMS.txt`, a atestação de origem e publica o release.
-Conferir um download: `gh attestation verify Pocket-Circus-Setup-<x.y.z>.exe --repo costaneto222/pocket-circus`.
+monta o instalador numa máquina do GitHub, gera `SHA256SUMS.txt`, a ficha assinada `update.json`, a atestação de
+origem e publica o release.
+Conferir um download: `gh attestation verify Pocket-Circus-Setup-<x.y.z>.exe --repo costaneto222/pocket-circus`
+e `node scripts/update-manifest.mjs verify Pocket-Circus-Setup-<x.y.z>.exe update.json`.
+
+## Versão nova pelo app (0.16.0)
+
+Pedido do Costa em 29/12/2026: avisar no ícone da bandeja que saiu versão nova e atualizar pelo app. Ele aprovou
+duas exceções à regra de segurança (ligar para fora e rodar um programa), desde que fique claro para o usuário e
+dê para auditar. Tudo mora em **um arquivo**, `src/main/updater.ts` (sem Electron, como o `gsi.ts`).
+
+Como funciona:
+
+- **Conferir** (sozinho, com "Procurar versão nova sozinho" ligado; vem ligado): um `HEAD` em
+  `https://github.com/costaneto222/pocket-circus/releases/latest`. O GitHub responde com um redirecionamento para
+  `.../releases/tag/v<versão>`, e o app lê só esse número: não baixa página nem usa a API. 12 s depois de abrir
+  (`UPDATE_OPEN_MS`), 2 minutos na primeira abertura (`UPDATE_INTRO_MS`, para dar tempo de ler o cartão e
+  desligar) e de 24 em 24 horas (`UPDATE_AGAIN_MS`), em `src/main/main.ts`. Esses tempos estão escritos nos
+  READMEs, no `SECURITY.md` e nas notas da versão: mudou aqui, mude lá.
+- **Atualizar agora** (só a pedido): baixa `update.json` e o instalador de
+  `.../releases/download/v<versão>/`, seguindo o redirecionamento do GitHub para `*.githubusercontent.com`. Cada
+  endereço passa por `reachable()` (https, sem porta nem senha, só o repositório do projeto ou
+  `*.githubusercontent.com`). Confere a assinatura da ficha, a versão (igual à anunciada e mais nova que a
+  instalada), o nome, o tamanho e o SHA-256, grava em `<dados>/update/`, confere o arquivo de novo no disco e roda
+  `Pocket-Circus-Setup-<versão>.exe --updated /S --force-run`. O app fecha 300 ms depois; o instalador troca os
+  arquivos e reabre o app. Na abertura seguinte, `tidy()` apaga o instalador que sobrou.
+- **A ficha** (`update.json`): `{ v, version, file, size, sha256, signature }`. A assinatura (ed25519) cobre o
+  texto `pocket-circus-update\nv1\n<versão>\n<arquivo>\n<tamanho>\n<sha256>\n`. A versão entra na assinatura
+  para um instalador antigo, mesmo assinado, não passar por versão nova.
+- **O registro** (`<dados>/update-log.txt`): uma linha antes de cada pedido e outra com a resposta. Se a linha
+  não pode ser gravada, `note()` dá erro e o pedido não sai. Passou de 256 KB, recomeça (o anterior fica com
+  `.old`). O endereço é anotado sem o que vem depois de `?` (senha temporária do GitHub).
+- **Aviso**: `updateLatest` em `main.ts` guarda a versão mais nova quando é maior que a instalada. Com ela, o
+  ícone da bandeja troca para `assets/tray-update.png` (o ponto dourado sai de `npm run icons`), o menu ganha o
+  topo "Versão X disponível" + "Atualizar agora", e a página recebe `UpdateStatus` pelo canal `update`.
+
+A chave da assinatura:
+
+- O par foi criado em 29/12/2026. A **privada** foi direto para o segredo `UPDATE_SIGNING_KEY` do repositório
+  (nunca passou por arquivo nem pela tela) e não existe em mais nenhum lugar. A **pública** está em
+  `src/shared/update-key.ts` (uma lista).
+- A montagem da versão assina com `node scripts/update-manifest.mjs sign` e **falha** se a assinatura não bater
+  com a chave pública do código.
+- **Trocar de chave** (segredo perdido ou vazado): crie um par novo, acrescente a pública nova à lista **sem tirar
+  a antiga**, publique uma versão ainda assinada com a antiga; só depois troque o segredo. Se a chave antiga se
+  perdeu, não há como: publique com a chave nova e avise que quem está nas versões anteriores instala à mão uma
+  vez. Se vazou, tire a pública antiga da lista na mesma versão.
+
+Testar sem internet e sem tela:
+
+- `tests/unit/updater.test.ts` troca a rede e o "rodar" por peças de mentira e cobre o que é recusado (outra
+  chave, ficha de outra versão, instalador mexido, redirecionamento para fora, arquivo trocado no disco).
+- Nos testes de ponta a ponta (`CIRCO_TEST=1`) o atualizador não existe. `__circoTest.update('9.9.9')` finge a
+  resposta do GitHub; `__circoTest.update('9.9.9', 'downloading', 40)` finge o andamento; `CIRCO_TEST_UPDATE=1`
+  mostra o cartão da primeira abertura.
+- **Arranque com a janela escondida** (foi como a 0.16.0 saiu, com o Costa usando o PC): `electron -r <arquivo> .`
+  com um arquivo que troca `BrowserWindow.prototype.show`, `showInactive`, `focus` e `moveTop` por funções
+  vazias. A janela existe, a página monta e o Playwright consegue até tirar captura, mas nada aparece na tela.
+  Serve para pegar erro de inicialização e conferir desenho; **não** substitui `tests/real` (foco e clique).
+
+O que a 0.16.0 **não** teve antes de sair: `npm run test:e2e`, `tests/real` e o instalador rodando de verdade a
+partir do "Atualizar agora" (a primeira atualização real será a da 0.16.0 para a seguinte).
 
 ## Página do projeto e doações
 

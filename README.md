@@ -14,11 +14,12 @@ key), your next skill point, team composition and a bosses cheat sheet. All 31 h
 
 Made for people who only get to play one or two matches a week and still want to learn fast and have fun.
 
-> It is only a window: **it never reads the game's memory, never changes game files and never goes online.** It
-> only looks at the screen when you press the **Look at the shop** key or button: that option comes turned on, and
-> you can turn it off under the gear. Fan-made, not affiliated with Valve. The app speaks English, Brazilian
-> Portuguese, Spanish and Russian (it follows the Windows language; change it in the gear menu), with item, ability
-> and souvenir names as the game writes them.
+> It is only a window: **it never reads the game's memory and never changes game files.** It only goes online to
+> ask the project's GitHub whether a new version is out, and to download it when you click **Update now**: you can
+> turn that off. It only looks at the screen when you press the **Look at the shop** key or button: that option
+> comes turned on, and you can turn it off under the gear. Fan-made, not affiliated with Valve. The app speaks
+> English, Brazilian Portuguese, Spanish and Russian (it follows the Windows language; change it in the gear menu),
+> with item, ability and souvenir names as the game writes them.
 
 ## Support the project
 
@@ -58,7 +59,7 @@ In Dota: **Settings**, **Video** tab, turn on the advanced settings and set the 
 | `Ctrl+Shift+L` | **Look at the shop**: one picture of the screen to read the merchant's shop. The option comes turned on; if you turn it off, this shortcut no longer exists ([how to use it](#look-at-the-shop-optional)) |
 
 The tent icon in the Windows tray (next to the clock, sometimes inside the `^` arrow) also shows, hides,
-switches mode and closes the app.
+switches mode and closes the app. A gold dot on it means a new version is out ([Updates](#updates)).
 
 ## How to use
 
@@ -99,8 +100,8 @@ at the top**: they do not go away when you scroll the panel.
   (+Strength, +damage…) and its actives and passives, **in the game's own words**, in the app's language. When the
   game has no text for an item in that language, it shows in English. On build items, the box also says why the
   item is in the build. It works in both modes and helps you decide what to pin and what to buy. The texts come
-  from the game files and ship inside the installer: the app still never goes online and reads nothing from the
-  game while it runs.
+  from the game files and ship inside the installer: the app does not fetch them from the internet and reads
+  nothing from the game while it runs.
 - **Pin an item** to the top of the list when you want to build it first; pinned items go in the order you pin
   them. The search finds any item the app knows, even outside your build, and pins it too. A pinned item leaves
   the top on its own once it is built.
@@ -205,13 +206,20 @@ Pocket Circus is built to stay away from everything Valve punishes:
   have used it for years.
 - **The tips are a guide**, the same kind Valve itself shows in the game. Nothing is automated.
 - **Midway of Madness is co-op against the computer.** Nobody gains an edge over another player.
-- **It never goes online.** The only network activity is listening on `127.0.0.1` (an address that exists only
-  inside your PC) for what Dota sends, and it only accepts packets carrying the integration's key.
+- **It only goes online for one thing: new versions.** When it opens and once a day, it asks the project's own
+  page on GitHub whether a new version is out, and it downloads the installer only when you click **Update now**.
+  The request carries only the app's name: nothing about you, your PC, the game or the match. It talks to the
+  project's GitHub only, and you can turn it off ([details](#updates)). The only other network activity is
+  listening on `127.0.0.1` (an address that exists only inside your PC) for what Dota sends, and it only accepts
+  packets carrying the integration's key.
 
 Valve does not certify third-party tools, so no one but Valve can promise zero risk. What we can promise is
 transparency: the code is public and an automated test ([`tests/unit/safety.test.ts`](tests/unit/safety.test.ts))
 blocks anything Valve punishes from entering it. The same test pins down the screen picture: one single file of
 the code may take it, only on the key or the button, only with the option on, and the picture never goes to disk.
+It pins down the new-version check too: one single file of the code
+([`src/main/updater.ts`](src/main/updater.ts)) may go online or run a program, only at fixed addresses of the
+project's GitHub, sending nothing, and the only program it may run is the installer it has just checked.
 
 ## How to check it is safe
 
@@ -222,22 +230,28 @@ the code may take it, only on the key or the button, only with the option on, an
 3. **Check the build attestation** with the GitHub CLI:
    `gh attestation verify Pocket-Circus-Setup-X.Y.Z.exe --repo costaneto222/pocket-circus`. It proves the file was
    built by this repository's workflow, from a specific commit.
-4. **Scan it on [VirusTotal](https://www.virustotal.com)**: upload the file or search for its SHA-256.
-5. **Read the code**: it is small and has zero runtime dependencies.
-6. **Watch it yourself**: while it runs,
+4. **Check the update signature**: every release also carries `update.json`, a small manifest signed with the
+   project's key. It is what **Update now** checks before installing. With the two files from the releases page
+   and a copy of the code: `node scripts/update-manifest.mjs verify Pocket-Circus-Setup-X.Y.Z.exe update.json`.
+5. **Scan it on [VirusTotal](https://www.virustotal.com)**: upload the file or search for its SHA-256.
+6. **Read the code**: it is small and has zero runtime dependencies.
+7. **Watch it yourself**: while it runs,
    `Get-NetTCPConnection -OwningProcess (Get-Process 'Pocket Circus').Id` shows at most one listener on
-   `127.0.0.1` and no connection to the outside.
-7. **Build it yourself** (see below).
+   `127.0.0.1` and, apart from a short connection to GitHub when it checks for a new version, no connection to
+   the outside. Every request to GitHub is also written to a log: tray icon, **Open the connection log**.
+8. **Build it yourself** (see below).
 
 To report a security problem privately, see [SECURITY.md](SECURITY.md).
 
 ## Your data
 
 `%APPDATA%\Pocket Circus` (paste it in the File Explorer address bar): each hero's run, window position and
-options, the integration's port and key (`gsi.json`), your hero's path in the last 10 matches (no name or IDs)
-and, if you turn recording on, what the game sent. Your name, your Steam IDs and chat text never reach the disk.
-The picture taken by **Look at the shop** is never saved. Nothing leaves your PC. Uninstalling does not delete this
-folder.
+options, the integration's port and key (`gsi.json`), your hero's path in the last 10 matches (no name or IDs),
+the connection log (`update-log.txt`: every request the app made to GitHub), the installer downloaded by **Update
+now** (`update` folder) and, if you turn recording on, what the game sent. Your name, your Steam IDs and chat text
+never reach the disk. The picture taken by **Look at the shop** is never saved. None of this is sent anywhere: the
+only requests the app makes go to the project's GitHub, about a new version, and they carry nothing about you,
+the game or the match ([Updates](#updates)). Uninstalling does not delete this folder.
 
 ## Troubleshooting
 
@@ -253,11 +267,37 @@ folder.
 
 ## Updates
 
-New versions come out when the mode or the builds change. The app never goes online to check: a few days after
-your version came out, the full mode shows a line at the bottom with **See versions** (it opens the releases page
-in your browser) and **Later** (it comes back 4 days later). You can check any time too: tray icon, **Check for a new
-version**. Run the new installer over the old one: your runs and the auto-fill stay. With a
-GitHub account, **Watch**, **Custom**, **Releases** on the repository page emails you each new version.
+New versions come out when the mode or the builds change. From version 0.16.0 on, the app tells you when one is
+out and installs it **when you click**. It never downloads or installs by itself.
+
+- **The check (comes turned on).** About 12 seconds after it opens, and once a day while it stays open, the app
+  sends one request to the project's page on GitHub
+  (`https://github.com/costaneto222/pocket-circus/releases/latest`) and reads only the version number from the
+  answer. The request has no content and carries only the app's fixed name ("Pocket-Circus"): nothing about you,
+  your PC, the game or the match. GitHub sees what any website sees when you visit it: your IP address and the
+  time. The first time you open a version that has this, the app waits 2 minutes before the first request, and a
+  **New version** card in the panel explains the option and how to turn it off.
+- **When a new version is out**, a gold dot shows on the tray icon, the top of its menu says **Version X
+  available** and **Update now**, and the panel shows a **New version** card with the same button.
+- **Update now.** The app downloads two files from the project's releases page on GitHub (GitHub serves them from
+  `*.githubusercontent.com`): `update.json`, a small manifest signed with the project's key, and the installer.
+  It checks the signature against the key that ships inside the app, that the version is newer than yours (an old
+  installer, even a signed one, is refused) and the installer's name, size and SHA-256. Only if everything
+  matches does it run that installer: the app closes and reopens by itself in under a minute, and your runs and
+  the auto-fill stay. That checked installer is the only program the app can run.
+- **The connection log.** Every request is written to `update-log.txt` in [your data folder](#your-data): day,
+  time, address and answer. To read it: tray icon, **Open the connection log**. If the log cannot be written, the
+  request is not made.
+- **Turning it off.** Right-click the tray icon and untick **Check for new versions automatically**. With it off,
+  the app never goes online, and the reminder from before stays: a few days after your version came out, the
+  full mode shows a line at the bottom with **See versions** (it opens the releases page in your browser) and
+  **Later** (it comes back 4 days later).
+
+**On 0.15.0 or older?** Those versions cannot update themselves: install 0.16.0 or newer by hand, one last time.
+Download it from the [releases page](https://github.com/costaneto222/pocket-circus/releases/latest) and run it
+over the old one: your runs and the auto-fill stay. Updating by hand keeps working in every version (tray icon,
+**Check for a new version** opens that page). With a GitHub account, **Watch**, **Custom**, **Releases** on the
+repository page emails you each new version.
 
 ## Uninstall
 
