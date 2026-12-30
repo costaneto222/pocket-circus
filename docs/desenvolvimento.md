@@ -209,6 +209,14 @@ Testar sem internet e sem tela:
 O que a 0.16.0 **não** teve antes de sair: `npm run test:e2e`, `tests/real` e o instalador rodando de verdade a
 partir do "Atualizar agora" (a primeira atualização real será a da 0.16.0 para a seguinte).
 
+Conferido **depois** de publicar, em 29/12/2026, com a janela escondida: o app montado, apresentando-se como
+0.15.0 (um `package.json` de teste com essa versão e um `main` que carrega `dist/main.js`), achou a 0.16.0 no
+GitHub, mostrou o cartão, e o clique em "Atualizar agora" baixou `update.json` e o instalador de verdade
+(107.653.750 bytes), conferiu assinatura, tamanho e SHA-256 e chegou a `spawn` com
+`--updated /S --force-run`. O `spawn` estava trocado por um gravador (mesmo arquivo `-r` que esconde a janela
+troca `child_process.spawn`), então o instalador **não** rodou: falta ver o NSIS trocar os arquivos e reabrir o
+app a partir desse comando.
+
 ## Página do projeto e doações
 
 A página (GitHub Pages) sai de `site/src`: `page.html` é o modelo da página inicial, `guide.html` o do guia passo a
