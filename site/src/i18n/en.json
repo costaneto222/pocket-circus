@@ -82,7 +82,7 @@
     "**Auto-fill uses an official Valve feature.** With Game State Integration, Dota itself sends your own hero's data (things already on your screen) to a program on your PC, and only if you turn it on. Streaming tools, RGB keyboards and coaching apps have used it for years.",
     "**The tips are a guide**, the same kind Valve itself shows in the game: builds, skill order and advice. Nothing is automated: you still play every click.",
     "**Midway of Madness is co-op against the computer.** Nobody gains an edge over another player.",
-    "**It never goes online.** The only network activity is listening on `127.0.0.1`, an address that exists only inside your PC, for what Dota sends."
+    "**It only goes online for one thing: new versions.** When it opens and once a day, it asks the project's own page on GitHub whether a new version is out, and it downloads the installer only when you click **Update now**. The request carries only the app's name: nothing about you, your PC, the game or the match. It talks to the project's GitHub only, and you can turn it off: right-click the tent icon in the Windows tray and untick **Check for new versions automatically**. The only other network activity is listening on `127.0.0.1`, an address that exists only inside your PC, for what Dota sends."
   ],
   "ban.honest": "Valve does not certify third-party tools, so no one but Valve can promise zero risk. What we can promise is transparency: the code is public and an automated test blocks anything Valve punishes from entering it.",
   "safe.title": "How to check it is safe",
@@ -91,9 +91,10 @@
     "**Download only from the [releases page]({releases}).** Every installer there is built by GitHub from the public code, not on my computer, and the automated tests run before it is published.",
     "**Check the fingerprint (SHA-256).** In PowerShell: `Get-FileHash .\\Pocket-Circus-Setup-X.Y.Z.exe`. The result must match the one in `SHA256SUMS.txt` on the same release.",
     "**Check the build attestation.** With the GitHub CLI: `gh attestation verify Pocket-Circus-Setup-X.Y.Z.exe --repo {repoSlug}`. It proves the file was built by this repository's workflow, from a specific commit of the public code.",
+    "**Check the update signature.** Every release also carries `update.json`, a small manifest signed with the project's key. It is what **Update now** in the app checks before installing. With the two files from the releases page and a copy of the code: `node scripts/update-manifest.mjs verify Pocket-Circus-Setup-X.Y.Z.exe update.json`.",
     "**Scan it on [VirusTotal](https://www.virustotal.com).** Upload the file or search for its SHA-256: dozens of antivirus engines check it at once.",
-    "**Read the code.** It is small, has zero runtime dependencies, and the [safety test]({safetyTest}) fails the build if anyone adds memory reading, process access, native modules, internet access or code built from text.",
-    "**Watch it yourself.** While it runs, `Get-NetTCPConnection -OwningProcess (Get-Process 'Pocket Circus').Id` shows at most one listener on `127.0.0.1` and no connection to the outside.",
+    "**Read the code.** It is small, has zero runtime dependencies, and the [safety test]({safetyTest}) fails the build if anyone adds memory reading, process access, native modules or code built from text. Only one file may go online or run a program, and the same test pins it down: fixed addresses of the project's GitHub, nothing sent, and the only program it may run is the installer it has just checked.",
+    "**Watch it yourself.** While it runs, `Get-NetTCPConnection -OwningProcess (Get-Process 'Pocket Circus').Id` shows at most one listener on `127.0.0.1` and, apart from a short connection to GitHub when it checks for a new version, no connection to the outside. Every request to GitHub is also written to a log you can open: tent icon in the tray, **Open the connection log**.",
     "**Build it yourself.** With Node 24: `npm ci` and `npm run dist`. The installer comes out in the `release` folder."
   ],
   "safe.page": "This page loads nothing from other sites and has no tracking or cookies.",
@@ -113,11 +114,11 @@
     ],
     [
       "Does it collect any data?",
-      "No. Your runs and settings stay on your PC, in `%APPDATA%\\Pocket Circus`. There is no telemetry and the app never goes online. When you press the **Look at the shop** key or button, the picture of the screen is used on the spot and thrown away: it is never saved and never leaves your PC."
+      "No. Your runs and settings stay on your PC, in `%APPDATA%\\Pocket Circus`, and there is no telemetry. The app only goes online to ask the project's GitHub whether a new version is out (one request when it opens and once a day) and to download it when you click **Update now**. Those requests carry only the app's name, nothing about you, your PC, the game or the match; GitHub sees what any website sees when you visit it, your IP address and the time. You can turn it off in the tray icon menu. When you press the **Look at the shop** key or button, the picture of the screen is used on the spot and thrown away: it is never saved and never leaves your PC."
     ],
     [
       "Does it update by itself?",
-      "No, because it never goes online. To be told about new versions, on GitHub click **Watch**, **Custom**, **Releases**."
+      "It checks by itself and installs only when you click. When it opens and once a day, the app asks the project's GitHub whether a new version is out. If there is one, a gold dot shows on the tent icon in the tray and a **New version** card in the panel offers **Update now**: only then does the app download the installer, check the project's signature and install it, closing and coming back by itself in under a minute. Do not want the check? Right-click the tent icon and untick **Check for new versions automatically**: then the app never goes online. Versions 0.15.0 and older do not have this: update by hand one last time."
     ],
     [
       "The builds are outdated or a translation is wrong",
@@ -173,7 +174,7 @@
   "guide.install.s3.text": "The installer asks **Turn on auto-fill?** and shows the exact path of the only file it will create in the Dota folder. Click **Yes** (recommended). With it, your hero, gold and items fill in by themselves.",
   "guide.install.s3.mock": "The installer question: Turn on auto-fill? With the file path and the Yes and No buttons",
   "guide.install.s3.gsi": "**What is auto-fill?** It uses Game State Integration, an official Dota feature that sends your own hero's data to programs on your PC. Streaming tools and RGB keyboards use it too. If you click **No**, everything still works by hand, and you can run the installer again later to turn it on. No question at all? Then auto-fill is already set up, or the installer did not find Dota through Steam on this PC.",
-  "guide.install.s3.see": "the panel opens with a **Before you play** box. Read it and click **Got it**. A **Shop** card also explains **Look at the shop**, which comes turned on, and how to turn it off: close it on its X when you have read it. You now have a **Pocket Circus** shortcut on the desktop and in the Start menu.",
+  "guide.install.s3.see": "the panel opens with a **Before you play** box. Read it and click **Got it**. A **Shop** card also explains **Look at the shop**, which comes turned on, and how to turn it off: close it on its X when you have read it. A **New version** card explains the automatic check for new versions, which also comes turned on, and how to turn it off. You now have a **Pocket Circus** shortcut on the desktop and in the Start menu.",
   "guide.install.s4.title": "Add one launch option in Steam",
   "guide.install.s4.text": "In your Steam **Library**, right-click **Dota 2** and choose **Properties**. On the **General** tab, find **Launch Options** and type `-gamestateintegration`. If something is already written there, add a space at the end and type it after.",
   "guide.install.s4.mock": "Steam, Dota 2 properties, General tab: the Launch Options box with -gamestateintegration",
@@ -283,7 +284,7 @@
     "**See the game behind it:** gear, **Background opacity**. At low values the text gets an outline so it stays readable.",
     "**Click through it:** gear, **Click-through**, or `Ctrl+Shift+C`. Your clicks go to the game and a bar at the top of the panel reminds you. Press `Ctrl+Shift+C` again to use the panel.",
     "**Your keys stay with Dota:** clicking the panel does not take the focus from the game. Only when you type in a field (gold or search) does the panel take the keyboard; `Enter`, `Esc` or a click on the game gives it back.",
-    "**The tent icon** in the Windows tray (next to the clock, sometimes inside the `^` arrow): click it to show or hide the panel. Right-click it for compact mode, click-through, **Bring the window back on screen**, help and **Quit**.",
+    "**The tent icon** in the Windows tray (next to the clock, sometimes inside the `^` arrow): click it to show or hide the panel. Right-click it for compact mode, click-through, **Bring the window back on screen**, help, the new version options and **Quit**. A gold dot on the icon means a new version is out.",
     "**Closing:** the line button on the red bar only hides the panel. To close the app, use **Quit the app** under the gear, or the tray icon."
   ],
   "guide.safe.title": "Is it safe?",
@@ -292,7 +293,7 @@
     "**Free, for real.** No paid features and no account. The app never asks for money, a login or a password, and never asks for your Steam account. Donations are optional, exist only on [the project page]({home}#donate) and change nothing in the app.",
     "**Just a window.** It does not read the game's memory, does not inject anything and does not change game files. Auto-fill uses Dota's official Game State Integration, and only if you said Yes.",
     "**It only looks at the screen if you tell it to.** \"Look at the shop\" comes turned on, but nothing is photographed until you press `Ctrl+Shift+L` (or the button). Each press takes one picture of the screen, finds the merchant's items in it and throws the picture away: it never becomes a file and never leaves your PC. Do not want it? Turn the option off under the gear: with it off, the app never looks at the screen.",
-    "**Offline.** It never goes online. It only listens, inside your PC, to what Dota itself sends.",
+    "**Online only for new versions.** When it opens and once a day, the app asks the project's GitHub whether a new version is out, and it downloads the installer only when you click **Update now**. It sends nothing about you, the game or the match, and you can turn it off: see **How do I update?** in [Problems and fixes](#problems). Apart from that, it only listens, inside your PC, to what Dota itself sends.",
     "**Open source.** Anyone can read the code, and an automated test blocks anything Valve punishes from entering it.",
     "**Check your download.** Compare its fingerprint (SHA-256) with `SHA256SUMS.txt` on the release, check the build attestation, or scan it on VirusTotal. Step by step: [How to check it is safe]({home}#safe)."
   ],
@@ -334,7 +335,7 @@
     ],
     [
       "How do I update?",
-      "The app never goes online, so it never updates by itself. Download the new installer from the [releases page]({releases}) and open it: it installs over the old version and keeps your saved runs and auto-fill. To be told about new versions, on GitHub click **Watch**, **Custom**, **Releases**."
+      "When a new version is out, a gold dot shows on the tent icon in the tray and a **New version** card shows in the panel. Click **Update now** on the card (or right-click the tent icon and choose it there): the app downloads the installer from the project's GitHub, checks the project's signature and installs it. It closes and comes back by itself in under a minute, and keeps your saved runs and auto-fill. The app never downloads or installs by itself. To know about new versions, it asks the project's GitHub when it opens and once a day; that request carries nothing about you, the game or the match. Do not want it? Right-click the tent icon and untick **Check for new versions automatically**: then the app never goes online, and you update by hand: download the new installer from the [releases page]({releases}) and open it over the old version. On 0.15.0 or older, update by hand one last time."
     ],
     [
       "How do I uninstall?",

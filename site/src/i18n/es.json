@@ -82,7 +82,7 @@
     "**El autocompletado usa una función oficial de Valve.** Con Game State Integration, el mismo Dota envía los datos de tu propio héroe (cosas que ya están en tu pantalla) a un programa en tu PC, y solo si tú lo activas. Las herramientas de streaming, los teclados RGB y las apps de coaching lo usan desde hace años.",
     "**Los consejos son una guía**, del mismo tipo que la propia Valve muestra en el juego: builds, orden de habilidades y recomendaciones. Nada está automatizado: cada clic sigue siendo tuyo.",
     "**La Calle de la Locura es un modo cooperativo contra la computadora.** Nadie obtiene ventaja sobre otro jugador.",
-    "**Nunca se conecta a internet.** La única actividad de red es escuchar, en `127.0.0.1` (una dirección que solo existe dentro de tu PC), lo que Dota envía."
+    "**Solo se conecta a internet para una cosa: las versiones nuevas.** Al abrir y una vez al día, le pregunta a la página del propio proyecto en GitHub si salió una versión nueva, y solo descarga el instalador cuando haces clic en **Actualizar ahora**. El pedido lleva solo el nombre de la app: nada sobre ti, tu PC, el juego o la partida. Solo habla con el GitHub del proyecto, y puedes desactivarlo: haz clic derecho en el ícono de la carpa, en la bandeja del sistema de Windows, y desmarca **Buscar versión nueva automáticamente**. La única otra actividad de red es escuchar, en `127.0.0.1` (una dirección que solo existe dentro de tu PC), lo que Dota envía."
   ],
   "ban.honest": "Valve no certifica herramientas de terceros, así que nadie más que Valve puede prometer riesgo cero. Lo que sí podemos prometer es transparencia: el código es público y una prueba automática impide que entre en él cualquier cosa que Valve castigue.",
   "safe.title": "Cómo comprobar que es seguro",
@@ -91,9 +91,10 @@
     "**Descarga solo desde la [página de versiones]({releases}).** Cada instalador de esa página se compila en GitHub a partir del código público, no en mi computadora, y las pruebas automáticas se ejecutan antes de que se publique.",
     "**Comprueba la huella digital (SHA-256).** En PowerShell: `Get-FileHash .\\Pocket-Circus-Setup-X.Y.Z.exe`. El resultado debe coincidir con el que aparece en `SHA256SUMS.txt` de la misma versión.",
     "**Comprueba la atestación de compilación.** Con GitHub CLI: `gh attestation verify Pocket-Circus-Setup-X.Y.Z.exe --repo {repoSlug}`. Demuestra que el archivo lo compiló el flujo de trabajo de este repositorio, a partir de un commit específico del código público.",
+    "**Comprueba la firma de la actualización.** Cada versión trae también `update.json`, una ficha pequeña firmada con la clave del proyecto. Es lo que **Actualizar ahora** comprueba en la app antes de instalar. Con los dos archivos de la página de versiones y una copia del código: `node scripts/update-manifest.mjs verify Pocket-Circus-Setup-X.Y.Z.exe update.json`.",
     "**Analízalo en [VirusTotal](https://www.virustotal.com).** Sube el archivo o busca su SHA-256: decenas de antivirus lo revisan a la vez.",
-    "**Lee el código.** Es pequeño, no tiene ninguna dependencia de ejecución, y la [prueba de seguridad]({safetyTest}) hace fallar la compilación si alguien agrega lectura de memoria, acceso a procesos, módulos nativos, acceso a internet o código generado a partir de texto.",
-    "**Míralo con tus propios ojos.** Mientras está abierto, `Get-NetTCPConnection -OwningProcess (Get-Process 'Pocket Circus').Id` muestra como máximo una escucha en `127.0.0.1` y ninguna conexión con el exterior.",
+    "**Lee el código.** Es pequeño, no tiene ninguna dependencia de ejecución, y la [prueba de seguridad]({safetyTest}) hace fallar la compilación si alguien agrega lectura de memoria, acceso a procesos, módulos nativos o código generado a partir de texto. Un solo archivo puede conectarse a internet o ejecutar un programa, y la misma prueba lo deja fijo: direcciones fijas del GitHub del proyecto, nada enviado, y el único programa que puede ejecutar es el instalador que acaba de comprobar.",
+    "**Míralo con tus propios ojos.** Mientras está abierto, `Get-NetTCPConnection -OwningProcess (Get-Process 'Pocket Circus').Id` muestra como máximo una escucha en `127.0.0.1` y, aparte de una conexión corta con GitHub cuando busca una versión nueva, ninguna conexión con el exterior. Cada pedido a GitHub queda anotado además en un registro que puedes abrir: ícono de la carpa en la bandeja, **Abrir el registro de conexiones**.",
     "**Compílalo tú mismo.** Con Node 24: `npm ci` y `npm run dist`. El instalador queda en la carpeta `release`."
   ],
   "safe.page": "Esta página no carga nada de otros sitios y no tiene rastreo ni cookies.",
@@ -113,11 +114,11 @@
     ],
     [
       "¿Recopila algún dato?",
-      "No. Tus partidas y tu configuración se quedan en tu PC, en `%APPDATA%\\Pocket Circus`. No hay telemetría y la app nunca se conecta a internet. Cuando presionas la tecla o el botón de **Mirar la tienda**, la foto de la pantalla se usa en el momento y se tira: nunca se guarda y nunca sale de tu PC."
+      "No. Tus partidas y tu configuración se quedan en tu PC, en `%APPDATA%\\Pocket Circus`, y no hay telemetría. La app solo se conecta a internet para preguntarle al GitHub del proyecto si salió una versión nueva (un pedido al abrir y una vez al día) y para descargarla cuando haces clic en **Actualizar ahora**. Esos pedidos llevan solo el nombre de la app, nada sobre ti, tu PC, el juego o la partida; GitHub ve lo que ve cualquier sitio web cuando lo visitas, tu dirección IP y la hora. Puedes desactivarlo en el menú del ícono de la bandeja. Cuando presionas la tecla o el botón de **Mirar la tienda**, la foto de la pantalla se usa en el momento y se tira: nunca se guarda y nunca sale de tu PC."
     ],
     [
       "¿Se actualiza solo?",
-      "No, porque nunca se conecta a internet. Para enterarte de las versiones nuevas, en GitHub haz clic en **Watch**, **Custom**, **Releases**."
+      "Busca por su cuenta y solo instala cuando haces clic. Al abrir y una vez al día, la app le pregunta al GitHub del proyecto si salió una versión nueva. Si salió, aparece un punto dorado en el ícono de la carpa, en la bandeja, y una tarjeta **Versión nueva** en el panel ofrece **Actualizar ahora**: solo entonces la app descarga el instalador, comprueba la firma del proyecto y lo instala; se cierra y vuelve sola en menos de un minuto. ¿No quieres la búsqueda? Haz clic derecho en el ícono de la carpa y desmarca **Buscar versión nueva automáticamente**: así la app nunca se conecta a internet. Las versiones 0.15.0 y anteriores no tienen esto: actualiza a mano una última vez."
     ],
     [
       "Las builds están desactualizadas o una traducción está mal",
@@ -173,7 +174,7 @@
   "guide.install.s3.text": "El instalador pregunta **¿Activar el llenado automático?** y muestra la ruta exacta del único archivo que va a crear en la carpeta de Dota. Haz clic en **Sí** (recomendado). Así, tu héroe, tu oro y tus objetos se completan solos.",
   "guide.install.s3.mock": "La pregunta del instalador: ¿Activar el llenado automático? Con la ruta del archivo y los botones Sí y No",
   "guide.install.s3.gsi": "**¿Qué es el autocompletado?** Usa Game State Integration, una función oficial de Dota que envía los datos de tu propio héroe a programas en tu PC. Las herramientas de streaming y los teclados RGB también la usan. Si haces clic en **No**, todo sigue funcionando a mano, y puedes volver a ejecutar el instalador después para activarlo. ¿No apareció ninguna pregunta? Entonces el autocompletado ya está listo, o el instalador no encontró Dota a través de Steam en esta PC.",
-  "guide.install.s3.see": "el panel se abre con el cuadro **Antes de jugar**. Léelo y haz clic en **Entendido**. Una tarjeta **Tienda** también explica **Mirar la tienda**, que viene activado, y cómo desactivarlo: ciérrala con su X después de leerla. Ahora tienes un acceso directo **Pocket Circus** en el escritorio y en el menú Inicio.",
+  "guide.install.s3.see": "el panel se abre con el cuadro **Antes de jugar**. Léelo y haz clic en **Entendido**. Una tarjeta **Tienda** también explica **Mirar la tienda**, que viene activado, y cómo desactivarlo: ciérrala con su X después de leerla. Una tarjeta **Versión nueva** explica la búsqueda automática de versiones nuevas, que también viene activada, y cómo desactivarla. Ahora tienes un acceso directo **Pocket Circus** en el escritorio y en el menú Inicio.",
   "guide.install.s4.title": "Agrega una opción de lanzamiento en Steam",
   "guide.install.s4.text": "En tu **Biblioteca** de Steam, haz clic derecho en **Dota 2** y elige **Propiedades**. En la pestaña **General**, busca **Opciones de lanzamiento** y escribe `-gamestateintegration`. Si ya hay algo escrito, agrega un espacio al final y escríbelo después.",
   "guide.install.s4.mock": "Steam, propiedades de Dota 2, pestaña General: el campo Opciones de lanzamiento con -gamestateintegration",
@@ -283,7 +284,7 @@
     "**Ver el juego detrás:** engranaje, **Opacidad del fondo**. Con valores bajos, el texto lleva un contorno para seguir siendo legible.",
     "**Hacer clic a través:** engranaje, **Clic a través**, o `Ctrl+Shift+C`. Tus clics van al juego y una barra arriba del panel te lo recuerda. Presiona `Ctrl+Shift+C` otra vez para usar el panel.",
     "**Tus teclas se quedan con Dota:** hacer clic en el panel no le quita el foco al juego. Solo cuando escribes en un campo (oro o búsqueda) el panel toma el teclado; `Enter`, `Esc` o un clic en el juego lo devuelve.",
-    "**El ícono de la carpa** en la bandeja del sistema de Windows (junto al reloj, a veces dentro de la flechita `^`): haz clic para mostrar u ocultar el panel. Con clic derecho: modo compacto, clic a través, **Traer la ventana de vuelta a la pantalla**, ayuda y **Salir**.",
+    "**El ícono de la carpa** en la bandeja del sistema de Windows (junto al reloj, a veces dentro de la flechita `^`): haz clic para mostrar u ocultar el panel. Con clic derecho: modo compacto, clic a través, **Traer la ventana de vuelta a la pantalla**, ayuda, las opciones de versión nueva y **Salir**. Un punto dorado en el ícono avisa que salió una versión nueva.",
     "**Cerrar:** el botón de raya de la barra roja solo oculta el panel. Para cerrar la app, usa **Salir de la app** en el engranaje o el ícono de la bandeja."
   ],
   "guide.safe.title": "¿Es seguro?",
@@ -292,7 +293,7 @@
     "**Gratis de verdad.** Nada de pago y ninguna cuenta. La app nunca pide dinero, inicio de sesión ni contraseña, y nunca pide tu cuenta de Steam. Las donaciones son opcionales, solo están en la [página del proyecto]({home}#donate) y no cambian nada en la app.",
     "**Es solo una ventana.** No lee la memoria del juego, no inyecta nada y no cambia archivos del juego. El autocompletado usa Game State Integration, una función oficial de Dota, y solo si dijiste Sí.",
     "**Solo mira la pantalla si tú se lo pides.** \"Mirar la tienda\" viene activado, pero no se toma ninguna foto hasta que presionas `Ctrl+Shift+L` (o el botón). Cada vez que presionas, toma una foto de la pantalla, busca en ella los objetos del mercader y tira la foto: nunca se guarda en un archivo y nunca sale de tu PC. ¿No lo quieres? Desactiva la opción en el engranaje: desactivada, la app nunca mira la pantalla.",
-    "**Sin internet.** Nunca se conecta. Solo escucha, dentro de tu PC, lo que envía el propio Dota.",
+    "**Internet solo para las versiones nuevas.** Al abrir y una vez al día, la app le pregunta al GitHub del proyecto si salió una versión nueva, y solo descarga el instalador cuando haces clic en **Actualizar ahora**. No envía nada sobre ti, el juego o la partida, y puedes desactivarlo: mira **¿Cómo lo actualizo?** en [Problemas y soluciones](#problems). Aparte de eso, solo escucha, dentro de tu PC, lo que envía el propio Dota.",
     "**Código abierto.** Cualquiera puede leer el código, y una prueba automática impide que entre en él cualquier cosa que Valve castigue.",
     "**Revisa tu descarga.** Compara su huella digital (SHA-256) con el `SHA256SUMS.txt` de la versión, comprueba la atestación de compilación o analízalo en VirusTotal. Paso a paso: [Cómo comprobar que es seguro]({home}#safe)."
   ],
@@ -334,7 +335,7 @@
     ],
     [
       "¿Cómo lo actualizo?",
-      "La app nunca se conecta a internet, así que nunca se actualiza sola. Descarga el instalador nuevo desde la [página de versiones]({releases}) y ábrelo: se instala encima de la versión anterior y conserva tus partidas guardadas y el autocompletado. Para enterarte de las versiones nuevas, en GitHub haz clic en **Watch**, **Custom**, **Releases**."
+      "Cuando sale una versión nueva, aparece un punto dorado en el ícono de la carpa, en la bandeja, y una tarjeta **Versión nueva** en el panel. Haz clic en **Actualizar ahora** en la tarjeta (o con clic derecho en el ícono de la carpa): la app descarga el instalador del GitHub del proyecto, comprueba la firma del proyecto y lo instala. Se cierra y vuelve sola en menos de un minuto, y conserva tus partidas guardadas y el autocompletado. La app nunca descarga ni instala sola. Para enterarse de las versiones nuevas, le pregunta al GitHub del proyecto al abrir y una vez al día; ese pedido no lleva nada sobre ti, el juego o la partida. ¿No lo quieres? Haz clic derecho en el ícono de la carpa y desmarca **Buscar versión nueva automáticamente**: así la app nunca se conecta a internet, y actualizas a mano: descarga el instalador nuevo desde la [página de versiones]({releases}) y ábrelo encima de la versión anterior. Si tienes la 0.15.0 o una anterior, actualiza a mano una última vez."
     ],
     [
       "¿Cómo lo desinstalo?",
