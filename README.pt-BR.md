@@ -288,6 +288,11 @@ Sai versão nova quando o modo ou as builds mudam. A partir da versão 0.16.0, o
   nada sobre você, o seu PC, o jogo ou a partida. O GitHub vê o que qualquer site vê quando você entra nele: o
   seu endereço IP e a hora. Na primeira vez que você abre uma versão que tem isso, o app espera 2 minutos antes
   do primeiro pedido, e um cartão **Versão nova** no painel explica a opção e como desligar.
+- **Qual versão você tem.** A versão instalada aparece embaixo do nome, no alto do painel, no menu do ícone da
+  bandeja (e ao parar o mouse nele) e em **Ajuda e atalhos**. Depois que o GitHub responde, ela vem com **é a mais
+  nova** ou **saiu a X**; sem resposta (procura desligada, PC sem internet), o app mostra só o número e não afirma
+  nada. A ajuda diz também se a montagem é a oficial do GitHub (a mesma `v<versão>` da página de versões) ou uma
+  de teste, feita fora dele.
 - **Quando sai versão nova**, aparece um ponto dourado no ícone da bandeja, o alto do menu dele mostra **Versão X
   disponível** e **Atualizar agora**, e o painel mostra um cartão **Versão nova** com o mesmo botão.
 - **Atualizar agora.** O app baixa dois arquivos da página de versões do projeto no GitHub (o GitHub entrega os

@@ -284,6 +284,11 @@ out and installs it **when you click**. It never downloads or installs by itself
   your PC, the game or the match. GitHub sees what any website sees when you visit it: your IP address and the
   time. The first time you open a version that has this, the app waits 2 minutes before the first request, and a
   **New version** card in the panel explains the option and how to turn it off.
+- **Which version you have.** The installed version shows under the name at the top of the panel, in the tray
+  icon menu (and when you hover the icon) and in **Help and shortcuts**. Once GitHub has answered, it comes with
+  **the latest** or **X is out**; with no answer (check turned off, PC offline) the app shows only the number and
+  claims nothing. Help also says whether the build is the official one from GitHub (the same `v<version>` as on
+  the releases page) or a test build made somewhere else.
 - **When a new version is out**, a gold dot shows on the tray icon, the top of its menu says **Version X
   available** and **Update now**, and the panel shows a **New version** card with the same button.
 - **Update now.** The app downloads two files from the project's releases page on GitHub (GitHub serves them from

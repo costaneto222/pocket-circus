@@ -285,6 +285,33 @@ cartão da primeira abertura apareceu e o primeiro pedido saiu 2 minutos depois,
 metades estão conferidas; **o que falta é a emenda**: o app instalado chamar o instalador e fechar (o app estava
 fechado quando o comando rodou). Isso só dá para ver da 0.16.0 para a seguinte.
 
+Em 30/12/2026, a pedido do Costa e com o Dota aberto, o instalador publicado da 0.17.0 (soma e assinatura
+conferidas) rodou com o mesmo comando por cima da 0.16.0 **aberta**: 25 s, código 0, o instalador fechou o app
+que estava rodando e o reabriu na 0.17.0, com a integração e as runs intactas. A emenda pelo botão (o app chamar
+o instalador e fechar sozinho) continua por ver.
+
+### A versão instalada na tela (0.17.1)
+
+Pedido do Costa em 30/12/2026: um lugar no app que diga qual versão está instalada, se é a mais nova, e que esse
+número bata com o do GitHub.
+
+- **Onde aparece**: embaixo do nome, na barra do alto do painel, nos dois modos (`#ver`, `renderVer` em
+  `app.ts`: "0.17.1 · é a mais nova"; dourado com "saiu a X"); em **Ajuda e atalhos** (`#ver-box`: a frase
+  inteira, de onde veio a montagem e "Ver no GitHub", que abre a página de versões); no menu do ícone da bandeja
+  (linha sem clique, antes de "Procurar versão nova") e ao parar o mouse no ícone. O menu da engrenagem não
+  ganhou linha: ele já ocupa a altura toda do modo compacto.
+- **"É a mais nova"** (`versionStanding` em `src/shared/update.ts`): só com a resposta do GitHub **a esta
+  abertura do app** (`updateAnsweredOn`, só na memória de `main.ts`) e de menos de 4 dias. O dia gravado em
+  `window.json` (`updateCheckedOn`) não serve para isso: foi a resposta dada a outra abertura, talvez a outra
+  versão. Sem resposta (procura desligada, PC sem internet, os primeiros segundos depois de abrir), o app mostra
+  só o número. **Nenhum pedido novo à internet**: a tela usa a resposta dos pedidos que o app já faz.
+- **Bater com o GitHub**: a montagem só se declara oficial quando é feita pelo GitHub a partir da etiqueta da
+  própria versão (`officialBuild` em `scripts/lib/build-origin.mjs`, gravado por `scripts/build.mjs` como
+  `__OFFICIAL__`; o fluxo de release já recusa etiqueta diferente do `package.json`). Qualquer outra montagem
+  (`npm start`, `npm run dist` neste PC, os testes) aparece como "de teste" em todos esses lugares, para dois
+  instaladores com o mesmo número nunca mais se confundirem. É um rótulo honesto, não uma prova: a prova de
+  origem continua sendo a assinatura de `update.json` e a atestação do GitHub.
+
 ## Página do projeto e doações
 
 A página (GitHub Pages) sai de `site/src`: `page.html` é o modelo da página inicial, `guide.html` o do guia passo a

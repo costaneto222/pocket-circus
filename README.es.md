@@ -300,6 +300,11 @@ y la instala **cuando haces clic**. Nunca descarga ni instala sola.
   tu PC, el juego o la partida. GitHub ve lo que ve cualquier sitio web cuando lo visitas: tu dirección IP y la
   hora. La primera vez que abres una versión que tiene esto, la app espera 2 minutos antes del primer pedido, y
   una tarjeta **Versión nueva** en el panel explica la opción y cómo desactivarla.
+- **Qué versión tienes.** La versión instalada aparece debajo del nombre, en lo alto del panel, en el menú del
+  ícono de la bandeja (y al dejar el mouse sobre él) y en **Ayuda y atajos**. Cuando GitHub ya respondió, viene con
+  **es la más nueva** o **salió la X**; sin respuesta (búsqueda desactivada, PC sin internet), la app muestra solo
+  el número y no afirma nada. La ayuda dice también si la compilación es la oficial de GitHub (la misma
+  `v<versión>` de la página de versiones) o una de prueba, hecha fuera de él.
 - **Cuando sale una versión nueva**, aparece un punto dorado en el ícono de la bandeja, la parte de arriba de su
   menú muestra **Versión X disponible** y **Actualizar ahora**, y el panel muestra una tarjeta **Versión nueva**
   con el mismo botón.

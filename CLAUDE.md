@@ -122,6 +122,13 @@ olha a tela, fora as três exceções aprovadas pelo Costa, cada uma presa a um 
   conferido com a janela escondida; o bloco novo de ponta a ponta foi escrito sem rodar a suíte. **Próxima versão
   (0.18.0, já decidida pelo Costa)**: reconhecer o aprimoramento (de qual habilidade é, raridade, maldição) no
   cartão da peça e na vitrine, e dizer se vale para o herói. Medidas e limites: `docs/desenvolvimento.md`.
+- 0.17.1 (pedido do Costa em 30/12/2026): **a versão instalada na tela**. Embaixo do nome, na barra do alto
+  (`#ver`, `renderVer` em `app.ts`), em "Ajuda e atalhos" (`#ver-box`), no menu do ícone da bandeja e ao parar o
+  mouse nele: "0.17.1 · é a mais nova" ou "saiu a X". "É a mais nova" só com a resposta do GitHub **a esta abertura
+  do app** (`versionStanding` em `src/shared/update.ts`; sem pedido novo à internet); sem resposta, só o número.
+  Montagem que não é a do GitHub a partir da etiqueta da versão se declara **"de teste"** (`officialBuild` em
+  `scripts/lib/build-origin.mjs`, `__OFFICIAL__`): dois instaladores com o mesmo número não se confundem mais.
+  O menu da engrenagem não ganhou linha (não cabe no modo compacto).
 - Aviso de versão nova **pela idade, sem internet** (`src/shared/update.ts`): o app guarda o dia da montagem
   (`scripts/build.mjs`, `CIRCO_BUILT_ON`); a partir de 4 dias, o modo completo mostra uma barra na base com "Ver
   versões" e "Depois" (volta 4 dias depois; o Costa pediu de 3 a 5). Desde a 0.16.0 ela só aparece quando o GitHub
