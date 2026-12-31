@@ -113,15 +113,16 @@ olha a tela, fora as três exceções aprovadas pelo Costa, cada uma presa a um 
   O interruptor "Procurar versão nova sozinho" e "Abrir o registro de conexões" ficam **no menu da bandeja** (na
   engrenagem não cabe mais uma linha no modo compacto). **Publicada só com os testes que não abrem janela**
   (decisão do Costa): unitários, migração, página, e o app montado arrancado com a janela escondida
-  (`docs/desenvolvimento.md`). Ficaram por rodar com o PC livre: `npm run test:e2e` (o bloco novo da versão nova
-  foi escrito sem rodar), `tests/real` e as capturas do guia.
+  (`docs/desenvolvimento.md`). O `npm run test:e2e` (com o bloco novo, escrito sem rodar) e o `tests/real`
+  rodaram e passaram em 31/12/2026; **ficaram por refazer as capturas do guia**.
 - 0.17.0 (pedido do Costa em 30/12/2026): **"Olhar a loja" com os preços de verdade e os descontos**. O leitor
   (`shop-vision.ts`) passou a ler os números da loja (o "TOTAL" de cada item, o preço de cada peça e o da oferta) e
   o selo verde de desconto; `shop-advice.ts` usa esses preços, diz quanto é aprimoramento embutido e quanto é
   desconto, e **o que é da build e está com desconto de verdade (abaixo da tabela) passa à frente da fila quando o
   ouro paga** (decisão do Costa). A conta da loja: preço = (tabela + aprimoramento) x (100% + maldição - desconto).
   Sem leitura, vale a tabela, com "~". Publicada de novo **só com os testes que não abrem janela** mais o cartão
-  conferido com a janela escondida; o bloco novo de ponta a ponta foi escrito sem rodar a suíte. **Próxima versão
+  conferido com a janela escondida; o bloco novo de ponta a ponta foi escrito sem rodar a suíte (rodou e passou
+  em 31/12/2026). **Próxima versão
   (0.18.0, já decidida pelo Costa)**: reconhecer o aprimoramento (de qual habilidade é, raridade, maldição) no
   cartão da peça e na vitrine, e dizer se vale para o herói. Medidas e limites: `docs/desenvolvimento.md`.
 - 0.18.0 (pedido do Costa em 31/12/2026, a partir de uma captura dele): **o ato vem da foto da loja, duas
@@ -139,7 +140,9 @@ olha a tela, fora as três exceções aprovadas pelo Costa, cada uma presa a um 
   (nunca vista), a fase em telas com menos de 1080 de altura (quase sempre em branco) e **lembrança em oferta
   por tempo limitado** (o Costa deixou para depois). Publicada **só com os testes que não abrem janela** mais o
   cartão conferido com a janela escondida; os trechos novos de ponta a ponta foram escritos sem rodar a suíte.
-  Medidas e limites: `docs/desenvolvimento.md`.
+  **No mesmo dia, com o PC livre, passaram a suíte de ponta a ponta inteira (46 testes) e o `tests/real -- all`
+  com o pacote publicado.** Falta uma olhada com a loja do jogo aberta de verdade. Medidas e limites:
+  `docs/desenvolvimento.md`.
 - 0.17.1 (pedido do Costa em 30/12/2026): **a versão instalada na tela**. Embaixo do nome, na barra do alto
   (`#ver`, `renderVer` em `app.ts`), em "Ajuda e atalhos" (`#ver-box`), no menu do ícone da bandeja e ao parar o
   mouse nele: "0.17.1 · é a mais nova" ou "saiu a X". "É a mais nova" só com a resposta do GitHub **a esta abertura
@@ -149,7 +152,7 @@ olha a tela, fora as três exceções aprovadas pelo Costa, cada uma presa a um 
   O menu da engrenagem não ganhou linha (não cabe no modo compacto). A linha tem de caber nos 164 px ao lado dos
   botões da barra: a marca de teste é curta em toda língua. Publicada **só com os testes que não abrem janela** mais
   a linha conferida com a janela escondida (4 línguas, e de novo no pacote publicado, que se declara oficial); o
-  bloco novo de ponta a ponta foi escrito sem rodar a suíte.
+  bloco novo de ponta a ponta foi escrito sem rodar a suíte (rodou e passou em 31/12/2026).
 - Aviso de versão nova **pela idade, sem internet** (`src/shared/update.ts`): o app guarda o dia da montagem
   (`scripts/build.mjs`, `CIRCO_BUILT_ON`); a partir de 4 dias, o modo completo mostra uma barra na base com "Ver
   versões" e "Depois" (volta 4 dias depois; o Costa pediu de 3 a 5). Desde a 0.16.0 ela só aparece quando o GitHub

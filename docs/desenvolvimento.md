@@ -245,8 +245,9 @@ Dados: `npm run mode -- abilities` lê dos arquivos do modo as habilidades de ca
 raridades nas 5 línguas do jogo). Arte e textos da Valve, fora da licença MIT (`assets/abilities/NOTICE.md`).
 
 Conferido na tela com a janela escondida (`.cache/eye-aug.mjs`, fora do repositório): o cartão com as duas lojas da
-gravação, nos dois modos, com opacidade baixa e nas 4 línguas, e o ato posto pela fase. Os trechos novos do teste
-de ponta a ponta **ainda não rodaram** (a suíte abre janelas), nem `tests/real`.
+gravação, nos dois modos, com opacidade baixa e nas 4 línguas, e o ato posto pela fase. Na publicação, os trechos novos do
+teste de ponta a ponta ainda não tinham rodado (a suíte abre janelas), nem `tests/real`: rodaram no mesmo dia,
+depois (abaixo).
 
 Depois de publicar (31/12/2026): `SHA256SUMS.txt` e a assinatura da ficha conferidos no instalador baixado
 (`node scripts/update-manifest.mjs verify`), e o pacote publicado aberto com a janela escondida (o `app.asar` de
@@ -255,6 +256,12 @@ desenhos das habilidades, e uma olhada de verdade (a foto na memória, a leitura
 sai em cerca de 1,1 s na primeira vez e 0,4 s nas seguintes, sem imagem na pasta de dados e sem erro. A página do
 projeto no ar traz o texto novo nas 4 línguas. **Falta**: uma olhada com a loja do jogo aberta de verdade nesta
 versão (os números acima vêm dos 31 quadros guardados).
+
+No mesmo dia, com o PC livre (o app instalado fechado, com o aval do Costa): `npm run test:e2e` inteiro passou
+(46 testes, com os trechos escritos sem rodar da 0.16.0 à 0.18.0: versão nova, preços e descontos, versão na
+tela, aprimoramentos e o ato pela foto) e `tests/real` passou com o pacote publicado
+(`node tests/real/run.cjs all <o Pocket Circus.exe tirado do instalador>`): 70 conferências de foco, janela e
+caixa-preta, e esconder, mostrar e clicar 20 vezes sem nenhum atraso nem menu sem abrir.
 
 ## Modo compacto: topo fixo e resumo
 
@@ -406,8 +413,8 @@ número bata com o do GitHub.
   "prueba" cortavam o fim da frase. No menu da bandeja e na ajuda a marca fica por extenso.
 - **Conferido na tela, com a janela escondida** (`.cache/eye-ver.mjs`, fora do repositório): os três estados (sem
   resposta, saiu versão, é a mais nova), nos dois modos, com opacidade baixa e nas 4 línguas, mais a ajuda, a linha
-  do menu da bandeja e a dica do ícone. O trecho novo do teste de ponta a ponta confere as mesmas coisas em pt-BR e
-  **ainda não rodou** (a suíte abre janelas).
+  do menu da bandeja e a dica do ícone. O trecho novo do teste de ponta a ponta confere as mesmas coisas em pt-BR;
+  rodou e passou em 31/12/2026, com a suíte inteira.
 
 ## Página do projeto e doações
 
