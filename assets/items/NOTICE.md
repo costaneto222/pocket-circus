@@ -10,9 +10,10 @@ the shop" feature compares the same pictures with a picture of the screen, to te
 offering.
 
 They were converted from the files installed with the game (read only) by `npm run mode -- write` and
-`npm run mode -- shop` (`scripts/mode/icons.mjs`). The same applies to `tests/fixtures/shop-1600x900.png`, a cropped
-screenshot of the game's shop used only by the tests. If Valve asks for their removal, delete this folder,
-`data/icons.json` and that screenshot: the app keeps working with names only, and "Look at the shop" stops
+`npm run mode -- shop` (`scripts/mode/icons.mjs`). The same applies to the cropped screenshots of the game's shop
+used only by the tests (`tests/fixtures/shop-*.png` and `tests/fixtures/stage-lines-1920x1080.png`), and to the
+ability icons in `assets/abilities` (see the notice there). If Valve asks for their removal, delete this folder,
+`data/icons.json` and those screenshots: the app keeps working with names only, and "Look at the shop" stops
 recognizing items.
 
 ## Item texts

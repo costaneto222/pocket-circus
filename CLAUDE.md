@@ -28,7 +28,9 @@ olha a tela, fora as três exceções aprovadas pelo Costa, cada uma presa a um 
   desligar). É a captura de tela do Windows (a tela inteira, nunca
   a janela do jogo), lida na memória e jogada fora: não vira arquivo, não vai para a página (pela ponte passam só
   nomes de itens e, desde a 0.17.0, com o Costa aprovando em 30/12/2026, os preços escritos ao lado deles e quais
-  levam o selo de desconto) e não sai do PC. Nunca olha sozinho nem em sequência. O minijogo das caixas fica de fora
+  levam o selo de desconto; desde a 0.18.0, com o Costa aprovando em 31/12/2026, também o número da próxima fase
+  e os aprimoramentos à venda: de qual habilidade do herói, a raridade, se tem maldição e o preço do avulso) e
+  não sai do PC. Nenhum texto é lido da foto. Nunca olha sozinho nem em sequência. O minijogo das caixas fica de fora
   (decisão do Costa). O teste de segurança descreve e trava essa exceção.
 - **Exceção de versão nova** (aprovada pelo Costa em 29/12/2026, versão 0.16.0): `src/main/updater.ts` é o **único
   arquivo que liga para fora e o único que roda um programa**. Com "Procurar versão nova sozinho" ligado (**ligado
@@ -46,7 +48,7 @@ olha a tela, fora as três exceções aprovadas pelo Costa, cada uma presa a um 
   O teste de segurança descreve e trava tudo isso. **A chave privada da assinatura só existe como segredo do
   repositório no GitHub (`UPDATE_SIGNING_KEY`): nunca a copie, imprima ou guarde em arquivo.** Trocar de chave:
   `docs/desenvolvimento.md`. Quem está na 0.15.0 ou anterior instala a 0.16.0 à mão, uma última vez.
-- Estado (0.13.0): **preenchimento automático pronto** (herói, ouro, itens, ato por palpite, partida nova,
+- Estado (0.13.0): **preenchimento automático pronto** (herói, ouro, itens, partida nova,
   próxima habilidade, fila da build e "dá para comprar agora"), **os 31 heróis do modo** com build, dicas e
   parceiros (pesquisa de 16/12/2026), o app **em 4 línguas** (pt-BR, en, es, ru; segue o Windows ou o menu
   "Idioma"), **o ícone do jogo ao lado de cada item e lembrança**, **itens fixados no topo da fila** (também
@@ -122,6 +124,22 @@ olha a tela, fora as três exceções aprovadas pelo Costa, cada uma presa a um 
   conferido com a janela escondida; o bloco novo de ponta a ponta foi escrito sem rodar a suíte. **Próxima versão
   (0.18.0, já decidida pelo Costa)**: reconhecer o aprimoramento (de qual habilidade é, raridade, maldição) no
   cartão da peça e na vitrine, e dizer se vale para o herói. Medidas e limites: `docs/desenvolvimento.md`.
+- 0.18.0 (pedido do Costa em 31/12/2026, a partir de uma captura dele): **o ato vem da foto da loja, duas
+  ofertas e os aprimoramentos**. "Olhar a loja" lê a próxima fase que o jogo escreve no alto da tela ("A SEGUIR:
+  FASE 1-3") e põe o ato (`readStage` em `shop-vision.ts`, `actOfStage` em `game.ts`, `applyShop` em `app.ts`,
+  `stageSeen` na run). **O palpite de ato pelo mapa saiu do painel** (errou em 9 de 10 partidas guardadas);
+  `guessAct` e `data/acts.json` ficaram só para o registro dos trajetos. O leitor vê as **duas ofertas por tempo
+  limitado** (cartões menores) e os **aprimoramentos**: a raridade pela cor da caixa, a maldição pela faixa
+  vermelha e a habilidade pelo desenho da engrenagem, comparado com `assets/abilities` (as do herói do painel; só
+  responde quando se parece mais com ela do que com a de qualquer outro herói). O cartão "Loja" lista os
+  "Aprimoramentos à venda" e marca **"a dica pede"** quando a dica de aprimoramentos da build cita a habilidade
+  (`wantedAugments` em `shop-advice.ts`); **o veredito não muda por causa de aprimoramento** (quem decide se vale
+  o ouro é o jogador; mudar isso é decisão do Costa). No compacto só aparecem os que a dica pede. Ficaram de
+  fora: aprimoramento de lembrança e de duas habilidades ("Habilidade não reconhecida"), a raridade lendária
+  (nunca vista), a fase em telas com menos de 1080 de altura (quase sempre em branco) e **lembrança em oferta
+  por tempo limitado** (o Costa deixou para depois). Publicada **só com os testes que não abrem janela** mais o
+  cartão conferido com a janela escondida; os trechos novos de ponta a ponta foram escritos sem rodar a suíte.
+  Medidas e limites: `docs/desenvolvimento.md`.
 - 0.17.1 (pedido do Costa em 30/12/2026): **a versão instalada na tela**. Embaixo do nome, na barra do alto
   (`#ver`, `renderVer` em `app.ts`), em "Ajuda e atalhos" (`#ver-box`), no menu do ícone da bandeja e ao parar o
   mouse nele: "0.17.1 · é a mais nova" ou "saiu a X". "É a mais nova" só com a resposta do GitHub **a esta abertura
@@ -154,12 +172,14 @@ olha a tela, fora as três exceções aprovadas pelo Costa, cada uma presa a um 
 - `data/*.json`: heróis, receitas, nomes em português, chefes, times, Troca Estranha, `tips.json` (regras das
   dicas), `skills.json` (ordem de habilidades; `same` = pares do Kez) e `meta.json` (fontes e data). Heróis,
   dicas, habilidades e times vêm da pesquisa juntada por `npm run heroes -- merge`; dá para corrigir à mão.
+  `augments.json` (habilidades que recebem aprimoramento e raridades; gerado, ver "Olhar a loja" abaixo).
   `game-names.json`, `game-names-i18n.json` (nomes oficiais nas 5 línguas do app: itens, habilidades, heróis,
   lembranças, chefes, termos do modo e as habilidades de fora do modo que as dicas citam), `tree.json` (a árvore
   da Troca Estranha: 8 linhas de 8 nós, custos e textos nas 5 línguas do jogo), `icons.json` (qual ícone de
   `assets/items/` vai com cada item e lembrança) e `mode-source.json` são gerados
   por `npm run mode -- write`, que também acrescenta a
-  `recipes.json` os itens que as builds usam (custo = peças + receita). `acts.json`: pontos do palpite de ato.
+  `recipes.json` os itens que as builds usam (custo = peças + receita). `acts.json`: pontos do palpite de ato
+  pelo mapa (o painel não usa desde a 0.18.0; só o registro dos trajetos).
 - Duas builds: a do time fica no herói (`heroes.json`); a "Forte sozinho" em `solo` do herói, **só com o que
   muda** (parte ausente = a do time) e o porquê (`why`), mais `tips.json` `solo` e `skills.json` `solo` do herói.
   `heroBuild` (`src/shared/data.ts`) junta as duas; tudo no motor recebe a build (`state.build`). A mesma
@@ -174,13 +194,18 @@ olha a tela, fora as três exceções aprovadas pelo Costa, cada uma presa a um 
   `exchange`). Mostra só a sugestão (o jogo não envia a árvore do jogador). Os pontos ficam em `state.json`.
 - `src/shared/`: regras puras (`engine.ts`: receitas, fila e itens fixados, "dá para comprar agora"; `game.ts`: leitura do
   pacote do jogo, palpite de ato, próxima habilidade), estado e limites (`state.ts`), dados, tipos e canais.
-- Olhar a loja: `src/shared/shop-vision.ts` (acha os ícones dos itens numa imagem e lê os preços e o selo de
-  desconto: conta pura, com as medidas da loja numa tela de 1080 de altura, os cortes de semelhança e as formas
-  dos algarismos), `src/shared/shop-advice.ts` (o veredito, com o preço real e o desconto), `data/shop.json` (os
-  itens que só a loja vende, com ícone, preço de tabela e nome; gerado) e `src/main/shop-eye.ts` (a foto).
-  Testes: `tests/fixtures/shop-1600x900.png` (recorte da captura do guia, sem nomes de jogadores),
-  `tests/fixtures/shop-1920x1080-*.png` (dois recortes da partida gravada, com aprimoramento, desconto e maldição) e
-  `tests/unit/png.ts` (leitor de PNG só dos testes). Medidas e limites: `docs/desenvolvimento.md`.
+- Olhar a loja: `src/shared/shop-vision.ts` (acha os ícones dos itens numa imagem e lê os preços, o selo de
+  desconto, os aprimoramentos e a próxima fase: conta pura, com as medidas da loja numa tela de 1080 de altura, os
+  cortes de semelhança e as formas dos algarismos), `src/shared/shop-advice.ts` (o veredito, com o preço real e o
+  desconto, e a lista dos aprimoramentos à venda), `data/shop.json` (os itens que só a loja vende, com ícone,
+  preço de tabela e nome; gerado), `data/augments.json` + `assets/abilities/*.png` (as habilidades de cada herói
+  que recebem aprimoramento, com o desenho e os nomes nas 5 línguas, e os nomes das raridades; gerados por
+  `npm run mode -- abilities`, `scripts/mode/abilities.mjs`; arte da Valve, fora da licença MIT) e
+  `src/main/shop-eye.ts` (a foto). Testes: `tests/fixtures/shop-1600x900.png` (recorte da captura do guia, sem
+  nomes de jogadores), `tests/fixtures/shop-1920x1080-*.png` (recortes da partida gravada e da captura do Costa:
+  aprimoramento, desconto, maldição, duas ofertas, oferta escurecida), `tests/fixtures/stage-lines-1920x1080.png`
+  (as linhas da próxima fase) e `tests/unit/png.ts` (leitor de PNG só dos testes). Medidas e limites:
+  `docs/desenvolvimento.md`.
 - O que cada item faz: `data/item-info.json` (gerado; atributos e descrição de cada item nas 5 línguas do jogo,
   texto da Valve, com os números do modo já no lugar), `itemInfo` em `src/shared/data-i18n.ts` e o balão em
   `src/renderer/tooltip.ts` (qualquer elemento com `data-tip` = nome do item; `data-tip-foot` acrescenta uma
@@ -248,9 +273,11 @@ olha a tela, fora as três exceções aprovadas pelo Costa, cada uma presa a um 
 - `npm run stats`: guarda por dia os números do GitHub (downloads, estrelas, visitas) **fora do repositório**, em
   `Documentos\Pocket Circus stats`, e mostra um resumo. Só roda à mão; nada identifica quem baixou ou visitou.
 - `npm run mode -- check`: compara nomes, receitas, habilidades, lembranças e chefes com os arquivos do modo e
-  lista o que o jogo mandou e a tabela não conhece. `npm run mode -- acts`: acerto do palpite de ato.
-  `npm run mode -- shop`: regrava só `data/shop.json` e os ícones dos itens que só a loja vende, sem mexer no
-  resto da tabela. `npm run mode -- info`: regrava só `data/item-info.json` (o que cada item faz).
+  lista o que o jogo mandou e a tabela não conhece. `npm run mode -- acts`: compara o palpite de ato pelo mapa
+  com o ato lido na foto, nas partidas guardadas (só estudo: o painel não usa mais o palpite; não rode com
+  `--write` sobre partidas antigas). `npm run mode -- shop`: regrava só `data/shop.json` e os ícones dos itens que
+  só a loja vende, sem mexer no resto da tabela. `npm run mode -- info`: regrava só `data/item-info.json` (o que
+  cada item faz). `npm run mode -- abilities`: regrava só `data/augments.json` e `assets/abilities`.
 - Depois de um `npm ci`, o npm 11 não roda scripts de instalação: baixe o Electron com
   `npx --no-install install-electron`.
 

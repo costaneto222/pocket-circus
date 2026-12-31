@@ -71,8 +71,8 @@ no topo**: não somem quando você rola o painel.
 
 - **Herói**: escolha na grade com os 31, separados em grátis e "para liberar". Com o preenchimento automático,
   o herói vem do jogo.
-- **Ato** (Ato 1, 2, 3 ou Cogliacci): com o preenchimento automático, muda sozinho (é um palpite; toque no ato
-  certo se errar).
+- **Ato** (Ato 1, 2, 3 ou Cogliacci): toque no seu, ou deixe o **Olhar a loja** pôr: a mesma foto lê a próxima
+  fase, que o jogo escreve no alto da tela ("A SEGUIR: FASE 2-3"). Se errar, toque no ato certo.
 - **Duas builds por herói**: **Forte sozinho** (a que abre) deixa o seu herói o mais forte possível em dano e
   sobrevivência, sem contar com o time; **Para o time** é a build dos números de vitória, que conta com um time que
   aproveita auras e ajudas. Uma linha embaixo da escolha diz o que muda naquele herói. A lista de itens, as dicas,
@@ -90,8 +90,9 @@ no topo**: não somem quando você rola o painel.
   puro batem cerca de 3x mais que ataque (ele tem 65 de armadura).
 - **Olhar a loja** (vem ligado; se não quiser, desligue na engrenagem): com a loja do mercador aberta, aperte
   `Ctrl+Shift+L` ou o botão **Olhar a loja**, e o cartão **Loja**, no alto de **O que fazer agora**, diz numa linha
-  o que comprar ou se é para pular. O app só tira a foto da tela quando você aperta a tecla ou o botão. Veja
-  [Olhar a loja](#olhar-a-loja-opcional).
+  o que comprar ou se é para pular, lista os **aprimoramentos à venda** (de qual habilidade, a raridade, se tem
+  maldição e se a dica do seu herói pede) e põe o ato. O app só tira a foto da tela quando você aperta a tecla ou
+  o botão. Veja [Olhar a loja](#olhar-a-loja-opcional).
 - **Itens da build**: uma lista só, igual nos dois modos, com a build inteira na ordem. No alto, **Ouro agora** e
   uma linha sobre o item da vez: enquanto o ouro não paga o item inteiro, quanto falta (guarde: a loja às vezes
   vende o item inteiro com desconto); quando paga, as peças para comprar, em dourado. O item da vez vem aberto, com o
@@ -141,7 +142,8 @@ texto, o painel pega o teclado só para você digitar; `Enter`, `Esc` ou um cliq
 ## Preencher sozinho (opcional)
 
 O Dota tem um recurso oficial, o Game State Integration: o próprio jogo envia o estado do seu herói para um
-programa no seu PC. Com ele, herói, ouro, itens e ato se preenchem sozinhos. Para ligar:
+programa no seu PC. Com ele, herói, ouro e itens se preenchem sozinhos (o ato vem do
+[Olhar a loja](#olhar-a-loja-opcional)). Para ligar:
 
 1. Na Steam, botão direito em **Dota 2**, **Propriedades**, e acrescente `-gamestateintegration` em
    **Opções de inicialização**.
@@ -173,13 +175,20 @@ tela e o atalho `Ctrl+Shift+L` deixa de existir. Para usar:
    loja, M abaixo do preço normal)." (algo da sua build está com desconto e o seu ouro paga, mesmo fora da vez),
    "Guarde o ouro para X: faltam N." (está na build, mas o ouro não dá) ou "Nada da sua build nesta loja. Pule."
    Embaixo, cada item oferecido vem com uma marca ("da vez", "3º da fila", "peça de X", "já tem", "fora da build",
-   "oferta" para a oferta por tempo limitado, "−20%" para o desconto) e o preço que a loja cobra, em dourado quando
-   o seu ouro paga.
+   "oferta" para a oferta por tempo limitado, "−20%" para o desconto, "maldição" quando uma peça à venda vem com
+   uma) e o preço que a loja cobra, em dourado quando o seu ouro paga.
+4. Embaixo dos itens, **Aprimoramentos à venda** lista os aprimoramentos daquela loja: a habilidade (o desenho e o
+   nome, como o jogo escreve), a raridade, **maldição** quando vem com uma, a peça que traz o aprimoramento (ou
+   "avulso", para o que é vendido sozinho no alto da loja), o preço e **a dica pede** quando a dica de
+   aprimoramentos da sua build cita aquela habilidade. O modo compacto mostra só os que a dica pede e conta os
+   outros. Peça que traz só maldição ganha uma linha à parte. Os aprimoramentos não mudam o veredito: se um deles
+   vale o ouro, quem decide é você.
 
 O veredito segue a fila da build, os itens fixados e o seu ouro (ouro e itens vêm do jogo quando "Preencher
 sozinho" está ligado). A cada aperto, o app tira **uma foto da tela** em que o painel está, acha nela os 3 ou 4
-itens oferecidos e a oferta por tempo limitado, lê os preços e joga a foto fora. Ele nunca fica olhando a tela sem
-parar ([detalhes](#dá-ban)). Deixe o painel na mesma tela do jogo e sem cobrir os itens da loja.
+itens oferecidos e as ofertas por tempo limitado, lê os preços, os aprimoramentos à venda e a próxima fase escrita
+no alto da tela (é ela que põe o ato) e joga a foto fora. Ele nunca fica olhando a tela sem parar
+([detalhes](#dá-ban)). Deixe o painel na mesma tela do jogo e sem cobrir os itens da loja.
 
 Bom saber:
 
@@ -197,7 +206,15 @@ Bom saber:
 - Foi medido em telas de 1920x1080 e 1600x900. Outras telas de formato parecido (16:9), de 700 a 2200 pontos de
   altura, devem funcionar.
 - Loja com um item oferecido a mais (um nó da Troca Estranha) ainda não foi testada.
-- Aprimoramentos vendidos à parte e vidas ainda não entram no veredito (os embutidos já estão no preço).
+- **Aprimoramentos.** O app não lê texto nenhum: vai pela cor da caixa, pela faixa vermelha da maldição e pelo
+  desenho pequeno dentro da engrenagem, comparado com os desenhos das habilidades do seu herói. Por isso ele só diz
+  a habilidade do aprimoramento de **uma habilidade do seu herói**; aprimoramento de lembrança ou de duas
+  habilidades de uma vez aparece como "Habilidade não reconhecida", e o quanto o aprimoramento soma não é lido. Se
+  o herói do painel não for o que você está jogando, o nome fica em branco em vez de sair errado. A raridade
+  Lendário nunca apareceu nas capturas de teste, então ainda não é reconhecida. Peça que você já tem fica de fora.
+- **O ato.** A próxima fase é lida com segurança em telas de 1080 pontos de altura ou mais; nas menores, muitas
+  vezes fica em branco, e aí o ato não muda (toque você). O painel não tenta mais adivinhar o ato pelo mapa.
+- Vidas ainda não entram no veredito.
 - Não acompanha o minijogo das caixas (Embaralhamento Misterioso), e não vai acompanhar.
 
 ## Dá ban?
@@ -208,9 +225,10 @@ O Pocket Circus foi feito para ficar longe de tudo o que a Valve pune:
   não altera nenhum arquivo do jogo. Em fevereiro de 2023 a Valve baniu 40 mil contas que usavam programas para
   ler dados escondidos na memória do cliente do Dota. O Pocket Circus não faz nada parecido.
 - **Só olha a tela se você mandar.** "Olhar a loja" vem ligado, mas nada é fotografado enquanto você não aperta
-  `Ctrl+Shift+L` (ou o botão). A cada aperto, o app tira **uma foto da tela**, compara com os desenhos dos itens
-  para dizer o que a loja do mercador está oferecendo, lê os preços escritos ao lado deles e joga a foto fora: ela
-  nunca vira arquivo e nunca sai do seu PC. O app nunca olha sozinho nem fica olhando sem parar. É a mesma captura
+  `Ctrl+Shift+L` (ou o botão). A cada aperto, o app tira **uma foto da tela**, compara com os desenhos dos itens e
+  das habilidades para dizer o que a loja do mercador está oferecendo, lê os preços escritos ao lado deles, os
+  aprimoramentos à venda (de qual habilidade, a raridade, se tem maldição) e o número da próxima fase, que o jogo
+  escreve no alto da tela, e joga a foto fora: ela nunca vira arquivo e nunca sai do seu PC. O app nunca olha sozinho nem fica olhando sem parar. É a mesma captura
   de tela do Windows que o Discord e o OBS usam para transmitir, e não encosta no processo do Dota. Não quer?
   Desligue a opção na engrenagem: desligada, o app nunca olha a tela e o atalho deixa de existir.
 - **O preenchimento automático usa um recurso oficial da Valve**, o Game State Integration: o próprio Dota envia
@@ -275,7 +293,7 @@ Desinstalar o app não apaga essa pasta.
 | Minhas teclas não chegam no jogo | O cursor ficou num campo do painel. Aperte `Esc` ou clique no jogo. |
 | A janela sumiu ou ficou fora da tela | Ícone da bandeja, **Trazer a janela de volta para a tela**. |
 | O ouro não muda sozinho na partida | Feche e abra o Dota. Se continuar, confira se `-gamestateintegration` está nas opções de inicialização. |
-| O ato mudou errado | Toque no ato certo. O painel respeita até o herói ir para outro lugar do mapa. |
+| O ato está errado | Toque no ato certo. O painel respeita a sua escolha até o próximo **Olhar a loja** ler a fase no alto da tela. |
 
 ## Versões novas
 

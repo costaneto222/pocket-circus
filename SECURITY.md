@@ -8,10 +8,14 @@ described under [New versions](#new-versions-the-only-time-it-goes-online-and-th
 One thing it may do, and only when the player asks: **Look at the shop**. The option comes turned on, but a picture
 is taken only when the player presses `Ctrl+Shift+L` or the **Look at the shop** button, never by itself and never
 in a row. Each press takes one picture of the screen through the ordinary Windows screen capture, the one Discord
-and OBS use, compares it with the item pictures shipped inside the app and throws it away. It does not touch the
+and OBS use, compares it with the item and ability pictures shipped inside the app and throws it away. It does not touch the
 Dota process and does not look for or open the game window: it only asks Windows for the picture of the whole
 screen. The picture must never be saved to a file, leave the PC or reach the app's page: only item names, the
-prices written next to them and which of them carry the shop's discount tag do. The player can turn the option off
+prices written next to them and which of them carry the shop's discount tag do, plus, since 0.18.0, the Augments
+for sale (which of the hero's abilities each one improves, out of the closed list of abilities the app already
+knows, its rarity, whether it is cursed and the price of the one sold on its own) and the number of the next stage
+the game writes at the top of the screen. No text is read from the picture: names come from matching pictures
+shipped with the app, numbers from the shape of the digits. The player can turn the option off
 under the gear: with it off, the app must never look at the screen, and the shortcut does not exist. The same test
 pins this down: one single file may take the picture, only on the key or the button, and only with the option on.
 

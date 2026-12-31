@@ -68,8 +68,8 @@ at the top**: they do not go away when you scroll the panel.
 
 - **Hero**: pick from a grid of the 31 heroes, split into free and "to unlock". With auto-fill, the hero comes
   from the game.
-- **Act** (Acts 1, 2, 3 or Cogliacci): with auto-fill it changes by itself (it is a guess; tap the right act if
-  it is wrong).
+- **Act** (Acts 1, 2, 3 or Cogliacci): tap yours, or let **Look at the shop** set it: the same picture reads the
+  next stage the game writes at the top of the screen ("UP NEXT: STAGE 2-3"). If it is wrong, tap the right act.
 - **Two builds per hero**: **Solo power** (the default) makes your own hero as strong as possible in damage and
   survival, without counting on the team; **Team play** is the build from the win rates, which counts on teammates
   who make use of auras and support. One line under the switch says what changes for that hero. The item list,
@@ -87,8 +87,9 @@ at the top**: they do not go away when you scroll the panel.
   pure damage hit about 3x harder than attacks (he has 65 armor).
 - **Look at the shop** (it comes turned on; turn it off under the gear if you do not want it): with the merchant's
   shop open, press `Ctrl+Shift+L` or the **Look at the shop** button, and a **Shop** card at the top of **What to
-  do now** says in one line what to buy or to skip. The app only takes the picture of the screen when you press
-  the key or the button. See [Look at the shop](#look-at-the-shop-optional).
+  do now** says in one line what to buy or to skip, lists the **Augments for sale** (which ability, rarity, curse,
+  and whether your hero's tip asks for it) and sets the act. The app only takes the picture of the screen when you
+  press the key or the button. See [Look at the shop](#look-at-the-shop-optional).
 - **Build items**: a single list, the same in both modes, with the whole build in order. At the top, **Gold now**
   and one line about the next item: until your gold pays for all of it, how much is missing (save it: the shop
   sometimes sells the whole item at a discount); once it does, the pieces to buy, in gold. The next item comes open
@@ -137,7 +138,8 @@ field, the panel takes the keyboard only while you type; `Enter`, `Esc` or a cli
 ## Auto-fill (optional)
 
 Dota has an official feature, Game State Integration: the game itself sends your hero's state to a program on
-your PC. With it, hero, gold, items and act fill in by themselves. To turn it on:
+your PC. With it, hero, gold and items fill in by themselves (the act comes from
+[Look at the shop](#look-at-the-shop-optional)). To turn it on:
 
 1. In Steam, right-click **Dota 2**, **Properties**, and add `-gamestateintegration` to **Launch options**.
 2. When installing Pocket Circus, answer **Yes** to the auto-fill question (already installed? run the installer
@@ -167,13 +169,20 @@ the shop**: then the app never looks at the screen and the `Ctrl+Shift+L` shortc
    M below the usual price)." (something from your build is on discount and your gold pays for it, even if it is
    not next in line), "Save your gold for X: N short." (it is in your build, but the gold is short) or "Nothing
    from your build in this shop. Skip it." Below, each offered item has a tag ("next up", "3rd in line", "piece of
-   X", "you have it", "not in the build", "offer" for the limited time offer, "−20%" for a discount) and the price
-   the shop charges, in gold when you can pay it.
+   X", "you have it", "not in the build", "offer" for the limited time offer, "−20%" for a discount, "curse" when
+   a piece for sale comes with one) and the price the shop charges, in gold when you can pay it.
+4. Under the items, **Augments for sale** lists the Augments in that shop: the ability (picture and name, as the
+   game writes it), the rarity, **curse** when it comes with one, the piece that carries it (or "on its own" for
+   the one sold at the top of the shop), the price, and **the tip wants it** when your build's augment tip asks
+   for that ability. Compact mode shows only the ones the tip asks for and counts the rest. Pieces that carry only
+   a curse get a line of their own. The Augments do not change the verdict: whether one is worth the gold is your
+   call.
 
 The verdict follows your build list, your pinned items and your gold (gold and items come from the game when
 auto-fill is on). Each press takes **one picture of the screen** the panel is on, finds in it the 3 or 4 offered
-items and the limited time offer, reads their prices, and throws the picture away. The app never keeps watching the
-screen ([details](#can-i-get-banned)). Keep the panel on the same screen as the game and off the shop's items.
+items and the limited time offers, reads their prices, the Augments for sale and the next stage written at the top
+of the screen (that sets the act), and throws the picture away. The app never keeps watching the screen
+([details](#can-i-get-banned)). Keep the panel on the same screen as the game and off the shop's items.
 
 Good to know:
 
@@ -191,7 +200,16 @@ Good to know:
 - It was measured on 1920x1080 and 1600x900 screens. Other screens of a similar shape (16:9), from 700 to 2200
   pixels tall, should work.
 - A shop with one extra offered item (a Strange Exchange node) was not tested yet.
-- Augments sold on their own and lives are not judged yet (the built-in ones are already in the price).
+- **Augments.** The app reads no text: it goes by the colour of the box, the red strip of the curse and the small
+  picture in the gear, compared with the pictures of your hero's abilities. So it names the ability only for an
+  Augment of **one ability of your hero**; an Augment for a Souvenir or for two abilities at once shows as "Ability
+  not recognized", and how much the Augment adds is not read. If the hero in the panel is not the one you are
+  playing, the name stays blank instead of wrong. The Legendary rarity never showed up in the test captures, so it
+  is not recognized yet. Pieces you already own are left out.
+- **The act.** The next stage is read reliably on screens 1080 pixels tall or taller; on smaller screens it often
+  stays blank, and then the act does not change (tap it yourself). The panel never guesses the act from the map
+  anymore.
+- Lives are not judged yet.
 - It does not follow the boxes minigame (Mystery Shuffle), and it will not.
 
 ## Can I get banned?
@@ -203,8 +221,10 @@ Pocket Circus is built to stay away from everything Valve punishes:
   the Dota client's memory. Pocket Circus does nothing like that.
 - **It only looks at the screen if you tell it to.** "Look at the shop" comes turned on, but nothing is
   photographed until you press `Ctrl+Shift+L` (or the button). Each press takes **one picture of the screen**,
-  compares it with the item pictures to tell what the merchant's shop is offering, reads the prices written next to
-  them, and throws the picture away: it never becomes a file and never leaves your PC. The app never looks by
+  compares it with the item and ability pictures to tell what the merchant's shop is offering, reads the prices
+  written next to them, the Augments for sale (which ability, the rarity, whether it is cursed) and the number of
+  the next stage the game writes at the top of the screen, and throws the picture away: it never becomes a file
+  and never leaves your PC. The app never looks by
   itself and never keeps watching. It is the same Windows screen capture that Discord and OBS use to share the
   screen, and it does not touch the Dota process. Do not want it? Turn the option off under the gear: with it off,
   the app never looks at the screen and the shortcut no longer exists.
@@ -270,7 +290,7 @@ the game or the match ([Updates](#updates)). Uninstalling does not delete this f
 | My keys do not reach the game | The cursor is in a panel field. Press `Esc` or click the game. |
 | The window disappeared or is off screen | Tray icon, **bring the window back to the screen**. |
 | Gold does not update by itself in a match | Close and reopen Dota. If it persists, check that `-gamestateintegration` is in the launch options. |
-| The act changed to the wrong one | Tap the right act. The panel keeps your choice until the hero moves to another part of the map. |
+| The act is wrong | Tap the right act. The panel keeps your choice until the next **Look at the shop** reads the stage at the top of the screen. |
 
 ## Updates
 

@@ -31,7 +31,7 @@ O check sai com código 1 quando a tabela de nomes está desatualizada. Leia cad
 | Itens do painel sem nome interno | O item saiu ou mudou de nome no modo. Atualize `data/recipes.json` e as builds em `data/heroes.json` (pergunte ao Costa o substituto). |
 | Receitas e custos | Só aviso. Corrija `data/recipes.json` quando o custo total ou as peças mudarem. Preço "declarado" diferente da soma: a loja do jogo decide; confira com o Costa numa partida. |
 | Nome em português | O app já mostra o nome do jogo. Nada a fazer. |
-| Habilidades e ordem | Ajuste `data/skills.json` (ordem tirada das dicas de `heroes.json`, campo `skills`). Habilidade que mudou de nome interno quebra a sugestão "Próximo ponto de habilidade". |
+| Habilidades e ordem | Ajuste `data/skills.json` (ordem tirada das dicas de `heroes.json`, campo `skills`). Habilidade que mudou de nome interno quebra a sugestão "Próximo ponto de habilidade". Depois rode `npm run mode -- abilities`: regrava `data/augments.json` e os desenhos de `assets/abilities` (as habilidades de cada herói que recebem aprimoramento); sem isso "Olhar a loja" não diz de qual habilidade é o aprimoramento à venda. O teste `icons.test.ts` acusa herói sem habilidades ou desenho faltando. |
 | Lembranças das dicas | Lembrança que não existe mais, ou duas dicas que são a mesma lembrança: corrija `data/heroes.json`. |
 | Chefes | Chefe novo ou renomeado: `data/bosses.json`. |
 | Árvore da Troca Estranha | O `write` regrava `data/tree.json` (custos, valores e textos nas 5 línguas). Linha nova ou renomeada: confira `data/perks.json` (`plan`) e as 3 linhas de cada herói em `heroes.json` (`exchange`, nome da linha em português como no jogo); `tests/unit/tree.test.ts` acusa o que não bate. Se o leitor avisar "KV3", o formato binário mudou: ajuste `scripts/mode/kv3.mjs`. |
@@ -58,15 +58,18 @@ Se o check acusar "Aviso do leitor" novo, o formato de algum arquivo mudou: conf
 3. Se o pacote mudou de forma, atualize `readGame` e regrave a partida de teste (`tests/fixtures/circo-run.json`,
    só os campos usados, sem chat, nomes nem identificadores).
 
-## 3. O palpite de ato
+## 3. O ato
+Desde a 0.18.0 o painel **não usa mais o palpite pelo mapa** (errou em 9 de 10 partidas guardadas): o ato vem da
+fase que "Olhar a loja" lê no alto da tela ("A SEGUIR: FASE 1-3"), ou do toque do jogador. Depois de um patch,
+confira se a linha continua no mesmo lugar e com o mesmo desenho: peça ao Costa uma captura da loja em 1920x1080 e
+rode os testes de `tests/unit/shop-vision.test.ts` ("lê a próxima fase"); medidas em `docs/desenvolvimento.md`
+(seção da 0.18.0).
 ```
 npm run mode -- acts
 ```
-Mostra, por partida guardada, quanto o palpite bateu com o ato que o painel mostrava e quantas vezes o Costa
-escolheu outro à mão. Muito "sem palpite" ou muita correção depois de um patch = as arenas mudaram de lugar.
-Aí: `npm run mode -- acts --write` junta os pontos das partidas guardadas em `data/acts.json` (o ato de cada
-ponto é o que o painel mostrava, então só vale para partida em que o Costa corrigiu os erros). Partida com o
-mapa novo e sem correções: refaça os pontos pelo relógio, como na nota do `acts.json`.
+Só serve para estudo: compara o palpite pelo mapa com o ato lido na foto, nas partidas guardadas a partir da
+0.18.0 (as antigas saem marcadas "[antigo]": nelas o ato do painel era o próprio palpite). **Não rode com
+`--write` sobre partidas antigas**; com partidas novas, `--write` aprende só com as que têm ato lido na foto.
 
 ## 4. Builds do time (herói novo, mudança de balanço, "as builds estão velhas")
 Os dados de cada herói (lembranças com etiqueta, fila da build, ordem de habilidades, Troca Estranha,

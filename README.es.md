@@ -72,8 +72,8 @@ muestra, oculta, cambia de modo y cierra la app. Un punto dorado en él avisa qu
 
 - **Héroe**: elígelo en una cuadrícula con los 31 héroes, separados en gratis y "por desbloquear". Con el
   autocompletado, el héroe llega desde el juego.
-- **Acto** (Actos 1, 2, 3 o Cogliacci): con el autocompletado cambia solo (es una estimación; toca el acto correcto
-  si se equivoca).
+- **Acto** (Actos 1, 2, 3 o Cogliacci): toca el tuyo, o deja que **Mirar la tienda** lo ponga: la misma foto lee
+  la próxima fase, que el juego escribe en lo alto de la pantalla. Si se equivoca, toca el acto correcto.
 - **Dos builds por héroe**: **Fuerte solo** (la que se abre) hace a tu héroe lo más fuerte posible en daño y
   supervivencia, sin contar con el equipo; **Para el equipo** es la build de las tasas de victoria, que cuenta con
   un equipo que aprovecha auras y ayudas. Una línea debajo de la elección dice qué cambia en ese héroe. La lista de
@@ -91,8 +91,10 @@ muestra, oculta, cambia de modo y cierra la app. Un punto dorado en él avisa qu
   un consejo te recuerda que la magia y el daño puro pegan unas 3 veces más que los ataques (tiene 65 de armadura).
 - **Mirar la tienda** (viene activado; si no lo quieres, desactívalo en el engranaje): con la tienda del mercader
   abierta, presiona `Ctrl+Shift+L` o el botón **Mirar la tienda**, y la tarjeta **Tienda**, arriba de **Qué hacer
-  ahora**, dice en una línea qué comprar o si conviene saltarla. La app solo toma la foto de la pantalla cuando
-  presionas la tecla o el botón. Más abajo: [Mirar la tienda](#mirar-la-tienda-opcional).
+  ahora**, dice en una línea qué comprar o si conviene saltarla, lista los **aumentos a la venta** (de qué
+  habilidad, la rareza, si trae maldición y si el consejo de tu héroe lo pide) y ajusta el acto. La app solo toma
+  la foto de la pantalla cuando presionas la tecla o el botón. Más abajo:
+  [Mirar la tienda](#mirar-la-tienda-opcional).
 - **Objetos de la build**: una sola lista, igual en los dos modos, con toda la build en orden. Arriba, **Oro
   ahora** y una línea sobre el objeto que toca: mientras tu oro no paga el objeto entero, cuánto falta (guárdalo:
   la tienda a veces vende el objeto entero con descuento); cuando lo paga, las piezas que comprar, en dorado. El
@@ -144,7 +146,8 @@ campo de texto, el panel toma el teclado solo mientras escribes; `Enter`, `Esc` 
 ## Autocompletado (opcional)
 
 Dota tiene una función oficial, Game State Integration: el mismo juego envía el estado de tu héroe a un programa en
-tu PC. Con ella, el héroe, el oro, los objetos y el acto se completan solos. Para activarla:
+tu PC. Con ella, el héroe, el oro y los objetos se completan solos (el acto lo pone
+[Mirar la tienda](#mirar-la-tienda-opcional)). Para activarla:
 
 1. En Steam, haz clic derecho en **Dota 2**, **Propiedades**, y agrega `-gamestateintegration` en
    **Opciones de lanzamiento**.
@@ -177,13 +180,21 @@ así la app nunca mira la pantalla y el atajo `Ctrl+Shift+L` deja de existir. Pa
    aunque no sea el que toca), "Guarda el oro para X: faltan N." (está en tu build, pero el oro no alcanza) o "Nada
    de tu build en esta tienda. Pasa." Debajo, cada objeto ofrecido lleva una marca ("el que toca", "3.º de la
    cola", "pieza de X", "ya lo tienes", "fuera de la build", "oferta" para la oferta por tiempo limitado, "−20%"
-   para el descuento) y el precio que cobra la tienda, en dorado cuando tu oro lo paga.
+   para el descuento, "maldición" cuando una pieza a la venta trae una) y el precio que cobra la tienda, en dorado
+   cuando tu oro lo paga.
+4. Debajo de los objetos, **Aumentos a la venta** lista los aumentos de esa tienda: la habilidad (el dibujo y el
+   nombre, como lo escribe el juego), la rareza, **maldición** cuando trae una, la pieza que lo lleva (o "suelto",
+   para el que se vende solo arriba en la tienda), el precio y **el consejo lo pide** cuando el consejo de aumentos
+   de tu build nombra esa habilidad. El modo compacto muestra solo los que el consejo pide y cuenta los demás. La
+   pieza que solo trae maldición tiene su propia línea. Los aumentos no cambian el veredicto: si uno vale el oro,
+   lo decides tú.
 
 El veredicto sigue la lista de la build, los objetos fijados y tu oro (el oro y los objetos llegan del juego cuando
 el autocompletado está activado). Cada vez que presionas, la app toma **una foto de la pantalla** donde está el
-panel, busca en ella los 3 o 4 objetos ofrecidos y la oferta por tiempo limitado, lee los precios y tira la foto.
-Nunca se queda mirando la pantalla ([detalles](#me-pueden-banear)). Deja el panel en la misma pantalla que el juego
-y sin tapar los objetos de la tienda.
+panel, busca en ella los 3 o 4 objetos ofrecidos y las ofertas por tiempo limitado, lee los precios, los aumentos a
+la venta y la próxima fase escrita en lo alto de la pantalla (con ella ajusta el acto) y tira la foto. Nunca se
+queda mirando la pantalla ([detalles](#me-pueden-banear)). Deja el panel en la misma pantalla que el juego y sin
+tapar los objetos de la tienda.
 
 Para tener en cuenta:
 
@@ -201,8 +212,16 @@ Para tener en cuenta:
 - Se midió en pantallas de 1920x1080 y 1600x900. Otras pantallas de forma parecida (16:9), de 700 a 2200 píxeles de
   alto, deberían funcionar.
 - Una tienda con un objeto ofrecido de más (un nodo del Intercambio extraño) todavía no se probó.
-- Los aumentos que se venden aparte y las vidas todavía no entran en el veredicto (los incorporados ya están en el
-  precio).
+- **Aumentos.** La app no lee ningún texto: se guía por el color de la caja, la franja roja de la maldición y el
+  dibujo pequeño dentro del engranaje, comparado con los dibujos de las habilidades de tu héroe. Por eso solo dice
+  la habilidad del aumento de **una habilidad de tu héroe**; el aumento de un Recuerdo o de dos habilidades a la
+  vez aparece como "Habilidad no reconocida", y cuánto suma el aumento no se lee. Si el héroe del panel no es el
+  que estás jugando, el nombre queda en blanco en vez de salir mal. La rareza Legendario nunca apareció en las
+  capturas de prueba, así que todavía no se reconoce. La pieza que ya tienes queda fuera.
+- **El acto.** La próxima fase se lee con seguridad en pantallas de 1080 píxeles de alto o más; en las más
+  pequeñas muchas veces queda en blanco, y entonces el acto no cambia (tócalo tú). El panel ya no intenta adivinar
+  el acto por el mapa.
+- Las vidas todavía no entran en el veredicto.
 - No sigue el minijuego de las cajas (Mezcla Misteriosa), y no lo va a hacer.
 
 ## ¿Me pueden banear?
@@ -214,8 +233,10 @@ Pocket Circus está hecho para mantenerse lejos de todo lo que Valve castiga:
   para leer datos ocultos de la memoria del cliente de Dota. Pocket Circus no hace nada parecido.
 - **Solo mira la pantalla si tú se lo pides.** "Mirar la tienda" viene activado, pero no se toma ninguna foto hasta
   que presionas `Ctrl+Shift+L` (o el botón). Cada vez que presionas, la app toma **una foto de la pantalla**, la
-  compara con los dibujos de los objetos para decir qué ofrece la tienda del mercader, lee los precios escritos al
-  lado y tira la foto: nunca se guarda en un archivo y nunca sale de tu PC. La app nunca mira sola ni se queda
+  compara con los dibujos de los objetos y de las habilidades para decir qué ofrece la tienda del mercader, lee los
+  precios escritos al lado, los aumentos a la venta (de qué habilidad, la rareza, si trae maldición) y el número de
+  la próxima fase, que el juego escribe en lo alto de la pantalla, y tira la foto: nunca se guarda en un archivo y
+  nunca sale de tu PC. La app nunca mira sola ni se queda
   mirando la pantalla. Es la misma captura de pantalla de Windows que Discord y OBS usan para transmitir, y no toca
   el proceso de Dota. ¿No lo quieres? Desactiva la opción en el engranaje: desactivada, la app nunca mira la
   pantalla y el atajo deja de existir.
@@ -286,7 +307,7 @@ la partida ([Versiones nuevas](#versiones-nuevas)). Desinstalar no borra esta ca
 | Mis teclas no llegan al juego | El cursor está en un campo del panel. Presiona `Esc` o haz clic en el juego. |
 | La ventana desapareció o está fuera de la pantalla | Ícono de la bandeja, **traer la ventana de vuelta a la pantalla**. |
 | El oro no se actualiza solo en una partida | Cierra y vuelve a abrir Dota. Si sigue igual, comprueba que `-gamestateintegration` esté en las opciones de lanzamiento. |
-| El acto cambió a uno equivocado | Toca el acto correcto. El panel respeta tu elección hasta que el héroe se mueva a otra parte del mapa. |
+| El acto está mal | Toca el acto correcto. El panel respeta tu elección hasta que el próximo **Mirar la tienda** lea la fase en lo alto de la pantalla. |
 
 ## Versiones nuevas
 

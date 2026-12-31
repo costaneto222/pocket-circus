@@ -19,8 +19,9 @@ npm run test:real -- all            # mouse e teclado reais; não mexa no PC enq
 npm run dist                        # gera o instalador em release/
 npm run gsi -- status               # confere a integração com o Dota (install e remove escrevem na pasta do jogo)
 npm run mode -- check               # compara a tabela de nomes e as receitas com os arquivos do modo
-npm run mode -- acts                # quanto o palpite de ato acertou nas partidas guardadas
+npm run mode -- acts                # compara o palpite de ato pelo mapa com o ato lido na foto, nas partidas guardadas
 npm run mode -- shop                # regrava só data/shop.json e os ícones dele (itens da loja fora das builds)
+npm run mode -- abilities           # regrava só data/augments.json e os desenhos das habilidades (assets/abilities)
 npm run heroes -- ref <pasta>       # material de referência para refazer as builds (roteiro na skill)
 npm run heroes -- merge <pasta>     # junta a pesquisa das builds em data/
 npm run stats                       # guarda os números do GitHub fora do repositório e mostra um resumo
@@ -51,7 +52,8 @@ Roteiro completo: `.claude/skills/dota-patch-update/SKILL.md` (no Claude Code, p
 atualize o Pocket Circus"). Primeiro passo: `npm run mode -- check`, que lê os arquivos do modo instalados com
 o Dota (só leitura) e diz o que mudou; `npm run mode -- write` regrava `data/game-names.json` (nomes internos do
 jogo e nomes oficiais em português) e `data/item-info.json` (o que cada item faz) e acrescenta a `data/recipes.json` os itens que as builds usam e ainda não
-estavam lá. Herói novo ou builds velhas: a skill tem o passo das builds (`npm run heroes`), com pesquisa em
+estavam lá; `npm run mode -- abilities` regrava `data/augments.json` e os desenhos das habilidades (herói novo ou
+habilidade com desenho novo: sem isso "Olhar a loja" não diz de qual habilidade é o aprimoramento). Herói novo ou builds velhas: a skill tem o passo das builds (`npm run heroes`), com pesquisa em
 paralelo nas duas fontes.
 
 Os dados ficam em `data/*.json` (`heroes.json`, `recipes.json`, `bosses.json`, `teams.json`, `perks.json`,
@@ -73,13 +75,14 @@ sozinho depois de 2 minutos. O app nunca fica olhando a tela: é uma foto por ap
 
 É a única exceção à regra "não olha a tela", e o teste de segurança trava: um único arquivo pode tirar a foto, só
 na tecla ou no botão, só com a opção ligada, e a foto nunca vai para o disco nem para a página (só saem nomes de
-itens, os preços escritos ao lado deles e quais levam o selo de desconto).
+itens, os preços escritos ao lado deles, quais levam o selo de desconto e, desde a 0.18.0, o número da próxima
+fase e os aprimoramentos à venda: habilidade, raridade, maldição e preço do avulso).
 
 - `src/main/shop-eye.ts`: o único arquivo que tira a foto. Usa a captura de tela comum do Windows (a mesma do
   Discord e do OBS): pede a imagem da tela inteira, não procura nem abre a janela do jogo e não encosta no processo
   do Dota. A imagem morre ali.
 - `src/shared/shop-vision.ts`: o reconhecimento, conta pura (recebe os pontos da imagem e os desenhos dos itens e
-  devolve só nomes, preços e o selo de desconto). A busca tem dois passos: um resumo grosso de cada ponto da região, que descarta quase tudo
+  das habilidades e devolve só nomes, preços, o selo de desconto, os aprimoramentos e o número da próxima fase). A busca tem dois passos: um resumo grosso de cada ponto da região, que descarta quase tudo
   depressa, e a comparação ponto a ponto só nos candidatos. Na loja, o ícone aparece em dois tamanhos em relação ao
   arquivo de 88x64, numa tela de 1080 de altura: 0,875 (item oferecido, no alto da coluna) e 0,70 (peças e oferta
   por tempo limitado). A interface do Dota cresce com a altura da tela e fica centrada; por isso as medidas valem
@@ -107,9 +110,9 @@ pode faltar item; o modo completo cobre a loja inteira. Ao ligar a opção, o ca
 desligar.
 
 Limites conhecidos: o Dota precisa estar em "Janela sem borda"; loja com um item oferecido a mais (nó da Troca
-Estranha) ainda não foi testada; os aprimoramentos vendidos à parte (a vitrine "AUGMENTS") e as vidas ainda não
-entram no veredito, e o app ainda não diz se o aprimoramento embutido numa peça vale para o herói (fica para a
-versão seguinte). O minijogo das caixas (Embaralhamento Misterioso) fica de fora por decisão do projeto.
+Estranha) ainda não foi testada; as vidas não entram no veredito; os aprimoramentos aparecem numa lista à parte e
+não mudam o veredito (limites deles na seção da 0.18.0, abaixo). O minijogo das caixas (Embaralhamento Misterioso)
+fica de fora por decisão do projeto.
 
 ### Preços e descontos da loja (0.17.0)
 
@@ -167,6 +170,83 @@ Recalibrar (o jogo mudou a letra ou o desenho da loja): as formas saem de captur
 ferramentas de medição ficam fora do repositório, em `.cache/shop-tools/` no PC do Costa (os quadros da gravação
 podem mostrar nomes de jogadores); o `LEIA.md` de lá diz como rodar. Os testes de `tests/unit/shop-vision.test.ts`
 usam dois recortes da gravação (`tests/fixtures/shop-1920x1080-*.png`, sem nomes) e a captura do guia.
+
+### Duas ofertas, a próxima fase e os aprimoramentos (0.18.0)
+
+Pedido do Costa em 31/12/2026, a partir de uma captura dele (1920x1080, jogo em português, Void Spirit): ver o que
+dava para melhorar na leitura. Saíram três correções e a leitura dos aprimoramentos, que já estava decidida para
+esta versão. Ele aprovou que da foto saiam também **o número da próxima fase** e, dos aprimoramentos, **a
+habilidade, a raridade, a maldição e o preço do avulso** (a promessa pública foi reescrita nas 4 línguas).
+
+**Duas ofertas por tempo limitado.** Com duas ofertas, os cartões são menores: o ícone tem 48 pontos de largura
+(0,545 do arquivo), e não 62. A busca ganhou essa camada, só na faixa da direita, com corte próprio (`DEAL_MIN`),
+e o preço fica embaixo do cartão (`dealUnder`). O cartão de oferta escurecido (o ouro não paga) é visto pelo selo
+de desconto. Recortes: `tests/fixtures/shop-1920x1080-two-deals.png` e `shop-1920x1080-dim-deal.png`.
+
+**Preço no cartão dourado.** Em 4 dos 30 quadros da gravação o preço da oferta no cartão dourado (o ouro paga) não
+é lido. É defeito do vídeo comprimido (o "3" dourado fino vira algo parecido com "1", e a leitura prefere ficar em
+branco): na captura nítida do Costa o mesmo cartão é lido certo (1.120). Nada foi mudado na tinta.
+
+**A próxima fase** (`readStage`, `stageShapes`). No intervalo entre as fases, quando a loja abre, o jogo escreve no
+meio do alto da tela "A SEGUIR: FASE 1-3" ("UP NEXT: STAGE 1-3"; no chefe, "FASE 1: FINAL"; depois, "ATRAÇÃO
+SECUNDÁRIA 1" e "GRANDE FINAL"). A leitura não conhece letra nenhuma, só o desenho da linha: algarismo, traço,
+algarismo é a fase; um algarismo seguido de dois-pontos é o final daquele ato. O número que sai é ato x 10 + passo
+(13 = "Fase 1-3"; 14 = o chefe do ato 1; 20 e 30 = a atração depois do chefe; 40 = o Grande final), e `actOfStage`
+(`game.ts`) tira o ato. Medido nos 31 quadros: 30 certos e 1 em branco (um efeito do jogo por cima do texto),
+nenhum errado. Em outras alturas de tela a linha é relida no tamanho de 1080: certa em 1080 e 2160, quase sempre
+certa em 1200 e 1440, quase sempre em branco de 720 a 900, nunca errada. Sem amostra: "Atração secundária N" (lida
+pela lógica) e "Bis" (fica sem leitura, de propósito). Recorte: `tests/fixtures/stage-lines-1920x1080.png`.
+
+**O ato vem da foto, não do mapa.** O palpite pelo lugar do herói no mapa (`guessAct`, `data/acts.json`) errou em
+9 das 10 partidas guardadas (em 7 pulou para o ato 3 em menos de 3 minutos): saiu do painel. Agora o ato muda
+quando "Olhar a loja" lê a fase (`applyShop` em `app.ts`; `stageSeen` na run e a nota "Ato pela foto da loja"), ou
+quando o jogador toca num ato. `guessAct` ficou só para o registro dos trajetos (`routes.ts`), que agora guarda se
+o ato veio da foto (`acts: 'photo'`): `npm run mode -- acts` compara o palpite com esses atos, e `--write` só
+aprende com trajetos novos.
+
+**Os aprimoramentos** (`readAugment`, `readShelf`). A peça com aprimoramento embutido leva, embaixo do cartão, uma
+caixa da cor da raridade (verde comum, azul incomum, roxo raro), com uma engrenagem que mostra o desenho da
+habilidade e, se vier com maldição, uma faixa vermelha embaixo. A caixa toda vermelha ("Ancestral" / "Eldritch") é
+só maldição. A vitrine do alto, à direita, é a mesma caixa com o preço embaixo (o dobro do embutido: 500, 1.000,
+1.600). A leitura **não lê texto**:
+
+- a raridade é a cor da caixa, conferida **ponto a ponto** (pelo menos 40% dos pontos de uma linha e 60% das
+  linhas). Pela média da linha, a mistura do ícone verde de uma peça com o cartão marrom dava "comum" numa tela de
+  768;
+- a maldição é a faixa vermelha que continua a caixa para baixo;
+- a habilidade é o miolo redondo da engrenagem comparado com os desenhos das habilidades do herói do painel
+  (`assets/abilities`, 64x64, em quatro tamanhos; o canto de cima à esquerda fica de fora, porque o olho da
+  maldição cobre). Só vale com nota de 0,7 para cima, 0,1 acima da segunda do herói **e acima da mais parecida
+  entre as habilidades dos outros 30 heróis** (`AbilityArt.all`). Sem essa última conferência, o painel com o herói
+  errado dava nome errado: o Fervor do Troll dá 0,96 e a Coroa de Fogo da Dawnbreaker, 0,91 na mesma engrenagem.
+
+Medido nos 31 quadros (Troll Warlord e Void Spirit): 81 caixas, raridade e maldição certas em todas as conferidas a
+olho, 65 com a habilidade dita e nenhuma errada; com cada um dos outros 30 heróis no painel, nenhuma habilidade
+dita (sem a conferência contra os outros heróis seriam 68 erradas). Em outras alturas (720 a 2160) e com azul e
+vermelho trocados, os quatro recortes dão a mesma resposta. A conferência custa cerca de 0,1 s por foto.
+
+Limites: aprimoramento de **lembrança** ou de **duas habilidades** (os Machados Giratórios do Troll) não tem
+desenho de uma habilidade só, e aparece como "Habilidade não reconhecida"; a raridade **lendária** nunca apareceu
+nas capturas, e a cor dela não é reconhecida; o balão do jogo por cima da faixa vermelha esconde a maldição (a
+leitura diz "sem maldição"); o preço da vitrine em vermelho escuro (o ouro não paga) às vezes fica em branco; o
+quanto o aprimoramento soma (os números da caixa) não é lido.
+
+O que o cartão faz com isso (`shop-advice.ts`, `renderEye`): a lista "Aprimoramentos à venda" (habilidade com o
+desenho e o nome do jogo, raridade, "maldição", a peça ou "avulso", preço) e a marca **"a dica pede"** quando a
+dica de aprimoramentos da build (`heroes.json` `augments`, ou a de `solo`) cita a habilidade pelo nome
+(`wantedAugments`: procura os nomes em português no texto original, seja qual for a língua da tela). A peça sem
+preço (a que o jogador já tem; o jogo mostra a caixa apagada) fica de fora. Peça que traz só maldição vai numa
+linha à parte, e cada item oferecido diz quantas peças à venda dele vêm com maldição. **O veredito não muda**: se
+o aprimoramento vale o ouro, quem decide é o jogador. No modo compacto só aparecem os que a dica pede, com a conta
+dos outros.
+
+Dados: `npm run mode -- abilities` lê dos arquivos do modo as habilidades de cada herói que recebem aprimoramento
+(183 nos 31 heróis), converte o desenho de cada uma e grava `data/augments.json` (nomes das habilidades e das
+raridades nas 5 línguas do jogo). Arte e textos da Valve, fora da licença MIT (`assets/abilities/NOTICE.md`).
+
+Conferido na tela com a janela escondida (`.cache/eye-aug.mjs`, fora do repositório): o cartão com as duas lojas da
+gravação, nos dois modos, com opacidade baixa e nas 4 línguas, e o ato posto pela fase. Os trechos novos do teste
+de ponta a ponta **ainda não rodaram** (a suíte abre janelas), nem `tests/real`.
 
 ## Modo compacto: topo fixo e resumo
 
