@@ -89,7 +89,8 @@ export const ptBR = {
     free: 'Grátis',
     /** Grupo dos heróis que precisam ser liberados; `how` vem dos dados. */
     unlock: (how: string) => `Para liberar: ${how}`,
-    stageGuess: 'Ato pelo lugar do mapa (palpite). Errou? Toque no certo.',
+    /** Embaixo dos atos, quando o ato veio da fase que "Olhar a loja" leu no alto da tela. */
+    stageSeen: 'Ato pela foto da loja. Errou? Toque no certo.',
   },
 
   /** Escolha da build, embaixo do herói. */
@@ -194,13 +195,13 @@ export const ptBR = {
     off: 'Foto da tela a pedido, para ler a loja.',
     /** A explicação inteira: aparece ao passar o mouse na opção. */
     about:
-      'Ligado, o app tira uma foto da tela quando você aperta o atalho ou o botão, lê a loja do mercador e joga a foto fora: ela não é guardada e não sai do PC. Desligado, o app nunca olha a tela.',
+      'Ligado, o app tira uma foto da tela quando você aperta o atalho ou o botão, lê a loja do mercador e a próxima fase, escrita no alto da tela, e joga a foto fora: ela não é guardada e não sai do PC. Desligado, o app nunca olha a tela.',
     /** Cartão que aparece na primeira abertura (a opção vem ligada) e ao ligar a opção. */
     intro: (key: string) =>
-      `**Olhar a loja** está ligado. Com a loja do mercador aberta, aperte **${key}** ou o botão acima. O app tira uma foto da tela, diz o que comprar e joga a foto fora: ela não é guardada e não sai do PC. Não quer? Desligue na engrenagem.`,
+      `**Olhar a loja** está ligado. Com a loja do mercador aberta, aperte **${key}** ou o botão acima. O app tira uma foto da tela, diz o que comprar, acerta o ato do painel e joga a foto fora: ela não é guardada e não sai do PC. Não quer? Desligue na engrenagem.`,
     introNoKey: (key: string) =>
-      `**Olhar a loja** está ligado, mas outro programa usa o atalho ${key}: com a loja do mercador aberta, use o botão acima. O app tira uma foto da tela, diz o que comprar e joga a foto fora: ela não é guardada e não sai do PC. Não quer? Desligue na engrenagem.`,
-    lookTitle: (key: string) => `Tira uma foto da tela e diz o que comprar na loja do mercador (${key})`,
+      `**Olhar a loja** está ligado, mas outro programa usa o atalho ${key}: com a loja do mercador aberta, use o botão acima. O app tira uma foto da tela, diz o que comprar, acerta o ato do painel e joga a foto fora: ela não é guardada e não sai do PC. Não quer? Desligue na engrenagem.`,
+    lookTitle: (key: string) => `Tira uma foto da tela, diz o que comprar na loja do mercador e acerta o ato (${key})`,
     /** Título do cartão. */
     title: 'Loja',
     close: 'Fechar',

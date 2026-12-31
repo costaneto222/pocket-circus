@@ -1732,7 +1732,7 @@ describe('o que o jogo envia: preencher sozinho (ligado) e gravar em arquivo (de
     run = undefined;
   });
 
-  test('a partida real reenviada: herói, ouro e itens vêm do jogo, o ato segue o mapa, e nada vai para a sonda', async () => {
+  test('a partida real reenviada: herói, ouro e itens vêm do jogo, o ato vem da foto da loja, e nada vai para a sonda', async () => {
     const port = await freePort();
     const dir = dirWith({
       'window.json': { v: 2, tipSeen: true },
@@ -1788,19 +1788,49 @@ describe('o que o jogo envia: preencher sozinho (ligado) e gravar em arquivo (de
     assert.match((await page.textContent('#near .nr.cur .num')) ?? '', /^Da vez · Fixado · /);
     assert.deepEqual([...(await view(page)).bag].sort(), ['Botas de Velocidade', 'Cristális'].sort(), 'fixar não mexe na mochila');
 
-    // Ato 2: o palpite muda sozinho e avisa que é palpite. O jogador corrige com um toque.
+    // O ato não muda mais pelo lugar do herói no mapa: a partida anda e o ato fica onde está, sem aviso.
     await replay(port, 22, 48);
+    assert.equal((await view(page)).stage, '1');
+    assert.equal((await live(page)).stageNote, false);
+    // "Olhar a loja" leu "Fase 2-1" no alto da foto: o ato muda sozinho e o painel diz de onde veio.
+    const sawStage = (stage: number): Promise<void> =>
+      run!.app.evaluate(
+        (_electron, news) => {
+          (globalThis as unknown as { __circoTest: { shop: (news: unknown) => void } }).__circoTest.shop(news);
+        },
+        { state: 'seen', sight: { offers: [{ name: 'Maelstrom', pieces: [] }], deals: [], loose: [], stage }, covered: false },
+      );
+    await sawStage(21);
     await stageIs(page, '2');
     assert.equal((await live(page)).stageNote, true);
+    assert.equal(await page.textContent('#stage-note'), 'Ato pela foto da loja. Errou? Toque no certo.');
+    // O jogador corrige com um toque: vale a escolha dele, e o aviso some.
     await page.click('#stages [data-id="1"]');
     assert.equal((await view(page)).stage, '1');
-    assert.equal((await live(page)).stageNote, false, 'escolhido à mão, não é mais palpite');
+    assert.equal((await live(page)).stageNote, false, 'escolhido à mão, não veio da foto');
     await replay(port, 49, 51);
-    assert.equal((await view(page)).stage, '1', 'a correção vale enquanto o herói está no mesmo lugar');
-
-    // Até o Cogliacci. No caminho o jogador monta o Dédalo: ele sai da fixação e da fila sozinho.
-    await replay(port, 52, 112);
+    assert.equal((await view(page)).stage, '1', 'os pacotes do jogo não mexem no ato');
+    // A foto seguinte vale de novo, e também para trás: o final do ato 3, depois a Atração Secundária do ato 1
+    // (já é o ato 2) e o Grande final (o Cogliacci). Um número que não é fase nenhuma não muda nada.
+    await sawStage(34);
+    await stageIs(page, '3');
+    await sawStage(20);
+    await stageIs(page, '2');
+    await sawStage(57);
+    await sawStage(40);
     await stageIs(page, '4');
+    assert.equal((await live(page)).stageNote, true);
+    // O ato lido fica guardado com a run (a gravação sai com um pequeno atraso).
+    let saved: { stage: number; stageSeen?: boolean } | undefined;
+    for (let i = 0; i < 50 && !(saved?.stage === 4 && saved.stageSeen); i++) {
+      await sleep(100);
+      saved = (JSON.parse(readFileSync(join(dir, 'state.json'), 'utf8')) as { runs: Record<string, { stage: number; stageSeen?: boolean }> }).runs.lc;
+    }
+    assert.deepEqual([saved?.stage, saved?.stageSeen], [4, true]);
+
+    // Até o fim. No caminho o jogador monta o Dédalo: ele sai da fixação e da fila sozinho.
+    await replay(port, 52, 112);
+    assert.equal((await view(page)).stage, '4');
     v = await view(page);
     assert.ok(v.bag.includes('Dédalo'), v.bag.join(' | '));
     assert.equal(await page.$$eval('#near .nr[data-item="Daedalus"]', (els) => els.length), 0);
@@ -1817,8 +1847,12 @@ describe('o que o jogo envia: preencher sozinho (ligado) e gravar em arquivo (de
     assert.deepEqual(files(join(dir, 'sonda')), [], 'com a gravação desligada, nada vai para a sonda');
     const routes = readdirSync(join(dir, 'trajetos'));
     assert.deepEqual(routes, ['teste-0001.json']);
-    const route = JSON.parse(readFileSync(join(dir, 'trajetos', routes[0]!), 'utf8')) as { hero: string; samples: number[][]; unknownItems: string[] };
+    const route = JSON.parse(readFileSync(join(dir, 'trajetos', routes[0]!), 'utf8')) as { acts: string; hero: string; samples: number[][]; unknownItems: string[] };
     assert.equal(route.hero, 'Legion Commander');
+    // O trajeto guarda o ato do painel e se ele veio da foto: no fim da partida, ato 4, pela foto.
+    assert.equal(route.acts, 'photo');
+    assert.deepEqual(route.samples[route.samples.length - 1]!.slice(4), [4, 1]);
+    assert.deepEqual(route.samples[0]!.slice(4), [1, 0]);
     assert.ok(route.samples.length > 50, `pontos: ${route.samples.length}`);
     assert.deepEqual(route.unknownItems, []);
     // gsi.json é do teste (a chave fica nele); tudo o mais o app escreveu.

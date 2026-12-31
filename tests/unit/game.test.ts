@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { DATA, pt } from '../../src/shared/data';
-import { ActTracker, guessAct, inventoryOf, isCirco, nextSkill, readGame } from '../../src/shared/game';
+import { actOfStage, guessAct, inventoryOf, isCirco, nextSkill, readGame } from '../../src/shared/game';
 import type { GameInfo, Stage } from '../../src/shared/types';
 
 interface Fixture {
@@ -84,46 +84,19 @@ test('o modo é reconhecido pelo mapa ou pela pasta do modo, e uma partida norma
   assert.equal(isCirco({ name: 'dota', customgamename: '' }), false);
 });
 
-test('palpite de ato: na partida gravada, o ato só avança, na ordem, e perto da hora certa', () => {
-  const tracker = new ActTracker(DATA.acts);
-  let stage: Stage = 1;
-  const changes: [number, Stage][] = [];
-  for (const info of infos) {
-    const next = tracker.update(info, stage);
-    if (next) {
-      stage = next;
-      changes.push([info.clock!, next]);
-    }
-  }
-  assert.deepEqual(
-    changes.map(([, s]) => s),
-    [2, 3, 4],
-  );
-  for (const [clock, s] of changes) {
-    assert.equal(realAct(clock), s, `ato ${s} às ${clock}s: não troca antes da hora`);
-    // Os retratos são de 30 em 30 s: a troca vem até um minuto e meio depois da hora certa.
-    assert.ok(realAct(clock - 90) < s, `ato ${s} às ${clock}s: não demora demais`);
-  }
-});
-
 test('palpite de ato: longe de tudo, não arrisca', () => {
   assert.equal(guessAct(30_000, 30_000, DATA.acts), undefined);
   assert.equal(guessAct(undefined, 0, DATA.acts), undefined);
 });
 
-test('palpite de ato: a correção do jogador vale até o herói sair daquele lugar', () => {
-  const tracker = new ActTracker({ note: '', radius: 1000, settle: 10, points: [[0, 0, 2], [5000, 0, 3]] });
-  const at = (clock: number, x: number): GameInfo => ({ match: 'm', circo: true, phase: 'play', clock, x, y: 0 });
-  assert.equal(tracker.update(at(0, 0), 1), undefined);
-  assert.equal(tracker.update(at(20, 0), 1), 2);
-  tracker.correct(1);
-  assert.equal(tracker.update(at(40, 0), 1), undefined, 'parado no mesmo lugar, a correção fica');
-  assert.equal(tracker.update(at(60, 0), 1), undefined);
-  assert.equal(tracker.update(at(70, 20_000), 1), undefined, 'saiu');
-  assert.equal(tracker.update(at(80, 5000), 1), undefined);
-  assert.equal(tracker.update(at(95, 5000), 1), 3, 'chegou num lugar de outro ato');
-  assert.equal(tracker.update(at(120, 0), 3), undefined);
-  assert.equal(tracker.update(at(140, 0), 3), undefined, 'nunca volta para trás');
+test('o ato do painel sai da próxima fase lida na foto da loja', () => {
+  // "Fase 1-1" a "Fase 1-3" e o final do ato (o chefe) são o ato 1.
+  assert.deepEqual([11, 12, 13, 14].map(actOfStage), [1, 1, 1, 1]);
+  assert.deepEqual([21, 23, 24, 31, 33].map(actOfStage), [2, 2, 2, 3, 3]);
+  // A Atração Secundária vem depois do chefe: já é o ato seguinte. O Grande final é o Cogliacci.
+  assert.deepEqual([20, 30, 40].map(actOfStage), [2, 3, 4]);
+  // Sem leitura, ou um número que não é fase nenhuma: o ato fica como está.
+  for (const stage of [undefined, 0, 5, 10, 15, 19, 34.5, 41, 44, 50, 99, -13, Number.NaN]) assert.equal(actOfStage(stage), undefined, String(stage));
 });
 
 test('próxima habilidade da Legion segue a ordem do guia e a ult quando o nível deixa', () => {

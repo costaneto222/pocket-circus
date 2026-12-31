@@ -117,6 +117,10 @@ export function inventoryOf(items: string[]): Record<string, number> {
 /**
  * Palpite de ato pelo lugar do herói: o ato do ponto conhecido mais perto, se houver
  * algum a menos de `radius`. Longe de tudo, não arrisca.
+ *
+ * O painel não usa mais este palpite para mudar o ato: cada partida começa num canto do mapa e anda numa ordem
+ * diferente, e ele errou em 9 das 10 partidas guardadas. Fica só no trajeto de cada partida (src/main/routes.ts),
+ * ao lado do ato que a foto da loja deu, para um dia medir se dá para confiar nele.
  */
 export function guessAct(x: number | undefined, y: number | undefined, acts: ActsFile): Stage | undefined {
   if (x === undefined || y === undefined) return undefined;
@@ -133,49 +137,16 @@ export function guessAct(x: number | undefined, y: number | undefined, acts: Act
 }
 
 /**
- * Acompanha o palpite ao longo da partida. O ato só muda quando o palpite fica igual por
- * `settle` segundos de jogo (passar por perto de outra arena não conta) e nunca volta para
- * trás. Devolve o ato a aplicar quando o palpite firma num ato maior que o atual.
- *
- * Quando o jogador corrige o ato, o palpite daquele lugar fica calado até o herói sair
- * dele: assim a correção não é desfeita logo em seguida.
+ * O ato do painel para a próxima fase que "Olhar a loja" leu no alto da tela (`ShopSight.stage`: ato x 10 + fase).
+ * 13 ("Fase 1-3") e 14 (o final do ato 1) são o ato 1; 20 (a Atração Secundária depois do chefe do ato 1) já é o
+ * ato 2; 40 (o Grande final) é o Cogliacci. Número que não é fase nenhuma não dá ato.
  */
-export class ActTracker {
-  private candidate: Stage | undefined;
-  private since = 0;
-  private applied: Stage | undefined;
-  private blocked: Stage | undefined;
-
-  constructor(private readonly acts: ActsFile) {}
-
-  reset(): void {
-    this.candidate = undefined;
-    this.since = 0;
-    this.applied = undefined;
-    this.blocked = undefined;
-  }
-
-  /** O jogador escolheu o ato à mão. */
-  correct(stage: Stage): void {
-    this.applied = stage;
-    this.blocked = this.candidate;
-  }
-
-  update(info: GameInfo, current: Stage): Stage | undefined {
-    if (!info.circo || info.phase !== 'play' || info.clock === undefined) return undefined;
-    const guess = guessAct(info.x, info.y, this.acts);
-    if (guess !== this.candidate) {
-      this.candidate = guess;
-      this.since = info.clock;
-      if (guess !== this.blocked) this.blocked = undefined;
-      return undefined;
-    }
-    if (guess === undefined || guess === this.blocked) return undefined;
-    if (info.clock - this.since < this.acts.settle) return undefined;
-    if (this.applied !== undefined && guess <= this.applied) return undefined;
-    this.applied = guess;
-    return guess > current ? guess : undefined;
-  }
+export function actOfStage(stage: number | undefined): Stage | undefined {
+  if (stage === undefined || !Number.isInteger(stage)) return undefined;
+  const act = Math.floor(stage / 10);
+  const step = stage % 10;
+  if (act < 1 || act > 4 || step > 4 || (act === 4 && step !== 0) || (act === 1 && step === 0)) return undefined;
+  return act as Stage;
 }
 
 export interface SkillAdvice {

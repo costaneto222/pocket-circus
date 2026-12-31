@@ -103,3 +103,10 @@ test('estado da versão antiga: as Engrenagens gastas viram os pontos que elas c
   assert.equal(sanitizeState({ cogs: 150, points: 2 }).points, 2, 'os pontos guardados valem mais que as Engrenagens antigas');
   assert.equal('cogs' in sanitizeState({ cogs: 150 }), false);
 });
+
+test('a marca "ato pela foto da loja" fica gravada; a marca antiga do palpite pelo mapa some, e o ato fica', () => {
+  const out = sanitizeState({ runs: { lc: { stage: 3, stageSeen: true }, gyro: { stage: 2, stageAuto: true }, axe: { stage: 2, stageSeen: 'sim' } } });
+  assert.deepEqual(out.runs.lc, { have: {}, extra: [], inv: {}, gold: 0, stage: 3, stageSeen: true });
+  assert.deepEqual(out.runs.gyro, { have: {}, extra: [], inv: {}, gold: 0, stage: 2 });
+  assert.deepEqual(out.runs.axe, { have: {}, extra: [], inv: {}, gold: 0, stage: 2 });
+});

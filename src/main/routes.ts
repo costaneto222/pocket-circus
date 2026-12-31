@@ -1,8 +1,12 @@
 /**
- * Trajeto de cada partida do Circo: a cada tanto, onde o herói estava, o palpite de ato e
- * o ato marcado no painel (por palpite ou pelo jogador). Serve para conferir e melhorar o
- * palpite de ato depois de jogar, e para listar itens que a tabela de nomes ainda não
- * conhece. Fica só na pasta de dados do app: as últimas partidas, sem nada pessoal.
+ * Trajeto de cada partida do Circo: a cada tanto, onde o herói estava, o palpite de ato pelo
+ * lugar do mapa e o ato marcado no painel (pela foto da loja ou pelo jogador). O painel não
+ * usa o palpite: fica anotado para um dia medir, contra o ato de verdade, se dá para confiar
+ * nele. Serve também para listar itens que a tabela de nomes ainda não conhece. Fica só na
+ * pasta de dados do app: as últimas partidas, sem nada pessoal.
+ *
+ * `acts: 'photo'` marca os trajetos gravados desde a 0.18.0. Nos mais antigos, o ato do
+ * painel era o próprio palpite: comparar um com o outro não prova nada.
  *
  * Sem Electron: recebe a pasta e devolve erros a quem chamou.
  */
@@ -19,10 +23,12 @@ export const ROUTE_LIMITS = {
   maxSamples: 600,
 };
 
-/** [relógio, x, y, palpite (0 = nenhum), ato no painel, 1 se o ato veio do palpite] */
+/** [relógio, x, y, palpite (0 = nenhum), ato no painel, 1 se o ato veio da foto da loja] */
 export type RouteSample = [number, number, number, number, number, number];
 
 interface Route {
+  /** De onde vem o ato do painel nestes pontos (ver o alto do arquivo). */
+  acts: 'photo';
   match: string;
   hero: string;
   startedAt: string;
@@ -43,12 +49,13 @@ export class RouteLog {
     private readonly now: () => number = Date.now,
   ) {}
 
-  /** Anota um pacote. `guess` é o palpite de ato agora; `stage` e `auto`, o que o painel mostra. */
-  add(info: GameInfo, guess: Stage | undefined, stage: Stage, auto: boolean): void {
+  /** Anota um pacote. `guess` é o palpite de ato agora; `stage`, o ato do painel; `seen`, se ele veio da foto da loja. */
+  add(info: GameInfo, guess: Stage | undefined, stage: Stage, seen: boolean): void {
     if (!info.circo || !info.match || info.phase === 'menu') return;
     let changed = false;
     if (this.route?.match !== info.match) {
       this.route = {
+        acts: 'photo',
         match: info.match,
         hero: info.heroName ?? '',
         startedAt: new Date(this.now()).toISOString(),
@@ -87,7 +94,7 @@ export class RouteLog {
       route.samples.length < ROUTE_LIMITS.maxSamples
     ) {
       this.lastClock = clock;
-      route.samples.push([Math.round(clock), Math.round(info.x), Math.round(info.y), guess ?? 0, stage, auto ? 1 : 0]);
+      route.samples.push([Math.round(clock), Math.round(info.x), Math.round(info.y), guess ?? 0, stage, seen ? 1 : 0]);
       changed = true;
     }
     if (changed) this.write();

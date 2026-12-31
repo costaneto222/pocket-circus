@@ -240,7 +240,7 @@ button.chip:hover{background:rgb(255 255 255/.16)}
 span.chip,span.nd{cursor:default}
 .segb:disabled{opacity:.45;cursor:not-allowed}
 .segb:disabled:hover{background:var(--soft)}
-.segb.guess[aria-pressed=true]{border-style:dashed;border-color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
+.segb.seen[aria-pressed=true]{border-style:dashed;border-color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
 .stage-note{font-size:13px;color:var(--teal);font-weight:600;line-height:1.35}
 .build-note{font-size:13px;color:var(--mut);line-height:1.35}
 .tips li.skill{color:var(--teal);font-weight:600}

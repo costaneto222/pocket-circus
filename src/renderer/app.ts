@@ -24,7 +24,7 @@ import {
 } from '../shared/engine';
 import type { ItemRow, TipOut, TreeNode } from '../shared/engine';
 import { applyDataLang, gameName, gameText, itemInfo, ptText } from '../shared/data-i18n';
-import { ActTracker, inventoryOf, nextSkill } from '../shared/game';
+import { actOfStage, inventoryOf, nextSkill } from '../shared/game';
 import { isLangChoice, LANG_NAMES, LANGS, pickLang, type Lang, type LangChoice } from '../shared/i18n';
 import { shopAdvice, type ShopLine } from '../shared/shop-advice';
 import { currentRun, emptyRun, LIMITS, toggleRoshan } from '../shared/state';
@@ -123,8 +123,7 @@ let toastAction: (() => void) | undefined;
 let game: GameInfo | undefined;
 /** Partida nova vista, esperando saber o herói para zerar a run dele. */
 let pendingReset = false;
-const acts = new ActTracker(DATA.acts);
-/** O que "Olhar a loja" viu por último (nomes de itens, preços e a marca de desconto), até fechar, trocar de herói ou passar o tempo. */
+/** O que "Olhar a loja" viu por último (nomes de itens, preços, a marca de desconto e a próxima fase), até fechar, trocar de herói ou passar o tempo. */
 let eyeNews: EyeCard | undefined;
 let eyeTimer = 0;
 /** Versão nova: o que o processo principal contou por último, e se a explicação da primeira abertura está na tela. */
@@ -313,7 +312,7 @@ function renderPick(): void {
         'button',
         {
           type: 'button',
-          class: r.stage === s && r.stageAuto ? 'segb guess' : 'segb',
+          class: r.stage === s && r.stageSeen ? 'segb seen' : 'segb',
           'data-act': 'stage',
           'data-id': String(s),
           'aria-pressed': String(r.stage === s),
@@ -323,8 +322,8 @@ function renderPick(): void {
     ),
   );
   const note = $('stage-note');
-  note.hidden = !r.stageAuto;
-  note.textContent = t.pick.stageGuess;
+  note.hidden = !r.stageSeen;
+  note.textContent = t.pick.stageSeen;
 }
 
 function renderTabs(): void {
@@ -1284,7 +1283,7 @@ function renderGame(): void {
     return;
   }
   const r = run();
-  part('pick', [state.hero, state.build, r.stage, r.stageAuto, liveRun(), ui.mode, heroMenu, state.roshan, roshMarking, roshLeft], renderPick);
+  part('pick', [state.hero, state.build, r.stage, r.stageSeen, liveRun(), ui.mode, heroMenu, state.roshan, roshMarking, roshLeft], renderPick);
   renderRun();
   renderLive();
 }
@@ -1473,7 +1472,6 @@ function resetRun(message?: string): void {
   // Ouro e itens continuam vindo do jogo.
   if (liveRun() && game) applyGameToRun(game);
   resetCards();
-  acts.reset();
   commit();
   toast(
     message ?? t.toast.runReset(hero().short),
@@ -1496,10 +1494,9 @@ function switchHero(id: string): void {
   input('q').value = '';
   scrollBeforeSearch = undefined;
   resetCards();
-  acts.reset();
 }
 
-/** Ouro, itens e palpite de ato do pacote vão para a run do herói atual. Devolve se mudou algo. */
+/** Ouro e itens do pacote vão para a run do herói atual. Devolve se mudou algo. */
 function applyGameToRun(info: GameInfo): boolean {
   const r = run();
   let changed = false;
@@ -1521,18 +1518,13 @@ function applyGameToRun(info: GameInfo): boolean {
       changed = true;
     }
   }
-  const next = acts.update(info, r.stage);
-  if (next) {
-    r.stage = next;
-    r.stageAuto = true;
-    changed = true;
-  }
   return changed;
 }
 
 /**
  * Um pacote novo do jogo. O jogo manda no herói, no ouro e nos itens; a partida nova zera
- * as lembranças e o ato do herói (com desfazer); o ato muda pelo palpite do mapa.
+ * as lembranças e o ato do herói (com desfazer). O ato não vem do jogo: muda pela foto da loja (`applyShop`)
+ * ou pelo toque do jogador.
  */
 function applyGame(info: GameInfo): void {
   game = info;
@@ -1544,7 +1536,6 @@ function applyGame(info: GameInfo): void {
   if (info.match && info.match !== state.lastMatch) {
     state.lastMatch = info.match;
     pendingReset = true;
-    acts.reset();
     changed = true;
   }
   if (info.hero && info.hero !== state.hero && DATA.heroes.heroes[info.hero]) {
@@ -1561,6 +1552,23 @@ function applyGame(info: GameInfo): void {
   }
   if (info.hero && info.hero === state.hero && applyGameToRun(info)) changed = true;
   if (changed) api.saveState(state);
+  renderGame();
+}
+
+/**
+ * O que "Olhar a loja" contou. Além do cartão, a foto traz a próxima fase, que o jogo escreve no alto da tela no
+ * intervalo: ela diz o ato, para cima ou para baixo, e vale mais que o que estava marcado (o jogo não envia a
+ * fase pelo canal oficial). Sem fase lida, o ato fica como está.
+ */
+function applyShop(news: ShopNews): void {
+  setEye(news);
+  const act = news.state === 'seen' ? actOfStage(news.sight.stage) : undefined;
+  const r = run();
+  if (act && (r.stage !== act || !r.stageSeen)) {
+    r.stage = act;
+    r.stageSeen = true;
+    api.saveState(state);
+  }
   renderGame();
 }
 
@@ -1668,8 +1676,7 @@ const actions: Record<string, (d: DOMStringMap) => void> = {
     if (stage >= 1 && stage <= 4) {
       const r = run();
       r.stage = stage as Stage;
-      delete r.stageAuto;
-      acts.correct(stage as Stage);
+      delete r.stageSeen;
       commit();
     }
   },
@@ -2065,10 +2072,7 @@ async function init(): Promise<void> {
     else renderLive();
   });
   api.onGame(applyGame);
-  api.onShop((news) => {
-    setEye(news);
-    renderGame();
-  });
+  api.onShop(applyShop);
   api.onSettings((next) => {
     const was = ui.shopEye;
     ui = next;

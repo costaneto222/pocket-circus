@@ -471,7 +471,7 @@ function onProbePacket(payload: Record<string, unknown>): void {
   gameLatest = info;
   if (settings.gsiLive) {
     const run = state.runs[state.hero];
-    routes?.add(info, guessAct(info.x, info.y, DATA.acts), run?.stage ?? 1, Boolean(run?.stageAuto));
+    routes?.add(info, guessAct(info.x, info.y, DATA.acts), run?.stage ?? 1, Boolean(run?.stageSeen));
     if (!gameSent) pushGame();
     else gamePush ??= setTimeout(pushGame, 330);
   }
@@ -573,7 +573,7 @@ function pushShop(news: ShopNews): void {
 /**
  * Uma foto da tela onde o painel está, lida e jogada fora (shop-eye.ts). Só com a opção ligada, só a pedido do
  * jogador (atalho ou botão) e uma de cada vez. Para a página vão só nomes de itens, os preços escritos ao lado
- * deles e quais levam o selo de desconto.
+ * deles, quais levam o selo de desconto e o número da próxima fase.
  */
 async function lookShop(): Promise<void> {
   if (!settings.shopEye || shopLooking || !win || win.isDestroyed()) return;

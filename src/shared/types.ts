@@ -246,8 +246,8 @@ export interface HeroRun {
   pins?: string[];
   gold: number;
   stage: Stage;
-  /** O ato veio do palpite pelo mapa (e não de um toque do jogador). */
-  stageAuto?: boolean;
+  /** O ato veio da foto da loja (a próxima fase, escrita no alto da tela), e não de um toque do jogador. */
+  stageSeen?: boolean;
 }
 
 export interface AppState {
@@ -331,7 +331,10 @@ export interface SkillsFile {
   >;
 }
 
-/** Mapa do palpite de ato (data/acts.json): pontos do caminho de partidas reais, com o ato de cada um. */
+/**
+ * Mapa do palpite de ato (data/acts.json): pontos do caminho de partidas reais, com o ato de cada um. O painel não
+ * muda mais o ato por ele (ver `guessAct`); fica anotado no trajeto de cada partida.
+ */
 export interface ActsFile {
   note: string;
   /** Distância máxima até um ponto conhecido para arriscar um palpite. */
@@ -397,8 +400,8 @@ export interface UiSettings {
 }
 
 /**
- * O que "Olhar a loja" conta à tela. Só nomes de itens, os preços escritos ao lado deles e quais levam o selo de
- * desconto: a foto fica no processo principal e é jogada fora.
+ * O que "Olhar a loja" conta à tela. Só nomes de itens, os preços escritos ao lado deles, quais levam o selo de
+ * desconto e o número da próxima fase: a foto fica no processo principal e é jogada fora.
  * looking = tirando e lendo a foto; seen = a loja e o que ela oferece (`covered`: o painel estava por cima de
  * parte dela, pode faltar item); none = a foto não mostra a loja; unsupported = tela de um tamanho que o app não
  * mede; error = o Windows não entregou a foto.
@@ -529,7 +532,7 @@ export interface CircoApi {
   onProbe(cb: (status: ProbeStatus) => void): void;
   /** O que o jogo enviou, já traduzido (só com "Preencher sozinho" ligado). */
   onGame(cb: (info: GameInfo) => void): void;
-  /** O que "Olhar a loja" viu: só nomes de itens, os preços ao lado deles e a marca de desconto. */
+  /** O que "Olhar a loja" viu: só nomes de itens, os preços ao lado deles, a marca de desconto e o número da próxima fase. */
   onShop(cb: (news: ShopNews) => void): void;
   /** Versão nova: saiu uma, está baixando, instalando ou não deu. */
   onUpdate(cb: (status: UpdateStatus) => void): void;

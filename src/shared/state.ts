@@ -103,7 +103,8 @@ export function sanitizeRun(heroId: string, raw: unknown): HeroRun {
 
   run.gold = int(raw.gold, 0, LIMITS.gold, 0);
   run.stage = int(raw.stage, 1, 4, 1) as Stage;
-  if (raw.stageAuto === true) run.stageAuto = true;
+  // `stageAuto` (o ato pelo palpite do mapa, até a 0.17.1) não é mais lido: o ato fica, a marca some.
+  if (raw.stageSeen === true) run.stageSeen = true;
   return run;
 }
 

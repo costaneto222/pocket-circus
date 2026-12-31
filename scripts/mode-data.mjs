@@ -20,8 +20,9 @@
 //                                                         modo), nas 5 línguas do app. Texto da Valve, montado
 //                                                         por scripts/mode/item-info.mjs
 //   npm run mode -- dump  [--dota "<pasta do Dota 2>"]   imprime tudo o que foi lido (JSON grande)
-//   npm run mode -- acts [--write]   quanto o palpite de ato acertou nas partidas guardadas; com
-//                                    --write, junta os pontos delas em data/acts.json
+//   npm run mode -- acts [--write]   quanto o palpite de ato pelo mapa acertou nas partidas guardadas (o painel
+//                                    não usa mais o palpite; o ato vem da foto da loja); com --write, junta em
+//                                    data/acts.json os pontos em que o ato veio da foto
 //
 // O check também lê os trajetos que o app guardou (%APPDATA%\Pocket Circus\trajetos) e lista
 // itens e habilidades que o jogo mandou e a tabela não conhece. Item que uma build ou dica usa e
@@ -690,9 +691,11 @@ function inputChanges(saved, mode) {
 const ACT_SPACING = 400;
 
 /**
- * Quanto o palpite de ato acertou em cada partida guardada. Cada ponto do trajeto tem o
- * palpite e o ato que o painel mostrava; onde diferem, o jogador corrigiu à mão (ou o
- * palpite ainda não tinha firmado, logo depois de trocar de ato).
+ * Quanto o palpite de ato pelo lugar do mapa acertou em cada partida guardada. Cada ponto do trajeto tem o
+ * palpite e o ato que o painel mostrava. Desde a 0.18.0 o painel não usa o palpite: o ato vem da foto da loja
+ * (a fase escrita no alto da tela) ou do toque do jogador, e a comparação mede o palpite de verdade. Nos
+ * trajetos mais antigos (sem `acts: 'photo'`), o ato do painel era o próprio palpite: aparecem marcados, e
+ * `--write` não aprende nada com eles.
  */
 function actsReport(write) {
   const dir = join(userDir, 'trajetos');
@@ -702,32 +705,40 @@ function actsReport(write) {
   const acts = readJson(actsFile);
   const points = acts.points.map((p) => [...p]);
   let added = 0;
+  let old = 0;
   for (const f of files) {
     const route = readJson(join(dir, f), null);
     if (!route?.samples?.length) continue;
+    const trusted = route.acts === 'photo';
+    if (!trusted) old++;
     const byAct = {};
-    let corrected = 0;
+    let other = 0;
     let none = 0;
-    for (const [, x, y, guess, stage, auto] of route.samples) {
-      const row = (byAct[stage] ??= { n: 0, same: 0 });
+    for (const [, x, y, guess, stage, seen] of route.samples) {
+      const row = (byAct[stage] ??= { n: 0, same: 0, seen: 0 });
       row.n++;
+      if (seen) row.seen++;
       if (!guess) none++;
       else if (guess === stage) row.same++;
-      else if (!auto) corrected++;
-      if (write && !points.some(([px, py]) => Math.hypot(px - x, py - y) < ACT_SPACING)) {
+      else other++;
+      // Só entra ponto de trajeto novo, e só onde o ato veio da foto da loja.
+      if (write && trusted && seen && !points.some(([px, py]) => Math.hypot(px - x, py - y) < ACT_SPACING)) {
         points.push([x, y, stage]);
         added++;
       }
     }
-    say(`\n${f} (${route.hero ?? 'herói?'}, ${route.samples.length} pontos)`);
-    for (const [stage, r] of Object.entries(byAct)) say(`  ato ${stage}: palpite igual ao painel em ${Math.round((100 * r.same) / r.n)}% (${r.same}/${r.n})`);
+    say(`\n${f} (${route.hero ?? 'herói?'}, ${route.samples.length} pontos)${trusted ? '' : ' [antigo: o ato do painel era o próprio palpite]'}`);
+    for (const [stage, r] of Object.entries(byAct)) {
+      say(`  ato ${stage}: palpite igual ao painel em ${Math.round((100 * r.same) / r.n)}% (${r.same}/${r.n})${trusted ? `; ato pela foto da loja em ${r.seen} ponto(s)` : ''}`);
+    }
     say(`  pontos sem palpite (longe de tudo o que é conhecido): ${none}`);
-    say(`  pontos em que o painel mostrava outro ato, escolhido à mão: ${corrected}`);
+    say(`  pontos em que o palpite dizia outro ato: ${other}`);
   }
+  if (old) say(`\n${old} trajeto(s) antigo(s): neles a conta acima compara o palpite com ele mesmo e não prova nada.`);
   if (write) {
     acts.points = points;
     writeFileSync(actsFile, `{${JSON.stringify({ note: acts.note, radius: acts.radius, settle: acts.settle }).slice(1, -1)},"points":[\n${points.map((p) => `  ${JSON.stringify(p)}`).join(',\n')}\n]}\n`);
-    say(`\nGravei ${actsFile}: ${added} ponto(s) novo(s), ${points.length} no total. O ato de cada ponto novo é o que o painel mostrava.`);
+    say(`\nGravei ${actsFile}: ${added} ponto(s) novo(s), ${points.length} no total. Só entram pontos de trajetos novos em que o ato veio da foto da loja.`);
   }
   console.log(out.join('\n'));
 }

@@ -78,7 +78,7 @@ export const en: UiText = {
     heroFromGameTitle: (name: string) => `${name}. The hero comes from the game.`,
     free: 'Free',
     unlock: (how: string) => `To unlock: ${how}`,
-    stageGuess: 'Act guessed from your spot on the map. Wrong? Click the right one.',
+    stageSeen: 'Act read from the shop photo. Wrong? Click the right one.',
   },
 
   build: {
@@ -154,12 +154,12 @@ export const en: UiText = {
     onNoKey: 'On. Shortcut taken: use the panel button.',
     off: 'A screen picture, only when you ask.',
     about:
-      "When on, the app takes a picture of the screen when you press the shortcut or the button, reads the merchant's shop and throws the picture away: it is not saved and never leaves your PC. When off, the app never looks at the screen.",
+      "When on, the app takes a picture of the screen when you press the shortcut or the button, reads the merchant's shop and the next stage, written at the top of the screen, and throws the picture away: it is not saved and never leaves your PC. When off, the app never looks at the screen.",
     intro: (key: string) =>
-      `**Look at the shop** is on. With the merchant's shop open, press **${key}** or the button above. The app takes a picture of the screen, tells you what to buy and throws the picture away: it is not saved and never leaves your PC. Don't want it? Turn it off under the gear.`,
+      `**Look at the shop** is on. With the merchant's shop open, press **${key}** or the button above. The app takes a picture of the screen, tells you what to buy, sets the act on the panel and throws the picture away: it is not saved and never leaves your PC. Don't want it? Turn it off under the gear.`,
     introNoKey: (key: string) =>
-      `**Look at the shop** is on, but another program is using ${key}: with the merchant's shop open, use the button above. The app takes a picture of the screen, tells you what to buy and throws the picture away: it is not saved and never leaves your PC. Don't want it? Turn it off under the gear.`,
-    lookTitle: (key: string) => `Takes a picture of the screen and tells you what to buy in the merchant's shop (${key})`,
+      `**Look at the shop** is on, but another program is using ${key}: with the merchant's shop open, use the button above. The app takes a picture of the screen, tells you what to buy, sets the act on the panel and throws the picture away: it is not saved and never leaves your PC. Don't want it? Turn it off under the gear.`,
+    lookTitle: (key: string) => `Takes a picture of the screen, tells you what to buy in the merchant's shop and sets the act (${key})`,
     title: 'Shop',
     close: 'Close',
     looking: 'Looking at the shop…',

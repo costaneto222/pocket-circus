@@ -76,7 +76,7 @@ export const es: UiText = {
     heroFromGameTitle: (name: string) => `${name}. El héroe viene del juego.`,
     free: 'Gratis',
     unlock: (how: string) => `Para desbloquear: ${how}`,
-    stageGuess: 'Acto según el lugar del mapa (estimado). ¿Está mal? Toca el correcto.',
+    stageSeen: 'Acto leído en la foto de la tienda. ¿Está mal? Toca el correcto.',
   },
 
   build: {
@@ -152,12 +152,12 @@ export const es: UiText = {
     onNoKey: 'Activado. Atajo ocupado: usa el botón del panel.',
     off: 'Una foto de la pantalla, solo si la pides.',
     about:
-      'Activado, la app toma una foto de la pantalla cuando pulsas el atajo o el botón, lee la tienda del mercader y tira la foto: no se guarda y no sale de tu PC. Desactivado, la app nunca mira la pantalla.',
+      'Activado, la app toma una foto de la pantalla cuando pulsas el atajo o el botón, lee la tienda del mercader y la próxima fase, escrita en lo alto de la pantalla, y tira la foto: no se guarda y no sale de tu PC. Desactivado, la app nunca mira la pantalla.',
     intro: (key: string) =>
-      `**Mirar la tienda** está activado. Con la tienda del mercader abierta, pulsa **${key}** o el botón de arriba. La app toma una foto de la pantalla, dice qué comprar y tira la foto: no se guarda y no sale de tu PC. ¿No lo quieres? Desactívalo en el engranaje.`,
+      `**Mirar la tienda** está activado. Con la tienda del mercader abierta, pulsa **${key}** o el botón de arriba. La app toma una foto de la pantalla, dice qué comprar, ajusta el acto del panel y tira la foto: no se guarda y no sale de tu PC. ¿No lo quieres? Desactívalo en el engranaje.`,
     introNoKey: (key: string) =>
-      `**Mirar la tienda** está activado, pero otro programa usa el atajo ${key}: con la tienda del mercader abierta, usa el botón de arriba. La app toma una foto de la pantalla, dice qué comprar y tira la foto: no se guarda y no sale de tu PC. ¿No lo quieres? Desactívalo en el engranaje.`,
-    lookTitle: (key: string) => `Toma una foto de la pantalla y dice qué comprar en la tienda del mercader (${key})`,
+      `**Mirar la tienda** está activado, pero otro programa usa el atajo ${key}: con la tienda del mercader abierta, usa el botón de arriba. La app toma una foto de la pantalla, dice qué comprar, ajusta el acto del panel y tira la foto: no se guarda y no sale de tu PC. ¿No lo quieres? Desactívalo en el engranaje.`,
+    lookTitle: (key: string) => `Toma una foto de la pantalla, dice qué comprar en la tienda del mercader y ajusta el acto (${key})`,
     title: 'Tienda',
     close: 'Cerrar',
     looking: 'Mirando la tienda…',
