@@ -66,7 +66,20 @@ export interface SeenIcon {
   under?: number;
   /** Só no ícone pequeno e no da oferta: o cartão leva o selo verde de desconto no canto de cima. */
   sale?: boolean;
+  /** Só no ícone pequeno: a raridade do aprimoramento embutido na peça (ver `AUGMENT_RARITY`). Sem o campo, a peça não tem. */
+  rarity?: number;
+  /** Com `rarity`: a habilidade do aprimoramento (o `name` de um dos desenhos de `AbilityArt.hero`). Sem o campo, não foi reconhecida. */
+  augment?: string;
+  /** Com `rarity`: o aprimoramento vem com maldição. */
+  curse?: boolean;
 }
+
+/**
+ * A raridade de um aprimoramento, pela cor da caixa dele: comum (verde), incomum (azul), raro (roxo) e `cursed`,
+ * a caixa vermelha que só traz uma maldição (o jogo chama de "Ancestral", "Eldritch" em inglês). O lendário ainda
+ * não apareceu em nenhuma captura medida: a caixa dele não é reconhecida.
+ */
+export const AUGMENT_RARITY = { none: 0, common: 1, uncommon: 2, rare: 3, cursed: 9 } as const;
 
 /** Um item oferecido: o ícone grande do alto de uma coluna e as peças vistas embaixo dele. */
 export interface ShopOffer {
@@ -81,6 +94,18 @@ export interface ShopOffer {
   costs?: number[];
   /** Quais peças de `pieces` levam o selo de desconto, na mesma ordem. Só vem se alguma leva. */
   sales?: boolean[];
+  /**
+   * A raridade do aprimoramento embutido em cada peça de `pieces`, na mesma ordem (ver `AUGMENT_RARITY`; 0 = a
+   * peça não tem). Só vem se alguma peça tem.
+   */
+  rarities?: number[];
+  /**
+   * Com `rarities`: a habilidade do aprimoramento de cada peça (nome interno, como em data/augments.json), na
+   * mesma ordem. Texto vazio = sem aprimoramento, ou a habilidade não foi reconhecida.
+   */
+  augments?: string[];
+  /** Com `rarities`: quais aprimoramentos vêm com maldição, na mesma ordem. */
+  curses?: boolean[];
 }
 
 /**
@@ -103,11 +128,39 @@ export interface ShopSight {
    * final do ato 1, com o chefe; 20 = a Atração Secundária antes do ato 2; 40 = o Grande final). Só vem se foi lida.
    */
   stage?: number;
+  /**
+   * A vitrine de aprimoramentos (o aprimoramento avulso, no alto da loja, à direita): a raridade de cada um (ver
+   * `AUGMENT_RARITY`). Só vem se algum foi visto.
+   */
+  shelfRarities?: number[];
+  /** Com `shelfRarities`: a habilidade de cada aprimoramento da vitrine (texto vazio = não reconhecida). */
+  shelfAugments?: string[];
+  /** Com `shelfRarities`: quais vêm com maldição. */
+  shelfCurses?: boolean[];
+  /** Com `shelfRarities`: o preço escrito embaixo de cada um (0 = não lido). */
+  shelfCosts?: number[];
+}
+
+/** Os desenhos das habilidades que recebem aprimoramento (`name` = nome interno da habilidade). */
+export interface AbilityArt {
+  /** As do herói do jogador: a leitura só responde com uma destas. */
+  hero: readonly IconBitmap[];
+  /**
+   * As de todos os heróis do modo (as do herói podem vir junto: são ignoradas pelo nome). Servem para a leitura
+   * não chamar de habilidade do herói um desenho que é de outro: se o herói do painel não é o da partida, o
+   * desenho da engrenagem se parece mais com a habilidade verdadeira, e a leitura fica em branco.
+   */
+  all?: readonly IconBitmap[];
 }
 
 export interface SeeOptions {
   /** Parte da foto a ignorar (a janela do próprio app, que mostra os mesmos ícones). */
   ignore?: Rect;
+  /**
+   * Os desenhos das habilidades. Com eles, a leitura diz de qual habilidade do herói é cada aprimoramento; sem,
+   * só a raridade e a maldição.
+   */
+  abilities?: AbilityArt;
   /** Chamado de tempos em tempos numa busca longa, para quem chama não travar. */
   breathe?: () => Promise<void>;
 }
@@ -1042,32 +1095,53 @@ function numberArea(icon: SeenIcon, where: keyof typeof NUMBERS, scale: number):
   return { x: icon.x + at.x * scale, y: icon.y + at.y * scale, width: at.width * scale, height: at.height * scale };
 }
 
+/** Os lugares dos números de um ícone: ao lado dele e embaixo do cartão. */
+function priceAreas(icon: SeenIcon, scale: number): { beside?: Rect; below?: Rect } {
+  return {
+    ...(icon.kind === 'deal' ? {} : { beside: numberArea(icon, icon.kind === 'offer' ? 'total' : 'piece', scale) }),
+    ...(icon.kind === 'offer' ? {} : { below: numberArea(icon, icon.kind === 'deal' ? 'dealUnder' : 'under', scale) }),
+  };
+}
+
 /**
- * Lê os números ao lado dos ícones achados: o "TOTAL" embaixo de cada ícone grande e, em cada ícone pequeno, o
- * preço à direita, o preço embaixo e o selo de desconto. Devolve os mesmos ícones, com `price` e `under` onde
- * havia número e `sale` onde havia selo.
+ * Em qual dos três primeiros bytes de cada ponto vem o vermelho: a foto pode vir com o vermelho no primeiro ou no
+ * terceiro (o Electron entrega azul, verde, vermelho). Vale a ordem em que os lugares dos preços têm mais tinta.
  */
-export function readPrices(frame: Bitmap, seen: readonly SeenIcon[], scale: number): SeenIcon[] {
-  // Ao lado do ícone (o "TOTAL" do item, o preço da peça) e embaixo do cartão (o preço da oferta por tempo limitado).
-  const areas = seen.map((icon) => ({
-    beside: icon.kind === 'deal' ? undefined : numberArea(icon, icon.kind === 'offer' ? 'total' : 'piece', scale),
-    below: icon.kind === 'offer' ? undefined : numberArea(icon, icon.kind === 'deal' ? 'dealUnder' : 'under', scale),
-  }));
-  // A foto pode vir com o vermelho no primeiro ou no terceiro byte (o Electron entrega azul, verde, vermelho):
-  // vale a ordem em que os lugares dos preços têm mais tinta.
+function redByte(frame: Bitmap, seen: readonly SeenIcon[], scale: number): 0 | 2 {
   const amount = [0, 0];
-  for (const area of areas.flatMap((a) => [a.beside, a.below])) {
-    if (!area) continue;
-    const box = inside(frame, area);
-    for (const red of [0, 2] as const) for (const v of priceInk(frame, box, red)) if (v >= INK.solid) amount[red >> 1]!++;
+  for (const icon of seen) {
+    const { beside, below } = priceAreas(icon, scale);
+    for (const area of [beside, below]) {
+      if (!area) continue;
+      const box = inside(frame, area);
+      for (const red of [0, 2] as const) for (const v of priceInk(frame, box, red)) if (v >= INK.solid) amount[red >> 1]!++;
+    }
   }
-  const red = amount[1]! > amount[0]! ? 2 : 0;
-  return seen.map((icon, i) => {
-    const { beside, below } = areas[i]!;
+  return amount[1]! > amount[0]! ? 2 : 0;
+}
+
+/**
+ * Lê o que há ao lado dos ícones achados: o "TOTAL" embaixo de cada ícone grande e, em cada ícone pequeno, o
+ * preço à direita, o preço embaixo, o selo de desconto e a caixa do aprimoramento embutido. Devolve os mesmos
+ * ícones, com `price` e `under` onde havia número, `sale` onde havia selo e `rarity`, `augment` e `curse` onde
+ * havia aprimoramento. `abilities`: os desenhos das habilidades (ver `SeeOptions.abilities`).
+ */
+export function readPrices(frame: Bitmap, seen: readonly SeenIcon[], scale: number, abilities?: AbilityArt): SeenIcon[] {
+  const red = redByte(frame, seen, scale);
+  return seen.map((icon) => {
+    // Ao lado do ícone (o "TOTAL" do item, o preço da peça) e embaixo do cartão (o preço da oferta por tempo limitado).
+    const { beside, below } = priceAreas(icon, scale);
     const price = beside ? readNumber(frame, beside, scale, red) : 0;
     const under = below ? readNumber(frame, below, scale, red) : 0;
     const sale = icon.kind !== 'offer' && hasSaleBadge(frame, icon, scale);
-    return { ...icon, ...(price ? { price } : {}), ...(under ? { under } : {}), ...(sale ? { sale } : {}) };
+    const box = icon.kind === 'piece' ? readAugment(frame, icon.x, icon.y, scale, red, abilities) : undefined;
+    return {
+      ...icon,
+      ...(price ? { price } : {}),
+      ...(under ? { under } : {}),
+      ...(sale ? { sale } : {}),
+      ...(box ? { rarity: box.rarity, ...(box.augment ? { augment: box.augment } : {}), ...(box.curse ? { curse: true } : {}) } : {}),
+    };
   });
 }
 
@@ -1100,6 +1174,9 @@ export function readShop(seen: readonly SeenIcon[], scale: number, width?: numbe
       ...(h.price ? { total: h.price } : {}),
       ...costsOf(column, (p) => p.price ?? 0),
       ...(column.some((p) => p.sale) ? { sales: column.map((p) => Boolean(p.sale)) } : {}),
+      ...(column.some((p) => p.rarity)
+        ? { rarities: column.map((p) => p.rarity ?? 0), augments: column.map((p) => p.augment ?? ''), curses: column.map((p) => Boolean(p.curse)) }
+        : {}),
     };
   });
   const deals: SeenIcon[] = [];
@@ -1126,6 +1203,261 @@ export function readShop(seen: readonly SeenIcon[], scale: number, width?: numbe
     ...(dealCosts ? { dealCosts } : {}),
     ...(looseCosts ? { looseCosts } : {}),
   };
+}
+
+/*
+ * Os aprimoramentos.
+ *
+ * A peça com aprimoramento embutido leva, embaixo do cartão dela, uma caixa da cor da raridade (verde, azul ou
+ * roxa): o nome da habilidade, o que muda, uma engrenagem com o desenho da habilidade e, no pé, uma faixa com o
+ * nome da raridade. Se o aprimoramento vem com maldição, há mais uma faixa vermelha embaixo, e um olho vermelho
+ * cobre o canto de cima da engrenagem. A caixa toda vermelha é só uma maldição. A vitrine do alto da loja, à
+ * direita, é a mesma caixa, com o preço embaixo. A leitura não lê texto nenhum: vê a cor da caixa, procura a
+ * faixa vermelha e compara o miolo da engrenagem com os desenhos das habilidades do herói.
+ */
+
+/** A caixa do aprimoramento, em pontos de uma tela de 1080 de altura, a partir do canto do ícone da peça. */
+const AUGMENT = {
+  // O corpo da caixa: as linhas em que a cor é olhada, à esquerda da engrenagem, a parte dos pontos de uma linha
+  // que tem de ter a cor (`row`: o resto são as letras) e a parte das linhas que tem de ter a mesma cor.
+  left: 8,
+  right: 170,
+  top: 58,
+  bottom: 112,
+  row: 0.4,
+  share: 0.6,
+  // Até onde a caixa pode descer (o aprimoramento de duas habilidades é mais alto), o vão sem cor que encerra a
+  // caixa e a altura mínima da faixa vermelha da maldição.
+  reach: 300,
+  gap: 14,
+  curse: 12,
+};
+/**
+ * A engrenagem: o meio dela (a partir do canto do ícone da peça), o raio do miolo comparado, os tamanhos em que o
+ * desenho de 64 pontos da habilidade aparece ali e a folga da busca. Medido: o desenho aparece com 32 a 38 pontos.
+ */
+const GEAR = { x: 212, y: 79, radius: 11, sizes: [32, 34, 36, 38], slack: 4 };
+/**
+ * Semelhança mínima do miolo da engrenagem com o desenho da habilidade, a folga sobre a segunda mais parecida do
+ * herói (`lead`) e a folga sobre a mais parecida dos outros heróis (`rival`). Medido em 13 caixas: a habilidade
+ * certa dá de 0,76 a 0,97, e a segunda do herói no máximo 0,66; o desenho que não é de habilidade do herói (o de
+ * uma lembrança) e o de duas habilidades (metade de cada) ficam abaixo de 0,6. Entre heróis há desenhos
+ * parecidos (o Fervor do Troll dá 0,96 e a Coroa de Fogo da Dawnbreaker, 0,91 na mesma engrenagem): por isso a
+ * folga sobre os outros é pequena, e o que decide é quem se parece mais.
+ */
+const GEAR_MIN = { score: 0.7, lead: 0.1, rival: 0.02 };
+/**
+ * A vitrine de aprimoramentos: o lugar em que estaria o canto do ícone de uma peça, se a caixa da vitrine fosse a
+ * de uma peça (`x` a partir do meio da tela), e a área do preço, a partir do fim da caixa.
+ */
+const SHELF = { x: 337, y: 104, price: { x: -6, y: 2, width: 250, height: 30 } };
+
+type Tint = 0 | 1 | 2 | 3 | 9;
+
+/** A cor de raridade de um ponto (os números de `AUGMENT_RARITY`), ou 0: cinza, marrom dos cartões, fundo da loja. */
+function tintOf(r: number, g: number, b: number): Tint {
+  if (g - r >= 12 && g - b >= 6) return 1;
+  if (b - r >= 22 && b - g >= 12) return 2;
+  if (r - g >= 14 && b - g >= 14) return 3;
+  if (r - g >= 18 && r - b >= 18) return 9;
+  return 0;
+}
+
+/**
+ * A cor de uma linha da caixa: a cor de raridade que boa parte dos pontos da linha tem, um a um (as letras,
+ * claras, ficam de fora). Ponto a ponto, e não pela média da linha: uma peça sem caixa tem logo embaixo o cartão
+ * da peça seguinte, e a mistura de um ícone verde com o cartão marrom dava "verde" numa tela de 768 de altura.
+ */
+function rowTint(frame: Bitmap, left: number, right: number, y: number, red: 0 | 2): Tint {
+  const x0 = Math.max(0, left);
+  const x1 = Math.min(frame.width, right);
+  if (y < 0 || y >= frame.height || x1 - x0 < 8) return 0;
+  const tally = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  let spots = 0;
+  for (let x = x0; x < x1; x += 2, spots++) {
+    const i = (y * frame.width + x) * 4;
+    tally[tintOf(frame.data[i + red]!, frame.data[i + 1]!, frame.data[i + 2 - red]!)]!++;
+  }
+  return ([1, 2, 3, 9] as const).find((t) => tally[t]! >= AUGMENT.row * spots) ?? 0;
+}
+
+/** O miolo da engrenagem de cada habilidade, em cada tamanho, pronto para comparar. */
+interface Gears {
+  scale: number;
+  radius: number;
+  /** Os pontos do miolo que contam (linha x coluna, dentro do quadrado de lado 2 x raio + 1). */
+  spots: number[];
+  layers: { name: string; data: Float32Array }[];
+}
+
+/** Os miolos já preparados, por conjunto de desenhos (o do herói e o de todos os heróis). */
+const gears = new WeakMap<readonly IconBitmap[], Gears>();
+
+/** Tira de cada cor a média dela e deixa o conjunto com tamanho 1 (3 valores por ponto). Devolve se o conjunto varia. */
+function unitColors(v: Float32Array): boolean {
+  const n = v.length / 3;
+  let norm = 0;
+  for (let c = 0; c < 3; c++) {
+    let mean = 0;
+    for (let i = c; i < v.length; i += 3) mean += v[i]!;
+    mean /= n;
+    for (let i = c; i < v.length; i += 3) {
+      v[i] = v[i]! - mean;
+      norm += v[i]! * v[i]!;
+    }
+  }
+  norm = Math.sqrt(norm);
+  if (norm < 1e-6) return false;
+  for (let i = 0; i < v.length; i++) v[i] = v[i]! / norm;
+  return true;
+}
+
+function gearsOf(abilities: readonly IconBitmap[], scale: number): Gears {
+  const ready = gears.get(abilities);
+  if (ready && ready.scale === scale) return ready;
+  const radius = Math.max(4, Math.round(GEAR.radius * scale));
+  const side = 2 * radius + 1;
+  // O miolo redondo, sem o canto de cima à esquerda: é ali que o olho da maldição fica por cima do desenho.
+  const spots: number[] = [];
+  for (let y = 0; y < side; y++) {
+    for (let x = 0; x < side; x++) {
+      const dx = x - radius;
+      const dy = y - radius;
+      if (dx * dx + dy * dy <= radius * radius && !(dx < 0.18 * radius && dy < 0.18 * radius)) spots.push(y * side + x);
+    }
+  }
+  const layers: Gears['layers'] = [];
+  for (const ability of abilities) {
+    for (const base of GEAR.sizes) {
+      const size = Math.round(base * scale);
+      if (size < side) continue;
+      const rgb = resample(ability, size, size);
+      const corner = (size >> 1) - radius;
+      const data = new Float32Array(spots.length * 3);
+      spots.forEach((spot, k) => {
+        const at = ((corner + Math.floor(spot / side)) * size + corner + (spot % side)) * 3;
+        for (let c = 0; c < 3; c++) data[k * 3 + c] = rgb[at + c]!;
+      });
+      if (unitColors(data)) layers.push({ name: ability.name, data });
+    }
+  }
+  const made: Gears = { scale, radius, spots, layers };
+  gears.set(abilities, made);
+  return made;
+}
+
+/**
+ * A semelhança do miolo da engrenagem com o meio perto de (cx, cy) com o desenho de cada habilidade, da mais
+ * parecida para a menos. Exportada para as medições: quem decide é `gearAbility`.
+ */
+export function gearScores(frame: Bitmap, cx: number, cy: number, scale: number, abilities: readonly IconBitmap[]): [string, number][] {
+  if (abilities.length === 0) return [];
+  const { radius, spots, layers } = gearsOf(abilities, scale);
+  const side = 2 * radius + 1;
+  const slack = Math.ceil(GEAR.slack * scale);
+  const best = new Map<string, number>();
+  const patch = new Float32Array(spots.length * 3);
+  for (let dy = -slack; dy <= slack; dy++) {
+    for (let dx = -slack; dx <= slack; dx++) {
+      const left = cx + dx - radius;
+      const top = cy + dy - radius;
+      if (left < 0 || top < 0 || left + side > frame.width || top + side > frame.height) continue;
+      spots.forEach((spot, k) => {
+        const at = ((top + Math.floor(spot / side)) * frame.width + left + (spot % side)) * 4;
+        for (let c = 0; c < 3; c++) patch[k * 3 + c] = frame.data[at + c]!;
+      });
+      if (!unitColors(patch)) continue;
+      for (const layer of layers) {
+        let dot = 0;
+        for (let i = 0; i < patch.length; i++) dot += patch[i]! * layer.data[i]!;
+        if (dot > (best.get(layer.name) ?? -1)) best.set(layer.name, dot);
+      }
+    }
+  }
+  return [...best].sort((p, q) => q[1] - p[1]);
+}
+
+/**
+ * A habilidade do herói cujo desenho está no miolo da engrenagem com o meio perto de (cx, cy), ou texto vazio:
+ * tem de ser bem parecida, bem mais que a segunda do herói e mais que a de qualquer outro herói.
+ */
+function gearAbility(frame: Bitmap, cx: number, cy: number, scale: number, art: AbilityArt | undefined): string {
+  if (!art) return '';
+  const ranked = gearScores(frame, cx, cy, scale, art.hero);
+  const top = ranked[0];
+  if (!top || top[1] < GEAR_MIN.score || top[1] - (ranked[1]?.[1] ?? 0) < GEAR_MIN.lead) return '';
+  if (art.all) {
+    const own = new Set(art.hero.map((a) => a.name));
+    const rival = gearScores(frame, cx, cy, scale, art.all).find(([name]) => !own.has(name));
+    if (rival && top[1] - rival[1] < GEAR_MIN.rival) return '';
+  }
+  return top[0];
+}
+
+/**
+ * A caixa de aprimoramento embaixo do cartão de uma peça cujo ícone tem o canto em (x, y): a raridade (ver
+ * `AUGMENT_RARITY`), a habilidade (texto vazio = não reconhecida), se vem com maldição e a última linha da caixa.
+ * Sem caixa, `undefined`. `red` diz em qual byte vem o vermelho (o azul do incomum e o vermelho da maldição
+ * dependem disso).
+ */
+export function readAugment(
+  frame: Bitmap,
+  x: number,
+  y: number,
+  scale: number,
+  red: 0 | 2,
+  abilities?: AbilityArt,
+): { rarity: number; augment: string; curse: boolean; end: number } | undefined {
+  const left = Math.round(x + AUGMENT.left * scale);
+  const right = Math.round(x + AUGMENT.right * scale);
+  const step = Math.max(1, Math.round(2 * scale));
+  const top = Math.round(y + AUGMENT.top * scale);
+  const bottom = Math.round(y + AUGMENT.bottom * scale);
+  const tally = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  let rows = 0;
+  for (let yy = top; yy < bottom; yy += step, rows++) tally[rowTint(frame, left, right, yy, red)]!++;
+  const hue = ([1, 2, 3, 9] as const).find((t) => tally[t]! >= AUGMENT.share * rows);
+  if (!hue) return undefined;
+  // Para baixo do corpo: a faixa da raridade (da mesma cor) e, depois dela, a faixa vermelha da maldição.
+  let end = bottom;
+  let cursed = 0;
+  let curse = hue === 9;
+  for (let yy = bottom; yy < y + AUGMENT.reach * scale && yy < frame.height; yy += step) {
+    const tint = rowTint(frame, left, right, yy, red);
+    if (tint === hue && cursed === 0) {
+      end = yy;
+    } else if (tint === 9 && hue !== 9) {
+      cursed += step;
+      end = yy;
+      if (cursed >= AUGMENT.curse * scale) curse = true;
+    } else if (yy - end > AUGMENT.gap * scale) {
+      break;
+    }
+  }
+  const augment = hue === 9 ? '' : gearAbility(frame, Math.round(x + GEAR.x * scale), Math.round(y + GEAR.y * scale), scale, abilities);
+  return { rarity: hue, augment, curse, end };
+}
+
+/**
+ * A vitrine de aprimoramentos do alto da loja, à direita: a mesma caixa das peças, com o preço embaixo. Devolve
+ * os campos `shelf...` de `ShopSight`, ou nada se não há vitrine na foto (ou a janela do app está por cima dela).
+ */
+export function readShelf(
+  frame: Bitmap,
+  scale: number,
+  red: 0 | 2,
+  abilities?: AbilityArt,
+  ignore?: Rect,
+): Pick<ShopSight, 'shelfRarities' | 'shelfAugments' | 'shelfCurses' | 'shelfCosts'> {
+  const x = Math.round(frame.width / 2 + SHELF.x * scale);
+  const y = Math.round(SHELF.y * scale);
+  const reach = { x, y, width: 260 * scale, height: AUGMENT.reach * scale };
+  if (ignore && ignore.x < reach.x + reach.width && ignore.x + ignore.width > reach.x && ignore.y < reach.y + reach.height && ignore.y + ignore.height > reach.y) return {};
+  const box = readAugment(frame, x, y, scale, red, abilities);
+  // A caixa só de maldição não é vendida avulsa: vermelho ali é outra coisa.
+  if (!box || box.rarity === AUGMENT_RARITY.cursed) return {};
+  const cost = readNumber(frame, { x: x + SHELF.price.x * scale, y: box.end + SHELF.price.y * scale, width: SHELF.price.width * scale, height: SHELF.price.height * scale }, scale, red);
+  return { shelfRarities: [box.rarity], shelfAugments: [box.augment], shelfCurses: [box.curse], shelfCosts: [cost] };
 }
 
 /*
@@ -1403,8 +1735,10 @@ export function coversShop(frame: Pick<Bitmap, 'width' | 'height'>, rect: Rect):
 export async function seeShop(frame: Bitmap, icons: readonly IconBitmap[], options: SeeOptions = {}): Promise<ShopSight | undefined> {
   const scale = shopScale(frame);
   if (!scale) return undefined;
-  const sight = readShop(readPrices(frame, await findIcons(frame, icons, options), scale), scale, frame.width);
+  const found = await findIcons(frame, icons, options);
+  const sight = readShop(readPrices(frame, found, scale, options.abilities), scale, frame.width);
   if (sight.offers.length === 0) return undefined;
+  const shelf = readShelf(frame, scale, redByte(frame, found, scale), options.abilities, options.ignore);
   const stage = readStage(frame, options.ignore);
-  return stage ? { ...sight, stage } : sight;
+  return { ...sight, ...shelf, ...(stage ? { stage } : {}) };
 }

@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { DATA, itemIconFile } from '../../src/shared/data';
-import { coversShop, findIcons, readNumber, readPrices, readShop, readStage, resample, SCREEN_HEIGHT, seeShop, shopScale } from '../../src/shared/shop-vision';
-import type { Bitmap, IconBitmap, SeenIcon } from '../../src/shared/shop-vision';
+import { coversShop, findIcons, readAugment, readNumber, readPrices, readShop, readStage, resample, SCREEN_HEIGHT, seeShop, shopScale } from '../../src/shared/shop-vision';
+import type { AbilityArt, Bitmap, IconBitmap, SeenIcon } from '../../src/shared/shop-vision';
 import { readPng } from './png';
 
 const root = process.cwd();
@@ -12,6 +12,13 @@ const root = process.cwd();
 const names = [...Object.keys(DATA.icons.items), ...Object.keys(DATA.shop.items)];
 const icons: IconBitmap[] = names.map((name) => ({ name, ...readPng(join(root, 'assets', 'items', `${itemIconFile(name)}.png`)) }));
 const iconOf = (name: string): IconBitmap => icons.find((i) => i.name === name)!;
+
+/** Os desenhos das habilidades que recebem aprimoramento: as de um herói e, para não confundir, as de todos. */
+const allAbilities: IconBitmap[] = Object.keys(DATA.augments.abilities).map((name) => ({ name, ...readPng(join(root, 'assets', 'abilities', `${name}.png`)) }));
+const abilitiesOf = (hero: string): AbilityArt => ({
+  hero: (DATA.augments.heroes[hero] ?? []).map((name) => allAbilities.find((a) => a.name === name)!),
+  all: allAbilities,
+});
 
 /** Uma tela lisa (o fundo escuro da loja), com 4 bytes por ponto. */
 function blank(width: number, height: number): Bitmap {
@@ -135,26 +142,54 @@ test('lê os preços de verdade numa tela de 1080: aprimoramento embutido, desco
       // Dois Mithril Hammer de 1.600 com aprimoramento (+250 e +800) e o Orb of Blight de 300 com aprimoramento
       // e 20% de desconto: (300 + 250) x 0,8 = 440. O "TOTAL" é a soma.
       // O selo de desconto do Orb of Blight está meio coberto pelo balão do jogo, e mesmo assim é visto.
-      { name: 'Desolator', pieces: ['Mithril Hammer', 'Mithril Hammer', 'Orb of Blight'], total: 4690, costs: [1850, 2400, 440], sales: [false, false, true] },
+      // As caixas embaixo das peças: comum com maldição, raro com maldição e comum (1, 3, 1). Sem os desenhos das
+      // habilidades, a leitura não diz de qual habilidade é cada um.
+      {
+        name: 'Desolator',
+        pieces: ['Mithril Hammer', 'Mithril Hammer', 'Orb of Blight'],
+        total: 4690,
+        costs: [1850, 2400, 440],
+        sales: [false, false, true],
+        rarities: [1, 3, 1],
+        augments: ['', '', ''],
+        curses: [true, true, false],
+      },
       { name: 'Falcon Blade', pieces: ['Blades of Attack', 'Fluffy Hat', "Sage's Mask"], total: 1125, costs: [450, 250, 175] },
-      // O Ogre Axe já é do jogador ("OWNED", sem preço): o "TOTAL" já desconta ele.
-      { name: "Aghanim's Scepter", pieces: ['Point Booster', 'Staff of Wizardry', 'Ogre Axe', 'Blade of Alacrity'], total: 3700, costs: [1200, 1500, 0, 1000] },
+      // O Ogre Axe já é do jogador ("OWNED", sem preço): o "TOTAL" já desconta ele. O Staff of Wizardry traz um
+      // aprimoramento incomum com maldição.
+      {
+        name: "Aghanim's Scepter",
+        pieces: ['Point Booster', 'Staff of Wizardry', 'Ogre Axe', 'Blade of Alacrity'],
+        total: 3700,
+        costs: [1200, 1500, 0, 1000],
+        rarities: [0, 2, 0, 0],
+        augments: ['', '', '', ''],
+        curses: [false, true, false, false],
+      },
     ],
     deals: ['Solar Crest'],
     // O ícone do balão que o jogo abriu sobre o Ogre Axe: não é oferta.
     loose: ['Ogre Axe'],
     dealCosts: [2060],
+    // A vitrine do alto, à direita: um aprimoramento comum, sem maldição, a 500.
+    shelfRarities: [1],
+    shelfAugments: [''],
+    shelfCurses: [false],
+    shelfCosts: [500],
   });
 });
 
 test('lê preços quebrados (acréscimo de custo da loja) e não confunde a seta do preço que subiu com um algarismo', async () => {
   const sight = await seeShop(recordedShop('markup'), icons);
-  assert.deepEqual(sight?.offers, [
-    { name: "Aghanim's Scepter", pieces: ['Point Booster', 'Staff of Wizardry', 'Ogre Axe', 'Blade of Alacrity'], total: 4935, costs: [1260, 1050, 1050, 1575] },
-    // 1.913 com a seta verde de desconto; 3.465 com a seta vermelha de "subiu" encostada no número.
-    { name: 'Swift Blink', pieces: ['Blink Dagger', 'Eaglesong'], total: 7215, costs: [1913, 3465], sales: [true, false] },
-    { name: 'Broom Handle', pieces: ['Ring of Protection', 'Quelling Blade'], total: 1470, costs: [184, 945] },
-  ]);
+  assert.deepEqual(
+    sight?.offers.map((o) => ({ name: o.name, pieces: o.pieces, total: o.total, costs: o.costs, ...(o.sales ? { sales: o.sales } : {}) })),
+    [
+      { name: "Aghanim's Scepter", pieces: ['Point Booster', 'Staff of Wizardry', 'Ogre Axe', 'Blade of Alacrity'], total: 4935, costs: [1260, 1050, 1050, 1575] },
+      // 1.913 com a seta verde de desconto; 3.465 com a seta vermelha de "subiu" encostada no número.
+      { name: 'Swift Blink', pieces: ['Blink Dagger', 'Eaglesong'], total: 7215, costs: [1913, 3465], sales: [true, false] },
+      { name: 'Broom Handle', pieces: ['Ring of Protection', 'Quelling Blade'], total: 1470, costs: [184, 945] },
+    ],
+  );
 });
 
 test('os números saem iguais quando a foto vem com azul e vermelho trocados (a ordem do Electron)', async () => {
@@ -402,14 +437,27 @@ test('lê as duas ofertas por tempo limitado dos cartões menores, com o preço 
   assert.deepEqual(await seeShop(twoDeals(), icons), {
     offers: [
       // A Blade of Alacrity e as Boots of Speed já são do jogador ("NO INVENTÁRIO", sem preço).
-      { name: "Aghanim's Scepter", pieces: ['Point Booster', 'Staff of Wizardry', 'Ogre Axe', 'Blade of Alacrity'], total: 3450, costs: [1200, 1250, 1000, 0] },
+      {
+        name: "Aghanim's Scepter",
+        pieces: ['Point Booster', 'Staff of Wizardry', 'Ogre Axe', 'Blade of Alacrity'],
+        total: 3450,
+        costs: [1200, 1250, 1000, 0],
+        rarities: [0, 1, 0, 0],
+        augments: ['', '', '', ''],
+        curses: [false, false, false, false],
+      },
       { name: 'Arcane Boots', pieces: ['Boots of Speed', 'Ring of Basilius', 'Wizard Hat'], total: 1000, costs: [0, 425, 250] },
-      { name: 'Yasha', pieces: ['Blade of Alacrity', 'Band of Elvenskin'], total: 1250, costs: [0, 700] },
+      { name: 'Yasha', pieces: ['Blade of Alacrity', 'Band of Elvenskin'], total: 1250, costs: [0, 700], rarities: [0, 1], augments: ['', ''], curses: [false, true] },
     ],
     // De cima para baixo: 2.100 por 1.680 no cartão escuro, 1.400 por 1.120 no dourado.
     deals: ['Aether Lens', "Aghanim's Shard"],
     loose: [],
     dealCosts: [1680, 1120],
+    // A vitrine: um aprimoramento raro com maldição, a 1.600.
+    shelfRarities: [3],
+    shelfAugments: [''],
+    shelfCurses: [true],
+    shelfCosts: [1600],
   });
   // Com azul e vermelho trocados (a ordem do Electron), tudo igual.
   const swapped = await seeShop(blueFirst(twoDeals()), icons.map(blueFirst));
@@ -475,6 +523,109 @@ function writeStage<T extends Bitmap>(frame: T, row: number, shift = 0): T {
 function stageScreen(row: number, shift = 0): Bitmap {
   return writeStage(blank(1920, 1080), row, shift);
 }
+
+/** Só os aprimoramentos de uma leitura: por item, a raridade, a habilidade e a maldição de cada peça; e a vitrine. */
+function augmentsOf(sight: Awaited<ReturnType<typeof seeShop>>): unknown {
+  return {
+    pieces: sight?.offers.map((o) => (o.rarities ? o.rarities.map((rarity, i) => (rarity ? `${rarity}${o.curses?.[i] ? ' maldição' : ''} ${o.augments?.[i] ?? ''}`.trim() : '')) : [])),
+    shelf: (sight?.shelfRarities ?? []).map((rarity, i) => `${rarity}${sight?.shelfCurses?.[i] ? ' maldição' : ''} ${sight?.shelfAugments?.[i] ?? ''}`.trim()),
+  };
+}
+
+test('vê os aprimoramentos: a raridade pela cor da caixa, a maldição pela faixa vermelha, a habilidade pela engrenagem', async () => {
+  // A partida gravada era de Troll Warlord. No primeiro quadro, o segundo Mithril Hammer traz um aprimoramento de
+  // lembrança ("Spectral Prowlers"): o desenho não é de habilidade do herói, e a habilidade fica em branco. A
+  // caixa do Orb of Blight sai do recorte antes da faixa da maldição.
+  const troll = abilitiesOf('troll');
+  assert.deepEqual(augmentsOf(await seeShop(recordedShop('augments'), icons, { abilities: troll })), {
+    pieces: [
+      ['1 maldição troll_warlord_battle_trance', '3 maldição', '1 troll_warlord_berserkers_rage'],
+      [],
+      ['', '2 maldição troll_warlord_fervor', '', ''],
+    ],
+    shelf: ['1 troll_warlord_switch_stance'],
+  });
+  // No segundo, duas caixas só de maldição (9, "Eldritch": toda vermelha, sem habilidade) e a vitrine com maldição.
+  const markup = await seeShop(recordedShop('markup'), icons, { abilities: troll });
+  assert.deepEqual(augmentsOf(markup), {
+    pieces: [
+      ['', '', '', '2 troll_warlord_berserkers_rage'],
+      ['9 maldição', '2 troll_warlord_battle_trance'],
+      ['9 maldição', '3 troll_warlord_battle_trance'],
+    ],
+    shelf: ['2 maldição troll_warlord_berserkers_rage'],
+  });
+  assert.deepEqual(markup?.shelfCosts, [1000]);
+  // A captura em português, de Void Spirit: os nomes internos não dependem da língua do jogo.
+  const voidSpirit = await seeShop(twoDeals(), icons, { abilities: abilitiesOf('void') });
+  assert.deepEqual(augmentsOf(voidSpirit), {
+    pieces: [['', '1 void_spirit_resonant_pulse_dc', '', ''], [], ['', '1 maldição void_spirit_resonant_pulse_dc']],
+    shelf: ['3 maldição void_spirit_astral_step'],
+  });
+  assert.deepEqual(voidSpirit?.shelfCosts, [1600]);
+});
+
+test('com o herói errado no painel, a habilidade fica em branco: o desenho se parece mais com o de outro herói', async () => {
+  // O Fervor do Troll parece a Coroa de Fogo da Dawnbreaker (0,96 contra 0,91 na mesma engrenagem): sem os
+  // desenhos de todos os heróis, o painel com a Dawnbreaker diria "Coroa de Fogo".
+  for (const hero of ['dawn', 'void', 'mirana', 'sb', 'lc', 'ds', 'lina', 'sniper']) {
+    for (const which of ['augments', 'markup'] as const) {
+      const sight = await seeShop(recordedShop(which), icons, { abilities: abilitiesOf(hero) });
+      const named = [...(sight?.offers.flatMap((o) => o.augments ?? []) ?? []), ...(sight?.shelfAugments ?? [])].filter(Boolean);
+      assert.deepEqual(named, [], `${hero} no quadro ${which}`);
+      // A raridade e a maldição não dependem do herói.
+      assert.deepEqual(sight?.offers.map((o) => o.rarities), which === 'augments' ? [[1, 3, 1], undefined, [0, 2, 0, 0]] : [[0, 0, 0, 2], [9, 2], [9, 3]]);
+    }
+  }
+});
+
+test('os aprimoramentos saem iguais com azul e vermelho trocados e em outros tamanhos de tela', async () => {
+  const troll = abilitiesOf('troll');
+  const blue: AbilityArt = { hero: troll.hero.map(blueFirst), all: allAbilities.map(blueFirst) };
+  const truth = {
+    pieces: [
+      ['', '', '', '2 troll_warlord_berserkers_rage'],
+      ['9 maldição', '2 troll_warlord_battle_trance'],
+      ['9 maldição', '3 troll_warlord_battle_trance'],
+    ],
+    shelf: ['2 maldição troll_warlord_berserkers_rage'],
+  };
+  // O azul do incomum e o vermelho da maldição dependem da ordem das cores: a leitura descobre a ordem sozinha.
+  assert.deepEqual(augmentsOf(await seeShop(blueFirst(recordedShop('markup')), icons.map(blueFirst), { abilities: blue })), truth);
+  // Em 768 de altura, a mistura do ícone verde da Blade of Alacrity com o cartão de baixo do Ogre Axe já foi lida
+  // como um aprimoramento comum: a cor é conferida ponto a ponto.
+  for (const height of [720, 768, 900, 1200, 1440, 2160]) {
+    const sight = await seeShop(resized(recordedShop('markup'), height), icons, { abilities: troll });
+    assert.deepEqual(augmentsOf(sight), truth, `aprimoramentos em ${height}`);
+    const cost = sight?.shelfCosts?.[0];
+    if (cost) assert.equal(cost, 1000, `preço da vitrine em ${height}`);
+  }
+});
+
+test('na captura do guia (1600x900): a caixa escurecida de maldição, os comuns e a vitrine com maldição', async () => {
+  const sight = await seeShop(guideShop(), icons, { abilities: abilitiesOf('troll') });
+  assert.deepEqual(augmentsOf(sight), {
+    pieces: [['9 maldição', ''], ['', '1 troll_warlord_battle_trance'], ['1 troll_warlord_battle_trance', '']],
+    shelf: ['1 maldição troll_warlord_battle_trance'],
+  });
+});
+
+test('a vitrine de aprimoramentos embaixo da janela do app fica de fora; sem caixa nenhuma, não há campo de aprimoramento', async () => {
+  // A vitrine fica a partir de (1297, 104) numa tela de 1920x1080.
+  const hidden = await seeShop(recordedShop('augments'), icons, { ignore: { x: 1290, y: 0, width: 630, height: 300 } });
+  assert.equal(hidden?.shelfRarities, undefined);
+  assert.equal(hidden?.shelfCosts, undefined);
+  assert.deepEqual(hidden?.offers.map((o) => o.rarities), [[1, 3, 1], undefined, [0, 2, 0, 0]]);
+  // Uma loja desenhada, sem caixa embaixo das peças nem vitrine.
+  const frame = blank(1920, 1080);
+  draw(frame, 'Maelstrom', 0.875, 468, 184);
+  draw(frame, 'Mithril Hammer', 0.7, 384, 300);
+  draw(frame, 'Gloves of Haste', 0.7, 384, 372);
+  const plain = await seeShop(frame, icons, { abilities: abilitiesOf('troll') });
+  assert.deepEqual(plain?.offers, [{ name: 'Maelstrom', pieces: ['Mithril Hammer', 'Gloves of Haste'] }]);
+  assert.equal(plain?.shelfRarities, undefined);
+  assert.equal(readAugment(frame, 384, 300, 1, 0), undefined);
+});
 
 test('lê a próxima fase na linha do alto da tela, em inglês e em português, sem conhecer letra nenhuma', () => {
   STAGE_LINES.forEach(({ says, stage }, row) => {
