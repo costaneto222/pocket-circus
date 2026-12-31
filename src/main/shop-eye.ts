@@ -7,8 +7,9 @@
  * - a foto é a da tela inteira, pedida ao Windows (o mesmo recurso do Discord e do OBS). O app não procura, não
  *   abre e não toca a janela nem o processo do jogo;
  * - a foto fica só na memória, dentro de `lookAtShop`, e é largada ali. Não vai para arquivo, não vai para a
- *   página e não sai do PC. Daqui só saem nomes de itens, os preços escritos ao lado deles e quais levam o selo
- *   de desconto da loja.
+ *   página e não sai do PC. Daqui só saem nomes de itens, os preços escritos ao lado deles, quais levam o selo
+ *   de desconto da loja e, desde a 0.18.0 (aprovado pelo Costa em 31/12/2026), o número da próxima fase, que o
+ *   jogo escreve no alto da tela no intervalo ("A SEGUIR: FASE 1-3").
  *
  * tests/unit/safety.test.ts trava isso: só este arquivo importa o capturador, com uma chamada só, de tela.
  */
@@ -16,7 +17,7 @@ import { desktopCapturer, nativeImage } from 'electron';
 import { join } from 'node:path';
 import { coversShop, seeShop, shopScale, type IconBitmap, type Rect, type ShopSight } from '../shared/shop-vision';
 
-/** O que a olhada devolve: a loja (nomes de itens, preços e a marca de desconto) ou por que não deu. */
+/** O que a olhada devolve: a loja (nomes de itens, preços, a marca de desconto e o número da próxima fase) ou por que não deu. */
 export type ShopLook = { state: 'seen'; sight: ShopSight; covered: boolean } | { state: 'none' | 'unsupported' | 'error' };
 
 /** A tela a fotografar: o número que o Electron dá ao monitor e o tamanho dele em pontos de verdade. */
@@ -43,7 +44,7 @@ export function loadIcons(dir: string, files: Record<string, string>): IconBitma
 
 /**
  * Tira uma foto da tela `screen`, procura nela a loja do mercador e devolve só os nomes dos itens, os preços
- * escritos ao lado deles e quais levam o selo de desconto.
+ * escritos ao lado deles, quais levam o selo de desconto e o número da próxima fase.
  * `cover`: a parte da tela que o próprio painel ocupa, em frações (0 a 1), para ele não se ler a si mesmo.
  * A foto não sai desta função.
  */
@@ -68,6 +69,6 @@ export async function lookAtShop(screen: EyeScreen, icons: readonly IconBitmap[]
   });
   // O painel estava por cima do lugar dos itens? Então pode faltar item no que foi lido.
   const covered = ignore ? coversShop({ width, height }, ignore) : false;
-  // Daqui só saem nomes de itens, preços e a marca de desconto; a foto fica para trás.
+  // Daqui só saem nomes de itens, preços, a marca de desconto e o número da próxima fase; a foto fica para trás.
   return sight ? { state: 'seen', sight, covered } : { state: 'none' };
 }

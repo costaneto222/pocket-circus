@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { DATA, itemIconFile } from '../../src/shared/data';
-import { coversShop, findIcons, readNumber, readPrices, readShop, resample, SCREEN_HEIGHT, seeShop, shopScale } from '../../src/shared/shop-vision';
+import { coversShop, findIcons, readNumber, readPrices, readShop, readStage, resample, SCREEN_HEIGHT, seeShop, shopScale } from '../../src/shared/shop-vision';
 import type { Bitmap, IconBitmap, SeenIcon } from '../../src/shared/shop-vision';
 import { readPng } from './png';
 
@@ -441,4 +441,85 @@ test('a oferta por tempo limitado num cartão escuro (o ouro não paga) é vista
   const plain = { ...frame, data: new Uint8Array(frame.data) };
   for (let y = 335; y < 365; y++) for (let x = 1460; x < 1560; x++) plain.data.set([40, 40, 40, 255], (y * plain.width + x) * 4);
   assert.deepEqual(await findIcons(plain, icons), []);
+});
+
+// --- A próxima fase ---
+
+/**
+ * A linha que o jogo escreve no meio do alto da tela no intervalo, em oito recortes de 480x40 empilhados num
+ * arquivo só (sem nomes de jogadores); cada um começa no ponto (720, 56) de uma tela de 1920x1080. Sete saíram da
+ * partida gravada em inglês (vídeo), o último de uma captura nítida em português.
+ */
+const STAGE_LINES = [
+  { says: 'UP NEXT: STAGE 1-2', stage: 12 },
+  { says: 'UP NEXT: STAGE 1: FINALE', stage: 14 },
+  { says: 'UP NEXT: STAGE 2-1', stage: 21 },
+  { says: 'UP NEXT: STAGE 2: FINALE', stage: 24 },
+  { says: 'UP NEXT: STAGE 3-3', stage: 33 },
+  { says: 'UP NEXT: GRAND FINALE', stage: 40 },
+  // O mesmo texto com um efeito do jogo aceso por cima das últimas letras: não dá para confiar, fica sem leitura.
+  { says: 'UP NEXT: GRAND FINALE (encoberto)', stage: 0 },
+  { says: 'A SEGUIR: FASE 1-3', stage: 13 },
+];
+const STAGE_AT = { x: 720, y: 56, width: 480, height: 40 };
+const stageSheet = readPng(join(root, 'tests', 'fixtures', 'stage-lines-1920x1080.png'));
+
+/** Escreve em `frame` a linha `row` da fase, no lugar em que o jogo a escreve (ou `shift` pontos para o lado). */
+function writeStage<T extends Bitmap>(frame: T, row: number, shift = 0): T {
+  const bytes = STAGE_AT.width * STAGE_AT.height * 4;
+  paste(frame, { width: STAGE_AT.width, height: STAGE_AT.height, data: stageSheet.data.slice(row * bytes, (row + 1) * bytes) }, STAGE_AT.x + shift, STAGE_AT.y);
+  return frame;
+}
+
+/** Uma tela de 1920x1080 só com a linha da fase. */
+function stageScreen(row: number, shift = 0): Bitmap {
+  return writeStage(blank(1920, 1080), row, shift);
+}
+
+test('lê a próxima fase na linha do alto da tela, em inglês e em português, sem conhecer letra nenhuma', () => {
+  STAGE_LINES.forEach(({ says, stage }, row) => {
+    assert.equal(readStage(stageScreen(row)), stage, says);
+    assert.equal(readStage(blueFirst(stageScreen(row))), stage, `${says}, azul e vermelho trocados`);
+  });
+  // Tela sem a linha, e tela em que ela não está no meio (outro texto qualquer do jogo): sem leitura.
+  assert.equal(readStage(blank(1920, 1080)), 0);
+  assert.equal(readStage(stageScreen(7, 150)), 0);
+  assert.equal(readStage(stageScreen(7, -150)), 0);
+  // Com a janela do próprio app por cima da linha, não lê; ao lado dela, lê.
+  assert.equal(readStage(stageScreen(7), { x: 900, y: 40, width: 320, height: 600 }), 0);
+  assert.equal(readStage(stageScreen(7), { x: 1500, y: 40, width: 320, height: 600 }), 13);
+  // Um borrão claro por cima do último algarismo (o cursor do jogo, um efeito): a leitura desiste.
+  const covered = stageScreen(7);
+  for (let y = 72; y < 83; y++) for (let x = 1008; x < 1015; x++) covered.data.set([200, 190, 160, 255], (y * covered.width + x) * 4);
+  assert.equal(readStage(covered), 0);
+});
+
+test('em outros tamanhos de tela, a fase lida está certa ou fica em branco: nunca sai uma fase errada', () => {
+  const read: Record<number, number> = {};
+  for (const height of [720, 768, 900, 1200, 1440, 2160]) {
+    read[height] = 0;
+    STAGE_LINES.forEach(({ says, stage }, row) => {
+      const got = readStage(resized(stageScreen(row), height));
+      if (got) assert.equal(got, stage, `${says} em ${height}`);
+      read[height]! += got ? 1 : 0;
+    });
+  }
+  // Das 7 linhas legíveis: todas no dobro do tamanho e a maioria nas telas maiores. Nas menores, as letras têm
+  // 5 ou 6 pontos de altura e a linha quase sempre fica sem leitura (o ato continua pelo toque do jogador).
+  assert.equal(read[2160], 7);
+  assert.ok(read[1440]! >= 5 && read[1200]! >= 4, JSON.stringify(read));
+});
+
+test('a fase vem junto com a loja, na mesma foto; sem a linha no alto, a loja vem sem fase', async () => {
+  const sight = await seeShop(writeStage(twoDeals(), 7), icons);
+  assert.equal(sight?.stage, 13);
+  assert.deepEqual(sight?.deals, ['Aether Lens', "Aghanim's Shard"]);
+  const plain = await seeShop(twoDeals(), icons);
+  assert.equal(plain !== undefined && 'stage' in plain, false);
+  // Com azul e vermelho trocados (a ordem do Electron), a mesma fase.
+  assert.equal((await seeShop(blueFirst(writeStage(twoDeals(), 7)), icons.map(blueFirst)))?.stage, 13);
+  // A janela do app por cima da linha (e fora dos itens): a loja é lida, a fase não.
+  const under = await seeShop(writeStage(twoDeals(), 7), icons, { ignore: { x: 800, y: 0, width: 320, height: 90 } });
+  assert.deepEqual(under?.deals, ['Aether Lens', "Aghanim's Shard"]);
+  assert.equal(under !== undefined && 'stage' in under, false);
 });

@@ -1,8 +1,8 @@
 /**
  * Reconhece a loja do mercador numa foto da tela, comparando com os desenhos dos itens (os mesmos ícones que o
  * app mostra ao lado dos nomes), e lê os números escritos ao lado deles (o "TOTAL" de cada item e o preço de cada
- * peça e da oferta) e o selo de desconto. Conta pura: recebe os pontos da imagem e devolve só nomes de itens,
- * esses números e um sim ou não de desconto por peça. Não conhece
+ * peça e da oferta), o selo de desconto e o número da próxima fase, escrito no alto da tela. Conta pura: recebe os
+ * pontos da imagem e devolve só nomes de itens, esses números e um sim ou não de desconto por peça. Não conhece
  * tela, janela, arquivo nem Electron; quem tira a foto é src/main/shop-eye.ts, e a imagem morre lá.
  *
  * Como a loja é desenhada (medido em capturas reais de 1920x1080 e 1600x900; a interface do Dota cresce com a
@@ -13,7 +13,8 @@
  *   a loja traz mais de uma, cada oferta vem num cartão menor, com o ícone menor ainda (0,545);
  * - os preços são números dourados (ou vermelhos, quando o ouro não paga) seguidos do desenho das moedas: o
  *   "TOTAL" embaixo do ícone grande, o preço da peça à direita do ícone pequeno e o da oferta embaixo do cartão;
- * - a peça com desconto leva um selo verde ("-20% OFF") no canto de cima, à direita, do cartão dela.
+ * - a peça com desconto leva um selo verde ("-20% OFF") no canto de cima, à direita, do cartão dela;
+ * - no intervalo entre as fases, o jogo escreve no meio do alto da tela qual é a próxima ("A SEGUIR: FASE 1-3").
  *
  * A busca tem dois passos: um resumo grosso de cada ponto da região (média de cor de uma grade 6x4), que
  * descarta quase tudo depressa, e a comparação ponto a ponto só nos candidatos. A parte de dentro do ícone é a
@@ -97,6 +98,11 @@ export interface ShopSight {
   dealCosts?: number[];
   /** O preço de cada peça de `loose`, na mesma ordem (0 = não lido). Só vem se algum foi lido. */
   looseCosts?: number[];
+  /**
+   * A próxima fase, como o jogo escreve no alto da tela no intervalo: ato x 10 + fase (13 = "Fase 1-3"; 14 = o
+   * final do ato 1, com o chefe; 20 = a Atração Secundária antes do ato 2; 40 = o Grande final). Só vem se foi lida.
+   */
+  stage?: number;
 }
 
 export interface SeeOptions {
@@ -1122,6 +1128,259 @@ export function readShop(seen: readonly SeenIcon[], scale: number, width?: numbe
   };
 }
 
+/*
+ * A próxima fase.
+ *
+ * No intervalo entre as fases (os "Bastidores", quando a loja abre), o jogo escreve no meio do alto da tela qual é
+ * a próxima: "A SEGUIR: FASE 1-3", "UP NEXT: STAGE 2: FINALE", "A SEGUIR: GRANDE FINAL". O texto muda com a língua
+ * do jogo, e por isso a leitura não conhece letra nenhuma: olha só o desenho da linha. Termina em algarismo, traço,
+ * algarismo: é a fase (ato e número). Tem um algarismo seguido de dois-pontos: é o final daquele ato (o chefe).
+ * Termina num algarismo sozinho, depois de um espaço: é a Atração Secundária que vem depois daquele ato. Um só
+ * dois-pontos e duas palavras depois dele, sem traço: é o Grande final. Qualquer outra coisa fica sem leitura:
+ * melhor não ler que ler errado.
+ */
+
+/**
+ * Onde o jogo escreve a próxima fase, em pontos de uma tela de 1080 de altura (`halfWidth` conta a partir do meio
+ * da tela). A faixa começa logo abaixo da linha dourada da moldura do relógio (que passa em 69 e, dentro da
+ * faixa, grudaria em todas as letras). Medido: letras de 73 a 80, com 8 pontos de altura.
+ */
+const STAGE = { halfWidth: 220, top: 71, bottom: 87 };
+/**
+ * A tinta do texto da fase: letra bege clara sobre uma faixa escura. A força é o brilho da cor mais forte do
+ * ponto acima de `dark` (medido: o traço da letra de 130 a 217, o fundo até 40); não depende da ordem das cores.
+ */
+const STAGE_INK = { dark: 60, span: 70 };
+/** Semelhança mínima de uma mancha com o algarismo, e a folga sobre o segundo mais parecido. */
+const STAGE_MIN = { digit: 0.75, lead: 0.1 };
+/** As formas dos algarismos 1, 2 e 3 na letra da fase, no quadro de GLYPH (como DIGIT_SHAPES). */
+const STAGE_DIGITS: readonly (readonly string[])[] = [
+  ['002489720014689720025899720015789720013589720001489720001479720001379720001368720001368720001368720000258620', '001489720014689720026899720025799720013689720001489720001479720001479720001479720001379720001378720001368720', '002489720014689720025899720014789720013589720001489720001479720001479720001479720001479720001379720001379720'],
+  ['248998520468998741456788862222358972000037972000037972000147862001367741013676410136874210358975531568998862', '258997310568998521567788741222368851000158851000158851000258741001477521013676210247864211468875443679988765', '258998520468998741566788862222358972000037972000037972000147862001367741013676410136874210468976531678998862'],
+  ['279985200279987410257788620123589720023589720136899720146899720134578720011368720122378620145688520268887410', '279985200279987410257788620123589720013588620025788520135788520023567620001257620011368620135577410268886310', '279985200279987410257788620123589720013588620135898620136888620124578620011368620122368620145688520268887410'],
+];
+
+/** Uma mancha da linha da fase: letra, algarismo, traço ou dois-pontos. */
+export interface StageRun extends InkRun {
+  shape: Float32Array;
+  /** Sem tinta no meio da altura: dois pontos, um em cima do outro. */
+  hollow: boolean;
+}
+
+/** A força da tinta clara de um ponto, pela cor mais forte dele. */
+function lightOf(v: number): number {
+  return v > STAGE_INK.dark ? Math.min(1, (v - STAGE_INK.dark) / STAGE_INK.span) : 0;
+}
+
+/** A faixa onde o jogo escreve a próxima fase nesta foto. */
+function stageArea(frame: Bitmap, scale: number): Rect {
+  return inside(frame, {
+    x: frame.width / 2 - STAGE.halfWidth * scale,
+    y: STAGE.top * scale,
+    width: 2 * STAGE.halfWidth * scale,
+    height: (STAGE.bottom - STAGE.top) * scale,
+  });
+}
+
+/**
+ * A tinta clara da faixa da fase. Com `reference`, a faixa é antes levada ao tamanho que tem numa tela de 1080 de
+ * altura (o tamanho em que as formas dos algarismos foram medidas). `center` é o meio da tela dentro da faixa.
+ */
+function stageInk(frame: Bitmap, reference: boolean): { ink: Float32Array; width: number; height: number; center: number } | undefined {
+  const scale = shopScale(frame);
+  if (!scale) return undefined;
+  const box = stageArea(frame, scale);
+  if (box.width < 2 || box.height < 2) return undefined;
+  if (!reference || scale === 1) {
+    const ink = new Float32Array(box.width * box.height);
+    for (let y = 0; y < box.height; y++) {
+      let i = ((box.y + y) * frame.width + box.x) * 4;
+      for (let x = 0; x < box.width; x++, i += 4) ink[y * box.width + x] = lightOf(Math.max(frame.data[i]!, frame.data[i + 1]!, frame.data[i + 2]!));
+    }
+    return { ink, width: box.width, height: box.height, center: frame.width / 2 - box.x };
+  }
+  const data = new Uint8Array(box.width * box.height * 4);
+  for (let y = 0; y < box.height; y++) {
+    const from = ((box.y + y) * frame.width + box.x) * 4;
+    data.set(frame.data.subarray(from, from + box.width * 4), y * box.width * 4);
+  }
+  const width = Math.max(2, Math.round(box.width / scale));
+  const height = Math.max(2, Math.round(box.height / scale));
+  const rgb = resample({ width: box.width, height: box.height, data }, width, height);
+  const ink = new Float32Array(width * height);
+  for (let i = 0; i < ink.length; i++) ink[i] = lightOf(Math.max(rgb[i * 3]!, rgb[i * 3 + 1]!, rgb[i * 3 + 2]!));
+  return { ink, width, height, center: (frame.width / 2 - box.x) / scale };
+}
+
+/**
+ * As manchas de tinta da linha da próxima fase, da esquerda para a direita (posições dentro da faixa), e o meio
+ * da tela dentro da faixa. É a matéria-prima da leitura; fica à mostra para os testes e para medir de novo.
+ * `reference`: ver `stageInk`.
+ */
+export function stageShapes(frame: Bitmap, reference = false): { runs: StageRun[]; center: number } {
+  const band = stageInk(frame, reference);
+  if (!band) return { runs: [], center: 0 };
+  const { ink, width, height } = band;
+  const { runs, map } = inkBlobs(ink, width, height);
+  return {
+    center: band.center,
+    runs: runs.map((run) => {
+      // Dois-pontos: as linhas do meio da mancha não têm tinta dela.
+      const third = Math.max(1, Math.round((run.bottom - run.top + 1) / 3));
+      let middle = 0;
+      for (let y = run.top + third; y <= run.bottom - third; y++) {
+        for (let x = run.left; x <= run.right; x++) if (map[y * width + x] === run.id && ink[y * width + x]! >= INK.solid) middle++;
+      }
+      return { ...run, shape: inkShape(ink, map, width, run, GLYPH, true), hollow: run.bottom - run.top + 1 >= 3 * third && middle === 0 };
+    }),
+  };
+}
+
+let stageDigits: Float32Array[][] | undefined;
+
+/** O algarismo (1, 2 ou 3) que a forma é na letra da fase, ou 0. */
+export function stageDigit(shape: Float32Array): number {
+  stageDigits ??= STAGE_DIGITS.map((list) => list.map(shapeOf));
+  let best = 0;
+  let top = 0;
+  let second = 0;
+  for (let d = 0; d < stageDigits.length; d++) {
+    let score = 0;
+    for (const example of stageDigits[d]!) score = Math.max(score, alikeDigit(shape, example));
+    if (score > top) {
+      second = top;
+      top = score;
+      best = d + 1;
+    } else if (score > second) second = score;
+  }
+  return top >= STAGE_MIN.digit && top - second >= STAGE_MIN.lead ? best : 0;
+}
+
+type StageMark = 'letter' | 'dash' | 'colon' | 'speck' | 1 | 2 | 3;
+
+/** O valor do meio de uma lista. */
+function median(values: number[]): number {
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted[sorted.length >> 1] ?? 0;
+}
+
+/**
+ * A linha de texto que passa pelo meio da faixa: as manchas do texto da fase, sem o que o cenário do jogo acende
+ * em volta. `center` é o meio da tela dentro da faixa. Devolve também a primeira e a última linha das letras.
+ */
+export function stageLine(all: readonly StageRun[], center: number): { runs: StageRun[]; top: number; bottom: number } | undefined {
+  // A altura das letras: a mais comum entre as manchas (as letras são todas maiúsculas, da mesma altura).
+  const tally = new Map<number, number>();
+  for (const run of all) {
+    const height = run.bottom - run.top + 1;
+    if (height >= 5) tally.set(height, (tally.get(height) ?? 0) + 1);
+  }
+  const cap = [...tally].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0]?.[0] ?? 0;
+  if (!cap) return undefined;
+  const letters = all.filter((r) => r.bottom - r.top + 1 === cap);
+  if (letters.length < 4) return undefined;
+  const top = median(letters.map((r) => r.top));
+  const bottom = median(letters.map((r) => r.bottom));
+  // Fica o que cabe na linha: uma mancha larga demais, ou toda fora das linhas das letras, é do cenário e corta o texto.
+  const fits = (r: StageRun): boolean => r.right - r.left + 1 <= 1.6 * cap && r.bottom - r.top + 1 <= 2 * cap && r.top <= bottom && r.bottom >= top - 0.4 * cap;
+  let group: StageRun[] = [];
+  let best: StageRun[] = [];
+  const close = (): void => {
+    if (group.length > 0 && group[0]!.left <= center && group[group.length - 1]!.right >= center) best = group;
+    group = [];
+  };
+  for (const run of all) {
+    if (!fits(run)) {
+      close();
+      continue;
+    }
+    if (group.length > 0 && run.left - group[group.length - 1]!.right - 1 > 2.5 * cap) close();
+    group.push(run);
+  }
+  close();
+  return best.length > 0 ? { runs: best, top, bottom } : undefined;
+}
+
+/**
+ * A fase que as manchas da linha descrevem (ver `ShopSight.stage`), ou 0. `center` é o meio da tela dentro da
+ * faixa: o jogo centra o texto, e uma linha fora do meio é outra coisa.
+ */
+export function stageOf(all: readonly StageRun[], center: number): number {
+  const line = stageLine(all, center);
+  if (!line) return 0;
+  const { runs, top, bottom } = line;
+  if (runs.length < 5 || runs.length > 60) return 0;
+  const heights = runs.map((r) => r.bottom - r.top + 1);
+  const cap = bottom - top + 1;
+  if (Math.abs((runs[0]!.left + runs[runs.length - 1]!.right) / 2 - center) > 1.5 * cap) return 0;
+  const marks = runs.map((run, i): StageMark => {
+    const height = heights[i]!;
+    const width = run.right - run.left + 1;
+    if (height <= 0.45 * cap) {
+      // Traço: baixo, no meio da altura das letras. O resto (vírgula, ponto, acento solto) não conta.
+      const flat = width >= 0.25 * cap && width <= 1.6 * cap && width >= height;
+      return flat && run.top >= top + 0.2 * cap && run.bottom <= bottom - 0.2 * cap ? 'dash' : 'speck';
+    }
+    if (run.hollow && width <= 0.45 * cap && run.bottom >= bottom - 0.2 * cap) return 'colon';
+    if (Math.abs(run.top - top) > 0.2 * cap || Math.abs(run.bottom - bottom) > 0.2 * cap) return 'letter';
+    const digit = stageDigit(run.shape);
+    return digit ? (digit as 1 | 2 | 3) : 'letter';
+  });
+  const body = runs.map((run, i) => ({ run, mark: marks[i]! })).filter((r) => r.mark !== 'speck');
+  const n = body.length;
+  if (n < 5) return 0;
+  const isDigit = (m: StageMark | undefined): m is 1 | 2 | 3 => typeof m === 'number';
+  const gap = (i: number): number => body[i]!.run.left - body[i - 1]!.run.right - 1;
+  // "FASE 1-3": algarismo, traço, algarismo no fim da linha.
+  const last = body[n - 1]!.mark;
+  const mid = body[n - 2]!.mark;
+  const first = body[n - 3]!.mark;
+  if (isDigit(last) && mid === 'dash' && isDigit(first)) return first * 10 + last;
+  const colons = body.flatMap((r, i) => (r.mark === 'colon' ? [i] : []));
+  if (body.some((r) => r.mark === 'dash')) return 0;
+  // "FASE 1: FINAL": o segundo dois-pontos da linha vem logo depois de um algarismo, e o texto continua.
+  if (colons.length === 2) {
+    const at = colons[1]!;
+    const before = body[at - 1]?.mark;
+    return isDigit(before) && before <= 2 && n - at - 1 >= 3 ? before * 10 + 4 : 0;
+  }
+  if (colons.length !== 1) return 0;
+  // O espaço entre palavras: bem mais largo que o vão entre duas letras vizinhas.
+  const gaps = body.slice(1).map((_, i) => gap(i + 1));
+  const space = Math.max(0.55 * cap, 1.7 * median(gaps));
+  const words: number[] = [];
+  let count = 0;
+  for (let i = colons[0]! + 1; i < n; i++) {
+    if (count > 0 && gap(i) >= space) {
+      words.push(count);
+      count = 0;
+    }
+    count++;
+  }
+  if (count > 0) words.push(count);
+  // "ATRAÇÃO SECUNDÁRIA 1": termina num algarismo sozinho, depois de um espaço.
+  if (isDigit(last) && words.length >= 2 && words[words.length - 1] === 1) return last <= 2 ? (last + 1) * 10 : 0;
+  // "GRANDE FINAL": duas palavras depois do dois-pontos.
+  return words.length === 2 && words.every((w) => w >= 3) ? 40 : 0;
+}
+
+/**
+ * A próxima fase escrita no alto da foto (ver `ShopSight.stage`), ou 0 se não há leitura segura. Com `ignore`
+ * (a janela do próprio app) por cima da linha, não lê. Fora de uma tela de 1080 de altura, se a leitura no tamanho
+ * da foto não fecha, tenta com a faixa levada ao tamanho de 1080.
+ */
+export function readStage(frame: Bitmap, ignore?: Rect): number {
+  const scale = shopScale(frame);
+  if (!scale) return 0;
+  const box = stageArea(frame, scale);
+  if (ignore && ignore.x < box.x + box.width && ignore.x + ignore.width > box.x && ignore.y < box.y + box.height && ignore.y + ignore.height > box.y) return 0;
+  const seen = stageShapes(frame);
+  const stage = stageOf(seen.runs, seen.center);
+  if (stage || scale === 1) return stage;
+  const again = stageShapes(frame, true);
+  return stageOf(again.runs, again.center);
+}
+
 /**
  * A parte `rect` da foto pega o lugar onde a loja desenha os itens? Com o painel por cima da loja, os itens
  * debaixo dele ficam de fora da busca, e quem usa o resultado precisa saber que pode faltar item.
@@ -1145,5 +1404,7 @@ export async function seeShop(frame: Bitmap, icons: readonly IconBitmap[], optio
   const scale = shopScale(frame);
   if (!scale) return undefined;
   const sight = readShop(readPrices(frame, await findIcons(frame, icons, options), scale), scale, frame.width);
-  return sight.offers.length > 0 ? sight : undefined;
+  if (sight.offers.length === 0) return undefined;
+  const stage = readStage(frame, options.ignore);
+  return stage ? { ...sight, stage } : sight;
 }
