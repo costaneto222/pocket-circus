@@ -248,6 +248,14 @@ Conferido na tela com a janela escondida (`.cache/eye-aug.mjs`, fora do reposit�
 gravação, nos dois modos, com opacidade baixa e nas 4 línguas, e o ato posto pela fase. Os trechos novos do teste
 de ponta a ponta **ainda não rodaram** (a suíte abre janelas), nem `tests/real`.
 
+Depois de publicar (31/12/2026): `SHA256SUMS.txt` e a assinatura da ficha conferidos no instalador baixado
+(`node scripts/update-manifest.mjs verify`), e o pacote publicado aberto com a janela escondida (o `app.asar` de
+dentro do instalador, sem instalar nada): a barra mostra "0.18.0" sem a marca de teste, o cartão carrega os
+desenhos das habilidades, e uma olhada de verdade (a foto na memória, a leitura com os 183 desenhos, a resposta)
+sai em cerca de 1,1 s na primeira vez e 0,4 s nas seguintes, sem imagem na pasta de dados e sem erro. A página do
+projeto no ar traz o texto novo nas 4 línguas. **Falta**: uma olhada com a loja do jogo aberta de verdade nesta
+versão (os números acima vêm dos 31 quadros guardados).
+
 ## Modo compacto: topo fixo e resumo
 
 No modo compacto, herói, atos e busca ficam fora da rolagem, num bloco no alto (`#top`). É a mesma página dos dois
