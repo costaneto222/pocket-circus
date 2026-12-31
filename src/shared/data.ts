@@ -14,8 +14,10 @@ import icons from '../../data/icons.json';
 import survey from '../../data/survey.json';
 import shop from '../../data/shop.json';
 import itemInfo from '../../data/item-info.json';
+import augments from '../../data/augments.json';
 import type {
   ActsFile,
+  AugmentsFile,
   BossesFile,
   BuildData,
   BuildKind,
@@ -63,6 +65,8 @@ export const DATA = {
   shop: shop as ShopFile,
   /** O que cada item faz, como o jogo escreve em cada língua (gerado por `npm run mode -- write` ou `-- info`). */
   itemInfo: itemInfo as unknown as ItemInfoFile,
+  /** Habilidades que recebem aprimoramento, por herói, com os nomes oficiais (gerado por `npm run mode -- abilities`). */
+  augments: augments as AugmentsFile,
 };
 
 /** O ícone do item (arquivo em assets/items, sem o ".png"): o da build ou, para item só da loja, o da loja. */

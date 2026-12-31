@@ -60,3 +60,33 @@ test('cada ícone citado existe, é pequeno, e não sobra imagem sem uso', () =>
   assert.deepEqual(extra, [], 'imagens sem uso em assets/items');
   assert.ok(existsSync(join(dir, 'NOTICE.md')), 'o aviso de que os ícones são da Valve fica junto deles');
 });
+
+test('toda habilidade que recebe aprimoramento tem desenho e nome, é de um herói do painel, e não sobra imagem', () => {
+  const { augments } = DATA;
+  const art = join(process.cwd(), 'assets', 'abilities');
+  const names = Object.keys(augments.abilities);
+  assert.ok(names.length > 150, `habilidades: ${names.length}`);
+  // Cada herói do painel tem as dele, e cada habilidade é de um herói só.
+  assert.deepEqual(Object.keys(augments.heroes).sort(), [...heroes.order].sort());
+  const owned = Object.values(augments.heroes).flat();
+  assert.equal(new Set(owned).size, owned.length, 'a mesma habilidade em dois heróis');
+  assert.deepEqual([...owned].sort(), [...names].sort(), 'habilidade sem herói, ou herói com habilidade sem ficha (rode "npm run mode -- abilities")');
+  for (const [id, list] of Object.entries(augments.heroes)) assert.ok(list.length >= 4, `${id}: ${list.length} habilidades`);
+  for (const name of names) {
+    assert.match(name, /^[a-z0-9_]+$/, `nome de arquivo estranho: ${name}`);
+    const file = join(art, `${name}.png`);
+    assert.ok(existsSync(file), `falta assets/abilities/${name}.png`);
+    const b = readFileSync(file);
+    assert.equal(b.toString('latin1', 1, 4), 'PNG', `${name}.png não é PNG`);
+    assert.deepEqual([b.readUInt32BE(16), b.readUInt32BE(20)], [64, 64], `${name}.png`);
+    const labels = augments.abilities[name]!.names;
+    for (const lang of ['en', 'pt-BR', 'es-ES', 'es-419', 'ru'] as const) assert.ok(labels[lang], `${name} sem nome em ${lang}`);
+  }
+  const extra = readdirSync(art).filter((f) => f.endsWith('.png') && !augments.abilities[f.slice(0, -4)]);
+  assert.deepEqual(extra, [], 'imagens sem uso em assets/abilities');
+  assert.ok(existsSync(join(art, 'NOTICE.md')), 'o aviso de que os desenhos são da Valve fica junto deles');
+  // As raridades que a loja mostra, com o nome do jogo em cada língua.
+  for (const rarity of ['1', '2', '3', '4', '9']) {
+    for (const lang of ['en', 'pt-BR', 'es-ES', 'es-419', 'ru'] as const) assert.ok(augments.rarities[rarity]?.names[lang], `raridade ${rarity} sem nome em ${lang}`);
+  }
+});

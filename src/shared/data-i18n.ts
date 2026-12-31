@@ -54,6 +54,16 @@ export const gameName = {
     current.names === 'pt-BR' ? ptName : (pick(NAMES.abilities, internal) ?? pick(NAMES.mentioned, internal) ?? ptName),
   /** Lembrança pelo nome em português (como em heroes.json). */
   souvenir: (ptName: string): string => (current.names === 'pt-BR' ? ptName : (pick(NAMES.souvenirs, ptName) ?? ptName)),
+  /** Habilidade que recebe aprimoramento (data/augments.json), pelo nome interno: o nome na língua do jogador. */
+  augment: (internal: string): string => {
+    const names = DATA.augments.abilities[internal]?.names;
+    return names?.[current.names] ?? names?.en ?? internal;
+  },
+  /** Raridade de um aprimoramento, pelo número do leitor da loja (1 comum, 2 incomum, 3 raro, 9 só maldição). */
+  rarity: (rarity: number): string => {
+    const names = DATA.augments.rarities[String(rarity)]?.names;
+    return names?.[current.names] ?? names?.en ?? '';
+  },
   /** Termo do modo (cogs, exchange, souvenirs...). */
   term: (id: string, ptName: string): string => (current.names === 'pt-BR' ? ptName : (pick(NAMES.terms, id) ?? ptName)),
 };

@@ -1160,6 +1160,12 @@ export function extractMode(modeDirArg, baseDirArg, opts = {}) {
   const dcEn = L.en[1].map;
   const orderedKeys = (re) => [...dcEn.values()].map((x) => x.k).filter((k) => re.test(k));
   const enPt = (k) => ({ key: k, en: locText('en', [k]), ptBr: locText('pt', [k]) });
+  // Os nomes das raridades dos aprimoramentos (o texto da faixa no pé da caixa: "COMMON", "RARO"...), nas 5 línguas.
+  // Fica fora de `terms`: só data/augments.json usa (npm run mode -- abilities). Língua sem a chave fica em inglês.
+  const rarities = orderedKeys(/^DarkCarnival_ItemRarity_/).map((key) => {
+    const en = locText('en', [key]);
+    return { key, names: Object.fromEntries(NAME_LANGS.map((lang) => [lang, (lang === 'en' ? en : locText(LOC_KEY[lang], [key])) || en])) };
+  });
   const run = {
     source: L.en[1].file,
     stages: orderedKeys(/^DarkCarnival_RoundName_/).map(enPt),
@@ -1250,6 +1256,7 @@ export function extractMode(modeDirArg, baseDirArg, opts = {}) {
     augments,
     bosses,
     terms,
+    rarities,
     mentioned,
     run,
     tree,

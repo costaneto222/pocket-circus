@@ -400,6 +400,22 @@ export interface UiSettings {
 }
 
 /**
+ * Aprimoramentos (data/augments.json, gerado por `npm run mode -- abilities`): as habilidades de cada herói que
+ * recebem aprimoramento, na ordem do jogo, o nome oficial de cada uma e o das raridades. O desenho de cada
+ * habilidade fica em assets/abilities/<nome interno>.png: "Olhar a loja" reconhece por ele de qual habilidade é o
+ * aprimoramento de uma peça.
+ */
+export interface AugmentsFile {
+  note: string;
+  /** Número da raridade no leitor da loja (1 comum, 2 incomum, 3 raro, 4 lendário, 9 só maldição) -> nome oficial. */
+  rarities: Record<string, { names: Partial<Record<NameLang, string>> }>;
+  /** Id do herói -> nomes internos das habilidades. */
+  heroes: Record<string, string[]>;
+  /** Nome interno da habilidade -> nome oficial em cada língua. */
+  abilities: Record<string, { names: Partial<Record<NameLang, string>> }>;
+}
+
+/**
  * O que "Olhar a loja" conta à tela. Só nomes de itens, os preços escritos ao lado deles, quais levam o selo de
  * desconto e o número da próxima fase: a foto fica no processo principal e é jogada fora.
  * looking = tirando e lendo a foto; seen = a loja e o que ela oferece (`covered`: o painel estava por cima de

@@ -15,6 +15,10 @@
 //   npm run mode -- shop  [--dota "<pasta do Dota 2>"]   grava só data/shop.json e os ícones dele: o desenho e o
 //                                                         nome dos itens que a loja do mercador pode oferecer e
 //                                                         nenhuma build usa (o app reconhece a loja por eles)
+//   npm run mode -- abilities [--dota "<pasta do Dota 2>"]  grava só data/augments.json e assets/abilities/*.png: as
+//                                                         habilidades de cada herói que recebem aprimoramento e
+//                                                         o desenho de cada uma ("Olhar a loja" reconhece por
+//                                                         ele de qual habilidade é o aprimoramento)
 //   npm run mode -- info  [--dota "<pasta do Dota 2>"]   grava só data/item-info.json: o que cada item faz (as
 //                                                         linhas de atributo e a descrição, com os números do
 //                                                         modo), nas 5 línguas do app. Texto da Valve, montado
@@ -34,6 +38,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { extractMode, openItemImages } from './mode/extract.mjs';
+import { ABILITY_DIR, buildAbilityIcons } from './mode/abilities.mjs';
 import { buildIcons, ICON_DIR } from './mode/icons.mjs';
 import { buildItemInfo, infoCoverage } from './mode/item-info.mjs';
 
@@ -56,6 +61,8 @@ const iconsFile = join(dataDir, 'icons.json');
 const shopFile = join(dataDir, 'shop.json');
 const infoFile = join(dataDir, 'item-info.json');
 const iconDir = join(root, ...ICON_DIR.split('/'));
+const augmentsFile = join(dataDir, 'augments.json');
+const abilityDir = join(root, ...ABILITY_DIR.split('/'));
 const userDir = resolve(process.env.CIRCO_USER_DATA ?? appDataDir());
 
 const [command, ...rest] = process.argv.slice(2);
@@ -749,8 +756,8 @@ if (command === 'acts') {
   actsReport(rest.includes('--write'));
   process.exit(0);
 }
-if (!['check', 'write', 'shop', 'info', 'dump'].includes(command)) {
-  fail('Uso: npm run mode -- check | write | shop | info | dump [--dota "<pasta do Dota 2>"]  ou  npm run mode -- acts [--write]');
+if (!['check', 'write', 'shop', 'info', 'abilities', 'dump'].includes(command)) {
+  fail('Uso: npm run mode -- check | write | shop | info | abilities | dump [--dota "<pasta do Dota 2>"]  ou  npm run mode -- acts [--write]');
 }
 const dotaInput = option('--dota') ?? DEFAULT_DOTA;
 const folders = gameFolders(dotaInput);
@@ -771,6 +778,29 @@ const mode = extractMode(folders.mode, existsSync(join(folders.base, 'pak01_dir.
 
 if (command === 'dump') {
   process.stdout.write(`${JSON.stringify(mode, null, 1)}\n`);
+  process.exit(0);
+}
+
+if (command === 'abilities') {
+  // Só as habilidades com aprimoramento: grava data/augments.json e os desenhos delas, e não toca em mais nada.
+  // Só os heróis que o app tem (os outros não têm id na tabela de nomes).
+  const heroIds = Object.fromEntries(Object.entries(readJson(namesFile, { heroes: {} }).heroes ?? {}).flatMap(([npc, h]) => (h.id ? [[npc, h.id]] : [])));
+  const built = buildAbilityIcons({ mode, heroIds, images: openItemImages(folders.mode, mode.baseGameUsed ? folders.base : null) });
+  writeFileSync(augmentsFile, `${JSON.stringify(built.manifest, null, 2)}\n`);
+  mkdirSync(abilityDir, { recursive: true });
+  for (const f of readdirSync(abilityDir)) if (f.endsWith('.png') && !built.files.has(f)) rmSync(join(abilityDir, f));
+  let written = 0;
+  for (const [file, buf] of built.files) {
+    const p = join(abilityDir, file);
+    if (!existsSync(p) || !readFileSync(p).equals(buf)) {
+      writeFileSync(p, buf);
+      written++;
+    }
+  }
+  console.log(`Modo lido de: ${folders.mode}`);
+  for (const line of built.problems) console.log(`Aviso: ${line}`);
+  console.log(`Gravei ${augmentsFile} (${Object.keys(built.manifest.heroes).length} heróis, ${built.files.size} habilidades) e ${written} desenho(s) em ${ABILITY_DIR}.`);
+  console.log('Agora rode "npm test".');
   process.exit(0);
 }
 
