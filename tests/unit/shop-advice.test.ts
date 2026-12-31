@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { DATA } from '../../src/shared/data';
-import { shopAdvice, shopShift, TIGHT_GOLD } from '../../src/shared/shop-advice';
+import { shopAdvice, shopShift, TIGHT_GOLD, wantedAugments } from '../../src/shared/shop-advice';
 import type { ShopSight } from '../../src/shared/shop-vision';
 import { emptyRun } from '../../src/shared/state';
 import type { HeroRun } from '../../src/shared/types';
@@ -293,4 +293,98 @@ test('número que nenhuma loja cobraria vale como não lido; a coluna de um item
   // Oferta por tempo limitado sem o preço lido: a tabela com os 20% de sempre, marcada como não lida.
   const deal = shopAdvice(sight(['Maelstrom'], ['Satanic']), 'kez', 'team', run({ gold: 0 })).lines[1]!;
   assert.deepEqual([deal.missing, deal.read, deal.off, deal.saving], [4040, false, 20, 1010]);
+});
+
+test('as habilidades que a dica de aprimoramentos cita: achadas pelo nome do jogo, em toda build de todo herói', () => {
+  // "Fervor sempre": só o Fervor, e não as outras cinco habilidades do Troll.
+  assert.deepEqual(wantedAugments('troll', 'solo'), ['troll_warlord_fervor']);
+  assert.deepEqual(wantedAugments('troll', 'team'), ['troll_warlord_fervor']);
+  assert.deepEqual(wantedAugments('void', 'solo'), ['void_spirit_intrinsic_edge_dc', 'void_spirit_astral_step']);
+  // A build "Forte sozinho" tem a dica dela quando muda: a Dazzle sozinha quer três habilidades; a do time, uma.
+  assert.deepEqual(wantedAugments('dazzle', 'team'), ['dazzle_shadow_wave_dc']);
+  assert.equal(wantedAugments('dazzle', 'solo').length, 3);
+  // O nome entre parênteses fica de fora da procura, e um nome não é achado dentro de outro.
+  for (const hero of DATA.heroes.order) {
+    for (const kind of ['solo', 'team'] as const) {
+      const wanted = wantedAugments(hero, kind);
+      assert.ok(wanted.length >= 1, `${hero} (${kind}): a dica não cita nenhuma habilidade do herói`);
+      assert.ok(wanted.length < (DATA.augments.heroes[hero] ?? []).length, `${hero} (${kind}): a dica cita todas as habilidades`);
+      for (const ability of wanted) assert.ok(DATA.augments.heroes[hero]!.includes(ability), `${hero}: ${ability}`);
+    }
+  }
+  assert.deepEqual(wantedAugments('ninguem', 'solo'), []);
+});
+
+/** As duas lojas da partida gravada (Troll Warlord), como o leitor as vê com os desenhos das habilidades. */
+const SEEN_AUGMENTS: ShopSight = {
+  ...SHOP_AUGMENTS,
+  offers: [
+    { ...SHOP_AUGMENTS.offers[0]!, rarities: [1, 3, 1], augments: ['troll_warlord_battle_trance', '', 'troll_warlord_berserkers_rage'], curses: [true, true, false] },
+    SHOP_AUGMENTS.offers[1]!,
+    // O Ogre Axe (sem preço: já é do jogador) aparece na loja com a caixa apagada do aprimoramento que ele trouxe.
+    { ...SHOP_AUGMENTS.offers[2]!, rarities: [0, 2, 1, 0], augments: ['', 'troll_warlord_fervor', 'troll_warlord_fervor', ''], curses: [false, true, true, false] },
+  ],
+  shelfRarities: [1],
+  shelfAugments: ['troll_warlord_switch_stance'],
+  shelfCurses: [false],
+  shelfCosts: [500],
+};
+const SEEN_MARKUP: ShopSight = {
+  ...SHOP_MARKUP,
+  offers: [
+    { ...SHOP_MARKUP.offers[0]!, rarities: [0, 0, 0, 2], augments: ['', '', '', 'troll_warlord_berserkers_rage'], curses: [false, false, false, false] },
+    { ...SHOP_MARKUP.offers[1]!, rarities: [9, 2], augments: ['', 'troll_warlord_battle_trance'], curses: [true, false] },
+    { ...SHOP_MARKUP.offers[2]!, rarities: [9, 3], augments: ['', 'troll_warlord_battle_trance'], curses: [true, false] },
+  ],
+  shelfRarities: [2],
+  shelfAugments: ['troll_warlord_fervor'],
+  shelfCurses: [true],
+  shelfCosts: [0],
+};
+
+test('os aprimoramentos à venda vão numa lista à parte: habilidade, raridade, maldição, onde vem e se a dica pede', () => {
+  const a = shopAdvice(SEEN_AUGMENTS, 'troll', 'solo', run({ gold: 2500 }));
+  assert.deepEqual(a.augments, [
+    { ability: 'troll_warlord_battle_trance', rarity: 1, curse: true, piece: 'Mithril Hammer', cost: 1850, wanted: false },
+    // Habilidade não reconhecida (aprimoramento de lembrança): fica na lista, sem nome.
+    { ability: '', rarity: 3, curse: true, piece: 'Mithril Hammer', cost: 2400, wanted: false },
+    { ability: 'troll_warlord_berserkers_rage', rarity: 1, curse: false, piece: 'Orb of Blight', cost: 440, wanted: false },
+    // A dica do Troll pede o Fervor. O do Ogre Axe, que o jogador já tem, não está à venda: fica de fora.
+    { ability: 'troll_warlord_fervor', rarity: 2, curse: true, piece: 'Staff of Wizardry', cost: 1500, wanted: true },
+    // O avulso da vitrine, com o preço escrito embaixo.
+    { ability: 'troll_warlord_switch_stance', rarity: 1, curse: false, cost: 500, wanted: false },
+  ]);
+  assert.deepEqual(a.cursed, []);
+  // Na lista dos itens, quantas peças à venda de cada coluna vêm com maldição (a do Ogre Axe não conta).
+  assert.deepEqual(a.lines.map((l) => [l.name, l.curse]), [['Desolator', 2], ['Falcon Blade', undefined], ["Aghanim's Scepter", 1], ['Solar Crest', undefined]]);
+
+  const b = shopAdvice(SEEN_MARKUP, 'troll', 'solo', run({ gold: 2500 }));
+  // As caixas só de maldição ("Eldritch") não são aprimoramento: vão em `cursed`.
+  assert.deepEqual(b.cursed, ['Blink Dagger', 'Ring of Protection']);
+  assert.deepEqual(b.augments.map((x) => [x.piece ?? 'vitrine', x.ability, x.rarity, x.curse, x.cost, x.wanted]), [
+    ['Blade of Alacrity', 'troll_warlord_berserkers_rage', 2, false, 1575, false],
+    ['Eaglesong', 'troll_warlord_battle_trance', 2, false, 3465, false],
+    ['Quelling Blade', 'troll_warlord_battle_trance', 3, false, 945, false],
+    // O preço da vitrine não foi lido (0): o aprimoramento aparece mesmo assim.
+    ['vitrine', 'troll_warlord_fervor', 2, true, 0, true],
+  ]);
+  // A peça com desconto que fura a fila leva a marca da maldição dela.
+  const dagger = b.lines.find((l) => l.name === 'Blink Dagger');
+  if (dagger) assert.equal(dagger.curse, 1);
+  assert.equal(b.lines.find((l) => l.name === 'Swift Blink')!.curse, 1);
+});
+
+test('os aprimoramentos não mudam o veredito, e a loja sem aprimoramento vem com as listas vazias', () => {
+  for (const gold of [0, 500, 1200, 2500, 6000]) {
+    for (const hero of ['troll', 'kez', 'void']) {
+      for (const [plain, seen] of [[SHOP_AUGMENTS, SEEN_AUGMENTS], [SHOP_MARKUP, SEEN_MARKUP]] as const) {
+        const before = shopAdvice(plain, hero, 'solo', run({ gold }));
+        const after = shopAdvice(seen, hero, 'solo', run({ gold }));
+        assert.deepEqual([after.verdict, after.pick?.name, after.pick?.missing, after.also?.name, after.tight], [before.verdict, before.pick?.name, before.pick?.missing, before.also?.name, before.tight], `${hero} com ${gold}`);
+        assert.deepEqual([before.augments, before.cursed], [[], []]);
+      }
+    }
+  }
+  // Com outro herói no painel, nenhuma habilidade do Troll é "pedida".
+  assert.ok(shopAdvice(SEEN_AUGMENTS, 'kez', 'solo', run()).augments.every((x) => !x.wanted));
 });

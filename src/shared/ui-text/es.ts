@@ -191,6 +191,17 @@ export const es: UiText = {
     offTag: (off: number) => `−${off}%`,
     listPrice: 'precio de la tabla',
     prices: '~ es el precio de la tabla: no pude leer el de la tienda. Un descuento o un aumento lo cambian.',
+    augTitle: 'Aumentos a la venta',
+    augUnknown: 'Habilidad no reconocida',
+    augUnknownWhy: 'Solo reconozco el aumento de una habilidad de tu héroe. Este es de un Recuerdo o de dos habilidades, o algo tapa el dibujo.',
+    curse: (n: number) => (n === 1 ? 'maldición' : `${n} maldiciones`),
+    curseWhy: 'La franja roja en la tienda: la pieza viene con una pérdida.',
+    augWanted: 'el consejo lo pide',
+    augNone: (n: number) => (n === 1 ? 'No es de una habilidad que pida el consejo del héroe.' : `Ninguno de los ${n} es de una habilidad que pida el consejo del héroe.`),
+    augMore: (n: number) => (n === 1 ? '1 más fuera del consejo del héroe (se ve en el modo completo).' : `${n} más fuera del consejo del héroe (se ven en el modo completo).`),
+    augLoose: 'suelto',
+    augLooseWhy: 'Se vende solo, arriba en la tienda: tú eliges en qué objeto va.',
+    augCursed: (list: string) => `Solo maldición, sin aumento: ${list}.`,
   },
 
   shop: {

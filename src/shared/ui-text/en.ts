@@ -193,6 +193,17 @@ export const en: UiText = {
     offTag: (off: number) => `−${off}%`,
     listPrice: 'list price',
     prices: '~ is the list price: I could not read the one in the shop. A discount or an Augment changes it.',
+    augTitle: 'Augments for sale',
+    augUnknown: 'Ability not recognized',
+    augUnknownWhy: "I only recognize an Augment for one of your hero's abilities. This one is for a Souvenir or for two abilities, or something covers its picture.",
+    curse: (n: number) => (n === 1 ? 'curse' : `${n} curses`),
+    curseWhy: 'The red strip in the shop: the piece also takes something away.',
+    augWanted: 'the tip wants it',
+    augNone: (n: number) => (n === 1 ? "It is not for an ability your hero's tip asks for." : `None of the ${n} is for an ability your hero's tip asks for.`),
+    augMore: (n: number) => (n === 1 ? "1 more outside your hero's tip (shown in full mode)." : `${n} more outside your hero's tip (shown in full mode).`),
+    augLoose: 'on its own',
+    augLooseWhy: 'Sold by itself, at the top of the shop: you choose which item it goes into.',
+    augCursed: (list: string) => `Curse only, no Augment: ${list}.`,
   },
 
   shop: {

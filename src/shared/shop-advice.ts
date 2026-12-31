@@ -16,10 +16,16 @@
  * fixo por raridade, o desconto é por peça (20%, e até 25% com a Troca Estranha) e a oferta por tempo limitado
  * tem sempre 20%. Com o preço lido, o de tabela e o selo de desconto, a conta diz quanto é aprimoramento e
  * quanto o jogador economiza.
+ *
+ * Os aprimoramentos que a foto mostra (o embutido em cada peça e o avulso da vitrine) vão numa lista à parte, com
+ * a habilidade, a raridade, a maldição e se a dica de aprimoramentos da build cita aquela habilidade. Eles não
+ * mudam o veredito: quem decide se o aprimoramento vale o ouro é o jogador.
  */
-import { DATA } from './data';
+import { DATA, heroBuild } from './data';
+import { ptText } from './data-i18n';
 import { buildQueue, buildTree, cloneInv, hasItem, missingGold, queueRows } from './engine';
 import type { TreeNode } from './engine';
+import { AUGMENT_RARITY } from './shop-vision';
 import type { ShopOffer, ShopSight } from './shop-vision';
 import type { BuildKind, HeroRun } from './types';
 
@@ -59,6 +65,24 @@ export interface ShopLine {
   cut?: number;
   /** Ouro que os aprimoramentos embutidos (o dele ou os das peças dele) somam ao preço de tabela. */
   extra?: number;
+  /** Quantas peças à venda vêm com maldição: as da coluna do item oferecido, ou 1 na linha de uma peça. */
+  curse?: number;
+}
+
+/** Um aprimoramento visto na loja: o embutido numa peça ou o avulso da vitrine. */
+export interface ShopAugment {
+  /** A habilidade que ele melhora (nome interno, como em data/augments.json); texto vazio = não reconhecida. */
+  ability: string;
+  /** 1 comum, 2 incomum, 3 raro (`AUGMENT_RARITY` do leitor). */
+  rarity: number;
+  /** Vem com maldição. */
+  curse: boolean;
+  /** A peça que o traz (nome em inglês). Sem o campo, é o avulso da vitrine. */
+  piece?: string;
+  /** O preço escrito: o da peça, com o aprimoramento dentro, ou o do avulso da vitrine (0 = não lido). */
+  cost: number;
+  /** A dica de aprimoramentos da build cita esta habilidade. */
+  wanted: boolean;
 }
 
 export type ShopVerdict = 'buy' | 'save' | 'skip';
@@ -81,6 +105,13 @@ export interface ShopAdvice {
    * preço de cada uma (0 = não lido).
    */
   pieces: { goal: string; names: string[]; costs: number[] };
+  /**
+   * Os aprimoramentos à venda, na ordem da tela: os das peças, coluna por coluna, e no fim o da vitrine. A peça
+   * sem preço escrito fica de fora: é a que o jogador já tem (o jogo mostra a caixa dela apagada).
+   */
+  augments: ShopAugment[];
+  /** As peças à venda que vêm só com maldição (a caixa vermelha, sem aprimoramento), na ordem da tela. */
+  cursed: string[];
 }
 
 /** Folga de ouro abaixo da qual o conselho de comprar pelo preço de tabela avisa para conferir o total na loja. */
@@ -96,6 +127,29 @@ const USUAL_OFF = 20;
 const SHOP_SHIFT = { min: -10, max: 12 };
 /** Folga da conta, em ouro: o jogo arredonda. */
 const NEAR = 1.5;
+
+/** A letra faz parte de uma palavra (serve para não achar um nome dentro de outro). */
+const isLetter = (ch: string | undefined): boolean => ch !== undefined && ch.toLowerCase() !== ch.toUpperCase();
+
+/**
+ * As habilidades do herói cujo aprimoramento a build pede: as que a dica de aprimoramentos da build (o texto de
+ * `augments` em data/heroes.json) cita pelo nome. A procura é no texto em português, seja qual for a língua da
+ * tela, e sem o que vem entre parênteses no nome ("Machados Giratórios (Longo Alcance)").
+ */
+export function wantedAugments(heroId: string, kind: BuildKind): string[] {
+  const build = heroBuild(heroId, kind);
+  if (!build) return [];
+  const solo = kind === 'solo' && DATA.heroes.heroes[heroId]?.solo?.augments !== undefined;
+  const text = ptText(`heroes.${heroId}${solo ? '.solo' : ''}.augments`, build.augments).toLowerCase();
+  return (DATA.augments.heroes[heroId] ?? []).filter((ability) => {
+    const name = (DATA.augments.abilities[ability]?.names['pt-BR'] ?? '').replace(/\s*\(.*?\)\s*$/, '').toLowerCase();
+    if (!name) return false;
+    for (let at = text.indexOf(name); at >= 0; at = text.indexOf(name, at + 1)) {
+      if (!isLetter(text[at - 1]) && !isLetter(text[at + name.length])) return true;
+    }
+    return false;
+  });
+}
 
 /** O preço de tabela do item inteiro (0 = o painel não conhece). */
 function listCost(name: string): number {
@@ -217,11 +271,12 @@ export function shopAdvice(sight: ShopSight, heroId: string, kind: BuildKind, ru
     return line;
   };
 
-  const ownLine = (name: string, deal: boolean, p: Priced, column?: string): ShopLine =>
+  const ownLine = (name: string, deal: boolean, p: Priced & { curse?: boolean }, column?: string): ShopLine =>
     placed({
       name,
       deal,
       ...(column ? { column } : {}),
+      ...(p.curse ? { curse: 1 } : {}),
       use: 'none',
       missing: p.price,
       read: p.read,
@@ -233,7 +288,12 @@ export function shopAdvice(sight: ShopSight, heroId: string, kind: BuildKind, ru
 
   /** Um item oferecido e as peças da coluna dele que servem à build e o desconto deixou abaixo da tabela. */
   const offerLines = (offer: ShopOffer): ShopLine[] => {
-    const parts = offer.pieces.map((name, i) => ({ name, ...priced(name, offer.costs?.[i] ?? 0, Boolean(offer.sales?.[i])) }));
+    // A maldição só conta na peça à venda (com preço escrito): a que o jogador já tem aparece apagada na loja.
+    const parts = offer.pieces.map((name, i) => ({
+      name,
+      ...priced(name, offer.costs?.[i] ?? 0, Boolean(offer.sales?.[i])),
+      curse: Boolean(offer.curses?.[i]) && (offer.costs?.[i] ?? 0) > 0,
+    }));
     // A coluna de um item só (sem peças) não tem "TOTAL": o preço está no cartão dele.
     const own = parts.find((part) => part.name === offer.name);
     if (own && offer.total === undefined) return [ownLine(offer.name, false, own)];
@@ -245,9 +305,11 @@ export function shopAdvice(sight: ShopSight, heroId: string, kind: BuildKind, ru
     const read = total > 0 && total + NEAR >= pieces && (!list || total <= (list + AUGMENT_ADDS[4] * Math.max(1, parts.length)) * 1.15);
     const cut = parts.reduce((sum, part) => sum + (part.read ? part.cut : 0), 0);
     const extra = parts.reduce((sum, part) => sum + (part.read ? part.extra : 0), 0);
+    const curse = parts.filter((part) => part.curse).length;
     const head = placed({
       name: offer.name,
       deal: false,
+      ...(curse ? { curse } : {}),
       use: 'none',
       missing: read ? total : DATA.recipes[offer.name] ? missingGold(offer.name, cloneInv(run.inv)) : list,
       read,
@@ -309,6 +371,28 @@ export function shopAdvice(sight: ShopSight, heroId: string, kind: BuildKind, ru
     }
   }
 
+  // Os aprimoramentos: o embutido em cada peça à venda e o avulso da vitrine. A caixa só de maldição vai em `cursed`.
+  const wanted = new Set(wantedAugments(heroId, kind));
+  const augments: ShopAugment[] = [];
+  const cursed: string[] = [];
+  for (const offer of sight.offers) {
+    offer.pieces.forEach((piece, i) => {
+      const rarity = offer.rarities?.[i] ?? AUGMENT_RARITY.none;
+      const cost = offer.costs?.[i] ?? 0;
+      if (rarity === AUGMENT_RARITY.none || cost === 0) return;
+      if (rarity === AUGMENT_RARITY.cursed) cursed.push(piece);
+      else {
+        const ability = offer.augments?.[i] ?? '';
+        augments.push({ ability, rarity, curse: Boolean(offer.curses?.[i]), piece, cost, wanted: wanted.has(ability) });
+      }
+    });
+  }
+  (sight.shelfRarities ?? []).forEach((rarity, i) => {
+    if (rarity === AUGMENT_RARITY.none || rarity === AUGMENT_RARITY.cursed) return;
+    const ability = sight.shelfAugments?.[i] ?? '';
+    augments.push({ ability, rarity, curse: Boolean(sight.shelfCurses?.[i]), cost: sight.shelfCosts?.[i] ?? 0, wanted: wanted.has(ability) });
+  });
+
   return {
     verdict,
     ...(pick ? { pick } : {}),
@@ -316,5 +400,7 @@ export function shopAdvice(sight: ShopSight, heroId: string, kind: BuildKind, ru
     tight: verdict === 'buy' && pick !== undefined && !pick.read && run.gold - pick.missing < TIGHT_GOLD,
     lines,
     pieces: { goal: current?.name ?? '', names, costs },
+    augments,
+    cursed,
   };
 }

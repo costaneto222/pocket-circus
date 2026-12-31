@@ -48,6 +48,15 @@ export function icon(file: string | null | undefined, cls = 'ico'): HTMLImageEle
   return h('img', { class: cls, src: `${ICON_DIR}${file}.png`, alt: '', draggable: 'false', decoding: 'async' });
 }
 
+/** Pasta dos desenhos das habilidades, a partir da página (dist/renderer -> dist/assets/abilities). */
+const ABILITY_DIR = '../assets/abilities/';
+
+/** Desenho de uma habilidade (nome interno, como em data/augments.json). Enfeite, como `icon`. */
+export function abilityIcon(name: string | null | undefined, cls = 'ico sq'): HTMLImageElement | null {
+  if (!name) return null;
+  return h('img', { class: cls, src: `${ABILITY_DIR}${name}.png`, alt: '', draggable: 'false', decoding: 'async' });
+}
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 /** Alfinete (fixar no topo da fila), em traço como os ícones da barra; o CSS pinta por dentro quando fixado. */

@@ -1240,12 +1240,20 @@ describe('a página não sai do app', () => {
 
 describe('"Olhar a loja": a foto da tela a pedido (a opção vem ligada; o app nunca olha sozinho)', () => {
   type Sight = {
-    offers: { name: string; pieces: string[]; total?: number; costs?: number[]; sales?: boolean[] }[];
+    offers: { name: string; pieces: string[]; total?: number; costs?: number[]; sales?: boolean[]; rarities?: number[]; augments?: string[]; curses?: boolean[] }[];
     deals: string[];
     loose: string[];
     dealCosts?: number[];
+    shelfRarities?: number[];
+    shelfAugments?: string[];
+    shelfCurses?: boolean[];
+    shelfCosts?: number[];
+    stage?: number;
   };
-  /** O que o processo principal mandaria depois de ler a foto: só nomes de itens, preços e a marca de desconto. */
+  /**
+   * O que o processo principal mandaria depois de ler a foto: só nomes de itens e de habilidades, preços,
+   * raridades, as marcas de desconto e de maldição e o número da próxima fase.
+   */
   const pushShop = (app: ElectronApplication, news: unknown): Promise<void> =>
     app.evaluate((_electron, n) => {
       (globalThis as unknown as { __circoTest: { shop: (news: unknown) => void } }).__circoTest.shop(n);
@@ -1259,13 +1267,27 @@ describe('"Olhar a loja": a foto da tela a pedido (a opção vem ligada; o app n
         cls: el.className,
         verdict: el.querySelector('.eye-v')?.textContent ?? '',
         text: el.textContent ?? '',
-        lines: [...el.querySelectorAll('.eye-l li')].map((li) => ({
+        lines: [...el.querySelectorAll('.eye-l:not(#eye-aug) li')].map((li) => ({
           name: li.querySelector('.eye-n')?.textContent ?? '',
           tags: [...li.querySelectorAll('.tag')].map((t) => t.textContent ?? ''),
           price: li.querySelector('.eye-c')?.textContent ?? '',
           gold: Boolean(li.querySelector('.eye-c.can')),
           icon: Boolean(li.querySelector('img')),
         })),
+        // Os aprimoramentos à venda (só as linhas à vista: o modo compacto esconde os que a dica não pede).
+        augments: [...el.querySelectorAll('#eye-aug li')]
+          .filter((li) => getComputedStyle(li).display !== 'none')
+          .map((li) => ({
+            name: li.querySelector('.eye-n')?.textContent ?? '',
+            tags: [...li.querySelectorAll('.tag')].map((t) => t.textContent ?? ''),
+            where: li.querySelector('.eye-w')?.textContent ?? '',
+            price: li.querySelector('.eye-c')?.textContent ?? '',
+            art: (li.querySelector('img.ico.sq') as HTMLImageElement | null)?.naturalWidth ?? 0,
+          })),
+        more: [...el.querySelectorAll('#eye-aug-more, #eye-aug-none')]
+          .filter((p) => getComputedStyle(p).display !== 'none')
+          .map((p) => p.textContent ?? ''),
+        cursed: document.getElementById('eye-cursed')?.textContent ?? '',
       };
     });
   /** A loja da captura do guia: Maelstrom, Perseverança e Crystalys, com o Fragmento de Aghanim em oferta. */
@@ -1502,6 +1524,122 @@ describe('"Olhar a loja": a foto da tela a pedido (a opção vem ligada; o app n
       await page.click('#b-mode');
       await page.waitForFunction(() => document.querySelector('.app')?.getAttribute('data-mode') === 'full');
       assert.equal((await card(page)).lines.length, 5);
+      assert.deepEqual(run.errors, []);
+    } finally {
+      await close(run);
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test('os aprimoramentos à venda: habilidade, raridade, maldição e o que a dica do herói pede; no compacto, só o pedido', async () => {
+    // As duas lojas da partida gravada de Troll Warlord, como o leitor as vê com os desenhos das habilidades.
+    const first: Sight = {
+      offers: [
+        {
+          name: 'Desolator',
+          pieces: ['Mithril Hammer', 'Mithril Hammer', 'Orb of Blight'],
+          total: 4690,
+          costs: [1850, 2400, 440],
+          sales: [false, false, true],
+          rarities: [1, 3, 1],
+          augments: ['troll_warlord_battle_trance', '', 'troll_warlord_berserkers_rage'],
+          curses: [true, true, false],
+        },
+        { name: 'Falcon Blade', pieces: ['Blades of Attack', 'Fluffy Hat', "Sage's Mask"], total: 1125, costs: [450, 250, 175] },
+        {
+          name: "Aghanim's Scepter",
+          pieces: ['Point Booster', 'Staff of Wizardry', 'Ogre Axe', 'Blade of Alacrity'],
+          total: 3700,
+          costs: [1200, 1500, 0, 1000],
+          rarities: [0, 2, 0, 0],
+          augments: ['', 'troll_warlord_fervor', '', ''],
+          curses: [false, true, false, false],
+        },
+      ],
+      deals: ['Solar Crest'],
+      loose: ['Ogre Axe'],
+      dealCosts: [2060],
+      shelfRarities: [1],
+      shelfAugments: ['troll_warlord_switch_stance'],
+      shelfCurses: [false],
+      shelfCosts: [500],
+      stage: 22,
+    };
+    const second: Sight = {
+      offers: [
+        {
+          name: "Aghanim's Scepter",
+          pieces: ['Point Booster', 'Staff of Wizardry', 'Ogre Axe', 'Blade of Alacrity'],
+          total: 4935,
+          costs: [1260, 1050, 1050, 1575],
+          rarities: [0, 0, 0, 2],
+          augments: ['', '', '', 'troll_warlord_berserkers_rage'],
+          curses: [false, false, false, false],
+        },
+        { name: 'Swift Blink', pieces: ['Blink Dagger', 'Eaglesong'], total: 7215, costs: [1913, 3465], sales: [true, false], rarities: [9, 2], augments: ['', 'troll_warlord_battle_trance'], curses: [true, false] },
+        { name: 'Broom Handle', pieces: ['Ring of Protection', 'Quelling Blade'], total: 1470, costs: [184, 945], rarities: [9, 3], augments: ['', 'troll_warlord_battle_trance'], curses: [true, false] },
+      ],
+      deals: ['Assault Cuirass'],
+      loose: [],
+      dealCosts: [4356],
+      shelfRarities: [2],
+      shelfAugments: ['troll_warlord_berserkers_rage'],
+      shelfCurses: [true],
+      shelfCosts: [1000],
+      stage: 33,
+    };
+    const ability = (name: string): string => DATA.augments.abilities[name]!.names['pt-BR']!;
+    const dir = newDataDir();
+    writeFileSync(join(dir, 'window.json'), JSON.stringify({ v: 2, tipSeen: true, lang: 'pt-BR', shopEye: true, shopSeen: true }));
+    writeFileSync(join(dir, 'state.json'), JSON.stringify({ hero: 'troll', build: 'solo', runs: { troll: { have: {}, extra: [], inv: {}, gold: 2500, stage: 1 } } }));
+    const run = await launch(dir);
+    try {
+      const { app, page } = run;
+      await pushShop(app, { state: 'seen', sight: first, covered: false });
+      await page.waitForSelector('#eye-aug', { state: 'attached' });
+      // Compacto: só o aprimoramento que a dica do Troll pede (Fervor), e uma linha conta os outros quatro.
+      const compact = await card(page);
+      assert.deepEqual(compact.augments, [{ name: ability('troll_warlord_fervor'), tags: ['Incomum', 'maldição', 'a dica pede'], where: pt('Staff of Wizardry'), price: '1.500', art: 64 }]);
+      assert.deepEqual(compact.more, ['Mais 4 fora da dica do herói (aparecem no modo completo).']);
+      assert.equal(compact.cursed, '');
+      // Na lista dos itens, as colunas com peça amaldiçoada levam a marca (o veredito é o de sempre).
+      assert.deepEqual(compact.lines.map((l) => [l.name, l.tags.filter((tag) => /maldiç/.test(tag))]), [
+        [pt('Desolator'), ['2 maldições']],
+        [pt('Falcon Blade'), []],
+        [pt("Aghanim's Scepter"), ['maldição']],
+        [pt('Solar Crest'), []],
+      ]);
+      // A fase lida na mesma foto pôs o ato.
+      assert.equal(await page.locator('#stages .segb[aria-pressed=true]').getAttribute('data-id'), '2');
+
+      // Completo: os cinco, na ordem da loja; o de lembrança fica sem nome de habilidade; o avulso é o da vitrine.
+      await page.click('#b-mode');
+      await page.waitForFunction(() => document.querySelector('.app')?.getAttribute('data-mode') === 'full');
+      const full = await card(page);
+      assert.deepEqual(
+        full.augments.map((a) => [a.name, a.tags, a.where, a.price]),
+        [
+          [ability('troll_warlord_battle_trance'), ['Comum', 'maldição'], pt('Mithril Hammer'), '1.850'],
+          ['Habilidade não reconhecida', ['Raro', 'maldição'], pt('Mithril Hammer'), '2.400'],
+          [ability('troll_warlord_berserkers_rage'), ['Comum'], pt('Orb of Blight'), '440'],
+          [ability('troll_warlord_fervor'), ['Incomum', 'maldição', 'a dica pede'], pt('Staff of Wizardry'), '1.500'],
+          [ability('troll_warlord_switch_stance'), ['Comum'], 'avulso', '500'],
+        ],
+      );
+      assert.deepEqual(full.augments.map((a) => a.art), [64, 0, 64, 64, 64], 'cada habilidade reconhecida leva o desenho dela');
+      assert.deepEqual(full.more, [], 'no completo nada fica escondido');
+
+      // A outra loja: nenhum que a dica peça, e duas peças só com maldição.
+      await pushShop(app, { state: 'seen', sight: second, covered: false });
+      await page.waitForSelector('#eye-cursed', { state: 'attached' });
+      const other = await card(page);
+      assert.equal(other.augments.length, 4);
+      assert.deepEqual(other.more, ['Nenhum dos 4 é de habilidade que a dica do herói pede.']);
+      assert.equal(other.cursed, `Só maldição, sem aprimoramento: ${pt('Blink Dagger')} e ${pt('Ring of Protection')}.`);
+      assert.equal(await page.locator('#stages .segb[aria-pressed=true]').getAttribute('data-id'), '3');
+      await page.click('#b-mode');
+      await page.waitForFunction(() => document.querySelector('.app')?.getAttribute('data-mode') === 'compact');
+      assert.equal((await card(page)).augments.length, 0, 'no compacto, nenhum à vista: só a linha que diz que nenhum é pedido');
       assert.deepEqual(run.errors, []);
     } finally {
       await close(run);

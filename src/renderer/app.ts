@@ -45,7 +45,7 @@ import type {
   UiSettings,
   UpdateStatus,
 } from '../shared/types';
-import { $, digits, h, icon, iconMark, isTextInput, pinIcon, rich } from './dom';
+import { $, abilityIcon, digits, h, icon, iconMark, isTextInput, pinIcon, rich } from './dom';
 import type { Child } from './dom';
 import { hideTip, refreshTip, wireTips } from './tooltip';
 
@@ -558,6 +558,7 @@ function renderEye(): void {
         h('span', { class: 'eye-n' }, pt(l.name)),
         l.deal ? h('span', { class: 'tag t-e' }, t.eye.deal) : null,
         l.off ? h('span', { class: 'tag t-s' }, t.eye.offTag(l.off)) : null,
+        l.curse ? h('span', { class: 'tag t-c', title: t.eye.curseWhy }, t.eye.curse(l.curse)) : null,
         h('span', { class: `tag ${mark.cls}` }, mark.text),
       ),
       // O preço: o que a loja escreve ou, com "~", o de tabela. Dourado quando o ouro paga. O de um item que a
@@ -572,6 +573,30 @@ function renderEye(): void {
     );
   });
   const pieces = advice.pieces.names.map((n, i) => `**${pt(n)}**${advice.pieces.costs[i] ? ` (${fmt(advice.pieces.costs[i]!)})` : ''}`);
+  // Os aprimoramentos à venda: o desenho e o nome da habilidade, a raridade, a maldição, se a dica da build cita a
+  // habilidade (a dica inteira aparece ao parar o mouse) e onde ele vem: numa peça, ou avulso, na vitrine.
+  const tip = heroBuild(state.hero, state.build)?.augments ?? null;
+  const augments = advice.augments.map((a) =>
+    h(
+      'li',
+      { class: a.wanted ? 'aug pick' : 'aug' },
+      a.ability ? abilityIcon(a.ability) : h('span', { class: 'ico sq unk', title: t.eye.augUnknownWhy }, '?'),
+      h(
+        'span',
+        { class: 'eye-b' },
+        h('span', { class: 'eye-n', title: a.ability ? null : t.eye.augUnknownWhy }, a.ability ? gameName.augment(a.ability) : t.eye.augUnknown),
+        h('span', { class: `tag rar r${a.rarity}` }, gameName.rarity(a.rarity)),
+        a.curse ? h('span', { class: 'tag t-c', title: t.eye.curseWhy }, t.eye.curse(1)) : null,
+        a.wanted ? h('span', { class: 'tag t-n', title: tip }, t.eye.augWanted) : null,
+        a.piece
+          ? h('span', { class: 'eye-w', 'data-tip': a.piece }, itemIcon(a.piece, 'ico sm'), pt(a.piece))
+          : h('span', { class: 'eye-w', title: t.eye.augLooseWhy }, t.eye.augLoose),
+      ),
+      a.cost ? h('span', { class: `eye-c${a.cost <= r.gold ? ' can' : ''}` }, fmt(a.cost)) : null,
+    ),
+  );
+  const wanted = advice.augments.filter((a) => a.wanted).length;
+  const cursed = advice.cursed.map((n) => `**${pt(n)}**`);
   const extras = pick ? includes(pick) : '';
   // O prefixo evita esbarrar em classes que já existem (.buy é a linha de compra).
   box.className = `eye v-${advice.verdict}`;
@@ -584,6 +609,12 @@ function renderEye(): void {
     news.covered ? h('p', { class: 'eye-t' }, t.eye.covered) : null,
     h('ul', { class: 'eye-l' }, ...lines),
     pieces.length ? h('p', { class: 'eye-p' }, ...rich(t.eye.pieces(pt(advice.pieces.goal), t.common.list(pieces)))) : null,
+    augments.length ? h('p', { class: 'eye-s' }, t.eye.augTitle) : null,
+    augments.length ? h('ul', { class: 'eye-l', id: 'eye-aug' }, ...augments) : null,
+    // Sem nenhum que a dica peça, uma linha diz isso; com algum, o modo compacto mostra só esses e conta os outros.
+    augments.length && !wanted ? h('p', { class: 'eye-p', id: 'eye-aug-none' }, t.eye.augNone(augments.length)) : null,
+    wanted && augments.length > wanted ? h('p', { class: 'eye-p eye-m', id: 'eye-aug-more' }, t.eye.augMore(augments.length - wanted)) : null,
+    cursed.length ? h('p', { class: 'eye-p', id: 'eye-cursed' }, ...rich(t.eye.augCursed(t.common.list(cursed)))) : null,
     // O aviso do "~" só aparece quando algum preço mostrado é o de tabela.
     advice.lines.some((l) => !l.read && l.missing > 0) ? h('p', { class: 'eye-f' }, t.eye.prices) : null,
   ];

@@ -190,6 +190,20 @@ button{cursor:pointer}
 .eye-p,.eye-t,.eye-f{font-size:13px;line-height:1.35;color:var(--mut)}
 .eye-p b{color:var(--ink)}
 .eye-t{color:var(--warn);font-weight:600}
+.eye-s{margin-top:2px;color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.eye-l li.aug{align-items:flex-start}
+.eye-l li.aug .eye-n{flex:0 1 auto;min-width:0}
+.eye-w{flex:1 1 100%;display:flex;align-items:center;gap:5px;min-width:0;color:var(--mut);font-size:13px}
+.ico.sq.unk{display:grid;place-items:center;background:rgb(255 255 255/.1);color:var(--mut);font-size:14px;font-weight:800}
+.eye-l .tag.rar{padding:1px 7px;border:1.5px solid currentColor;background:transparent}
+.tag.r1{color:#7fd492}
+.tag.r2{color:#7fb2f0}
+.tag.r3{color:#cf8ce6}
+.tag.r4{color:#ffb347}
+.tag.t-c{background:#6b1f27;color:#ffd9d9}
+.eye-m{display:none}
+.app[data-mode=compact] .eye-m{display:block}
+.app[data-mode=compact] #eye-aug li.aug:not(.pick){display:none}
 /* Resumo do modo compacto: a próxima habilidade (ou a ordem da build); as dicas abrem com um toque. */
 .skill-next{font-weight:600;line-height:1.35}
 .skill-next b{font-weight:800;color:#fff}

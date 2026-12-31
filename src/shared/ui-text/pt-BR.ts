@@ -245,6 +245,23 @@ export const ptBR = {
     /** Ao passar o mouse num preço com "~". */
     listPrice: 'preço de tabela',
     prices: '~ é o preço de tabela: não consegui ler o da loja. Desconto e aprimoramento mudam o valor.',
+    /**
+     * Os aprimoramentos à venda: o embutido em cada peça e o avulso da vitrine. O nome da habilidade e o da
+     * raridade vêm do jogo; `augWanted` marca o que a dica de aprimoramentos da build cita. No modo compacto só
+     * aparecem os marcados, e `augMore` conta os outros. `curse`: quantas peças à venda vêm com maldição.
+     */
+    augTitle: 'Aprimoramentos à venda',
+    augUnknown: 'Habilidade não reconhecida',
+    augUnknownWhy: 'Só reconheço aprimoramento de uma habilidade do seu herói. Este é de lembrança ou de duas habilidades, ou algo cobre o desenho.',
+    curse: (n: number) => (n === 1 ? 'maldição' : `${n} maldições`),
+    curseWhy: 'A faixa vermelha na loja: a peça vem com uma perda junto.',
+    augWanted: 'a dica pede',
+    augNone: (n: number) => (n === 1 ? 'Não é de habilidade que a dica do herói pede.' : `Nenhum dos ${n} é de habilidade que a dica do herói pede.`),
+    augMore: (n: number) => (n === 1 ? 'Mais 1 fora da dica do herói (aparece no modo completo).' : `Mais ${n} fora da dica do herói (aparecem no modo completo).`),
+    augLoose: 'avulso',
+    augLooseWhy: 'Vendido sozinho, no alto da loja: você escolhe em qual item encaixar.',
+    /** Peças que trazem só a maldição (a caixa vermelha). `list` vem de common.list. */
+    augCursed: (list: string) => `Só maldição, sem aprimoramento: ${list}.`,
   },
 
   /** Peças da loja. */

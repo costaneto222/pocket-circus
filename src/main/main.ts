@@ -57,7 +57,7 @@ import type {
   UpdateStatus,
   UpdateStep,
 } from '../shared/types';
-import type { IconBitmap } from '../shared/shop-vision';
+import type { AbilityArt, IconBitmap } from '../shared/shop-vision';
 import { chooseDataDir } from './data-dir';
 import { GsiReceiver, loadGsiConfig } from './gsi';
 import { JsonFile, loadJson, type LoadSource } from './json-store';
@@ -122,6 +122,9 @@ const SHOP_KEY = 'Control+Shift+L';
 let shopKeyOk = false;
 let shopLooking = false;
 let shopIcons: IconBitmap[] | undefined;
+/** Os desenhos das habilidades de todos os heróis (assets/abilities) e, separados, os do herói do painel. */
+let abilityIcons: IconBitmap[] | undefined;
+let heroAbilities: { hero: string; icons: IconBitmap[] } | undefined;
 /** Versão nova pelo app (updater.ts): o que o GitHub respondeu e em que pé está o "Atualizar agora". */
 let updater: Updater | undefined;
 let updateLatest: string | undefined;
@@ -573,7 +576,8 @@ function pushShop(news: ShopNews): void {
 /**
  * Uma foto da tela onde o painel está, lida e jogada fora (shop-eye.ts). Só com a opção ligada, só a pedido do
  * jogador (atalho ou botão) e uma de cada vez. Para a página vão só nomes de itens, os preços escritos ao lado
- * deles, quais levam o selo de desconto e o número da próxima fase.
+ * deles, quais levam o selo de desconto, os aprimoramentos à venda (habilidade, raridade, maldição e preço) e o
+ * número da próxima fase.
  */
 async function lookShop(): Promise<void> {
   if (!settings.shopEye || shopLooking || !win || win.isDestroyed()) return;
@@ -601,6 +605,7 @@ async function lookShop(): Promise<void> {
             height: bounds.height / area.height,
           }
         : undefined,
+      shopAbilities(),
     );
     // O painel estava escondido: aparece agora, com a resposta (e sem ter entrado na foto).
     showWindow();
@@ -620,12 +625,27 @@ function shopIconFiles(): Record<string, string> {
   };
 }
 
-/** Com a opção ligada, deixa os desenhos dos itens prontos para a primeira olhada sair depressa. */
+/**
+ * Os desenhos das habilidades que recebem aprimoramento: as do herói do painel (a leitura só responde com uma
+ * delas) e as de todos os heróis (para não chamar de habilidade do herói um desenho parecido de outro).
+ */
+function shopAbilities(): AbilityArt {
+  abilityIcons ??= loadIcons(join(__dirname, 'assets', 'abilities'), Object.fromEntries(Object.keys(DATA.augments.abilities).map((name) => [name, name])));
+  if (heroAbilities?.hero !== state.hero) {
+    const own = new Set(DATA.augments.heroes[state.hero] ?? []);
+    heroAbilities = { hero: state.hero, icons: abilityIcons.filter((icon) => own.has(icon.name)) };
+  }
+  return { hero: heroAbilities.icons, all: abilityIcons };
+}
+
+/** Com a opção ligada, deixa os desenhos dos itens e das habilidades prontos para a primeira olhada sair depressa. */
 function warmShop(): void {
   if (!settings.shopEye) return;
   setTimeout(() => {
     try {
-      if (settings.shopEye) shopIcons ??= loadIcons(join(__dirname, 'assets', 'items'), shopIconFiles());
+      if (!settings.shopEye) return;
+      shopIcons ??= loadIcons(join(__dirname, 'assets', 'items'), shopIconFiles());
+      shopAbilities();
     } catch (err) {
       logError('desenhos da loja', err);
     }
@@ -653,8 +673,11 @@ function setShopEye(on: boolean): void {
   saveSettings();
   syncShopKey();
   // Desligado, os desenhos saem da memória.
-  if (!on) shopIcons = undefined;
-  else warmShop();
+  if (!on) {
+    shopIcons = undefined;
+    abilityIcons = undefined;
+    heroAbilities = undefined;
+  } else warmShop();
   pushSettings();
 }
 
