@@ -1,15 +1,16 @@
 /**
  * Reconhece a loja do mercador numa foto da tela, comparando com os desenhos dos itens (os mesmos ícones que o
  * app mostra ao lado dos nomes), e lê os números escritos ao lado deles (o "TOTAL" de cada item e o preço de cada
- * peça e da oferta) e o selo de desconto. Conta pura: recebe os pontos da imagem e devolve só nomes de itens, esses
- * números e um sim ou não de desconto por peça. Não conhece tela, janela, arquivo nem Electron; quem tira a foto é
- * src/main/shop-eye.ts, e a imagem morre lá.
+ * peça e da oferta) e o selo de desconto. Conta pura: recebe os pontos da imagem e devolve só nomes de itens,
+ * esses números e um sim ou não de desconto por peça. Não conhece
+ * tela, janela, arquivo nem Electron; quem tira a foto é src/main/shop-eye.ts, e a imagem morre lá.
  *
  * Como a loja é desenhada (medido em capturas reais de 1920x1080 e 1600x900; a interface do Dota cresce com a
  * altura da tela e fica centrada):
  * - cada item oferecido tem o ícone grande no alto da coluna (0,875 do ícone de 88x64) e, embaixo, as peças em
  *   ícones menores (0,70), todas alinhadas à esquerda da coluna;
- * - a oferta por tempo limitado é um ícone do tamanho das peças, numa coluna à direita, sem item em cima;
+ * - a oferta por tempo limitado é um ícone do tamanho das peças, numa coluna à direita, sem item em cima; quando
+ *   a loja traz mais de uma, cada oferta vem num cartão menor, com o ícone menor ainda (0,545);
  * - os preços são números dourados (ou vermelhos, quando o ouro não paga) seguidos do desenho das moedas: o
  *   "TOTAL" embaixo do ícone grande, o preço da peça à direita do ícone pequeno e o da oferta embaixo do cartão;
  * - a peça com desconto leva um selo verde ("-20% OFF") no canto de cima, à direita, do cartão dela.
@@ -40,11 +41,16 @@ export interface Rect {
   height: number;
 }
 
+export type IconKind = 'offer' | 'piece' | 'deal';
+
 /** Um ícone achado na foto. */
 export interface SeenIcon {
   name: string;
-  /** `offer`: ícone grande do alto de uma coluna; `piece`: ícone pequeno (peça ou oferta avulsa). */
-  kind: 'offer' | 'piece';
+  /**
+   * `offer`: ícone grande do alto de uma coluna; `piece`: ícone pequeno (peça ou oferta avulsa); `deal`: ícone
+   * menor ainda, do cartão pequeno da oferta por tempo limitado (quando a loja traz mais de uma).
+   */
+  kind: IconKind;
   /** Semelhança com o desenho, de 0 a 1. */
   score: number;
   /** Canto de cima à esquerda do ícone na foto. */
@@ -55,9 +61,9 @@ export interface SeenIcon {
    * campo, o número não foi lido (não há número ali, ou algo cobre).
    */
   price?: number;
-  /** Só no ícone pequeno: o número escrito embaixo do cartão (o preço da oferta por tempo limitado). */
+  /** Só no ícone pequeno e no da oferta: o número escrito embaixo do cartão (o preço da oferta por tempo limitado). */
   under?: number;
-  /** Só no ícone pequeno: o cartão leva o selo verde de desconto no canto de cima. */
+  /** Só no ícone pequeno e no da oferta: o cartão leva o selo verde de desconto no canto de cima. */
   sale?: boolean;
 }
 
@@ -106,7 +112,7 @@ const REF_HEIGHT = 1080;
 export const SCREEN_HEIGHT = { min: 700, max: 2200 };
 const ICON = { width: 88, height: 64 };
 /** Tamanho do ícone na loja, em relação ao arquivo. */
-const SIZE = { offer: 0.875, piece: 0.7 };
+const SIZE = { offer: 0.875, piece: 0.7, deal: 0.545 };
 /** Borda do ícone que fica de fora da comparação, de cada lado. */
 const INSET = 0.12;
 const GRID = { x: 6, y: 4 };
@@ -124,6 +130,11 @@ const OFFER_BAND = { top: 125, bottom: 335 };
 const ITEMS = { left: -580, right: 400, top: 180, bottom: 720 };
 /** As peças e as ofertas avulsas começam abaixo dos ícones grandes (medido: de 294 para baixo). */
 const PIECES_TOP = 255;
+/**
+ * A faixa da oferta por tempo limitado, à direita das colunas; `left` e `right` contam a partir do meio da tela.
+ * Medido: o ícone começa em 1297 numa tela de 1920, nos dois tamanhos de cartão, de 330 a 462 na vertical.
+ */
+const DEALS = { left: 320, right: 410, top: PIECES_TOP, bottom: 760 };
 /** Do canto do ícone grande ao canto das peças da mesma coluna, para a esquerda. */
 const PIECE_SHIFT = 84;
 const PIECE_SHIFT_SLACK = 16;
@@ -135,6 +146,13 @@ const PIECE_SHIFT_SLACK = 16;
  * `oneSizePerPlace`, não o corte. Os resumos são frouxos de propósito, para nenhum ícone certo ficar pelo caminho.
  */
 const MIN = { tiny: 0.6, gate: 0.5, coarse: 0.75, fine: 0.82 };
+/**
+ * Na faixa da oferta por tempo limitado, o corte é mais baixo para o ícone que tem o selo de desconto em cima: a
+ * loja escurece o desenho da oferta que o ouro do jogador não paga (medido: o mesmo item com 0,93 no cartão
+ * dourado e 0,90 no escuro; uma Assault Cuirass escura ficou em 0,80 e sumia). O selo só existe em cima de um
+ * cartão de oferta, e um item que a tabela não conhece (uma lembrança em oferta) ficou em 0,64 no máximo.
+ */
+const DEAL_MIN = { tiny: 0.45, gate: 0.4, coarse: 0.6, fine: 0.76 };
 /** Região sem desenho (fundo liso da loja): desvio de cor abaixo disto nem é comparado. */
 const FLAT = { tiny: 3, coarse: 7 };
 /** Quantos desenhos diferentes são conferidos ponto a ponto em cada lugar candidato. */
@@ -150,7 +168,7 @@ interface Scaled {
 }
 
 interface Layer {
-  kind: 'offer' | 'piece';
+  kind: IconKind;
   /** Tamanho do ícone inteiro e da parte de dentro, em pontos da foto. */
   width: number;
   height: number;
@@ -261,7 +279,7 @@ function shrinkGrid(coarse: Float32Array, out: Float32Array): void {
 }
 
 /** Os desenhos no tamanho em que a loja os mostra numa tela de escala `scale` (altura / 1080). */
-function buildLayer(kind: 'offer' | 'piece', icons: readonly IconBitmap[], scale: number): Layer {
+function buildLayer(kind: IconKind, icons: readonly IconBitmap[], scale: number): Layer {
   const width = Math.round(ICON.width * SIZE[kind] * scale);
   const height = Math.round(ICON.height * SIZE[kind] * scale);
   const ix = Math.round(width * INSET);
@@ -400,7 +418,7 @@ interface Candidate {
 }
 
 /** Procura os desenhos de uma camada (ícones grandes ou pequenos) numa parte da foto. */
-async function scan(frame: Bitmap, layer: Layer, area: Rect, scale: number, options: SeeOptions): Promise<SeenIcon[]> {
+async function scan(frame: Bitmap, layer: Layer, area: Rect, scale: number, options: SeeOptions, min: typeof MIN = MIN): Promise<SeenIcon[]> {
   const { inner, cellX, cellY, icons } = layer;
   if (area.width < inner.width || area.height < inner.height || icons.length === 0) return [];
   const sums = integral(frame, area);
@@ -484,7 +502,7 @@ async function scan(frame: Bitmap, layer: Layer, area: Rect, scale: number, opti
         const quick =
           allTiny[k]! * t0 + allTiny[k + 1]! * t1 + allTiny[k + 2]! * t2 + allTiny[k + 3]! * t3 + allTiny[k + 4]! * t4 + allTiny[k + 5]! * t5 +
           allTiny[k + 6]! * t6 + allTiny[k + 7]! * t7 + allTiny[k + 8]! * t8 + allTiny[k + 9]! * t9 + allTiny[k + 10]! * t10 + allTiny[k + 11]! * t11;
-        if (quick >= MIN.tiny) likely.push(i);
+        if (quick >= min.tiny) likely.push(i);
       }
       if (likely.length === 0) continue;
       // Algum desenho pode estar por aqui: confere o resumo de 6x4 neste ponto e, para os desenhos que passam,
@@ -493,9 +511,9 @@ async function scan(frame: Bitmap, layer: Layer, area: Rect, scale: number, opti
       let kept = 0;
       for (const i of likely) {
         const score = match(i);
-        if (score < MIN.gate) continue;
+        if (score < min.gate) continue;
         likely[kept++] = i;
-        if (score >= MIN.coarse) found.push({ x: area.x + x, y: area.y + y, icon: i, score });
+        if (score >= min.coarse) found.push({ x: area.x + x, y: area.y + y, icon: i, score });
       }
       likely.length = kept;
       if (kept === 0) continue;
@@ -507,7 +525,7 @@ async function scan(frame: Bitmap, layer: Layer, area: Rect, scale: number, opti
           if ((dx === 0 && dy === 0) || xx < 0 || xx > maxX || !grid(xx, yy)) continue;
           for (const i of likely) {
             const score = match(i);
-            if (score >= MIN.coarse) found.push({ x: area.x + xx, y: area.y + yy, icon: i, score });
+            if (score >= min.coarse) found.push({ x: area.x + xx, y: area.y + yy, icon: i, score });
           }
         }
       }
@@ -541,9 +559,9 @@ async function scan(frame: Bitmap, layer: Layer, area: Rect, scale: number, opti
       const { x: cx, y: cy } = top;
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (dx !== 0 || dy !== 0) tryAt(cx + dx, cy + dy);
       // Só o melhor lugar leva a nota de verdade, com todos os pontos.
-      if (top.score < MIN.fine - 0.08) continue;
+      if (top.score < min.fine - 0.08) continue;
       const score = fineScore(frame, layer, icon, top.x, top.y, 1);
-      if (score >= MIN.fine && (!best || score > best.score)) {
+      if (score >= min.fine && (!best || score > best.score)) {
         best = { name: icon.name, kind: layer.kind, score, x: top.x - inner.x, y: top.y - inner.y };
       }
     }
@@ -574,18 +592,38 @@ export function shopScale(frame: Pick<Bitmap, 'width' | 'height'>): number {
 }
 
 /** Os desenhos já no tamanho da última foto: a tela do jogador não muda de tamanho entre uma foto e outra. */
-let ready: { icons: readonly IconBitmap[]; scale: number; offer: Layer; piece: Layer } | undefined;
+let ready: { icons: readonly IconBitmap[]; scale: number; offer: Layer; piece: Layer; deal: Layer } | undefined;
+
+/** A faixa da oferta por tempo limitado nesta foto. */
+function dealArea(frame: Bitmap, scale: number): Rect {
+  const middle = frame.width / 2;
+  return inside(frame, {
+    x: middle + DEALS.left * scale,
+    y: DEALS.top * scale,
+    width: (DEALS.right - DEALS.left) * scale,
+    height: (DEALS.bottom - DEALS.top) * scale,
+  });
+}
 
 /** Todos os ícones de item achados na região da loja. */
 export async function findIcons(frame: Bitmap, icons: readonly IconBitmap[], options: SeeOptions = {}): Promise<SeenIcon[]> {
   const scale = shopScale(frame);
   if (!scale) return [];
   if (ready?.icons !== icons || ready.scale !== scale) {
-    ready = { icons, scale, offer: buildLayer('offer', icons, scale), piece: buildLayer('piece', icons, scale) };
+    ready = { icons, scale, offer: buildLayer('offer', icons, scale), piece: buildLayer('piece', icons, scale), deal: buildLayer('deal', icons, scale) };
   }
   const offers = await scan(frame, ready.offer, shopArea(frame, scale, OFFER_BAND.top, OFFER_BAND.bottom), scale, options);
   const pieces = await scan(frame, ready.piece, shopArea(frame, scale, PIECES_TOP, REGION.bottom), scale, options);
-  return oneSizePerPlace([...offers, ...pieces], scale);
+  // A oferta por tempo limitado, nos dois tamanhos de cartão: abaixo do corte de sempre, só com o selo em cima.
+  const strip = dealArea(frame, scale);
+  const deals: SeenIcon[] = [];
+  for (const layer of [ready.piece, ready.deal]) {
+    for (const icon of await scan(frame, layer, strip, scale, options, DEAL_MIN)) {
+      const known = pieces.some((p) => p.kind === icon.kind && Math.abs(p.x - icon.x) < layer.width / 2 && Math.abs(p.y - icon.y) < layer.height / 2);
+      if (!known && (icon.score >= MIN.fine || hasSaleBadge(frame, icon, scale))) deals.push(icon);
+    }
+  }
+  return oneSizePerPlace([...offers, ...pieces, ...deals], scale);
 }
 
 /**
@@ -624,6 +662,8 @@ const NUMBERS = {
   total: { x: -100, y: 65, width: 270, height: 26 },
   piece: { x: 64, y: 18, width: 192, height: 26 },
   under: { x: 14, y: 55, width: 242, height: 28 },
+  // O cartão pequeno da oferta: o preço fica mais perto do ícone, e a borda dourada do cartão passa logo abaixo.
+  dealUnder: { x: 14, y: 45, width: 242, height: 26 },
 } as const;
 /**
  * Cor de preço: bem mais vermelho que azul (o dourado e o vermelho dos preços têm isso; o texto branco, o cinza
@@ -1002,20 +1042,25 @@ function numberArea(icon: SeenIcon, where: keyof typeof NUMBERS, scale: number):
  * havia número e `sale` onde havia selo.
  */
 export function readPrices(frame: Bitmap, seen: readonly SeenIcon[], scale: number): SeenIcon[] {
-  const areas = seen.map((icon) => (icon.kind === 'offer' ? [numberArea(icon, 'total', scale)] : [numberArea(icon, 'piece', scale), numberArea(icon, 'under', scale)]));
+  // Ao lado do ícone (o "TOTAL" do item, o preço da peça) e embaixo do cartão (o preço da oferta por tempo limitado).
+  const areas = seen.map((icon) => ({
+    beside: icon.kind === 'deal' ? undefined : numberArea(icon, icon.kind === 'offer' ? 'total' : 'piece', scale),
+    below: icon.kind === 'offer' ? undefined : numberArea(icon, icon.kind === 'deal' ? 'dealUnder' : 'under', scale),
+  }));
   // A foto pode vir com o vermelho no primeiro ou no terceiro byte (o Electron entrega azul, verde, vermelho):
   // vale a ordem em que os lugares dos preços têm mais tinta.
   const amount = [0, 0];
-  for (const area of areas.flat()) {
+  for (const area of areas.flatMap((a) => [a.beside, a.below])) {
+    if (!area) continue;
     const box = inside(frame, area);
     for (const red of [0, 2] as const) for (const v of priceInk(frame, box, red)) if (v >= INK.solid) amount[red >> 1]!++;
   }
   const red = amount[1]! > amount[0]! ? 2 : 0;
   return seen.map((icon, i) => {
-    const [beside, below] = areas[i]!;
-    const price = readNumber(frame, beside!, scale, red);
+    const { beside, below } = areas[i]!;
+    const price = beside ? readNumber(frame, beside, scale, red) : 0;
     const under = below ? readNumber(frame, below, scale, red) : 0;
-    const sale = icon.kind === 'piece' && hasSaleBadge(frame, icon, scale);
+    const sale = icon.kind !== 'offer' && hasSaleBadge(frame, icon, scale);
     return { ...icon, ...(price ? { price } : {}), ...(under ? { under } : {}), ...(sale ? { sale } : {}) };
   });
 }
@@ -1023,11 +1068,11 @@ export function readPrices(frame: Bitmap, seen: readonly SeenIcon[], scale: numb
 /**
  * Monta o que a loja mostra a partir dos ícones achados: ícone grande é item oferecido; ícone pequeno embaixo
  * dele, alinhado à esquerda da coluna, é peça; ícone pequeno sozinho, à direita de todas as colunas, é oferta
- * avulsa; os outros ícones pequenos sem ícone grande em cima são peças soltas (de um item que o app não
- * reconheceu, ou do balão que o jogo abre sobre um item). Os números lidos ao lado dos ícones (`readPrices`) vão
- * junto.
+ * avulsa, como o ícone do cartão pequeno de oferta; os outros ícones pequenos sem ícone grande em cima são peças
+ * soltas (de um item que o app não reconheceu, ou do balão que o jogo abre sobre um item). Os números lidos ao
+ * lado dos ícones (`readPrices`) vão junto. `width` é a largura da foto (diz onde fica a faixa da oferta).
  */
-export function readShop(seen: readonly SeenIcon[], scale: number): ShopSight {
+export function readShop(seen: readonly SeenIcon[], scale: number, width?: number): ShopSight {
   const heads = seen.filter((s) => s.kind === 'offer').sort((a, b) => a.x - b.x);
   const columns = heads.map(() => [] as SeenIcon[]);
   const orphans: SeenIcon[] = [];
@@ -1056,10 +1101,15 @@ export function readShop(seen: readonly SeenIcon[], scale: number): ShopSight {
   // A oferta por tempo limitado fica à direita de todas as colunas. Um ícone pequeno sozinho no meio delas é o
   // balão que o jogo abre ao passar o mouse num item, não uma oferta.
   const lastColumn = heads.reduce((x, h) => Math.max(x, h.x), -Infinity);
+  // Com a largura da foto, a faixa da oferta é conhecida: ali, um ícone embaixo do outro são duas ofertas, não as
+  // peças de uma coluna sem item em cima.
+  const strip = width === undefined ? Infinity : width / 2 + DEALS.left * scale - slack;
   for (const piece of orphans) {
-    const stacked = orphans.some((o) => o !== piece && Math.abs(o.x - piece.x) <= slack);
+    const stacked = piece.x < strip && orphans.some((o) => o !== piece && Math.abs(o.x - piece.x) <= slack);
     (stacked || piece.x <= lastColumn ? loose : deals).push(piece);
   }
+  for (const small of seen) if (small.kind === 'deal' && small.x > lastColumn) deals.push(small);
+  deals.sort((a, b) => a.y - b.y);
   // O preço da oferta por tempo limitado fica embaixo do cartão; o de uma peça solta, à direita do ícone.
   const dealCosts = costsOf(deals, (p) => p.under ?? p.price ?? 0)?.costs;
   const looseCosts = costsOf(loose, (p) => p.price ?? 0)?.costs;
@@ -1094,6 +1144,6 @@ export function coversShop(frame: Pick<Bitmap, 'width' | 'height'>, rect: Rect):
 export async function seeShop(frame: Bitmap, icons: readonly IconBitmap[], options: SeeOptions = {}): Promise<ShopSight | undefined> {
   const scale = shopScale(frame);
   if (!scale) return undefined;
-  const sight = readShop(readPrices(frame, await findIcons(frame, icons, options), scale), scale);
+  const sight = readShop(readPrices(frame, await findIcons(frame, icons, options), scale), scale, frame.width);
   return sight.offers.length > 0 ? sight : undefined;
 }

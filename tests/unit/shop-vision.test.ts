@@ -386,3 +386,59 @@ test('os números lidos ao lado dos ícones vão junto: total no item, preço em
     dealCosts: [3680],
   });
 });
+
+/**
+ * Uma captura nítida de 1920x1080 em português (só o miolo da loja, sem nomes de jogadores; o recorte começa no
+ * ponto (360, 100) da tela): duas ofertas por tempo limitado, em cartões menores que o de uma oferta só (o ícone
+ * tem 48 pontos de largura, não 62), a segunda num cartão dourado, porque o ouro paga.
+ */
+function twoDeals(): Bitmap {
+  const frame = blank(1920, 1080);
+  paste(frame, readPng(join(root, 'tests', 'fixtures', 'shop-1920x1080-two-deals.png')), 360, 100);
+  return frame;
+}
+
+test('lê as duas ofertas por tempo limitado dos cartões menores, com o preço de cada uma', async () => {
+  assert.deepEqual(await seeShop(twoDeals(), icons), {
+    offers: [
+      // A Blade of Alacrity e as Boots of Speed já são do jogador ("NO INVENTÁRIO", sem preço).
+      { name: "Aghanim's Scepter", pieces: ['Point Booster', 'Staff of Wizardry', 'Ogre Axe', 'Blade of Alacrity'], total: 3450, costs: [1200, 1250, 1000, 0] },
+      { name: 'Arcane Boots', pieces: ['Boots of Speed', 'Ring of Basilius', 'Wizard Hat'], total: 1000, costs: [0, 425, 250] },
+      { name: 'Yasha', pieces: ['Blade of Alacrity', 'Band of Elvenskin'], total: 1250, costs: [0, 700] },
+    ],
+    // De cima para baixo: 2.100 por 1.680 no cartão escuro, 1.400 por 1.120 no dourado.
+    deals: ['Aether Lens', "Aghanim's Shard"],
+    loose: [],
+    dealCosts: [1680, 1120],
+  });
+  // Com azul e vermelho trocados (a ordem do Electron), tudo igual.
+  const swapped = await seeShop(blueFirst(twoDeals()), icons.map(blueFirst));
+  assert.deepEqual(swapped?.deals, ['Aether Lens', "Aghanim's Shard"]);
+  assert.deepEqual(swapped?.dealCosts, [1680, 1120]);
+});
+
+test('as duas ofertas dos cartões menores saem em outros tamanhos de tela, com o preço certo ou em branco', async () => {
+  for (const height of [720, 768, 900, 1200, 1440, 2160]) {
+    const sight = await seeShop(resized(twoDeals(), height), icons);
+    assert.deepEqual(sight?.offers.map((o) => o.name), ["Aghanim's Scepter", 'Arcane Boots', 'Yasha'], `itens em ${height}`);
+    assert.deepEqual(sight?.deals, ['Aether Lens', "Aghanim's Shard"], `ofertas em ${height}`);
+    (sight?.dealCosts ?? []).forEach((cost, i) => {
+      if (cost) assert.equal(cost, [1680, 1120][i], `preço da oferta ${i + 1} em ${height}`);
+    });
+  }
+});
+
+test('a oferta por tempo limitado num cartão escuro (o ouro não paga) é vista pelo selo de desconto', async () => {
+  // Recorte de 300x190 da partida gravada, a partir do ponto (1260, 290): o Assault Cuirass a 4.356, com o ícone
+  // apagado pelo jogo. A semelhança fica um pouco abaixo do corte dos outros ícones; ali, o selo confirma.
+  const frame = blank(1920, 1080);
+  paste(frame, readPng(join(root, 'tests', 'fixtures', 'shop-1920x1080-dim-deal.png')), 1260, 290);
+  const seen = readPrices(frame, await findIcons(frame, icons), 1);
+  assert.deepEqual(seen.map((s) => [s.name, s.kind, s.under, s.sale]), [['Assault Cuirass', 'piece', 4356, true]]);
+  assert.ok(seen[0]!.score >= 0.76 && seen[0]!.score < 0.82, `nota: ${seen[0]!.score}`);
+  assert.deepEqual(readShop(seen, 1, 1920), { offers: [], deals: ['Assault Cuirass'], loose: [], dealCosts: [4356] });
+  // Sem o verde do selo, um ícone tão apagado não entra.
+  const plain = { ...frame, data: new Uint8Array(frame.data) };
+  for (let y = 335; y < 365; y++) for (let x = 1460; x < 1560; x++) plain.data.set([40, 40, 40, 255], (y * plain.width + x) * 4);
+  assert.deepEqual(await findIcons(plain, icons), []);
+});
