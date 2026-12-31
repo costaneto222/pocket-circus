@@ -19,6 +19,11 @@
  * "Olhar a loja" ligada. Ela vem ligada (decisão do Costa em 29/12/2026): quem desliga na
  * engrenagem continua desligado, e a primeira abertura explica a opção e como desligar. A
  * foto é lida na memória e largada: não vira arquivo, não vai para a página e não sai do PC.
+ * Da leitura saem só nomes de itens, os preços escritos ao lado deles e quais levam o selo de
+ * desconto (aprovado pelo Costa em 30/12/2026) e, desde a 0.18.0 (aprovado pelo Costa em
+ * 31/12/2026), o número da próxima fase escrita no alto da tela e os aprimoramentos à venda:
+ * de qual habilidade do herói (um nome da lista fechada que vem com o app), a raridade, se tem
+ * maldição e o preço do avulso. Nenhum texto é lido da foto.
  * Olhar sozinho, em sequência, a janela do jogo ou por outro caminho continua proibido em
  * todo o app.
  *
@@ -236,7 +241,9 @@ test('exceção aprovada: uma foto da tela por pedido do jogador, só com "Olhar
   const vision = stripComments(read(join(root, 'src', 'shared', 'shop-vision.ts')));
   assert.doesNotMatch(vision, /\bimport\b|\brequire\s*\(/, 'a leitura da foto não importa nada');
   // Do olho saem só os nomes lidos, os preços escritos ao lado deles, quais levam o selo de desconto e um sim ou
-  // não (aprovado pelo Costa em 30/12/2026). A foto não é devolvida: o que sai só tem campos de texto, de número e
+  // não (aprovado pelo Costa em 30/12/2026) e, desde a 0.18.0, o número da próxima fase e os aprimoramentos à
+  // venda: a habilidade (um nome da lista fechada do app), a raridade, a maldição e o preço do avulso (aprovado
+  // pelo Costa em 31/12/2026). A foto não é devolvida: o que sai só tem campos de texto, de número e
   // de sim ou não, nenhum que possa carregar pontos da imagem.
   assert.match(eye, /return sight \? \{ state: ["']seen["'], sight, covered \} : \{ state: ["']none["'] \};/);
   // (Os tipos somem na limpeza de comentários acima; aqui a leitura é do arquivo como está escrito.)
